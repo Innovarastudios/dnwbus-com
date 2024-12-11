@@ -8,7 +8,7 @@ export default async function Page() {
   } = await supabase.auth.getUser();
 
   return <div>
-    { Boolean(user) ? <>
+    { user ? <>
       <h1>Hello, {user.email}</h1>
       <a href="/portal">Enter portal</a>
     </> : <>

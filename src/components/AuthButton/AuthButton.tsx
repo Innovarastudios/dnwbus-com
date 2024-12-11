@@ -1,17 +1,11 @@
-import { createClient, getSession } from '@/lib/supabase/server'
+import { signOut } from '@/lib/supabase/actions';
+import { getSession } from '@/lib/supabase/server'
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
 
 export default async function AuthButton() {
-  const {session: {user}, jwt: {user_role}} = await getSession();
+  const session = await getSession();
 
-  const signOut = async () => {
-    'use server'
-
-    const supabase = await createClient()
-    await supabase.auth.signOut()
-    return redirect('/login')
-  }
+  const user = session?.session?.user;
 
   return user ? (
     <div className="flex items-center gap-4">
