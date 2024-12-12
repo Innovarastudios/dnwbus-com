@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '@/styles' as *;
 
 .button {
@@ -7,6 +8,6 @@
   margin-block: 1rem;
 
   &:hover {
-    background-color: darken($stop-sign-red, 10%);
+    background-color: color.adjust($stop-sign-red, $lightness: -10%);
   }
 }
