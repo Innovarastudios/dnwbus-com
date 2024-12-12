@@ -1,9 +1,10 @@
+'use client';
+
 import { useState } from 'react';
 import classes from './SiteHeader.module.scss';
 import {
-  Box,
   Burger,
-  Button,
+  // Button,
   Container,
   Divider,
   Drawer,
@@ -16,10 +17,12 @@ import { useDisclosure } from '@mantine/hooks';
 import { DnwLogo } from '../DnwLogo';
 
 const links = [
-  { link: '/about', label: 'Features' },
-  { link: '/pricing', label: 'Pricing' },
-  { link: '/learn', label: 'Learn' },
-  { link: '/community', label: 'Community' },
+  { link: '/', label: 'Home' },
+  { link: '/contact', label: 'Registration' },
+  { link: '/contact', label: 'Make a Payment' },
+  { link: '/contact', label: 'Charters' },
+  { link: '/contact', label: 'Policies' },
+  { link: '/contact', label: 'Contact' },
 ];
 
 function LogoWithTitle() {
@@ -53,7 +56,7 @@ export function SiteHeader() {
   ));
 
   return (
-    <Box pb={120}>
+    <>
       <header className={classes.header}>
         <Container size="md" className={classes.inner}>
           <LogoWithTitle />
@@ -98,12 +101,12 @@ export function SiteHeader() {
 
           <Divider my="sm" />
 
-          <Group justify="center" grow pb="xl" px="md">
+          {/* <Group justify="center" grow pb="xl" px="md">
             <Button variant="default">Log in</Button>
             <Button>Sign up</Button>
-          </Group>
+          </Group> */}
         </ScrollArea>
       </Drawer>
-    </Box>
+    </>
   );
 }

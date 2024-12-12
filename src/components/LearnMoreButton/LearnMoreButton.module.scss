@@ -1,0 +1,13 @@
+@use '@/styles' as *;
+
+.button {
+  background-color: $stop-sign-red;
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin-block: 1rem;
+
+  &:hover {
+    /* stylelint-disable-next-line scss/no-global-function-names */
+    background-color: darken($stop-sign-red, 10%);
+  }
+}
