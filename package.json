@@ -15,7 +15,7 @@
     "prettier:write": "prettier --write \"**/*.{ts,tsx}\"",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "chromatic": "chromatic --exit-zero-on-changes"
+    "chromatic": "chromatic --exit-zero-on-changes --exit-once-uploaded"
   },
   "keywords": [],
   "author": "",

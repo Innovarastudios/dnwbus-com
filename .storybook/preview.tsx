@@ -8,7 +8,7 @@ import '@mantine/core/styles.css';
 import { INITIAL_VIEWPORTS } from '@storybook/addon-viewport';
 import { MantineProvider } from '@mantine/core';
 import { abolition, roboto, theme } from '@/theme';
-
+import { allModes } from './modes';
 
 export const parameters = {
   layout: 'fullscreen',
@@ -24,13 +24,11 @@ export const parameters = {
     default: 'Light',
   },
   viewport: {
-    viewports: {
-      mobile: {
-        ...INITIAL_VIEWPORTS.iphone6,
-        name: 'mobile',
-      },
-    },
+    viewports: allModes,
     defaultViewport: 'mobile',
+  },
+  chromatic: {
+    modes: allModes,
   },
 };
 
