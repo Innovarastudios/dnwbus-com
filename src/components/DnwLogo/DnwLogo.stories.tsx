@@ -3,6 +3,11 @@ import { DnwLogo } from './DnwLogo';
 
 const meta = {
   component: DnwLogo,
+  parameters: {
+    backgrounds: {
+      default: 'Dark',
+    },
+  },
 } satisfies Meta<typeof DnwLogo>;
 
 export default meta;
