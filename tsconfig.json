@@ -32,6 +32,7 @@
     "next-env.d.ts",
     ".next/types/**/*.ts",
     ".storybook/*.tsx",
+    ".storybook/*.ts",
     "**/*.ts",
     "**/*.tsx"
   ],

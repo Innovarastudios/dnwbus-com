@@ -4,16 +4,16 @@ import React from 'react';
 import '@mantine/core/styles.css';
 
 import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
-import { abolition } from '@/theme';
+import { abolition, roboto, theme } from '@/theme';
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" {...mantineHtmlProps} className={abolition.variable}>
+    <html lang="en" {...mantineHtmlProps}>
       <head>
         <ColorSchemeScript />
       </head>
-      <body>
-        <MantineProvider>{children}</MantineProvider>
+      <body className={`${abolition.variable} ${roboto.variable}`}>
+        <MantineProvider theme={theme}>{children}</MantineProvider>
       </body>
     </html>
   );
