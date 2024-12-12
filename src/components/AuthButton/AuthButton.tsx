@@ -1,6 +1,6 @@
+import Link from 'next/link';
 import { signOut } from '@/lib/supabase/actions';
-import { getSession } from '@/lib/supabase/server'
-import Link from 'next/link'
+import { getSession } from '@/lib/supabase/server';
 
 export default async function AuthButton() {
   const session = await getSession();
@@ -23,5 +23,5 @@ export default async function AuthButton() {
     >
       Login
     </Link>
-  )
+  );
 }

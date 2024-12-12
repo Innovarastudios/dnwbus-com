@@ -1,0 +1,17 @@
+// Base colors
+$dark-gray: #4c4a4b;
+$white: #fff;
+
+// Theme colors
+$header-bg: $dark-gray;
+$header-fg: $white;
+
+@mixin colors__header {
+  background-color: $header-bg;
+  color: $header-fg;
+}
+
+@mixin colors__header--inverse {
+  background-color: $header-fg;
+  color: $header-bg;
+}

@@ -1,15 +1,20 @@
-import React from "react";
+import React from 'react';
+// Import styles of packages that you've installed.
+// All packages except `@mantine/hooks` require styles imports
+import '@mantine/core/styles.css';
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
+import { abolition } from '@/theme';
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" {...mantineHtmlProps} className={abolition.variable}>
+      <head>
+        <ColorSchemeScript />
+      </head>
       <body>
-        {children}
+        <MantineProvider>{children}</MantineProvider>
       </body>
     </html>
-  )
+  );
 }

@@ -1,7 +1,7 @@
 'use server';
 
-import { getSession } from '@/lib/supabase/server'
-import Link from 'next/link'
+import Link from 'next/link';
+import { getSession } from '@/lib/supabase/server';
 
 export default async function AdminButton() {
   const session = await getSession();
