@@ -1,8 +1,14 @@
+
+
+
 import '@mantine/core/styles.css';
+
+
 
 import { INITIAL_VIEWPORTS } from '@storybook/addon-viewport';
 import { MantineProvider } from '@mantine/core';
 import { abolition, roboto, theme } from '@/theme';
+
 
 export const parameters = {
   layout: 'fullscreen',
@@ -24,7 +30,7 @@ export const parameters = {
         name: 'mobile',
       },
     },
-    defaultViewport: 'responsive',
+    defaultViewport: 'mobile',
   },
 };
 
