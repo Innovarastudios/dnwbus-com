@@ -1,11 +1,5 @@
-
-
-
 import '@mantine/core/styles.css';
 
-
-
-import { INITIAL_VIEWPORTS } from '@storybook/addon-viewport';
 import { MantineProvider } from '@mantine/core';
 import { abolition, roboto, theme } from '@/theme';
 import { allModes } from './modes';
