@@ -8,12 +8,13 @@
     ],
     "baseUrl": "src/",
     "paths": {
-      "@/*": ["*"]
+      "@/*": ["./*"]
     },
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
+    "forceConsistentCasingInFileNames": true,
     "incremental": true,
     "module": "esnext",
     "esModuleInterop": true,
@@ -30,6 +31,7 @@
   "include": [
     "next-env.d.ts",
     ".next/types/**/*.ts",
+    ".storybook/*.tsx",
     "**/*.ts",
     "**/*.tsx"
   ],

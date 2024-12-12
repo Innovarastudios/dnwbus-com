@@ -1,6 +1,6 @@
-import Link from "next/link"
-import { SubmitButton } from "./submit-button"
-import { signIn, signUp } from "@/lib/supabase/actions"
+import Link from 'next/link';
+import { signIn, signUp } from '@/lib/supabase/actions';
+import { SubmitButton } from './submit-button';
 
 export default function Login({ searchParams }: { searchParams: { message: string } }) {
   return (
@@ -22,7 +22,7 @@ export default function Login({ searchParams }: { searchParams: { message: strin
           className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1"
         >
           <polyline points="15 18 9 12 15 6" />
-        </svg>{" "}
+        </svg>{' '}
         Back
       </Link>
 
@@ -67,5 +67,5 @@ export default function Login({ searchParams }: { searchParams: { message: strin
         )}
       </form>
     </div>
-  )
+  );
 }

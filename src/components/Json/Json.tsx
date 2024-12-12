@@ -1,7 +1,7 @@
 export interface JsonProps {
-  data: any;
+  data: unknown;
 }
 
-export const Json = ({data}: JsonProps) => {
-  return <pre>{JSON.stringify(data, null, 2)}</pre>
+export const Json = ({ data }: JsonProps) => {
+  return <pre>{JSON.stringify(data, null, 2)}</pre>;
 };
