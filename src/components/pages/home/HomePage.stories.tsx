@@ -2,20 +2,17 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { allModes } from '../../../../.storybook/modes';
 import { HomePage } from './HomePage';
 
+
 const meta = {
   component: HomePage,
   parameters: {
-    chromatic: {
-      modes: {
-        ...allModes,
-        mobile: {
-          ...allModes.mobile,
-          styles: {
-            ...allModes.mobile.styles,
-            height: '2000px',
-          },
-        },
+    viewport: {
+      viewports: {
+        mobile: { name: 'Mobile', styles: { width: '480px', height: '2000px' } },
       },
+    },
+    chromatic: {
+      modes: allModes,
     },
   },
 } satisfies Meta<typeof HomePage>;
