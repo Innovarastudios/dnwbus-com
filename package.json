@@ -14,7 +14,8 @@
     "prettier:check": "prettier --check \"**/*.{ts,tsx}\"",
     "prettier:write": "prettier --write \"**/*.{ts,tsx}\"",
     "storybook": "storybook dev -p 6006",
-    "storybook:build": "storybook build"
+    "build-storybook": "storybook build",
+    "chromatic": "npx chromatic --project-token=chpt_22d65fd23feeffb"
   },
   "keywords": [],
   "author": "",
@@ -40,6 +41,7 @@
     "@types/node": "22.10.1",
     "@types/react": "~19.0.1",
     "@types/react-dom": "~19.0.2",
+    "chromatic": "^11.20.2",
     "eslint": "^9",
     "eslint-config-next": "^15.1.0",
     "npm-run-all2": "^5.0.0",
