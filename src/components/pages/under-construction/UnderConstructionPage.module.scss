@@ -1,0 +1,65 @@
+@use '@/styles' as *;
+
+.constructionIcon {
+  color: $dark-gray;
+  inline-size: 10rem;
+  block-size: 10rem;
+}
+
+.underConstructionSection {
+  background-color: $school-bus-yellow;
+  padding-block-start: 5rem;
+  padding-block-end: 5rem;
+  padding-inline: 2.5rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    padding-block: 5rem;
+  }
+}
+
+.underConstructionInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: $dark-gray;
+}
+
+.underConstructionTitle {
+  font-size: 4rem;
+  text-align: center;
+  font-weight: normal;
+  margin-block-end: 1rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    font-size: 5rem;
+  }
+}
+
+.underConstructionText {
+  font-size: 1.5rem;
+  text-align: center;
+  font-weight: normal;
+  margin-block: 1rem;
+}
+
+.divider {
+  border: solid 2px $dark-gray;
+  margin-block: 2rem;
+  inline-size: 20rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    border-width: 3px;;
+  }
+}
+
+.button {
+  background-color: $stop-sign-red;
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin-block: 1rem;
+
+  &:hover {
+    /* stylelint-disable-next-line scss/no-global-function-names */
+    background-color: darken($stop-sign-red, 10%);
+  }
+}

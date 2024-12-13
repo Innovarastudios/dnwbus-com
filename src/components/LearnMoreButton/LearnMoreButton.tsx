@@ -1,9 +1,12 @@
+import Link from 'next/link';
 import classes from './LearnMoreButton.module.scss';
 import { Button } from '@mantine/core';
 
 export const LearnMoreButton = () => {
   return (
     <Button
+      component={Link}
+      href="/under-construction"
       classNames={{
         root: classes.button,
       }}

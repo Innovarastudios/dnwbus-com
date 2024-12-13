@@ -3,12 +3,14 @@
 import Image from 'next/image';
 import classes from './HomePage.module.scss';
 import { Container, Divider, Flex, Text, Title } from '@mantine/core';
+import { ContactInfo } from '@/components/ContactInfo/ContactInfo';
 import { ContentCard } from '@/components/ContentCard/ContentCard';
 import { Footer } from '@/components/Footer/Footer';
 import { Hero } from '@/components/Hero/Hero';
 import { LearnMoreButton } from '@/components/LearnMoreButton/LearnMoreButton';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 import cartoonBus from './cartoon-bus.png';
+
 
 export const HomePage = () => {
   return (
@@ -19,11 +21,11 @@ export const HomePage = () => {
         <Container className={classes.card}>
           <ContentCard
             title={
-              <div className={classes.cardTitle}>
+              <Text size="lg" fw={900} mb="xs" className={classes.cardTitle}>
                 We are a small company,&nbsp;
                 <br />
                 with big hearts.
-              </div>
+              </Text>
             }
           >
             Committed to safely transporting your children to and from school.
@@ -45,30 +47,15 @@ export const HomePage = () => {
         <Image src={cartoonBus} alt="" className={classes.busGraphic} />
       </div>
       <div className={classes.contactSection}>
-        <Title className={classes.contactTitle}>How to contact us</Title>
-        <Divider
-          classNames={{
-            root: classes.divider,
-          }}
-        />
-        <div className={classes.contactInfo}>
-          <Flex direction="column" ta="center">
-            <Text className={classes.contactMethod}>Address</Text>
-            <Text className={classes.contactMethodData}>
-              Overbrook Place 147
-              <br />
-              Toronto, ON M3H 4R1
-            </Text>
-          </Flex>
-          <Flex direction="column" ta="center">
-            <Text className={classes.contactMethod}>Phone</Text>
-            <Text className={classes.contactMethodData}>416-642-2006</Text>
-          </Flex>
-          <Flex direction="column" ta="center">
-            <Text className={classes.contactMethod}>Email</Text>
-            <Text className={classes.contactMethodData}>office@dnwbus.com</Text>
-          </Flex>
-        </div>
+        <Container>
+          <Title className={classes.contactTitle}>How to contact us</Title>
+          <Divider
+            classNames={{
+              root: classes.divider,
+            }}
+          />
+          <ContactInfo />
+        </Container>
       </div>
       <Footer />
     </Flex>

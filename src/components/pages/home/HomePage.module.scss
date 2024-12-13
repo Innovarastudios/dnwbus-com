@@ -32,7 +32,8 @@
   padding-block-start: 5rem;
   overflow-x: clip;
   inline-size: 100%;
-  max-inline-size: 100%;
+  max-inline-size: 75rem;
+  margin-inline: auto;
 
   @media (min-width: $mantine-breakpoint-sm) {
     padding-block: 3rem;
