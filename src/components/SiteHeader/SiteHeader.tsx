@@ -52,6 +52,7 @@ export function SiteHeader() {
             opened={drawerOpened}
             onClick={toggleDrawer}
             hiddenFrom="xs"
+            aria-label={drawerOpened ? 'Close navigation' : 'Open navigation'}
             size="sm"
           />
         </Container>
