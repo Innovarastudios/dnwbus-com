@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import classes from './HomePage.module.scss';
-import { Divider, Flex, Text, Title } from '@mantine/core';
+import { Container, Divider, Flex, Text, Title } from '@mantine/core';
 import { ContentCard } from '@/components/ContentCard/ContentCard';
 import { Footer } from '@/components/Footer/Footer';
 import { Hero } from '@/components/Hero/Hero';
@@ -16,14 +16,14 @@ export const HomePage = () => {
       <SiteHeader />
       <Hero />
       <div className={classes.cardContainer}>
-        <div className={classes.card}>
+        <Container className={classes.card}>
           <ContentCard
             title={
-              <>
-                We are a small company,
+              <div className={classes.cardTitle}>
+                We are a small company,&nbsp;
                 <br />
                 with big hearts.
-              </>
+              </div>
             }
           >
             Committed to safely transporting your children to and from school.
@@ -32,14 +32,16 @@ export const HomePage = () => {
             serving over 23 schools, with over 1000 students in our care. We welcome all inquiries
             and are always available to discuss your needs.
           </ContentCard>
-        </div>
+        </Container>
       </div>
       <div className={classes.charterSection}>
-        <Text size="xl">
-          We welcome the opportunity to provide you with the information you need to plan your bus
-          charter and assist you in making your outing safe and successful.
-        </Text>
-        <LearnMoreButton />
+        <div>
+          <Text className={classes.charterText}>
+            We welcome the opportunity to provide you with the information you need to plan your bus
+            charter and assist you in making your outing safe and successful.
+          </Text>
+          <LearnMoreButton />
+        </div>
         <Image src={cartoonBus} alt="" className={classes.busGraphic} />
       </div>
       <div className={classes.contactSection}>
@@ -51,30 +53,20 @@ export const HomePage = () => {
         />
         <div className={classes.contactInfo}>
           <Flex direction="column" ta="center">
-            <Text size="xl" lh="xs" fw={900}>
-              Address
-            </Text>
-            <Text size="xl" lh="xs">
+            <Text className={classes.contactMethod}>Address</Text>
+            <Text className={classes.contactMethodData}>
               Overbrook Place 147
               <br />
               Toronto, ON M3H 4R1
             </Text>
           </Flex>
           <Flex direction="column" ta="center">
-            <Text size="xl" lh="xs" fw={900}>
-              Phone
-            </Text>
-            <Text size="xl" lh="xs">
-              416-642-2006
-            </Text>
+            <Text className={classes.contactMethod}>Phone</Text>
+            <Text className={classes.contactMethodData}>416-642-2006</Text>
           </Flex>
           <Flex direction="column" ta="center">
-            <Text size="xl" lh="xs" fw={900}>
-              Email
-            </Text>
-            <Text size="xl" lh="xs">
-              office@dnwbus.com
-            </Text>
+            <Text className={classes.contactMethod}>Email</Text>
+            <Text className={classes.contactMethodData}>office@dnwbus.com</Text>
           </Flex>
         </div>
       </div>

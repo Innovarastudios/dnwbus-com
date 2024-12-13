@@ -1,18 +1,19 @@
 @use '@/styles' as *;
 
 .footer {
-  padding-top: calc(var(--mantine-spacing-xl) * 2);
-  padding-bottom: calc(var(--mantine-spacing-xl) * 2);
+  padding-block: 2rem;
+  padding-inline: 2.5rem;
   background-color: $header-bg;
   color: $header-fg;
 }
 
 .innerFooter {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  @media (max-width: $mantine-breakpoint-sm) {
-    flex-direction: column;
+  justify-content: flex-start;
+  margin: 0;
+  width: 100%;
+  
+  @media(min-width: $mantine-breakpoint-sm) {
+    justify-content: flex-end;
   }
 }

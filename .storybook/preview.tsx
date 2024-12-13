@@ -1,17 +1,34 @@
+
+
+
 import '@mantine/core/styles.css';
 
-import { INITIAL_VIEWPORTS } from '@storybook/addon-viewport';
+
+
 import { MantineProvider } from '@mantine/core';
 import { abolition, roboto, theme } from '@/theme';
+import { allModes } from './modes';
+
 
 export const parameters = {
   layout: 'fullscreen',
   options: {
-    showPanel: false,
+    // showPanel: false,
+  },
+  backgrounds: {
+    values: [
+      { name: 'Dark', value: '#4c4a4b' },
+      { name: 'Light', value: '#fff' },
+    ],
+    // 👇 Specify which background is shown by default
+    default: 'Light',
   },
   viewport: {
-    viewports: INITIAL_VIEWPORTS,
-    defaultViewport: 'iphone6',
+    viewports: {
+      mobile: { name: 'Mobile', styles: { width: '480px', height: '900px' } },
+      desktop: { name: 'Desktop', styles: { width: '1200px', height: '900px' } },
+    },
+    defaultViewport: 'mobile',
   },
 };
 

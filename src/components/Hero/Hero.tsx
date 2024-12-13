@@ -9,12 +9,12 @@ export const Hero = () => {
         opacity={1}
         zIndex={0}
       />
-      <Container className={classes.container} size="md">
+      <Container className={classes.container}>
         <Title className={classes.title}>
           Darchei Noam Ways<span className={classes.ltd}>&nbsp;Ltd.</span>
         </Title>
         <Text className={classes.description} size="xl" mt="sm">
-          Your Partner In Safe,
+          Your Partner In Safe,&nbsp;
           <br />
           Reliable School Bus Transportation
         </Text>
