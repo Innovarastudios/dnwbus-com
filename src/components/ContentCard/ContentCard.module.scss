@@ -7,4 +7,8 @@
   font-size: 1.2rem;
   padding-inline: 2.5rem;
   padding-block: 1.5rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    padding-block: 2.5rem;
+  }
 }
