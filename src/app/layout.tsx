@@ -3,8 +3,14 @@ import React from 'react';
 // All packages except `@mantine/hooks` require styles imports
 import '@mantine/core/styles.css';
 
+
+
 import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
 import { abolition, roboto, theme } from '@/theme';
+
+export const metadata = {
+  title: 'Darchei Noam Ways - Your Partner in Safe, Reliable School Bus Transportation',
+};
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
