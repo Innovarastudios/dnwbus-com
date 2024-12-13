@@ -9,9 +9,7 @@ export type ContentCardProps = PropsWithChildren<{
 export const ContentCard = ({ title, children }: ContentCardProps) => {
   return (
     <Card radius="xl" className={classes.card}>
-      <Text size="lg" fw={900} mb="xs">
-        {title}
-      </Text>
+      {title}
       <Text size="lg">{children}</Text>
     </Card>
   );

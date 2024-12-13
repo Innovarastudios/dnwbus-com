@@ -1,6 +1,8 @@
 @use '@/styles' as *;
 
 .footer {
+  display: flex;
+  justify-content: center;
   padding-block: 2rem;
   padding-inline: 2.5rem;
   background-color: $header-bg;
@@ -11,7 +13,7 @@
   display: flex;
   justify-content: flex-start;
   margin: 0;
-  width: 100%;
+  inline-size: 100%;
   
   @media(min-width: $mantine-breakpoint-sm) {
     justify-content: flex-end;

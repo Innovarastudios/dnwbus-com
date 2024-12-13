@@ -1,0 +1,55 @@
+@use '@/styles' as *;
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  font-size: 4rem;
+  inline-size: 100%;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-around;
+  }
+}
+
+.contactTitle {
+  font-size: 4rem;
+  text-align: center;
+  font-weight: normal;
+  margin-block-end: 5rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    font-size: 5rem;
+    margin-block-end: 2rem;
+  }
+}
+
+.divider {
+  border: solid 2px $dark-gray;
+  margin-block: 2rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    border-width: 3px;;
+  }
+}
+
+.contactMethod {
+  font-weight: 900;
+  font-size: 1.25rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    font-size: 1.5rem;
+  }
+}
+
+.contactMethodData {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    font-size: 1.5rem;
+  }
+}
