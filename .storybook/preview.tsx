@@ -5,6 +5,8 @@ import { abolition, roboto, theme } from '@/theme';
 
 import '@/styles/global.scss';
 
+import { allModes } from './modes';
+
 export const parameters = {
   layout: 'fullscreen',
   options: {
@@ -27,6 +29,9 @@ export const parameters = {
       },
     },
     defaultViewport: 'mobile',
+  },
+  chromatic: {
+    modes: allModes,
   },
 };
 
