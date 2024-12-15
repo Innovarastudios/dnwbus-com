@@ -1,6 +1,6 @@
 /** @type {import("@ianvs/prettier-plugin-sort-imports").PrettierConfig} */
 const config = {
-  printWidth: 100,
+  printWidth: 80,
   singleQuote: true,
   trailingComma: 'all',
   plugins: ['@ianvs/prettier-plugin-sort-imports'],
