@@ -16,3 +16,11 @@ export const Default: Story = {
     onSignUpAction: fn(),
   },
 };
+
+export const WithMessage: Story = {
+  args: {
+    onSignInAction: fn(),
+    onSignUpAction: fn(),
+    message: 'Check your email for a confirmation link',
+  },
+};

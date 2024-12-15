@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { env } from 'node:process';
 import { AuthResponse } from '@supabase/supabase-js';
 import vine, { errors } from '@vinejs/vine';
 import { createClient, getSession } from '@/lib/supabase/server';
@@ -46,7 +47,12 @@ export async function signUp(formData: unknown) {
         ? Object.fromEntries(formData.entries())
         : formData,
     );
-    res = await supabase.auth.signUp(data);
+    res = await supabase.auth.signUp({
+      ...data,
+      options: {
+        emailRedirectTo: `${env.NEXT_PUBLIC_URL}/portal`,
+      },
+    });
     error = res.error;
   } catch (err) {
     if (err instanceof errors.E_VALIDATION_ERROR) {

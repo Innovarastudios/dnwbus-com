@@ -3,7 +3,9 @@
 import classes from './AuthForm.module.scss';
 import { clsx } from 'clsx';
 import { Field, Form } from 'react-final-form';
+import { TbInfoCircle } from 'react-icons/tb';
 import {
+  Alert,
   Anchor,
   Button,
   Group,
@@ -19,9 +21,14 @@ import { upperFirst, useToggle } from '@mantine/hooks';
 export interface AuthFormProps {
   onSignInAction: (data: FormData) => void;
   onSignUpAction: (data: FormData) => void;
+  message?: string;
 }
 
-export const AuthForm = ({ onSignInAction, onSignUpAction }: AuthFormProps) => {
+export const AuthForm = ({
+  onSignInAction,
+  onSignUpAction,
+  message,
+}: AuthFormProps) => {
   const [type, toggle] = useToggle(['login', 'register']);
 
   return (
@@ -33,7 +40,19 @@ export const AuthForm = ({ onSignInAction, onSignUpAction }: AuthFormProps) => {
         <Text size="lg" className={classes.description}>
           Welcome to Darchei Noam Ways
         </Text>
-
+        {message && (
+          <Alert
+            variant="filled"
+            color="schoolBusYellow"
+            classNames={{
+              root: classes.messageRoot,
+              message: classes.messageBody,
+            }}
+            icon={<TbInfoCircle />}
+          >
+            {message}
+          </Alert>
+        )}
         <Form
           onSubmit={type === 'login' ? onSignInAction : onSignUpAction}
           render={({ handleSubmit }) => (
