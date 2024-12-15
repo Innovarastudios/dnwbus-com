@@ -4,10 +4,19 @@ import classes from './AuthForm.module.scss';
 import { clsx } from 'clsx';
 import { Field, Form } from 'react-final-form';
 import { TbInfoCircle } from 'react-icons/tb';
-import { Alert, Anchor, Button, Group, Paper, PasswordInput, Stack, Text, TextInput, Title } from '@mantine/core';
+import {
+  Alert,
+  Anchor,
+  Button,
+  Group,
+  Paper,
+  PasswordInput,
+  Stack,
+  Text,
+  TextInput,
+  Title,
+} from '@mantine/core';
 import { upperFirst, useToggle } from '@mantine/hooks';
-
-
 
 export interface AuthFormProps {
   onSignInAction: (data: FormData) => void;
@@ -15,7 +24,11 @@ export interface AuthFormProps {
   message?: string;
 }
 
-export const AuthForm = ({ onSignInAction, onSignUpAction, message }: AuthFormProps) => {
+export const AuthForm = ({
+  onSignInAction,
+  onSignUpAction,
+  message,
+}: AuthFormProps) => {
   const [type, toggle] = useToggle(['login', 'register']);
 
   return (
@@ -48,7 +61,9 @@ export const AuthForm = ({ onSignInAction, onSignUpAction, message }: AuthFormPr
                 <Field
                   name="email"
                   initialValue={''}
-                  validate={(val) => (/^\S+@\S+$/.test(val) ? null : 'Invalid email')}
+                  validate={(val) =>
+                    /^\S+@\S+$/.test(val) ? null : 'Invalid email'
+                  }
                   render={({ input, meta }) => (
                     <TextInput
                       required
@@ -101,7 +116,9 @@ export const AuthForm = ({ onSignInAction, onSignUpAction, message }: AuthFormPr
 
               <Group justify="space-between" mt="xl">
                 <Text size="sm">
-                  {type === 'register' ? 'Already have an account?' : "Don't have an account?"}
+                  {type === 'register'
+                    ? 'Already have an account?'
+                    : "Don't have an account?"}
                   &nbsp;
                   <Anchor
                     component="button"
@@ -112,7 +129,11 @@ export const AuthForm = ({ onSignInAction, onSignUpAction, message }: AuthFormPr
                     {type === 'register' ? 'Login' : 'Register'}
                   </Anchor>
                 </Text>
-                <Button type="submit" radius="lg" className={classes.primaryButton}>
+                <Button
+                  type="submit"
+                  radius="lg"
+                  className={classes.primaryButton}
+                >
                   {upperFirst(type)}
                 </Button>
               </Group>

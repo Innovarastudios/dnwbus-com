@@ -7,7 +7,6 @@ import { AuthResponse } from '@supabase/supabase-js';
 import vine, { errors } from '@vinejs/vine';
 import { createClient, getSession } from '@/lib/supabase/server';
 
-
 const authSchema = vine.object({
   email: vine.string().email(),
   password: vine.string().minLength(8).maxLength(32),
@@ -19,7 +18,9 @@ export async function signIn(formData: unknown) {
   const supabase = await createClient();
 
   const data = await authValidator.validate(
-    formData instanceof FormData ? Object.fromEntries(formData.entries()) : formData,
+    formData instanceof FormData
+      ? Object.fromEntries(formData.entries())
+      : formData,
   );
 
   const { error } = await supabase.auth.signInWithPassword(data);
@@ -42,7 +43,9 @@ export async function signUp(formData: unknown) {
 
   try {
     const data = await authValidator.validate(
-      formData instanceof FormData ? Object.fromEntries(formData.entries()) : formData,
+      formData instanceof FormData
+        ? Object.fromEntries(formData.entries())
+        : formData,
     );
     res = await supabase.auth.signUp({
       ...data,
