@@ -13,7 +13,7 @@ export const LearnMoreButton = () => {
       radius="lg"
       size="lg"
     >
-      Learn More
+      Book a charter
     </Button>
   );
 };
