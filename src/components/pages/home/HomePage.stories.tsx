@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { allModes } from '../../../../.storybook/modes';
 import { HomePage } from './HomePage';
 
 const meta = {
@@ -12,9 +11,6 @@ const meta = {
           styles: { width: '480px', height: '2000px' },
         },
       },
-    },
-    chromatic: {
-      modes: allModes,
     },
   },
 } satisfies Meta<typeof HomePage>;

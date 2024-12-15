@@ -15,6 +15,9 @@ $primary: $school-bus-yellow;
 $on-primary: $dark-gray;
 $hero-title-fg: $header-fg;
 $hero-subtitle-fg: $bright-yellow;
+$error-on-light: $stop-sign-red;
+/* stylelint-disable-next-line scss/no-global-function-names */
+$error-on-dark: lighten($stop-sign-red, 25%);
 
 @mixin colors__header {
   background-color: $header-bg;

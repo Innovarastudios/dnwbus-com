@@ -33,9 +33,28 @@ const schoolBusYellow: MantineColorsTuple = [
   '#a27200',
 ];
 
+/**
+ * Stop sign red color palette based on #c62730
+ *
+ * generated from https://mantine.dev/colors-generator
+ */
+const stopSignRed: MantineColorsTuple = [
+  '#ffebed',
+  '#fad6d8',
+  '#efacb0',
+  '#e57f84',
+  '#dc585f',
+  '#d74048',
+  '#d6333c',
+  '#be252e',
+  '#aa1e28',
+  '#951320',
+];
+
 export const theme = createTheme({
   colors: {
     schoolBusYellow,
+    stopSignRed,
   },
   primaryColor: 'schoolBusYellow',
   fontFamily: roboto.style.fontFamily,

@@ -2,6 +2,9 @@ import '@mantine/core/styles.css';
 
 import { MantineProvider } from '@mantine/core';
 import { abolition, roboto, theme } from '@/theme';
+
+import '@/styles/global.scss';
+
 import { allModes } from './modes';
 
 export const parameters = {
@@ -26,6 +29,9 @@ export const parameters = {
       },
     },
     defaultViewport: 'mobile',
+  },
+  chromatic: {
+    modes: allModes,
   },
 };
 

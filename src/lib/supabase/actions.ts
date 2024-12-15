@@ -2,8 +2,9 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { AuthResponse } from '@supabase/supabase-js';
 import vine, { errors } from '@vinejs/vine';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, getSession } from '@/lib/supabase/server';
 
 const authSchema = vine.object({
   email: vine.string().email(),
@@ -12,11 +13,13 @@ const authSchema = vine.object({
 
 const authValidator = vine.compile(authSchema);
 
-export async function signIn(formData: FormData) {
+export async function signIn(formData: unknown) {
   const supabase = await createClient();
 
   const data = await authValidator.validate(
-    Object.fromEntries(formData.entries()),
+    formData instanceof FormData
+      ? Object.fromEntries(formData.entries())
+      : formData,
   );
 
   const { error } = await supabase.auth.signInWithPassword(data);
@@ -25,20 +28,25 @@ export async function signIn(formData: FormData) {
     redirect('/error');
   }
 
+  const session = await getSession();
+
   revalidatePath('/', 'layout');
-  redirect('/');
+  redirect(session!.jwt.user_role === 'admin' ? '/portal/admin' : '/portal');
 }
 
-export async function signUp(formData: FormData) {
+export async function signUp(formData: unknown) {
   const supabase = await createClient();
 
   let error: unknown;
+  let res!: AuthResponse;
 
   try {
     const data = await authValidator.validate(
-      Object.fromEntries(formData.entries()),
+      formData instanceof FormData
+        ? Object.fromEntries(formData.entries())
+        : formData,
     );
-    const res = await supabase.auth.signUp(data);
+    res = await supabase.auth.signUp(data);
     error = res.error;
   } catch (err) {
     if (err instanceof errors.E_VALIDATION_ERROR) {
@@ -48,11 +56,11 @@ export async function signUp(formData: FormData) {
 
   if (error) {
     console.error(error);
-    redirect('/error');
+    return redirect('/error');
   }
 
   revalidatePath('/', 'layout');
-  redirect('/');
+  redirect('/portal');
 }
 
 export async function signOut() {
