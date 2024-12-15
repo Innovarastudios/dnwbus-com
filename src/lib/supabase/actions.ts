@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import vine from '@vinejs/vine';
+import vine, { errors } from '@vinejs/vine';
 import { createClient } from '@/lib/supabase/server';
 
 const authSchema = vine.object({
@@ -10,13 +10,12 @@ const authSchema = vine.object({
   password: vine.string().minLength(8).maxLength(32),
 });
 
+const authValidator = vine.compile(authSchema);
+
 export async function signIn(formData: FormData) {
   const supabase = await createClient();
 
-  const data = await vine.validate({
-    schema: authSchema,
-    data: formData,
-  });
+  const data = await authValidator.validate(Object.fromEntries(formData.entries()));
 
   const { error } = await supabase.auth.signInWithPassword(data);
 
@@ -31,14 +30,20 @@ export async function signIn(formData: FormData) {
 export async function signUp(formData: FormData) {
   const supabase = await createClient();
 
-  const data = await vine.validate({
-    schema: authSchema,
-    data: formData,
-  });
+  let error: unknown;
 
-  const { error } = await supabase.auth.signUp(data);
+  try {
+    const data = await authValidator.validate(Object.fromEntries(formData.entries()));
+    const res = await supabase.auth.signUp(data);
+    error = res.error;
+  } catch (err) {
+    if (err instanceof errors.E_VALIDATION_ERROR) {
+      error = err.messages;
+    }
+  }
 
   if (error) {
+    console.error(error);
     redirect('/error');
   }
 
