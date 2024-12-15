@@ -2,7 +2,6 @@ import Image from 'next/image';
 import logo from '@/assets/images/logo.svg';
 import { scalePreservingRatios } from '@/lib/images';
 
-
 const logoDimensions = {
   width: 110,
   height: 53,
@@ -16,5 +15,7 @@ export interface DnwLogoProps {
 
 export const DnwLogo = (props: DnwLogoProps) => {
   const { width, height } = scalePreservingRatios(logoDimensions, props);
-  return <Image src={logo} alt={props.alt ?? ''} width={width} height={height} />;
+  return (
+    <Image src={logo} alt={props.alt ?? ''} width={width} height={height} />
+  );
 };

@@ -42,7 +42,9 @@ export const AuthForm = ({ onSignInAction, onSignUpAction }: AuthFormProps) => {
                 <Field
                   name="email"
                   initialValue={''}
-                  validate={(val) => (/^\S+@\S+$/.test(val) ? null : 'Invalid email')}
+                  validate={(val) =>
+                    /^\S+@\S+$/.test(val) ? null : 'Invalid email'
+                  }
                   render={({ input, meta }) => (
                     <TextInput
                       required
@@ -95,7 +97,9 @@ export const AuthForm = ({ onSignInAction, onSignUpAction }: AuthFormProps) => {
 
               <Group justify="space-between" mt="xl">
                 <Text size="sm">
-                  {type === 'register' ? 'Already have an account?' : "Don't have an account?"}
+                  {type === 'register'
+                    ? 'Already have an account?'
+                    : "Don't have an account?"}
                   &nbsp;
                   <Anchor
                     component="button"
@@ -106,7 +110,11 @@ export const AuthForm = ({ onSignInAction, onSignUpAction }: AuthFormProps) => {
                     {type === 'register' ? 'Login' : 'Register'}
                   </Anchor>
                 </Text>
-                <Button type="submit" radius="lg" className={classes.primaryButton}>
+                <Button
+                  type="submit"
+                  radius="lg"
+                  className={classes.primaryButton}
+                >
                   {upperFirst(type)}
                 </Button>
               </Group>

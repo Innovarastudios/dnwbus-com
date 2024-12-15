@@ -25,7 +25,13 @@ const links = [
 
 function LogoWithTitle() {
   return (
-    <Flex component={Link} href="/portal/admin" td="none" gap={4} align="center">
+    <Flex
+      component={Link}
+      href="/portal/admin"
+      td="none"
+      gap={4}
+      align="center"
+    >
       <DnwLogo height={20} alt="DNW" />
       <Text ff="heading" mt={-4} c="white" size="xl">
         Admin Portal
@@ -39,7 +45,8 @@ export interface AdminHeaderProps {
 }
 
 export const AdminHeader = ({ onLogoutAction }: AdminHeaderProps) => {
-  const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
+  const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
+    useDisclosure(false);
 
   const items = links.map((link) => (
     <Link key={link.label} href={link.link} className={classes.link}>

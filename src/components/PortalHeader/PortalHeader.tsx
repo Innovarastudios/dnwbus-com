@@ -39,8 +39,12 @@ export interface PortalHeaderProps {
   onLogoutAction: () => void;
 }
 
-export const PortalHeader = ({ isAdmin, onLogoutAction }: PortalHeaderProps) => {
-  const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
+export const PortalHeader = ({
+  isAdmin,
+  onLogoutAction,
+}: PortalHeaderProps) => {
+  const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
+    useDisclosure(false);
 
   const items = links.map((link) => (
     <Link key={link.label} href={link.link} className={classes.link}>

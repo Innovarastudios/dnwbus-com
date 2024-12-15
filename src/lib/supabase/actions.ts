@@ -17,7 +17,9 @@ export async function signIn(formData: unknown) {
   const supabase = await createClient();
 
   const data = await authValidator.validate(
-    formData instanceof FormData ? Object.fromEntries(formData.entries()) : formData,
+    formData instanceof FormData
+      ? Object.fromEntries(formData.entries())
+      : formData,
   );
 
   const { error } = await supabase.auth.signInWithPassword(data);
@@ -40,7 +42,9 @@ export async function signUp(formData: unknown) {
 
   try {
     const data = await authValidator.validate(
-      formData instanceof FormData ? Object.fromEntries(formData.entries()) : formData,
+      formData instanceof FormData
+        ? Object.fromEntries(formData.entries())
+        : formData,
     );
     res = await supabase.auth.signUp(data);
     error = res.error;
