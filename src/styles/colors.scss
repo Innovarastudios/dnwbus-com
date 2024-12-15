@@ -16,6 +16,9 @@ $on-primary: $dark-gray;
 $hero-title-fg: $header-fg;
 $hero-subtitle-fg: $bright-yellow;
 
+$error-on-light: $stop-sign-red;
+$error-on-dark: lighten($stop-sign-red, 25%);
+
 @mixin colors__header {
   background-color: $header-bg;
   color: $header-fg;

@@ -2,6 +2,7 @@ import { Roboto } from 'next/font/google';
 import localFont from 'next/font/local';
 import { createTheme, MantineColorsTuple } from '@mantine/core';
 
+
 export const abolition = localFont({
   src: './assets/fonts/Abolition-Regular2.woff2',
   display: 'swap',
@@ -33,9 +34,28 @@ const schoolBusYellow: MantineColorsTuple = [
   '#a27200',
 ];
 
+/**
+ * Stop sign red color palette based on #c62730
+ *
+ * generated from https://mantine.dev/colors-generator
+ */
+const stopSignRed: MantineColorsTuple = [
+  '#ffebed',
+  '#fad6d8',
+  '#efacb0',
+  '#e57f84',
+  '#dc585f',
+  '#d74048',
+  '#d6333c',
+  '#be252e',
+  '#aa1e28',
+  '#951320',
+];
+
 export const theme = createTheme({
   colors: {
     schoolBusYellow,
+    stopSignRed,
   },
   primaryColor: 'schoolBusYellow',
   fontFamily: roboto.style.fontFamily,
