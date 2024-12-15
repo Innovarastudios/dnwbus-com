@@ -1,0 +1,122 @@
+'use client';
+
+import Link from 'next/link';
+import classes from './PortalHeader.module.scss';
+import {
+  Burger,
+  Button,
+  // Button,
+  Container,
+  Divider,
+  Drawer,
+  Flex,
+  Group,
+  ScrollArea,
+  Text,
+} from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { DnwLogo } from '../DnwLogo';
+
+const links = [
+  { link: '/portal', label: 'Portal Home' },
+  { link: '/under-construction', label: 'Registration' },
+  { link: '/', label: 'Back to site' },
+];
+
+function LogoWithTitle() {
+  return (
+    <Flex component={Link} href="/portal" td="none" gap={4} align="center">
+      <DnwLogo height={20} alt="DNW" />
+      <Text ff="heading" mt={-4} c="white" size="xl">
+        Parent Portal
+      </Text>
+    </Flex>
+  );
+}
+
+export interface PortalHeaderProps {
+  isAdmin?: boolean;
+  onLogoutAction: () => void;
+}
+
+export const PortalHeader = ({ isAdmin, onLogoutAction }: PortalHeaderProps) => {
+  const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
+
+  const items = links.map((link) => (
+    <Link key={link.label} href={link.link} className={classes.link}>
+      {link.label}
+    </Link>
+  ));
+
+  return (
+    <>
+      <header className={classes.header}>
+        <Container size="md" className={classes.inner}>
+          <LogoWithTitle />
+          <Group gap={5} visibleFrom="xs">
+            {items}
+          </Group>
+          <Group visibleFrom="xs">
+            {isAdmin && (
+              <Button component={Link} href="/portal/admin" variant="default">
+                Admin Portal
+              </Button>
+            )}
+            <Button onClick={onLogoutAction} className={classes.logoutButton}>
+              Log out
+            </Button>
+          </Group>
+
+          <Burger
+            color="white"
+            opened={drawerOpened}
+            onClick={toggleDrawer}
+            hiddenFrom="xs"
+            aria-label={drawerOpened ? 'Close navigation' : 'Open navigation'}
+            size="sm"
+          />
+        </Container>
+      </header>
+
+      <Drawer
+        opened={drawerOpened}
+        onClose={closeDrawer}
+        size="100%"
+        padding="md"
+        title={<LogoWithTitle />}
+        hiddenFrom="sm"
+        position="top"
+        classNames={{
+          header: classes.drawerHeader,
+          body: classes.drawerBody,
+          close: classes.drawerClose,
+          content: classes.drawerContent,
+          inner: classes.drawerInner,
+          overlay: classes.drawerOverlay,
+          root: classes.drawerRoot,
+          title: classes.drawerTitle,
+        }}
+        zIndex={1000000}
+      >
+        <ScrollArea h="calc(100vh - 80px" mx="-md">
+          <Divider my="sm" />
+
+          {items}
+
+          <Divider my="sm" />
+
+          <Group justify="center" grow pb="xl" px="md">
+            {isAdmin && (
+              <Button component={Link} href="/portal/admin" variant="default">
+                Admin Portal
+              </Button>
+            )}
+            <Button onClick={onLogoutAction} className={classes.logoutButton}>
+              Log out
+            </Button>
+          </Group>
+        </ScrollArea>
+      </Drawer>
+    </>
+  );
+};
