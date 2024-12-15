@@ -34,8 +34,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install
       - name: Run linters
-        uses: wearerequired/lint-action@v2
-        with:
-          eslint: true
-          prettier: true
-          stylelint: true
+        run: pnpm run lint
+      - name: Run formatting
+        run: pnpm run prettier:check
