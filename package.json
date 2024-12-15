@@ -46,7 +46,7 @@
     "chromatic": "^11.20.2",
     "eslint": "^9",
     "eslint-config-next": "^15.1.0",
-    "npm-run-all2": "^5.0.0",
+    "npm-run-all2": "^7.0.0",
     "postcss": "^8.4.49",
     "postcss-preset-mantine": "^1.17.0",
     "postcss-simple-vars": "^7.0.1",
