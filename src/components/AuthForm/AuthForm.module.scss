@@ -29,6 +29,15 @@
   }
 }
 
+.messageRoot {
+  color: $on-primary;
+  margin-block-end: 1rem;
+}
+
+.messageBody {
+  color: $on-primary;
+}
+
 .title {
   font-size: 3rem;
   margin-block-end: 1rem;

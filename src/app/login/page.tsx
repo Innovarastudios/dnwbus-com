@@ -1,8 +1,11 @@
 import { AuthForm } from '@/components/AuthForm/AuthForm';
 import { signIn, signUp } from '@/lib/supabase/actions';
 
-export default async function Login({}: {
+export default async function Login({
+  searchParams,
+}: {
   searchParams: Promise<{ message: string }>;
 }) {
-  return <AuthForm onSignInAction={signIn} onSignUpAction={signUp} />;
+  const { message } = await searchParams;
+  return <AuthForm onSignInAction={signIn} onSignUpAction={signUp} message={message} />;
 }

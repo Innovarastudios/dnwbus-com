@@ -3,25 +3,19 @@
 import classes from './AuthForm.module.scss';
 import { clsx } from 'clsx';
 import { Field, Form } from 'react-final-form';
-import {
-  Anchor,
-  Button,
-  Group,
-  Paper,
-  PasswordInput,
-  Stack,
-  Text,
-  TextInput,
-  Title,
-} from '@mantine/core';
+import { TbInfoCircle } from 'react-icons/tb';
+import { Alert, Anchor, Button, Group, Paper, PasswordInput, Stack, Text, TextInput, Title } from '@mantine/core';
 import { upperFirst, useToggle } from '@mantine/hooks';
+
+
 
 export interface AuthFormProps {
   onSignInAction: (data: FormData) => void;
   onSignUpAction: (data: FormData) => void;
+  message?: string;
 }
 
-export const AuthForm = ({ onSignInAction, onSignUpAction }: AuthFormProps) => {
+export const AuthForm = ({ onSignInAction, onSignUpAction, message }: AuthFormProps) => {
   const [type, toggle] = useToggle(['login', 'register']);
 
   return (
@@ -33,7 +27,19 @@ export const AuthForm = ({ onSignInAction, onSignUpAction }: AuthFormProps) => {
         <Text size="lg" className={classes.description}>
           Welcome to Darchei Noam Ways
         </Text>
-
+        {message && (
+          <Alert
+            variant="filled"
+            color="schoolBusYellow"
+            classNames={{
+              root: classes.messageRoot,
+              message: classes.messageBody,
+            }}
+            icon={<TbInfoCircle />}
+          >
+            {message}
+          </Alert>
+        )}
         <Form
           onSubmit={type === 'login' ? onSignInAction : onSignUpAction}
           render={({ handleSubmit }) => (
@@ -42,9 +48,7 @@ export const AuthForm = ({ onSignInAction, onSignUpAction }: AuthFormProps) => {
                 <Field
                   name="email"
                   initialValue={''}
-                  validate={(val) =>
-                    /^\S+@\S+$/.test(val) ? null : 'Invalid email'
-                  }
+                  validate={(val) => (/^\S+@\S+$/.test(val) ? null : 'Invalid email')}
                   render={({ input, meta }) => (
                     <TextInput
                       required
@@ -97,9 +101,7 @@ export const AuthForm = ({ onSignInAction, onSignUpAction }: AuthFormProps) => {
 
               <Group justify="space-between" mt="xl">
                 <Text size="sm">
-                  {type === 'register'
-                    ? 'Already have an account?'
-                    : "Don't have an account?"}
+                  {type === 'register' ? 'Already have an account?' : "Don't have an account?"}
                   &nbsp;
                   <Anchor
                     component="button"
@@ -110,11 +112,7 @@ export const AuthForm = ({ onSignInAction, onSignUpAction }: AuthFormProps) => {
                     {type === 'register' ? 'Login' : 'Register'}
                   </Anchor>
                 </Text>
-                <Button
-                  type="submit"
-                  radius="lg"
-                  className={classes.primaryButton}
-                >
+                <Button type="submit" radius="lg" className={classes.primaryButton}>
                   {upperFirst(type)}
                 </Button>
               </Group>
