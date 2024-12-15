@@ -30,7 +30,9 @@ export async function createClient() {
 }
 
 export type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
-export type Session = Awaited<ReturnType<SupabaseClient['auth']['getSession']>>['data']['session'];
+export type Session = Awaited<
+  ReturnType<SupabaseClient['auth']['getSession']>
+>['data']['session'];
 
 export async function getSession(): Promise<{
   session: Session;

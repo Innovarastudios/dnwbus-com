@@ -7,7 +7,10 @@ const meta = {
   parameters: {
     viewport: {
       viewports: {
-        mobile: { name: 'Mobile', styles: { width: '480px', height: '2000px' } },
+        mobile: {
+          name: 'Mobile',
+          styles: { width: '480px', height: '2000px' },
+        },
       },
     },
     chromatic: {

@@ -66,7 +66,9 @@ export default async function Login({
           Sign Up
         </SubmitButton>
         {message && (
-          <p className="mt-4 p-4 bg-foreground/10 text-foreground text-center">{message}</p>
+          <p className="mt-4 p-4 bg-foreground/10 text-foreground text-center">
+            {message}
+          </p>
         )}
       </form>
     </div>

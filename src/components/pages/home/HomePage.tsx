@@ -11,7 +11,6 @@ import { LearnMoreButton } from '@/components/LearnMoreButton/LearnMoreButton';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 import cartoonBus from './cartoon-bus.png';
 
-
 export const HomePage = () => {
   return (
     <Flex direction="column" justify="flex-start">
@@ -30,17 +29,19 @@ export const HomePage = () => {
           >
             Committed to safely transporting your children to and from school.
             <br />
-            After starting out in 2016 with only two buses, we now have 31 buses in our fleet,
-            serving over 23 schools, with over 1000 students in our care. We welcome all inquiries
-            and are always available to discuss your needs.
+            After starting out in 2016 with only two buses, we now have 31 buses
+            in our fleet, serving over 23 schools, with over 1000 students in
+            our care. We welcome all inquiries and are always available to
+            discuss your needs.
           </ContentCard>
         </Container>
       </div>
       <div className={classes.charterSection}>
         <div>
           <Text className={classes.charterText}>
-            We welcome the opportunity to provide you with the information you need to plan your bus
-            charter and assist you in making your outing safe and successful.
+            We welcome the opportunity to provide you with the information you
+            need to plan your bus charter and assist you in making your outing
+            safe and successful.
           </Text>
           <LearnMoreButton />
         </div>

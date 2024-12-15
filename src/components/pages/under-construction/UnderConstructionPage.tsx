@@ -15,10 +15,12 @@ export const UnderConstructionPage = () => {
       <div className={classes.underConstructionSection}>
         <Container className={classes.underConstructionInner}>
           <LuConstruction className={classes.constructionIcon} />
-          <Title className={classes.underConstructionTitle}>Under Construction</Title>
+          <Title className={classes.underConstructionTitle}>
+            Under Construction
+          </Title>
           <Text className={classes.underConstructionText}>
-            We&apos;re working hard to bring you an amazing experience. This page will be available
-            soon! In the meantine:
+            We&apos;re working hard to bring you an amazing experience. This
+            page will be available soon! In the meantine:
           </Text>
           <Button
             component={Link}

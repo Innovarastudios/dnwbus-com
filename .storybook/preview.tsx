@@ -1,14 +1,8 @@
-
-
-
 import '@mantine/core/styles.css';
-
-
 
 import { MantineProvider } from '@mantine/core';
 import { abolition, roboto, theme } from '@/theme';
 import { allModes } from './modes';
-
 
 export const parameters = {
   layout: 'fullscreen',
@@ -26,7 +20,10 @@ export const parameters = {
   viewport: {
     viewports: {
       mobile: { name: 'Mobile', styles: { width: '480px', height: '900px' } },
-      desktop: { name: 'Desktop', styles: { width: '1200px', height: '900px' } },
+      desktop: {
+        name: 'Desktop',
+        styles: { width: '1200px', height: '900px' },
+      },
     },
     defaultViewport: 'mobile',
   },

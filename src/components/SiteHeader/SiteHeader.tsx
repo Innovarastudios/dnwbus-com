@@ -2,12 +2,19 @@
 
 import Link from 'next/link';
 import classes from './SiteHeader.module.scss';
-import { Burger,
-// Button,
-Container, Divider, Drawer, Flex, Group, ScrollArea, Text } from '@mantine/core';
+import {
+  Burger,
+  // Button,
+  Container,
+  Divider,
+  Drawer,
+  Flex,
+  Group,
+  ScrollArea,
+  Text,
+} from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { DnwLogo } from '../DnwLogo';
-
 
 const links = [
   { link: '/', label: 'Home' },
@@ -30,7 +37,8 @@ function LogoWithTitle() {
 }
 
 export function SiteHeader() {
-  const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
+  const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
+    useDisclosure(false);
 
   const items = links.map((link) => (
     <Link key={link.label} href={link.link} className={classes.link}>

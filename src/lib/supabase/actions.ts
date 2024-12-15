@@ -15,7 +15,9 @@ const authValidator = vine.compile(authSchema);
 export async function signIn(formData: FormData) {
   const supabase = await createClient();
 
-  const data = await authValidator.validate(Object.fromEntries(formData.entries()));
+  const data = await authValidator.validate(
+    Object.fromEntries(formData.entries()),
+  );
 
   const { error } = await supabase.auth.signInWithPassword(data);
 
@@ -33,7 +35,9 @@ export async function signUp(formData: FormData) {
   let error: unknown;
 
   try {
-    const data = await authValidator.validate(Object.fromEntries(formData.entries()));
+    const data = await authValidator.validate(
+      Object.fromEntries(formData.entries()),
+    );
     const res = await supabase.auth.signUp(data);
     error = res.error;
   } catch (err) {

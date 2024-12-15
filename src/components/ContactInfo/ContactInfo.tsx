@@ -15,7 +15,11 @@ export function ContactInfo() {
       </Flex>
       <Flex direction="column" ta="center">
         <Text className={classes.contactMethod}>Phone</Text>
-        <Text component={Link} href="tel:4166422006" className={classes.contactMethodData}>
+        <Text
+          component={Link}
+          href="tel:4166422006"
+          className={classes.contactMethodData}
+        >
           416-642-2006
         </Text>
       </Flex>
