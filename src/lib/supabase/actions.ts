@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { env } from 'node:process';
-import { AuthResponse } from '@supabase/supabase-js';
+import { AuthResponse, AuthTokenResponsePassword } from '@supabase/supabase-js';
 import vine, { errors } from '@vinejs/vine';
 import { createClient, getSession } from '@/lib/supabase/server';
 
@@ -17,15 +17,26 @@ const authValidator = vine.compile(authSchema);
 export async function signIn(formData: unknown) {
   const supabase = await createClient();
 
-  const data = await authValidator.validate(
-    formData instanceof FormData
-      ? Object.fromEntries(formData.entries())
-      : formData,
-  );
+  let error: unknown;
+  let res!: AuthTokenResponsePassword;
 
-  const { error } = await supabase.auth.signInWithPassword(data);
+  try {
+    const data = await authValidator.validate(
+      formData instanceof FormData
+        ? Object.fromEntries(formData.entries())
+        : formData,
+    );
+
+    res = await supabase.auth.signInWithPassword(data);
+    error = res.error;
+  } catch (err) {
+    if (err instanceof errors.E_VALIDATION_ERROR) {
+      error = err.messages;
+    }
+  }
 
   if (error) {
+    console.error(error);
     redirect('/error');
   }
 
@@ -50,7 +61,7 @@ export async function signUp(formData: unknown) {
     res = await supabase.auth.signUp({
       ...data,
       options: {
-        emailRedirectTo: `${env.NEXT_PUBLIC_URL}/portal`,
+        emailRedirectTo: `${env.NEXT_PUBLIC_URL}/auth/callback`,
       },
     });
     error = res.error;
