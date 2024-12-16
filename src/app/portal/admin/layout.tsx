@@ -4,7 +4,6 @@ import { signOut } from '@/lib/supabase/actions';
 import { getSession } from '@/lib/supabase/server';
 import { AdminWrapper } from './wrapper';
 
-
 export default async function AdminLayout({
   children,
 }: {
