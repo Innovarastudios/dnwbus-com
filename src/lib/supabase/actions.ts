@@ -77,7 +77,6 @@ export async function signUp(formData: unknown) {
   }
 
   revalidatePath('/', 'layout');
-  redirect('/portal');
 }
 
 export async function signOut() {
