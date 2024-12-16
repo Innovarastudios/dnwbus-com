@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import classes from './AuthForm.module.scss';
 import { clsx } from 'clsx';
 import { Field, Form } from 'react-final-form';
@@ -19,17 +20,18 @@ import {
 import { upperFirst, useToggle } from '@mantine/hooks';
 
 export interface AuthFormProps {
-  onSignInAction: (data: FormData) => void;
-  onSignUpAction: (data: FormData) => void;
+  onSignInAction: (data: FormData) => Promise<void>;
+  onSignUpAction: (data: FormData) => Promise<void>;
   message?: string;
 }
 
 export const AuthForm = ({
   onSignInAction,
   onSignUpAction,
-  message,
+  message: initialMessage,
 }: AuthFormProps) => {
   const [type, toggle] = useToggle(['login', 'register']);
+  const [message, setMessage] = useState(initialMessage);
 
   return (
     <div className={classes.wrapper}>
@@ -54,7 +56,16 @@ export const AuthForm = ({
           </Alert>
         )}
         <Form
-          onSubmit={type === 'login' ? onSignInAction : onSignUpAction}
+          onSubmit={
+            type === 'login'
+              ? onSignInAction
+              : async (data: FormData) => {
+                  await onSignUpAction(data);
+                  setMessage(
+                    'A confirmation link has been sent to your email.',
+                  );
+                }
+          }
           render={({ handleSubmit }) => (
             <form onSubmit={handleSubmit}>
               <Stack>
