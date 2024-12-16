@@ -1,3 +1,4 @@
+;
 // Follow this setup guide to integrate the Deno language server with your editor:
 // https://deno.land/manual/getting_started/setup_your_environment
 // This enables autocomplete, go to definition, etc.
@@ -5,11 +6,14 @@
 // Setup type definitions for built-in Supabase Runtime APIs
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 
+
+
 import { Webhook } from 'https://esm.sh/standardwebhooks@1.0.0';
 import { renderAsync } from 'npm:@react-email/components@0.0.22';
 import React from 'npm:react@18.3.1';
 import { Resend } from 'npm:resend@4.0.0';
 import { InviteEmail } from './_templates/invite.tsx';
+
 
 const resend = new Resend(Deno.env.get('RESEND_API_KEY') as string);
 const hookSecret = Deno.env.get('SEND_EMAIL_HOOK_SECRET') as string;
@@ -50,7 +54,7 @@ Deno.serve(async (req) => {
     );
 
     const { error } = await resend.emails.send({
-      from: 'welcome <onboarding@resend.dev>',
+      from: 'Darchei Noam Ways <office@dnwbus.tzvipm.xyz>',
       to: [user.email],
       subject: 'Welcome to the DNW Family!',
       html,
