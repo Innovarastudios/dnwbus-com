@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
     );
 
     const { error } = await resend.emails.send({
-      from: 'welcome <onboarding@resend.dev>',
+      from: 'Darchei Noam Ways <office@dnwbus.tzvipm.xyz>',
       to: [user.email],
       subject: 'Welcome to the DNW Family!',
       html,

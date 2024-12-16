@@ -28,7 +28,7 @@ export const InviteEmail = ({
       <Container style={container}>
         <Heading style={h1}>Welcome</Heading>
         <Link
-          href={`${site_url}/auth/callback?token=${token_hash}&type=${email_action_type}`}
+          href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}
           target="_blank"
           style={{
             ...link,
@@ -58,7 +58,7 @@ export const InviteEmail = ({
           >
             Darche Noam Ways
           </Link>
-          Your Partner In Safe, Reliable School Bus Transportation.
+          &nbsp; Your Partner In Safe, Reliable School Bus Transportation.
         </Text>
       </Container>
     </Body>
