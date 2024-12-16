@@ -1,6 +1,5 @@
 'use client';
 
-import { useGetIdentity } from '@refinedev/core';
 import { Create, useForm } from '@refinedev/mantine';
 import { ScrollArea, TextInput } from '@mantine/core';
 
@@ -11,9 +10,6 @@ export default function SchoolList() {
       code: '',
     },
   });
-
-  const { data } = useGetIdentity();
-  console.log('data: ', data);
 
   return (
     <ScrollArea>
