@@ -1,9 +1,9 @@
 'use client';
 
-import { DeleteButton, EditButton, List, ShowButton } from '@refinedev/mantine';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { Group, Pagination, ScrollArea, Table } from '@mantine/core';
+import { DeleteButton, EditButton, List, ShowButton } from '@/components/admin';
 
 interface ISchool {
   id: number;

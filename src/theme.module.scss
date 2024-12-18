@@ -1,0 +1,14 @@
+@use '@/styles' as *;
+
+.buttonRoot {
+  background-color: $primary;
+  color: $on-primary;
+
+  &:hover {
+    background-color: $primary-button--hover;
+    color: $on-primary;
+  }
+}
+.paginationControl {
+  color: $on-primary;
+}

@@ -1,6 +1,7 @@
 import { Roboto } from 'next/font/google';
 import localFont from 'next/font/local';
-import { createTheme, MantineColorsTuple } from '@mantine/core';
+import classes from './theme.module.scss';
+import { createTheme, MantineColorsTuple, Pagination } from '@mantine/core';
 
 export const abolition = localFont({
   src: './assets/fonts/Abolition-Regular2.woff2',
@@ -60,5 +61,17 @@ export const theme = createTheme({
   fontFamily: roboto.style.fontFamily,
   headings: {
     fontFamily: abolition.style.fontFamily,
+  },
+  components: {
+    Button: {
+      classNames: {
+        root: classes.buttonRoot,
+      },
+    },
+    Pagination: {
+      classNames: {
+        control: classes.paginationControl,
+      },
+    },
   },
 });

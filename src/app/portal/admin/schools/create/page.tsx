@@ -1,7 +1,8 @@
 'use client';
 
-import { Create, useForm } from '@refinedev/mantine';
 import { ScrollArea, TextInput } from '@mantine/core';
+import { Create } from '@/components/admin';
+import { useForm } from '@/hooks/admin';
 
 export default function SchoolList() {
   const { saveButtonProps, getInputProps } = useForm({
