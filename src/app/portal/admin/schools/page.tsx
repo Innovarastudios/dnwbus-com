@@ -47,7 +47,7 @@ export default function SchoolList() {
 
   return (
     <ScrollArea>
-      <List>
+      <List canCreate>
         <Table highlightOnHover>
           <thead>
             {getHeaderGroups().map((headerGroup) => (
