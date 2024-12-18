@@ -1,35 +1,23 @@
 import {
+  UseSelectReturnType as BaseUseSelectReturnType,
   useSelect as useSelectCore,
   type BaseOption,
   type BaseRecord,
-  type GetListResponse,
-  type GetManyResponse,
   type HttpError,
   type Prettify,
   type UseSelectProps,
 } from '@refinedev/core';
-import type { QueryObserverResult } from '@tanstack/react-query';
 import type { SelectProps } from '@mantine/core';
 
 export type UseSelectReturnType<
   TData extends BaseRecord = BaseRecord,
   TOption extends BaseOption = BaseOption,
-> = {
+> = BaseUseSelectReturnType<TData, HttpError, TOption> & {
   selectProps: Prettify<
     Omit<SelectProps, 'data'> & {
       data: TOption[];
     }
   >;
-  query: QueryObserverResult<GetListResponse<TData>>;
-  defaultValueQuery: QueryObserverResult<GetManyResponse<TData>>;
-  /**
-   * @deprecated Use `query` instead
-   */
-  queryResult: QueryObserverResult<GetListResponse<TData>>;
-  /**
-   * @deprecated Use `defaultValueQuery` instead
-   */
-  defaultValueQueryResult: QueryObserverResult<GetManyResponse<TData>>;
 };
 
 /**
@@ -45,7 +33,6 @@ export type UseSelectReturnType<
  * @typeParam TData - Result data returned by the `select` function. Extends {@link https://refine.dev/docs/api-reference/core/interfaceReferences#baserecord `BaseRecord`}. Defaults to `TQueryFnData`
  *
  */
-
 export const useSelect = <
   TQueryFnData extends BaseRecord = BaseRecord,
   TError extends HttpError = HttpError,
@@ -54,23 +41,15 @@ export const useSelect = <
 >(
   props: UseSelectProps<TQueryFnData, TError, TData>,
 ): UseSelectReturnType<TData, TOption> => {
-  const { query, defaultValueQuery, onSearch, options } = useSelectCore<
-    TQueryFnData,
-    TError,
-    TData,
-    TOption
-  >(props);
+  const baseRes = useSelectCore<TQueryFnData, TError, TData, TOption>(props);
 
   return {
+    ...baseRes,
     selectProps: {
-      data: options,
-      onSearchChange: onSearch,
+      data: baseRes.options,
+      onSearchChange: baseRes.onSearch,
       searchable: true,
       clearable: true,
     },
-    query: query as QueryObserverResult<GetListResponse<TData>>,
-    defaultValueQuery,
-    queryResult: query as QueryObserverResult<GetListResponse<TData>>,
-    defaultValueQueryResult: defaultValueQuery,
   };
 };
