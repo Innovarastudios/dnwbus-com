@@ -5,11 +5,11 @@ import {
   type AutoSaveIndicatorProps,
 } from '@refinedev/core';
 import {
-  IconCircleCheck,
-  IconDots,
-  IconExclamationCircle,
-  IconRefresh,
-} from '@tabler/icons-react';
+  TbCircleCheck,
+  TbDots,
+  TbExclamationCircle,
+  TbRefresh,
+} from 'react-icons/tb';
 import { Text } from '@mantine/core';
 
 export const AutoSaveIndicator: React.FC<AutoSaveIndicatorProps> = ({
@@ -19,28 +19,28 @@ export const AutoSaveIndicator: React.FC<AutoSaveIndicatorProps> = ({
       <Message
         translationKey="autoSave.success"
         defaultMessage="saved"
-        icon={<IconCircleCheck size="18px" />}
+        icon={<TbCircleCheck size="18px" />}
       />
     ),
     error = (
       <Message
         translationKey="autoSave.error"
         defaultMessage="auto save failure"
-        icon={<IconExclamationCircle size="18px" />}
+        icon={<TbExclamationCircle size="18px" />}
       />
     ),
     loading = (
       <Message
         translationKey="autoSave.loading"
         defaultMessage="saving..."
-        icon={<IconRefresh size="18px" />}
+        icon={<TbRefresh size="18px" />}
       />
     ),
     idle = (
       <Message
         translationKey="autoSave.idle"
         defaultMessage="waiting for changes"
-        icon={<IconDots size="18px" />}
+        icon={<TbDots size="18px" />}
       />
     ),
   } = {},
