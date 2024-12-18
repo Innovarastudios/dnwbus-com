@@ -1,20 +1,19 @@
-import React from "react";
+import React from 'react';
 import {
-  useGetIdentity,
-  useActiveAuthProvider,
   pickNotDeprecated,
-} from "@refinedev/core";
+  useActiveAuthProvider,
+  useGetIdentity,
+} from '@refinedev/core';
 import {
   AppShell,
   Avatar,
   Flex,
-  type MantineStyleProp,
   Title,
   useMantineTheme,
-} from "@mantine/core";
-
-import type { RefineThemedLayoutV2HeaderProps } from "../types";
-import { HamburgerMenu } from "../hamburgerMenu";
+  type MantineStyleProp,
+} from '@mantine/core';
+import { HamburgerMenu } from '../hamburgerMenu';
+import type { RefineThemedLayoutV2HeaderProps } from '../types';
 
 export const ThemedHeaderV2: React.FC<RefineThemedLayoutV2HeaderProps> = ({
   isSticky,
@@ -32,7 +31,7 @@ export const ThemedHeaderV2: React.FC<RefineThemedLayoutV2HeaderProps> = ({
   let stickyStyles: MantineStyleProp = {};
   if (pickNotDeprecated(sticky, isSticky)) {
     stickyStyles = {
-      position: "sticky",
+      position: 'sticky',
       top: 0,
       zIndex: 1,
     };
@@ -53,7 +52,7 @@ export const ThemedHeaderV2: React.FC<RefineThemedLayoutV2HeaderProps> = ({
         align="center"
         justify="space-between"
         style={{
-          height: "100%",
+          height: '100%',
         }}
       >
         <HamburgerMenu />

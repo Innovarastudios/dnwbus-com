@@ -1,6 +1,5 @@
-import React, { type ReactNode, useState } from "react";
-
-import type { IThemedLayoutContext } from "./IThemedLayoutContext";
+import React, { useState, type ReactNode } from 'react';
+import type { IThemedLayoutContext } from './IThemedLayoutContext';
 
 export const ThemedLayoutContext = React.createContext<IThemedLayoutContext>({
   siderCollapsed: false,

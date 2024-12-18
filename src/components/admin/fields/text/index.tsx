@@ -1,7 +1,6 @@
-import React from "react";
-import { Text } from "@mantine/core";
-
-import type { TextFieldProps } from "../types";
+import React from 'react';
+import { Text } from '@mantine/core';
+import type { TextFieldProps } from '../types';
 
 /**
  * This field lets you show basic text. It uses Mantine {@link https://mantine.dev/core/text `<Text>`} component.

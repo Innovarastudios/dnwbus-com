@@ -1,23 +1,22 @@
-import type { SelectProps } from "@mantine/core";
-import type { QueryObserverResult } from "@tanstack/react-query";
-
 import {
   useSelect as useSelectCore,
-  type BaseRecord,
-  type GetManyResponse,
-  type GetListResponse,
-  type HttpError,
-  type UseSelectProps,
   type BaseOption,
+  type BaseRecord,
+  type GetListResponse,
+  type GetManyResponse,
+  type HttpError,
   type Prettify,
-} from "@refinedev/core";
+  type UseSelectProps,
+} from '@refinedev/core';
+import type { QueryObserverResult } from '@tanstack/react-query';
+import type { SelectProps } from '@mantine/core';
 
 export type UseSelectReturnType<
   TData extends BaseRecord = BaseRecord,
   TOption extends BaseOption = BaseOption,
 > = {
   selectProps: Prettify<
-    Omit<SelectProps, "data"> & {
+    Omit<SelectProps, 'data'> & {
       data: TOption[];
     }
   >;

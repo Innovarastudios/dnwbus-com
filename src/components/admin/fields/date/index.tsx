@@ -1,15 +1,12 @@
-import React from "react";
-
-import dayjs from "dayjs";
-import LocalizedFormat from "dayjs/plugin/localizedFormat";
-
-import { Text } from "@mantine/core";
+import dayjs from 'dayjs';
+import LocalizedFormat from 'dayjs/plugin/localizedFormat';
+import React from 'react';
+import { Text } from '@mantine/core';
+import type { DateFieldProps } from '../types';
 
 dayjs.extend(LocalizedFormat);
 
 const defaultLocale = dayjs.locale();
-
-import type { DateFieldProps } from "../types";
 
 /**
  * This field is used to display dates. It uses {@link https://day.js.org/docs/en/display/format `Day.js`} to display date format and
@@ -20,7 +17,7 @@ import type { DateFieldProps } from "../types";
 export const DateField: React.FC<DateFieldProps> = ({
   value,
   locales,
-  format: dateFormat = "L",
+  format: dateFormat = 'L',
   ...rest
 }) => {
   return (
@@ -29,7 +26,7 @@ export const DateField: React.FC<DateFieldProps> = ({
         ? dayjs(value)
             .locale(locales || defaultLocale)
             .format(dateFormat)
-        : ""}
+        : ''}
     </Text>
   );
 };

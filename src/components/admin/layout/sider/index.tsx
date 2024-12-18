@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from 'react';
 import {
   CanAccess,
@@ -15,13 +16,13 @@ import {
   type ITreeMenu,
 } from '@refinedev/core';
 import {
-  IconChevronLeft,
-  IconChevronRight,
-  IconDashboard,
-  IconList,
-  IconMenu2,
-  IconPower,
-} from '@tabler/icons-react';
+  TbChevronLeft,
+  TbChevronRight,
+  TbDashboard,
+  TbList,
+  TbMenu2,
+  TbPower,
+} from 'react-icons/tb';
 import {
   ActionIcon,
   AppShell,
@@ -38,7 +39,7 @@ import {
 import { RefineTitle as DefaultTitle } from '@/components/admin';
 import type { RefineLayoutSiderProps } from '../types';
 
-const defaultNavIcon = <IconList size={18} />;
+const defaultNavIcon = <TbList size={18} />;
 
 export const Sider: React.FC<RefineLayoutSiderProps> = ({
   render,
@@ -159,7 +160,7 @@ export const Sider: React.FC<RefineLayoutSiderProps> = ({
           label={
             collapsed && !opened ? null : t('dashboard.title', 'Dashboard')
           }
-          icon={<IconDashboard size={18} />}
+          icon={<TbDashboard size={18} />}
           component={Link as any}
           to="/"
           active={selectedKey === '/'}
@@ -192,7 +193,7 @@ export const Sider: React.FC<RefineLayoutSiderProps> = ({
       <NavLink
         key="logout"
         label={collapsed && !opened ? null : t('buttons.logout', 'Logout')}
-        leftSection={<IconPower size={18} />}
+        leftSection={<TbPower size={18} />}
         onClick={handleLogout}
         styles={commonNavLinkStyles}
       />
@@ -241,7 +242,7 @@ export const Sider: React.FC<RefineLayoutSiderProps> = ({
           }}
           onClick={() => setOpened((prev) => !prev)}
         >
-          <IconMenu2 />
+          <TbMenu2 />
         </ActionIcon>
       </Box>
 
@@ -306,7 +307,7 @@ export const Sider: React.FC<RefineLayoutSiderProps> = ({
             fullWidth
             onClick={() => setCollapsed((prev) => !prev)}
           >
-            {collapsed ? <IconChevronRight /> : <IconChevronLeft />}
+            {collapsed ? <TbChevronRight /> : <TbChevronLeft />}
           </Button>
         </AppShell.Section>
       </AppShell.Navbar>

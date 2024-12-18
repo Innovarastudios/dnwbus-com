@@ -1,13 +1,12 @@
-import React from "react";
-import { Text } from "@mantine/core";
-
-import type { NumberFieldProps } from "../types";
+import React from 'react';
+import { Text } from '@mantine/core';
+import type { NumberFieldProps } from '../types';
 
 function toLocaleStringSupportsOptions() {
   return !!(
-    typeof Intl === "object" &&
+    typeof Intl === 'object' &&
     Intl &&
-    typeof Intl.NumberFormat === "function"
+    typeof Intl.NumberFormat === 'function'
   );
 }
 /**

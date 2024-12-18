@@ -1,16 +1,16 @@
-import React from "react";
+import React from 'react';
 import {
-  type AutoSaveIndicatorProps,
-  useTranslate,
   AutoSaveIndicator as AutoSaveIndicatorCore,
-} from "@refinedev/core";
-import { Text } from "@mantine/core";
+  useTranslate,
+  type AutoSaveIndicatorProps,
+} from '@refinedev/core';
 import {
-  IconDots,
-  IconRefresh,
   IconCircleCheck,
+  IconDots,
   IconExclamationCircle,
-} from "@tabler/icons-react";
+  IconRefresh,
+} from '@tabler/icons-react';
+import { Text } from '@mantine/core';
 
 export const AutoSaveIndicator: React.FC<AutoSaveIndicatorProps> = ({
   status,
@@ -72,7 +72,7 @@ const Message = ({
   return (
     <Text size="sm" display="flex" ta="center" mr="2" c="gray">
       {translate(translationKey, defaultMessage)}
-      <span style={{ position: "relative", top: "3px", marginLeft: "3px" }}>
+      <span style={{ position: 'relative', top: '3px', marginLeft: '3px' }}>
         {icon}
       </span>
     </Text>

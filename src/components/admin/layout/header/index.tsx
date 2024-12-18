@@ -1,8 +1,7 @@
-import React from "react";
-import { useGetIdentity, useActiveAuthProvider } from "@refinedev/core";
-import { Avatar, Group, AppShell, Title } from "@mantine/core";
-
-import type { RefineLayoutHeaderProps } from "../types";
+import React from 'react';
+import { useActiveAuthProvider, useGetIdentity } from '@refinedev/core';
+import { AppShell, Avatar, Group, Title } from '@mantine/core';
+import type { RefineLayoutHeaderProps } from '../types';
 
 export const Header: React.FC<RefineLayoutHeaderProps> = () => {
   const authProvider = useActiveAuthProvider();

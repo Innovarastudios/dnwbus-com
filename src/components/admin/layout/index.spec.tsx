@@ -1,6 +1,6 @@
-import { layoutLayoutTests } from "@refinedev/ui-tests";
-import { Layout } from "./index";
+import { layoutLayoutTests } from '@refinedev/ui-tests';
+import { Layout } from './index';
 
-describe("Layout", () => {
+describe('Layout', () => {
   layoutLayoutTests.bind(this)(Layout);
 });

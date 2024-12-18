@@ -1,4 +1,5 @@
-import React from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React from 'react';
 import {
   matchResourceFromRoute,
   useBreadcrumb,
@@ -7,17 +8,16 @@ import {
   useResource,
   useRouterContext,
   useRouterType,
-} from "@refinedev/core";
-import type { RefineBreadcrumbProps } from "@refinedev/ui-types";
-
+} from '@refinedev/core';
+import type { RefineBreadcrumbProps } from '@refinedev/ui-types';
+import { TbHome } from 'react-icons/tb';
 import {
-  Text,
-  Breadcrumbs,
-  type BreadcrumbsProps as MantineBreadcrumbProps,
   Anchor,
+  Breadcrumbs,
   Group,
-} from "@mantine/core";
-import { IconHome } from "@tabler/icons-react";
+  Text,
+  type BreadcrumbsProps as MantineBreadcrumbProps,
+} from '@mantine/core';
 
 export type BreadcrumbProps = RefineBreadcrumbProps<MantineBreadcrumbProps>;
 
@@ -37,9 +37,9 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
 
   const { resources } = useResource();
 
-  const rootRouteResource = matchResourceFromRoute("/", resources);
+  const rootRouteResource = matchResourceFromRoute('/', resources);
 
-  const ActiveLink = routerType === "legacy" ? LegacyLink : Link;
+  const ActiveLink = routerType === 'legacy' ? LegacyLink : Link;
 
   if (breadcrumbs.length < minItems) return null;
 
@@ -47,13 +47,13 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
     <Breadcrumbs
       aria-label="breadcrumb"
       styles={{
-        separator: { marginRight: 8, marginLeft: 8, color: "dimgray" },
+        separator: { marginRight: 8, marginLeft: 8, color: 'dimgray' },
       }}
       {...breadcrumbProps}
     >
       {showHome && (hasDashboard || rootRouteResource.found) && (
         <Anchor component={ActiveLink as any} color="dimmed" to="/">
-          {rootRouteResource?.resource?.meta?.icon ?? <IconHome size={18} />}
+          {rootRouteResource?.resource?.meta?.icon ?? <TbHome size={18} />}
         </Anchor>
       )}
       {breadcrumbs.map(({ label, icon, href }) => {

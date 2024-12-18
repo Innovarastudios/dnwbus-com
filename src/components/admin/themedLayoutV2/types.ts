@@ -1,9 +1,9 @@
 import type {
-  RefineThemedLayoutV2SiderProps,
+  RefineLayoutThemedTitleProps,
   RefineThemedLayoutV2HeaderProps,
   RefineThemedLayoutV2Props,
-  RefineLayoutThemedTitleProps,
-} from "@refinedev/ui-types";
+  RefineThemedLayoutV2SiderProps,
+} from '@refinedev/ui-types';
 
 export type {
   RefineThemedLayoutV2SiderProps,

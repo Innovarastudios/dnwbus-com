@@ -1,7 +1,6 @@
-import React, { type PropsWithChildren } from "react";
-import { Anchor } from "@mantine/core";
-
-import type { UrlFieldProps } from "../types";
+import React, { type PropsWithChildren } from 'react';
+import { Anchor } from '@mantine/core';
+import type { UrlFieldProps } from '../types';
 
 /**
  * This field is used to display email values. It uses the {@link https://mantine.dev/core/text `<Text>` }
