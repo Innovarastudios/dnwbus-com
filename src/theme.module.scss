@@ -1,6 +1,6 @@
 @use '@/styles' as *;
 
-.buttonRoot {
+.buttonRoot[data-variant="filled"] {
   background-color: $primary;
   color: $on-primary;
 
