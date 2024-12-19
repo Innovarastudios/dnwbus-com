@@ -5,6 +5,7 @@ $white: #fff;
 
 // Accent colors
 $school-bus-yellow: #edb12b;
+$school-bus-yellow-dimmed: #d29609;
 $bright-yellow: #fedb01;
 $stop-sign-red: #c62730;
 
@@ -13,6 +14,8 @@ $header-bg: $medium-gray;
 $header-fg: $white;
 $primary: $school-bus-yellow;
 $on-primary: $dark-gray;
+$primary-button: $primary;
+$primary-button--hover: $school-bus-yellow-dimmed;
 $hero-title-fg: $header-fg;
 $hero-subtitle-fg: $bright-yellow;
 $error-on-light: $stop-sign-red;

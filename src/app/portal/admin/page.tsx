@@ -1,10 +1,7 @@
-import AuthButton from '@/components/AuthButton/AuthButton';
+'use client';
 
-export default function Page() {
-  return (
-    <div>
-      <h1>Hello, Admin!</h1>
-      <AuthButton />
-    </div>
-  );
+import { NavigateToResource } from '@refinedev/nextjs-router';
+
+export default function IndexPage() {
+  return <NavigateToResource />;
 }

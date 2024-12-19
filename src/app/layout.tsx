@@ -4,12 +4,14 @@ import '@/styles/global.scss';
 // Import styles of packages that you've installed.
 // All packages except `@mantine/hooks` require styles imports
 import '@mantine/core/styles.css';
+import '@mantine/notifications/styles.css';
 
 import {
   ColorSchemeScript,
   mantineHtmlProps,
   MantineProvider,
 } from '@mantine/core';
+import { Notifications } from '@mantine/notifications';
 import { abolition, roboto, theme } from '@/theme';
 
 export const metadata = {
@@ -28,7 +30,10 @@ export default async function RootLayout({
         <ColorSchemeScript />
       </head>
       <body className={`${abolition.variable} ${roboto.variable}`}>
-        <MantineProvider theme={theme}>{children}</MantineProvider>
+        <MantineProvider theme={theme}>
+          <Notifications />
+          {children}
+        </MantineProvider>
       </body>
     </html>
   );
