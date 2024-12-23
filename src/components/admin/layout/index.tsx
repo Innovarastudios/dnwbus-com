@@ -1,44 +1,46 @@
-import React from 'react';
-import { Box, Flex, useMantineTheme } from '@mantine/core';
-import { Header as DefaultHeader } from './header';
-import { Sider as DefaultSider } from './sider';
-import type { RefineLayoutLayoutProps } from './types';
+import React, { PropsWithChildren } from 'react';
+import { AppShell, AppShellMain, Burger } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Footer } from '@/components/Footer/Footer';
+import { AdminHeader } from './header';
+import { AdminSider } from './sider';
 
-/**
- * @deprecated use `<ThemedLayout>` instead with 100% backward compatibility.
- * @see https://refine.dev/docs/api-reference/mantine/components/mantine-themed-layout
- **/
-export const Layout: React.FC<RefineLayoutLayoutProps> = ({
-  Sider,
-  Header,
-  Title,
-  Footer,
-  OffLayoutArea,
-  children,
-}) => {
-  const SiderToRender = Sider ?? DefaultSider;
-  const HeaderToRender = Header ?? DefaultHeader;
+export const AdminLayout: React.FC<
+  PropsWithChildren<{
+    logoutAction: () => void;
+  }>
+> = ({ logoutAction, children }) => {
+  const [navOpened, { toggle: toggleNav }] = useDisclosure();
 
-  const theme = useMantineTheme();
+  const collapsed = !navOpened;
 
   return (
-    <Flex>
-      <SiderToRender Title={Title} />
-      <Flex dir="column" flex={1} style={{ overflow: 'auto' }}>
-        <HeaderToRender />
-        <Box
-          component="main"
-          style={{
-            padding: theme.spacing.sm,
-            backgroundColor: theme.colors.gray[0],
-            minHeight: '100vh',
-          }}
-        >
-          {children}
-        </Box>
-        {Footer && <Footer />}
-      </Flex>
-      {OffLayoutArea && <OffLayoutArea />}
-    </Flex>
+    <AppShell
+      header={{ height: 60 }}
+      navbar={{
+        width: 300,
+        breakpoint: 'sm',
+        collapsed: { mobile: collapsed },
+      }}
+      padding="md"
+    >
+      <AdminHeader
+        onLogoutAction={logoutAction}
+        leftSection={
+          <Burger
+            color="white"
+            opened={navOpened}
+            onClick={toggleNav}
+            hiddenFrom="xs"
+            aria-label={
+              navOpened ? 'Close admin navigation' : 'Open admin navigation'
+            }
+            size="sm"
+          />
+        }
+      />
+      <AdminSider collapsed={collapsed} />
+      <AppShellMain>{children}</AppShellMain>
+    </AppShell>
   );
 };

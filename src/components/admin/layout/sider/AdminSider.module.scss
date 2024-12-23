@@ -1,0 +1,20 @@
+@use '@/styles' as *;
+
+.AdminSider {
+  background-color: $dark-gray;
+  color: white;
+}
+
+.NavLink {
+  .NavLinkBody, .NavLinkLabel {
+    color: white;
+  }
+
+  &:hover {
+    background-color: $school-bus-yellow;
+    color: $dark-gray;
+    .NavLinkBody, .NavLinkLabel {
+      color: $dark-gray;
+    }
+  }
+}

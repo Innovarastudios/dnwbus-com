@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import { AdminHeader } from '@/components/AdminHeader/AdminHeader';
 import { signOut } from '@/lib/supabase/actions';
 import { getSession } from '@/lib/supabase/server';
 import { AdminWrapper } from './wrapper';
@@ -14,10 +13,5 @@ export default async function AdminLayout({
     return notFound();
   }
 
-  return (
-    <AdminWrapper>
-      <AdminHeader onLogoutAction={signOut} />
-      {children}
-    </AdminWrapper>
-  );
+  return <AdminWrapper logoutAction={signOut}>{children}</AdminWrapper>;
 }

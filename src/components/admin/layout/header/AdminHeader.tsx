@@ -1,5 +1,6 @@
 'use client';
 
+import { ReactNode } from 'react';
 import Link from 'next/link';
 import classes from './AdminHeader.module.scss';
 import {
@@ -15,7 +16,7 @@ import {
   Text,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { DnwLogo } from '../DnwLogo';
+import { DnwLogo } from '../../../DnwLogo';
 
 const links = [
   { link: '/portal/admin', label: 'Admin Home' },
@@ -42,6 +43,7 @@ function LogoWithTitle() {
 
 export interface AdminHeaderProps {
   onLogoutAction: () => void;
+  leftSection?: ReactNode;
 }
 
 export const AdminHeader = ({ onLogoutAction }: AdminHeaderProps) => {

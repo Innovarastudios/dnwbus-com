@@ -4,12 +4,15 @@ import { PropsWithChildren } from 'react';
 import { Refine } from '@refinedev/core';
 import routerProvider from '@refinedev/nextjs-router';
 import { dataProvider } from '@refinedev/supabase';
+import { AdminLayout } from '@/components/admin';
 import authProvider from '@/lib/refine/authProvider';
 import { supabaseClient } from '@/lib/refine/supabaseClient';
 
-export type AdminWrapperProps = PropsWithChildren;
+export type AdminWrapperProps = PropsWithChildren<{
+  logoutAction: () => void;
+}>;
 
-export const AdminWrapper = ({ children }: AdminWrapperProps) => {
+export const AdminWrapper = ({ children, logoutAction }: AdminWrapperProps) => {
   return (
     <Refine
       dataProvider={dataProvider(supabaseClient)}
@@ -22,9 +25,21 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
           create: '/portal/admin/schools/create',
           show: '/portal/admin/schools/show/:id',
         },
+        {
+          name: 'stops',
+          list: '/portal/admin/stops',
+          create: '/portal/admin/stops/create',
+          show: '/portal/admin/stops/show/:id',
+        },
+        {
+          name: 'routes',
+          list: '/portal/admin/routes',
+          create: '/portal/admin/routes/create',
+          show: '/portal/admin/routes/show/:id',
+        },
       ]}
     >
-      {children}
+      <AdminLayout logoutAction={logoutAction}>{children}</AdminLayout>
     </Refine>
   );
 };
