@@ -4,13 +4,7 @@ import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { Group, Pagination, ScrollArea, Table } from '@mantine/core';
 import { DeleteButton, EditButton, List, ShowButton } from '@/components/admin';
-
-interface IStop {
-  id: number;
-  address: string;
-  lat: string;
-  lon: string;
-}
+import { IStop } from '@/types/admin';
 
 const columns: ColumnDef<IStop>[] = [
   { id: 'id', header: 'ID', accessorKey: 'id' },

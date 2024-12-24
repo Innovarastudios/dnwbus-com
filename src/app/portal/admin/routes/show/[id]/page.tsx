@@ -1,12 +1,8 @@
 'use client';
 
 import { useShow } from '@refinedev/core';
-
-type IRoute = {
-  id: string;
-  name: string;
-  code: string;
-};
+import { RouteRunsList } from '@/components/admin/route_runs/RouteRunsList';
+import { IRoute } from '@/types/admin';
 
 export default function RouteShow() {
   // `routes` resource and the `id` will be inferred from the route.
@@ -15,15 +11,22 @@ export default function RouteShow() {
     query: { data, isLoading },
   } = useShow<IRoute>();
 
-  const routeData = data?.data;
+  if (isLoading) {
+    return <p>Loading...</p>;
+  }
+
+  const {
+    data: { name, code, id },
+  } = data!;
 
   return (
     <div>
       {isLoading && <p>Loading...</p>}
       {!isLoading && (
         <>
-          <h1>{routeData?.name}</h1>
-          <p>{routeData?.code}</p>
+          <h1>{name}</h1>
+          <p>{code}</p>
+          <RouteRunsList routeId={id} />
         </>
       )}
     </div>

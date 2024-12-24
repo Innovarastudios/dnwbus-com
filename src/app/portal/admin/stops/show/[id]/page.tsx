@@ -1,13 +1,7 @@
 'use client';
 
 import { useShow } from '@refinedev/core';
-
-interface IStop {
-  id: number;
-  address: string;
-  lat: string;
-  lon: string;
-}
+import { IStop } from '@/types/admin';
 
 export default function StopShow() {
   // `stops` resource and the `id` will be inferred from the route.

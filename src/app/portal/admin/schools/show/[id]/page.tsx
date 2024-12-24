@@ -1,12 +1,7 @@
 'use client';
 
 import { useShow } from '@refinedev/core';
-
-type ISchool = {
-  id: string;
-  name: string;
-  code: string;
-};
+import { ISchool } from '@/types/admin';
 
 export default function SchoolShow() {
   // `schools` resource and the `id` will be inferred from the route.

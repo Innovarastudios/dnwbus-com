@@ -22,7 +22,6 @@ import {
   type BoxProps,
   type CardProps,
 } from '@mantine/core';
-import { ThemedTitleV2 } from '@/components/admin';
 import { FormContext } from '@/contexts/form-context';
 import type { FormPropsType } from '../..';
 import {
@@ -81,11 +80,7 @@ export const ForgotPasswordPage: React.FC<ResetPassworProps> = ({
     useForgotPassword<ForgotPasswordFormTypes>();
 
   const PageTitle =
-    title === false ? null : (
-      <div style={pageTitleStyles}>
-        {title ?? <ThemedTitleV2 collapsed={false} />}
-      </div>
-    );
+    title === false ? null : <div style={pageTitleStyles}>{title}</div>;
 
   const CardContent = (
     <Card style={cardStyles} {...(contentProps ?? {})}>

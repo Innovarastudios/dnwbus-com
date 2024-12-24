@@ -1,7 +1,6 @@
 import React, { PropsWithChildren } from 'react';
 import { AppShell, AppShellMain, Burger } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { Footer } from '@/components/Footer/Footer';
 import { AdminHeader } from './header';
 import { AdminSider } from './sider';
 
