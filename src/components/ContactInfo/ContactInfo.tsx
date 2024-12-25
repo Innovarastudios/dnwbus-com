@@ -8,7 +8,7 @@ export function ContactInfo() {
       <Flex direction="column" ta="center">
         <Text className={classes.contactMethod}>Address</Text>
         <Text className={classes.contactMethodData}>
-          Overbrook Place 147
+          147 Overbrook Place
           <br />
           Toronto, ON M3H 4R1
         </Text>
