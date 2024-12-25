@@ -5,7 +5,6 @@ import { ID, IRoute, IRouteOptionEntitlement, IRouteRun } from '@/types/admin';
 import { DeleteButton } from '../buttons';
 import { AddRouteOptionEntitlementModal } from './AddRouteOptionEntitlementModal';
 
-
 export interface RouteOptionEntitlementsListProps {
   routeOptionId: ID;
 }
