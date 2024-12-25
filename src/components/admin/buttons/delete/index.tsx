@@ -41,6 +41,7 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({
   confirmOkText,
   confirmCancelText,
   svgIconProps,
+  icon: Icon = TbTrash,
   ...rest
 }) => {
   const {
@@ -101,7 +102,7 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({
               : { variant: 'outline' })}
             {...(commonProps as ActionIconProps)}
           >
-            <TbTrash size={18} {...svgIconProps} />
+            <Icon size={18} {...svgIconProps} />
           </ActionIcon>
         ) : (
           <Button

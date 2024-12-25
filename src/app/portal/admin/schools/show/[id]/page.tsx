@@ -1,12 +1,8 @@
 'use client';
 
 import { useShow } from '@refinedev/core';
-
-type ISchool = {
-  id: string;
-  name: string;
-  code: string;
-};
+import { RouteOptionsList } from '@/components/admin/route_options/RouteOptionsList';
+import { ISchool } from '@/types/admin';
 
 export default function SchoolShow() {
   // `schools` resource and the `id` will be inferred from the route.
@@ -22,8 +18,9 @@ export default function SchoolShow() {
       {isLoading && <p>Loading...</p>}
       {!isLoading && (
         <>
-          <h1>{schoolData?.name}</h1>
-          <p>{schoolData?.code}</p>
+          <h1>{schoolData!.name}</h1>
+          <p>{schoolData!.code}</p>
+          <RouteOptionsList schoolId={schoolData!.id} />
         </>
       )}
     </div>

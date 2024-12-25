@@ -17,7 +17,6 @@ import {
   type BoxProps,
   type CardProps,
 } from '@mantine/core';
-import { ThemedTitleV2 } from '@/components/admin';
 import { FormContext } from '@/contexts';
 import type { FormPropsType } from '../..';
 import {
@@ -75,11 +74,7 @@ export const UpdatePasswordPage: React.FC<UpdatePassworProps> = ({
     });
 
   const PageTitle =
-    title === false ? null : (
-      <div style={pageTitleStyles}>
-        {title ?? <ThemedTitleV2 collapsed={false} />}
-      </div>
-    );
+    title === false ? null : <div style={pageTitleStyles}>{title}</div>;
 
   const CardContent = (
     <Card style={cardStyles} {...(contentProps ?? {})}>

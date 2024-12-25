@@ -1,37 +1,43 @@
 import React from 'react';
-import Image from 'next/image';
-import {
-  useLink,
-  useRouterContext,
-  useRouterType,
-  type TitleProps,
-} from '@refinedev/core';
-import { Center } from '@mantine/core';
+import { useLink, useRefineOptions } from '@refinedev/core';
+import { Center, Text } from '@mantine/core';
+import type { RefineLayoutThemedTitleProps } from '../types';
 
-export const Title: React.FC<TitleProps> = ({ collapsed }) => {
-  const routerType = useRouterType();
+export const AdminTitle: React.FC<RefineLayoutThemedTitleProps> = ({
+  collapsed,
+  icon: iconFromProps,
+  text: textFromProps,
+  wrapperStyles = {},
+}) => {
+  const { title: { icon: defaultIcon, text: defaultText } = {} } =
+    useRefineOptions();
+  const icon =
+    typeof iconFromProps === 'undefined' ? defaultIcon : iconFromProps;
+  const text =
+    typeof textFromProps === 'undefined' ? defaultText : textFromProps;
   const Link = useLink();
-  const { Link: LegacyLink } = useRouterContext();
-
-  const ActiveLink = routerType === 'legacy' ? LegacyLink : Link;
 
   return (
-    <ActiveLink to="/">
-      <Center p="xs">
-        {collapsed ? (
-          <Image
-            src="https://refine.ams3.cdn.digitaloceanspaces.com/logo/refine-mini.svg"
-            alt="Refine"
-            style={{ maxHeight: '38px' }}
-          />
-        ) : (
-          <Image
-            src="https://refine.ams3.cdn.digitaloceanspaces.com/logo/refine.svg"
-            alt="Refine"
-            width={140}
-          />
+    <Link to="/" style={{ all: 'unset' }}>
+      <Center
+        style={{
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: collapsed ? 'center' : 'flex-start',
+          gap: '8px',
+          ...wrapperStyles,
+        }}
+      >
+        <Text lh={0} fz="inherit" c="brand.6">
+          {icon}
+        </Text>
+        {!collapsed && (
+          <Text fz="inherit" c="black">
+            {text}
+          </Text>
         )}
       </Center>
-    </ActiveLink>
+    </Link>
   );
 };

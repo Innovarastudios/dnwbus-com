@@ -4,12 +4,7 @@ import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { Group, Pagination, ScrollArea, Table } from '@mantine/core';
 import { DeleteButton, EditButton, List, ShowButton } from '@/components/admin';
-
-interface ISchool {
-  id: number;
-  name: string;
-  code: string;
-}
+import { ISchool } from '@/types/admin';
 
 const columns: ColumnDef<ISchool>[] = [
   { id: 'id', header: 'ID', accessorKey: 'id' },

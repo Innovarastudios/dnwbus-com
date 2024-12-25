@@ -58,7 +58,13 @@ export const AuthForm = ({
         <Form
           onSubmit={
             type === 'login'
-              ? onSignInAction
+              ? async (data: FormData) => {
+                  try {
+                    await onSignInAction(data);
+                  } catch (error) {
+                    setMessage((error as Error).message);
+                  }
+                }
               : async (data: FormData) => {
                   await onSignUpAction(data);
                   setMessage(

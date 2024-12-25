@@ -11,12 +11,13 @@ import type {
   RefineSaveButtonProps,
   RefineShowButtonProps,
 } from '@refinedev/ui-types';
-import { IconBaseProps } from 'react-icons/lib';
+import { IconBaseProps, IconType } from 'react-icons/lib';
 import type { ButtonProps } from '@mantine/core';
 
 type CommonButtonProps = {
   hidden?: boolean;
   svgIconProps?: Omit<IconBaseProps, 'ref'>;
+  icon?: IconType;
 };
 
 export type ShowButtonProps = RefineShowButtonProps<
