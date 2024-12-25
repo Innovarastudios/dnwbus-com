@@ -3,6 +3,8 @@ import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { Box, Card, Group, Pagination, Table, Title } from '@mantine/core';
 import { ID, IRoute, IRouteOptionEntitlement, IRouteRun } from '@/types/admin';
 import { DeleteButton } from '../buttons';
+import { AddRouteOptionEntitlementModal } from './AddRouteOptionEntitlementModal';
+
 
 export interface RouteOptionEntitlementsListProps {
   routeOptionId: ID;
@@ -83,6 +85,7 @@ export const RouteOptionEntitlementsList = ({
     <Card>
       <Group gap="xs">
         <Title order={2}>Route Runs</Title>
+        <AddRouteOptionEntitlementModal routeOptionId={routeOptionId} />
       </Group>
       <Box>
         <Table highlightOnHover>
