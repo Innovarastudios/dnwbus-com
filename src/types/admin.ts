@@ -32,7 +32,27 @@ export type IRouteRun = {
 };
 
 export type IRouteRunStop = {
+  id: ID;
   route_run_id: ID;
   stop_id: ID;
   position: number;
+};
+
+export type IRouteOption = {
+  id: ID;
+  name: string;
+  price_units: number;
+  price_currency: number;
+};
+
+export type ISchoolRouteOption = {
+  id: ID;
+  school_id: ID;
+  route_option_id: ID;
+};
+
+export type IRouteOptionEntitlement = {
+  id: ID;
+  route_option_id: ID;
+  route_run_id: ID;
 };

@@ -59,12 +59,12 @@ export const AuthForm = ({
           onSubmit={
             type === 'login'
               ? async (data: FormData) => {
-                try {
-                  await onSignInAction(data);
-                } catch (error) {
-                  setMessage((error as Error).message);
+                  try {
+                    await onSignInAction(data);
+                  } catch (error) {
+                    setMessage((error as Error).message);
+                  }
                 }
-              }
               : async (data: FormData) => {
                   await onSignUpAction(data);
                   setMessage(

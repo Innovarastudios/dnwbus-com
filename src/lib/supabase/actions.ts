@@ -7,7 +7,6 @@ import { AuthResponse } from '@supabase/supabase-js';
 import vine, { errors } from '@vinejs/vine';
 import { createClient, getSession } from '@/lib/supabase/server';
 
-
 const authSchema = vine.object({
   email: vine.string().email(),
   password: vine.string().minLength(8).maxLength(32),

@@ -1,6 +1,7 @@
 'use client';
 
 import { useShow } from '@refinedev/core';
+import { RouteOptionsList } from '@/components/admin/route_options/RouteOptionsList';
 import { ISchool } from '@/types/admin';
 
 export default function SchoolShow() {
@@ -17,8 +18,9 @@ export default function SchoolShow() {
       {isLoading && <p>Loading...</p>}
       {!isLoading && (
         <>
-          <h1>{schoolData?.name}</h1>
-          <p>{schoolData?.code}</p>
+          <h1>{schoolData!.name}</h1>
+          <p>{schoolData!.code}</p>
+          <RouteOptionsList schoolId={schoolData!.id} />
         </>
       )}
     </div>

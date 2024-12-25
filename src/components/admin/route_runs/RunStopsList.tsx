@@ -2,7 +2,7 @@ import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { TbMinus } from 'react-icons/tb';
 import { Box, Card, Group, Pagination, Table, Title } from '@mantine/core';
-import { ID, IRouteRunStop } from '@/types/admin';
+import { ID, IRouteRunStop, IStop } from '@/types/admin';
 import { DeleteButton, ShowButton } from '../buttons';
 import { AddRunStopModal } from './AddRunStopModal';
 
@@ -10,7 +10,11 @@ export interface RunStopsListProps {
   runId: ID;
 }
 
-const columns: ColumnDef<IRouteRunStop>[] = [
+type TItem = IRouteRunStop & {
+  stops: Pick<IStop, 'address'>;
+};
+
+const columns: ColumnDef<TItem>[] = [
   { id: 'position', header: 'Position', accessorKey: 'position' },
   {
     id: 'address',
@@ -21,22 +25,21 @@ const columns: ColumnDef<IRouteRunStop>[] = [
   {
     id: 'actions',
     header: 'Actions',
-    accessorKey: 'stop_id',
     enableColumnFilter: false,
     enableSorting: false,
-    cell: function render({ getValue }) {
+    cell: function render({ row }) {
       return (
         <Group gap="xs" wrap="nowrap">
           <ShowButton
             hideText
             resource="stops"
-            recordItemId={getValue() as number}
+            recordItemId={row.original.stop_id}
           />
           <DeleteButton
             icon={TbMinus}
             resource="route_run_stops"
             hideText
-            recordItemId={getValue() as number}
+            recordItemId={row.original.id}
           />
         </Group>
       );
@@ -50,7 +53,7 @@ export const RunStopsList = ({ runId }: RunStopsListProps) => {
     getRowModel,
     refineCore: { setCurrent, pageCount, current },
     getRowCount,
-  } = useTable<IRouteRunStop>({
+  } = useTable<TItem>({
     refineCoreProps: {
       resource: 'route_run_stops',
       meta: {

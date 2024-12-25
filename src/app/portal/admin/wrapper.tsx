@@ -37,6 +37,12 @@ export const AdminWrapper = ({ children, logoutAction }: AdminWrapperProps) => {
           create: '/portal/admin/routes/create',
           show: '/portal/admin/routes/show/:id',
         },
+        {
+          name: 'route_options',
+          list: '/portal/admin/route_options',
+          create: '/portal/admin/route_options/create',
+          show: '/portal/admin/route_options/show/:id',
+        },
       ]}
     >
       <AdminLayout logoutAction={logoutAction}>{children}</AdminLayout>
