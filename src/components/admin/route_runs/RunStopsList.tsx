@@ -1,0 +1,119 @@
+import { useTable } from '@refinedev/react-table';
+import { ColumnDef, flexRender } from '@tanstack/react-table';
+import { TbMinus } from 'react-icons/tb';
+import { Box, Card, Group, Pagination, Table, Title } from '@mantine/core';
+import { ID, IRouteRunStop } from '@/types/admin';
+import { DeleteButton, ShowButton } from '../buttons';
+import { AddRunStopModal } from './AddRunStopModal';
+
+export interface RunStopsListProps {
+  runId: ID;
+}
+
+const columns: ColumnDef<IRouteRunStop>[] = [
+  { id: 'position', header: 'Position', accessorKey: 'position' },
+  {
+    id: 'address',
+    header: 'Address',
+    accessorKey: 'stops.address',
+    meta: { filterOperator: 'contains' },
+  },
+  {
+    id: 'actions',
+    header: 'Actions',
+    accessorKey: 'stop_id',
+    enableColumnFilter: false,
+    enableSorting: false,
+    cell: function render({ getValue }) {
+      return (
+        <Group gap="xs" wrap="nowrap">
+          <ShowButton
+            hideText
+            resource="stops"
+            recordItemId={getValue() as number}
+          />
+          <DeleteButton
+            icon={TbMinus}
+            resource="route_run_stops"
+            hideText
+            recordItemId={getValue() as number}
+          />
+        </Group>
+      );
+    },
+  },
+];
+
+export const RunStopsList = ({ runId }: RunStopsListProps) => {
+  const {
+    getHeaderGroups,
+    getRowModel,
+    refineCore: { setCurrent, pageCount, current },
+    getRowCount,
+  } = useTable<IRouteRunStop>({
+    refineCoreProps: {
+      resource: 'route_run_stops',
+      meta: {
+        select: '*, stops(address)',
+      },
+      filters: {
+        permanent: [
+          {
+            field: 'route_run_id',
+            operator: 'eq',
+            value: runId,
+          },
+        ],
+      },
+      sorters: {
+        initial: [
+          {
+            field: 'position',
+            order: 'asc',
+          },
+        ],
+      },
+    },
+    columns,
+  });
+
+  return (
+    <Card>
+      <Group gap="xs">
+        <Title order={2}>Stops</Title>
+        <AddRunStopModal runId={runId} nextPosition={getRowCount() + 1} />
+      </Group>
+      <Box>
+        <Table highlightOnHover>
+          <thead>
+            {getHeaderGroups().map((headerGroup) => (
+              <tr key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <th key={header.id}>
+                    {flexRender(
+                      header.column.columnDef.header,
+                      header.getContext(),
+                    )}
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
+          <tbody>
+            {getRowModel().rows.map((row) => (
+              <tr key={row.id}>
+                {row.getVisibleCells().map((cell) => (
+                  <td key={cell.id}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+        <br />
+        <Pagination total={pageCount} value={current} onChange={setCurrent} />
+      </Box>
+    </Card>
+  );
+};

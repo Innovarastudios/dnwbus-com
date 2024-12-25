@@ -17,6 +17,7 @@ import {
 import { mapButtonVariantToActionIconVariant } from '@/lib/utils/button';
 import type { DeleteButtonProps } from '../types';
 
+
 /**
  * `<DeleteButton>` uses Mantine {@link https://mantine.dev/core/button `<Button>`} and {@link https://mantine.dev/core/modal `<Modal>`} components.
  * When you try to delete something, a dialog modal shows up and asks for confirmation. When confirmed it executes the `useDelete` method provided by your `dataProvider`.
@@ -41,6 +42,7 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({
   confirmOkText,
   confirmCancelText,
   svgIconProps,
+  icon: Icon = TbTrash,
   ...rest
 }) => {
   const {
@@ -101,7 +103,7 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({
               : { variant: 'outline' })}
             {...(commonProps as ActionIconProps)}
           >
-            <TbTrash size={18} {...svgIconProps} />
+            <Icon size={18} {...svgIconProps} />
           </ActionIcon>
         ) : (
           <Button

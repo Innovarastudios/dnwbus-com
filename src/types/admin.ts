@@ -30,3 +30,9 @@ export type IRouteRun = {
   route_id: ID;
   route_time: RouteTime;
 };
+
+export type IRouteRunStop = {
+  route_run_id: ID;
+  stop_id: ID;
+  position: number;
+};

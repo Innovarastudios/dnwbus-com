@@ -3,9 +3,10 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { env } from 'node:process';
-import { AuthResponse, AuthTokenResponsePassword } from '@supabase/supabase-js';
+import { AuthResponse } from '@supabase/supabase-js';
 import vine, { errors } from '@vinejs/vine';
 import { createClient, getSession } from '@/lib/supabase/server';
+
 
 const authSchema = vine.object({
   email: vine.string().email(),
@@ -17,27 +18,15 @@ const authValidator = vine.compile(authSchema);
 export async function signIn(formData: unknown) {
   const supabase = await createClient();
 
-  let error: unknown;
-  let res!: AuthTokenResponsePassword;
+  const data = await authValidator.validate(
+    formData instanceof FormData
+      ? Object.fromEntries(formData.entries())
+      : formData,
+  );
 
-  try {
-    const data = await authValidator.validate(
-      formData instanceof FormData
-        ? Object.fromEntries(formData.entries())
-        : formData,
-    );
-
-    res = await supabase.auth.signInWithPassword(data);
-    error = res.error;
-  } catch (err) {
-    if (err instanceof errors.E_VALIDATION_ERROR) {
-      error = err.messages;
-    }
-  }
-
-  if (error) {
-    console.error(error);
-    redirect('/error');
+  const res = await supabase.auth.signInWithPassword(data);
+  if (res.error) {
+    throw res.error;
   }
 
   const session = await getSession();
