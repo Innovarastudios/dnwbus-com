@@ -3,18 +3,18 @@ import { Form } from 'react-final-form';
 import { Phase2ChildrenInfo } from './Phase2ChildrenInfo';
 
 const mockSchools = [
-  { value: 'yob', label: 'Yeshiva of Brooklyn' },
-  { value: 'mds', label: 'Manhattan Day School' },
+  { id: 1, name: 'Yeshiva of Brooklyn' },
+  { id: 2, name: 'Manhattan Day School' },
 ];
 
-const mockRoutes = {
-  yob: [
-    { value: 'yob-a', label: 'Brooklyn Route A' },
-    { value: 'yob-b', label: 'Brooklyn Route B' },
+const mockSchoolRouteOptions = {
+  1: [
+    { id: 1, name: 'Full Year', price_units: 5000, price_currency: 'CAD' },
+    { id: 2, name: 'Semester Only', price_units: 2500, price_currency: 'CAD' },
   ],
-  mds: [
-    { value: 'mds-a', label: 'Manhattan Route A' },
-    { value: 'mds-b', label: 'Manhattan Route B' },
+  2: [
+    { id: 3, name: 'Full Year', price_units: 5500, price_currency: 'CAD' },
+    { id: 4, name: 'Semester Only', price_units: 2750, price_currency: 'CAD' },
   ],
 };
 
@@ -30,8 +30,12 @@ type Story = StoryObj<typeof Phase2ChildrenInfo>;
 export const Empty: Story = {
   args: {
     schools: mockSchools,
-    routes: mockRoutes,
-    formData: { children: [{ id: '1', name: '', school: '', route: '' }] },
+    schoolRouteOptions: mockSchoolRouteOptions,
+    formData: {
+      children: [
+        { id: '1', name: '', dateOfBirth: '', school: '', routeOption: '' },
+      ],
+    },
     onAddChild: () => {},
     onRemoveChild: () => {},
   },
@@ -40,14 +44,15 @@ export const Empty: Story = {
 export const WithOneChild: Story = {
   args: {
     schools: mockSchools,
-    routes: mockRoutes,
+    schoolRouteOptions: mockSchoolRouteOptions,
     formData: {
       children: [
         {
           id: '1',
           name: 'Jane Doe',
-          school: 'yob',
-          route: 'yob-a',
+          dateOfBirth: '2015-01-01',
+          school: '1',
+          routeOption: '1',
         },
       ],
     },
@@ -59,20 +64,22 @@ export const WithOneChild: Story = {
 export const WithMultipleChildren: Story = {
   args: {
     schools: mockSchools,
-    routes: mockRoutes,
+    schoolRouteOptions: mockSchoolRouteOptions,
     formData: {
       children: [
         {
           id: '1',
           name: 'Jane Doe',
-          school: 'yob',
-          route: 'yob-a',
+          dateOfBirth: '2015-01-01',
+          school: '1',
+          routeOption: '1',
         },
         {
           id: '2',
           name: 'John Doe Jr',
-          school: 'mds',
-          route: 'mds-b',
+          dateOfBirth: '2017-03-15',
+          school: '2',
+          routeOption: '3',
         },
       ],
     },

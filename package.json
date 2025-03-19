@@ -25,6 +25,7 @@
   "license": "ISC",
   "dependencies": {
     "@mantine/core": "^7.15.0",
+    "@mantine/dates": "^7.17.2",
     "@mantine/form": "^7.15.1",
     "@mantine/hooks": "^7.15.0",
     "@mantine/notifications": "^7.15.1",

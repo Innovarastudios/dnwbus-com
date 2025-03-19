@@ -2,26 +2,19 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Phase3Confirmation } from './Phase3Confirmation';
 
 const mockSchools = [
-  { value: 'yob', label: 'Yeshiva of Brooklyn' },
-  { value: 'mds', label: 'Manhattan Day School' },
+  { id: 1, name: 'Yeshiva of Brooklyn' },
+  { id: 2, name: 'Manhattan Day School' },
 ];
 
-const mockRoutes = {
-  yob: [
-    { value: 'yob-a', label: 'Brooklyn Route A' },
-    { value: 'yob-b', label: 'Brooklyn Route B' },
+const mockSchoolRouteOptions = {
+  1: [
+    { id: 1, name: 'Full Year', price_units: 5000, price_currency: 'CAD' },
+    { id: 2, name: 'Semester Only', price_units: 2500, price_currency: 'CAD' },
   ],
-  mds: [
-    { value: 'mds-a', label: 'Manhattan Route A' },
-    { value: 'mds-b', label: 'Manhattan Route B' },
+  2: [
+    { id: 3, name: 'Full Year', price_units: 5500, price_currency: 'CAD' },
+    { id: 4, name: 'Semester Only', price_units: 2750, price_currency: 'CAD' },
   ],
-};
-
-const mockPricing = {
-  'yob-a': 500,
-  'yob-b': 600,
-  'mds-a': 550,
-  'mds-b': 650,
 };
 
 const meta: Meta<typeof Phase3Confirmation> = {
@@ -35,8 +28,7 @@ type Story = StoryObj<typeof Phase3Confirmation>;
 export const SingleChild: Story = {
   args: {
     schools: mockSchools,
-    routes: mockRoutes,
-    pricing: mockPricing,
+    schoolRouteOptions: mockSchoolRouteOptions,
     formData: {
       firstName: 'John',
       lastName: 'Doe',
@@ -47,8 +39,9 @@ export const SingleChild: Story = {
         {
           id: '1',
           name: 'Jane Doe',
-          school: 'yob',
-          route: 'yob-a',
+          dateOfBirth: '2015-01-01',
+          school: '1',
+          routeOption: '1',
         },
       ],
     },
@@ -58,8 +51,7 @@ export const SingleChild: Story = {
 export const MultipleChildren: Story = {
   args: {
     schools: mockSchools,
-    routes: mockRoutes,
-    pricing: mockPricing,
+    schoolRouteOptions: mockSchoolRouteOptions,
     formData: {
       firstName: 'John',
       lastName: 'Doe',
@@ -70,14 +62,16 @@ export const MultipleChildren: Story = {
         {
           id: '1',
           name: 'Jane Doe',
-          school: 'yob',
-          route: 'yob-a',
+          dateOfBirth: '2015-01-01',
+          school: '1',
+          routeOption: '1',
         },
         {
           id: '2',
           name: 'John Doe Jr',
-          school: 'mds',
-          route: 'mds-b',
+          dateOfBirth: '2017-03-15',
+          school: '2',
+          routeOption: '3',
         },
       ],
     },

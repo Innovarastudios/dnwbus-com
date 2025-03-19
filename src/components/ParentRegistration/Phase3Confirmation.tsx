@@ -3,21 +3,31 @@ import type { FormData } from './ParentRegistrationForm';
 
 interface Phase3ConfirmationProps {
   formData: Partial<FormData>;
-  schools: { value: string; label: string }[];
-  routes: { [schoolId: string]: { value: string; label: string }[] };
-  pricing: { [routeId: string]: number };
+  schools: { id: number; name: string }[];
+  schoolRouteOptions: {
+    [schoolId: number]: {
+      id: number;
+      name: string;
+      price_units: number;
+      price_currency: string;
+    }[];
+  };
 }
 
 export const Phase3Confirmation = ({
   formData,
   schools,
-  routes,
-  pricing,
+  schoolRouteOptions,
 }: Phase3ConfirmationProps) => {
   const calculateTotalPrice = () => {
     if (!formData.children) return 0;
     return formData.children.reduce((total, child) => {
-      return total + (pricing[child.route] || 0);
+      return (
+        total +
+        (schoolRouteOptions[Number(child.school)]?.find(
+          (r) => r.id === Number(child.routeOption),
+        )?.price_units || 0)
+      );
     }, 0);
   };
 
@@ -64,21 +74,29 @@ export const Phase3Confirmation = ({
                 <Grid.Col span={6}>
                   <Text>School:</Text>
                   <Text fw={500}>
-                    {schools.find((s) => s.value === child.school)?.label}
+                    {schools.find((s) => s.id === Number(child.school))?.name}
                   </Text>
                 </Grid.Col>
                 <Grid.Col span={6}>
                   <Text>Route:</Text>
                   <Text fw={500}>
                     {
-                      routes[child.school]?.find((r) => r.value === child.route)
-                        ?.label
+                      schoolRouteOptions[Number(child.school)]?.find(
+                        (r) => r.id === Number(child.routeOption),
+                      )?.name
                     }
                   </Text>
                 </Grid.Col>
                 <Grid.Col span={6}>
                   <Text>Price:</Text>
-                  <Text fw={500}>${pricing[child.route]}</Text>
+                  <Text fw={500}>
+                    $
+                    {
+                      schoolRouteOptions[Number(child.school)]?.find(
+                        (r) => r.id === Number(child.routeOption),
+                      )?.price_units
+                    }
+                  </Text>
                 </Grid.Col>
               </Grid>
             </Card>

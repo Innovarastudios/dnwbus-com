@@ -6,6 +6,9 @@ const meta: Meta<typeof Phase1ParentInfo> = {
   title: 'Registration/Phases/Phase1ParentInfo',
   component: Phase1ParentInfo,
   decorators: [(Story) => <Form onSubmit={() => {}}>{() => <Story />}</Form>],
+  args: {
+    email: 'john@example.com',
+  },
 };
 
 export default meta;

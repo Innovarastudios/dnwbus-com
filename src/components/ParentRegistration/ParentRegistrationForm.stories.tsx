@@ -5,18 +5,18 @@ import { Phase2ChildrenInfo } from './Phase2ChildrenInfo';
 import { Phase3Confirmation } from './Phase3Confirmation';
 
 const mockSchools = [
-  { value: 'yob', label: 'Yeshiva of Brooklyn' },
-  { value: 'mds', label: 'Manhattan Day School' },
+  { id: 1, name: 'Yeshiva of Brooklyn' },
+  { id: 2, name: 'Manhattan Day School' },
 ];
 
 const mockRoutes = {
   yob: [
-    { value: 'yob-a', label: 'Brooklyn Route A' },
-    { value: 'yob-b', label: 'Brooklyn Route B' },
+    { id: 1, name: 'Brooklyn Route A' },
+    { id: 2, name: 'Brooklyn Route B' },
   ],
   mds: [
-    { value: 'mds-a', label: 'Manhattan Route A' },
-    { value: 'mds-b', label: 'Manhattan Route B' },
+    { id: 1, name: 'Manhattan Route A' },
+    { id: 2, name: 'Manhattan Route B' },
   ],
 };
 
@@ -40,7 +40,7 @@ export const Phase1View: Story = {
     buttonText: 'Next',
     initialValues: {},
     onFormSubmit: async () => {},
-    children: <Phase1ParentInfo />,
+    children: <Phase1ParentInfo email="john@example.com" />,
   },
 };
 
@@ -54,15 +54,19 @@ export const Phase2View: Story = {
       email: 'john@example.com',
       phone: '123-456-7890',
       address: '123 Main St',
-      children: [{ id: '1', name: '', school: '', route: '' }],
+      children: [
+        { id: '1', name: '', dateOfBirth: '', school: '', routeOption: '' },
+      ],
     },
     onFormSubmit: async () => {},
     children: (
       <Phase2ChildrenInfo
         schools={mockSchools}
-        routes={mockRoutes}
+        schoolRouteOptions={mockRoutes}
         formData={{
-          children: [{ id: '1', name: '', school: '', route: '' }],
+          children: [
+            { id: '1', name: '', dateOfBirth: '', school: '', routeOption: '' },
+          ],
         }}
         onAddChild={() => {}}
         onRemoveChild={() => {}}
@@ -85,8 +89,9 @@ export const Phase3View: Story = {
         {
           id: '1',
           name: 'Jane Doe',
+          dateOfBirth: '2015-01-01',
           school: 'yob',
-          route: 'yob-a',
+          routeOption: 'yob-a',
         },
       ],
     },
@@ -94,8 +99,7 @@ export const Phase3View: Story = {
     children: (
       <Phase3Confirmation
         schools={mockSchools}
-        routes={mockRoutes}
-        pricing={mockPricing}
+        schoolRouteOptions={mockRoutes}
         formData={{
           firstName: 'John',
           lastName: 'Doe',
@@ -106,8 +110,9 @@ export const Phase3View: Story = {
             {
               id: '1',
               name: 'Jane Doe',
+              dateOfBirth: '2015-01-01',
               school: 'yob',
-              route: 'yob-a',
+              routeOption: 'yob-a',
             },
           ],
         }}

@@ -8,12 +8,25 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
+import { DateInput } from '@mantine/dates';
 import type { FormData } from './ParentRegistrationForm';
+
+interface School {
+  id: number;
+  name: string;
+}
+
+interface RouteOption {
+  id: number;
+  name: string;
+  price_units: number;
+  price_currency: string;
+}
 
 interface Phase2ChildrenInfoProps {
   formData: Partial<FormData>;
-  schools: { value: string; label: string }[];
-  routes: { [schoolId: string]: { value: string; label: string }[] };
+  schools: School[];
+  schoolRouteOptions: { [schoolId: number]: RouteOption[] };
   onAddChild: () => void;
   onRemoveChild: (childId: string) => void;
 }
@@ -21,7 +34,7 @@ interface Phase2ChildrenInfoProps {
 export const Phase2ChildrenInfo = ({
   formData,
   schools,
-  routes,
+  schoolRouteOptions,
   onAddChild,
   onRemoveChild,
 }: Phase2ChildrenInfoProps) => (
@@ -55,13 +68,29 @@ export const Phase2ChildrenInfo = ({
             )}
           />
           <Field
+            name={`children.${index}.dateOfBirth`}
+            validate={(val) => (!val ? 'Required' : null)}
+            render={({ input, meta }) => (
+              <DateInput
+                required
+                label="Date of Birth"
+                placeholder="Select date"
+                {...input}
+                error={meta.touched && meta.error}
+              />
+            )}
+          />
+          <Field
             name={`children.${index}.school`}
             validate={(val) => (!val ? 'Required' : null)}
             render={({ input, meta }) => (
               <Select
                 required
                 label="School"
-                data={schools}
+                data={schools.map((s) => ({
+                  value: s.id.toString(),
+                  label: s.name,
+                }))}
                 {...input}
                 error={meta.touched && meta.error}
                 data-testid={`school-select-${index}`}
@@ -70,16 +99,21 @@ export const Phase2ChildrenInfo = ({
           />
           {child.school && (
             <Field
-              name={`children.${index}.route`}
+              name={`children.${index}.routeOption`}
               validate={(val) => (!val ? 'Required' : null)}
               render={({ input, meta }) => (
                 <Select
                   required
-                  label="Route"
-                  data={routes[child.school] || []}
+                  label="Route Option"
+                  data={
+                    schoolRouteOptions[Number(child.school)]?.map((option) => ({
+                      value: option.id.toString(),
+                      label: `${option.name} (${option.price_units} ${option.price_currency})`,
+                    })) || []
+                  }
                   {...input}
                   error={meta.touched && meta.error}
-                  data-testid={`route-select-${index}`}
+                  data-testid={`route-option-select-${index}`}
                 />
               )}
             />

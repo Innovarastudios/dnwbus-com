@@ -12,19 +12,33 @@ import { Phase3Confirmation } from './Phase3Confirmation';
 
 export interface ParentRegistrationProps {
   onSubmit: (data: FormData) => Promise<void>;
-  schools: { value: string; label: string }[];
-  routes: { [schoolId: string]: { value: string; label: string }[] };
-  pricing: { [routeId: string]: number };
+  schools: { id: number; name: string }[];
+  schoolRouteOptions: {
+    [schoolId: number]: {
+      id: number;
+      name: string;
+      price_units: number;
+      price_currency: string;
+    }[];
+  };
+  userEmail: string;
 }
 
 interface PhaseState {
   render: (props: {
     formData: Partial<FormData>;
-    schools: { value: string; label: string }[];
-    routes: { [schoolId: string]: { value: string; label: string }[] };
-    pricing: { [routeId: string]: number };
+    schools: { id: number; name: string }[];
+    schoolRouteOptions: {
+      [schoolId: number]: {
+        id: number;
+        name: string;
+        price_units: number;
+        price_currency: string;
+      }[];
+    };
     onAddChild: () => void;
     onRemoveChild: (childId: string) => void;
+    userEmail: string;
   }) => React.ReactNode;
   buttonText: string;
   onBack?: (setPhase: (phase: RegistrationPhase) => void) => void;
@@ -44,7 +58,7 @@ interface PhaseState {
 
 const PHASE_STATES: Record<RegistrationPhase, PhaseState> = {
   [RegistrationPhase.PARENT_INFO]: {
-    render: () => <Phase1ParentInfo />,
+    render: ({ userEmail }) => <Phase1ParentInfo email={userEmail} />,
     buttonText: 'Next',
     onNext: async (data, { setPhase, setFormData }) => {
       setFormData(data);
@@ -52,11 +66,17 @@ const PHASE_STATES: Record<RegistrationPhase, PhaseState> = {
     },
   },
   [RegistrationPhase.CHILDREN_INFO]: {
-    render: ({ formData, schools, routes, onAddChild, onRemoveChild }) => (
+    render: ({
+      formData,
+      schools,
+      schoolRouteOptions,
+      onAddChild,
+      onRemoveChild,
+    }) => (
       <Phase2ChildrenInfo
         formData={formData}
         schools={schools}
-        routes={routes}
+        schoolRouteOptions={schoolRouteOptions}
         onAddChild={onAddChild}
         onRemoveChild={onRemoveChild}
       />
@@ -69,12 +89,11 @@ const PHASE_STATES: Record<RegistrationPhase, PhaseState> = {
     },
   },
   [RegistrationPhase.CONFIRMATION]: {
-    render: ({ formData, schools, routes, pricing }) => (
+    render: ({ formData, schools, schoolRouteOptions }) => (
       <Phase3Confirmation
         formData={formData}
         schools={schools}
-        routes={routes}
-        pricing={pricing}
+        schoolRouteOptions={schoolRouteOptions}
       />
     ),
     buttonText: 'Submit Registration',
@@ -88,14 +107,17 @@ const PHASE_STATES: Record<RegistrationPhase, PhaseState> = {
 export const ParentRegistration = ({
   onSubmit,
   schools,
-  routes,
-  pricing,
+  schoolRouteOptions,
+  userEmail,
 }: ParentRegistrationProps) => {
   const [phase, setPhase] = useState<RegistrationPhase>(
     RegistrationPhase.PARENT_INFO,
   );
   const [formData, setFormData] = useState<Partial<FormData>>({
-    children: [{ id: '1', name: '', school: '', route: '' }],
+    email: userEmail,
+    children: [
+      { id: '1', name: '', dateOfBirth: '', school: '', routeOption: '' },
+    ],
   });
 
   const handleAddChild = () => {
@@ -103,7 +125,13 @@ export const ParentRegistration = ({
       ...prev,
       children: [
         ...(prev.children || []),
-        { id: String(Date.now()), name: '', school: '', route: '' },
+        {
+          id: String(Date.now()),
+          name: '',
+          dateOfBirth: '',
+          school: '',
+          routeOption: '',
+        },
       ],
     }));
   };
@@ -138,10 +166,10 @@ export const ParentRegistration = ({
       {currentPhase.render({
         formData,
         schools,
-        routes,
-        pricing,
+        schoolRouteOptions,
         onAddChild: handleAddChild,
         onRemoveChild: handleRemoveChild,
+        userEmail,
       })}
     </ParentRegistrationForm>
   );

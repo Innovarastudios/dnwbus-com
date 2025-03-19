@@ -5,8 +5,9 @@ import { Button, Group, Paper, Stack, Title } from '@mantine/core';
 interface ChildInfo {
   id: string;
   name: string;
+  dateOfBirth: string;
   school: string;
-  route: string;
+  routeOption: string;
 }
 
 export interface FormData {
