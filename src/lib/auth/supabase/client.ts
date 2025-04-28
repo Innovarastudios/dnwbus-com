@@ -1,0 +1,78 @@
+import { User as SupabaseUser } from '@supabase/supabase-js';
+import { AuthClient, User } from '@/lib/auth/client/interface';
+import { getOrCreateClient } from '@/lib/supabase/client';
+
+export class SupabaseAuthClient implements AuthClient {
+  private supabase = getOrCreateClient();
+
+  isUserAuthenticated = async () => {
+    const { data } = await this.supabase.auth.getSession();
+    const { session } = data;
+    return !!session;
+  };
+
+  isAdmin = async () => {
+    const user = await this.getUser();
+
+    if (user) {
+      return user.role === 'admin';
+    }
+
+    return false;
+  };
+
+  async getUser(): Promise<(SupabaseUser & User) | undefined> {
+    const { data, error } = await this.supabase.auth.getUser();
+    if (error) {
+      throw error;
+    }
+    if (data.user) {
+      return {
+        ...data.user,
+        name: data.user.email,
+      };
+    }
+    return undefined;
+  }
+
+  signOut = async () => {
+    const { error } = await this.supabase.auth.signOut();
+    if (error) {
+      throw error;
+    }
+  };
+
+  signIn = async (email: string, password: string) => {
+    const { error } = await this.supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+    if (error) {
+      throw error;
+    }
+  };
+
+  signUp = async (email: string, password: string) => {
+    const { error } = await this.supabase.auth.signUp({ email, password });
+    if (error) {
+      throw error;
+    }
+  };
+
+  forgotPassword = async (email: string) => {
+    const { error } = await this.supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/update-password`,
+    });
+
+    if (error) {
+      throw error;
+    }
+  };
+
+  updatePassword = async (password: string) => {
+    const { error } = await this.supabase.auth.updateUser({ password });
+    if (error) {
+      throw error;
+    }
+  };
+}

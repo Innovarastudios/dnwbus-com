@@ -6,16 +6,18 @@ import routerProvider from '@refinedev/nextjs-router';
 import { dataProvider } from '@refinedev/supabase';
 import { AdminLayout } from '@/components/admin';
 import authProvider from '@/lib/refine/authProvider';
-import { supabaseClient } from '@/lib/refine/supabaseClient';
+import { getOrCreateClient } from '@/lib/supabase/client';
 
 export type AdminWrapperProps = PropsWithChildren<{
   logoutAction: () => void;
 }>;
 
 export const AdminWrapper = ({ children, logoutAction }: AdminWrapperProps) => {
+  const supabase = getOrCreateClient();
+
   return (
     <Refine
-      dataProvider={dataProvider(supabaseClient)}
+      dataProvider={dataProvider(supabase)}
       authProvider={authProvider}
       routerProvider={routerProvider}
       resources={[

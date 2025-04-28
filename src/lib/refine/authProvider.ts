@@ -1,165 +1,85 @@
 import { AuthProvider, HttpError } from '@refinedev/core';
 import { notifications } from '@mantine/notifications';
-import { supabaseClient } from './supabaseClient';
+import { getAuthClient } from '../auth/client';
 
 const authProvider: AuthProvider = {
   login: async ({ email, password }) => {
     try {
       // sign in with email and password
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password,
-      });
-
-      if (error) {
-        return {
-          success: false,
-          error,
-        };
-      }
-
-      if (data?.user) {
-        return {
-          success: true,
-        };
-      }
+      const authClient = await getAuthClient();
+      await authClient.signIn(email, password);
+      return {
+        success: true,
+      };
     } catch (error: unknown) {
       return {
         success: false,
         error: error as HttpError | Error | undefined,
       };
     }
-
-    return {
-      success: false,
-      error: {
-        message: 'Login failed',
-        name: 'Invalid email or password',
-      },
-    };
   },
   register: async ({ email, password }) => {
     try {
-      const { data, error } = await supabaseClient.auth.signUp({
-        email,
-        password,
-      });
-
-      if (error) {
-        return {
-          success: false,
-          error,
-        };
-      }
-
-      if (data) {
-        return {
-          success: true,
-        };
-      }
+      const authClient = await getAuthClient();
+      await authClient.signUp(email, password);
+      return {
+        success: true,
+      };
     } catch (error: unknown) {
       return {
         success: false,
         error: error as HttpError | Error | undefined,
       };
     }
-
-    return {
-      success: false,
-      error: {
-        message: 'Register failed',
-        name: 'Invalid email or password',
-      },
-    };
   },
   forgotPassword: async ({ email }) => {
     try {
-      const { data, error } = await supabaseClient.auth.resetPasswordForEmail(
-        email,
-        {
-          redirectTo: `${window.location.origin}/update-password`,
-        },
-      );
-
-      if (error) {
-        return {
-          success: false,
-          error,
-        };
-      }
-
-      if (data) {
-        notifications.show({
-          title: 'Success',
-          message:
-            "Please check your email for a link to reset your password. If it doesn't appear within a few minutes, check your spam folder.",
-        });
-        return {
-          success: true,
-        };
-      }
+      const authClient = await getAuthClient();
+      await authClient.forgotPassword(email);
+      notifications.show({
+        title: 'Success',
+        message:
+          "Please check your email for a link to reset your password. If it doesn't appear within a few minutes, check your spam folder.",
+      });
+      return {
+        success: true,
+      };
     } catch (error: unknown) {
       return {
         success: false,
         error: error as HttpError | Error | undefined,
       };
     }
-
-    return {
-      success: false,
-      error: {
-        message: 'Forgot password failed',
-        name: 'Invalid email',
-      },
-    };
   },
   updatePassword: async ({ password }) => {
     try {
-      const { data, error } = await supabaseClient.auth.updateUser({
-        password,
-      });
-
-      if (error) {
-        return {
-          success: false,
-          error,
-        };
-      }
-
-      if (data) {
-        return {
-          success: true,
-          redirectTo: '/',
-        };
-      }
+      const authClient = await getAuthClient();
+      await authClient.updatePassword(password);
+      return {
+        success: true,
+        redirectTo: '/',
+      };
     } catch (error: unknown) {
       return {
         success: false,
         error: error as HttpError | Error | undefined,
       };
     }
-    return {
-      success: false,
-      error: {
-        message: 'Update password failed',
-        name: 'Invalid password',
-      },
-    };
   },
   logout: async () => {
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
+    try {
+      const authClient = await getAuthClient();
+      await authClient.signOut();
+      return {
+        success: true,
+        redirectTo: '/',
+      };
+    } catch (error: unknown) {
       return {
         success: false,
-        error,
+        error: error as HttpError | Error | undefined,
       };
     }
-
-    return {
-      success: true,
-      redirectTo: '/',
-    };
   },
   onError: async (error) => {
     console.error(error);
@@ -167,20 +87,23 @@ const authProvider: AuthProvider = {
   },
   check: async () => {
     try {
-      const { data } = await supabaseClient.auth.getSession();
-      const { session } = data;
-
-      if (!session) {
+      const authClient = await getAuthClient();
+      const isAuthenticated = await authClient.isUserAuthenticated();
+      if (isAuthenticated) {
         return {
-          authenticated: false,
-          error: {
-            message: 'Check failed',
-            name: 'Session not found',
-          },
-          logout: true,
-          redirectTo: '/login',
+          authenticated: true,
         };
       }
+
+      return {
+        authenticated: false,
+        error: {
+          message: 'Check failed',
+          name: 'Session not found',
+        },
+        logout: true,
+        redirectTo: '/login',
+      };
     } catch (error: unknown) {
       return {
         authenticated: false,
@@ -192,31 +115,22 @@ const authProvider: AuthProvider = {
         redirectTo: '/login',
       };
     }
-
-    return {
-      authenticated: true,
-    };
   },
   getPermissions: async () => {
-    const user = await supabaseClient.auth.getUser();
+    const authClient = await getAuthClient();
+    const isAdmin = await authClient.isAdmin();
 
-    if (user) {
-      return user.data.user?.role;
+    if (isAdmin) {
+      return 'admin';
     }
 
     return null;
   },
   getIdentity: async () => {
-    const { data } = await supabaseClient.auth.getUser();
+    const authClient = await getAuthClient();
+    const user = await authClient.getUser();
 
-    if (data?.user) {
-      return {
-        ...data.user,
-        name: data.user.email,
-      };
-    }
-
-    return null;
+    return user ?? null;
   },
 };
 

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { signOut } from '@/lib/supabase/actions';
-import { getSession } from '@/lib/supabase/server';
+import { getAuthServiceFactory } from '@/lib/auth/server';
+import { signOut } from '@/lib/auth/server/actions';
 import { AdminWrapper } from './wrapper';
 
 export default async function AdminLayout({
@@ -8,8 +8,11 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getSession();
-  if (session?.jwt.user_role !== 'admin') {
+  const authServiceFactory = await getAuthServiceFactory();
+  const authService = await authServiceFactory.fromServerContext();
+  const isAdmin = await authService.isAdmin();
+
+  if (!isAdmin) {
     return notFound();
   }
 

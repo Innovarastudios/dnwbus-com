@@ -1,12 +1,14 @@
 'use server';
 
 import Link from 'next/link';
-import { getSession } from '@/lib/supabase/server';
+import { getAuthServiceFactory } from '@/lib/auth/server';
 
 export default async function AdminButton() {
-  const session = await getSession();
+  const authServiceFactory = await getAuthServiceFactory();
+  const authService = await authServiceFactory.fromServerContext();
+  const isAdmin = await authService.isAdmin();
 
-  return session?.jwt.user_role === 'admin' ? (
+  return isAdmin ? (
     <Link
       href="/portal/admin"
       className="py-2 px-3 flex rounded-md no-underline bg-btn-background hover:bg-btn-background-hover"

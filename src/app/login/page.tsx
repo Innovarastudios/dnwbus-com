@@ -1,5 +1,5 @@
 import { AuthForm } from '@/components/AuthForm/AuthForm';
-import { signIn, signUp } from '@/lib/supabase/actions';
+import { signIn, signUp } from '@/lib/auth/server/actions';
 
 export default async function Login({
   searchParams,
