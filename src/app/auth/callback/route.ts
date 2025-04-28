@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { NextRequest } from 'next/server';
 import { type EmailOtpType } from '@supabase/supabase-js';
-import { createClient } from '@/lib/supabase/server';
+import { clientFromServerContext } from '@/lib/supabase/server';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   const next = searchParams.get('next') ?? '/portal';
 
   if (token_hash && type) {
-    const supabase = await createClient();
+    const supabase = await clientFromServerContext();
 
     const { error } = await supabase.auth.verifyOtp({
       type,

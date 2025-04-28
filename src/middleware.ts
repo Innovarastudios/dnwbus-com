@@ -1,8 +1,26 @@
-import type { NextRequest } from 'next/server';
-import { updateSession } from '@/lib/supabase/middleware';
+import { NextRequest, NextResponse } from 'next/server';
+import { getAuthServiceFactory } from '@/lib/auth/server';
 
 export async function middleware(request: NextRequest) {
-  return await updateSession(request);
+  let response = NextResponse.next({
+    request,
+  });
+
+  const setResponse = (newResponse: NextResponse) => {
+    response = newResponse;
+  };
+  const authServiceFactory = await getAuthServiceFactory();
+  const authService = await authServiceFactory.fromRequest(request, setResponse);
+
+  const isUserAuthenticated = await authService.isUserAuthenticated();
+  if (!isUserAuthenticated && request.nextUrl.pathname.startsWith('/portal')) {
+    // no user, potentially respond by redirecting the user to the login page
+    const url = request.nextUrl.clone();
+    url.pathname = '/login';
+    return NextResponse.redirect(url);
+  }
+
+  return response;
 }
 
 export const config = {

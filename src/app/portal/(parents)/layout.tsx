@@ -1,16 +1,16 @@
 import React from 'react';
 import { PortalHeader } from '@/components/PortalHeader/PortalHeader';
-import { signOut } from '@/lib/supabase/actions';
-import { getSession } from '@/lib/supabase/server';
+import { getAuthServiceFactory } from '@/lib/auth/server';
+import { signOut } from '@/lib/auth/server/actions';
 
 export default async function PortalLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const res = await getSession();
-
-  const isAdmin = res!.jwt.user_role === 'admin';
+  const authServiceFactory = await getAuthServiceFactory();
+  const authService = await authServiceFactory.fromServerContext();
+  const isAdmin = await authService.isAdmin();
 
   return (
     <>

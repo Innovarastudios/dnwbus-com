@@ -1,15 +1,17 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
-import { getSession } from '@/lib/supabase/server';
+import { getAuthServiceFactory } from '@/lib/auth/server';
 
 export default async function PortalLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const res = await getSession();
+  const authServiceFactory = await getAuthServiceFactory();
+  const authService = await authServiceFactory.fromServerContext();
+  const isUserAuthenticated = await authService.isUserAuthenticated();
 
-  if (!res?.session?.user) {
+  if (!isUserAuthenticated) {
     return redirect('/login');
   }
 

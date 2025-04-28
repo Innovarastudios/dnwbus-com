@@ -1,11 +1,13 @@
+'use server';
+
 import Link from 'next/link';
-import { signOut } from '@/lib/supabase/actions';
-import { getSession } from '@/lib/supabase/server';
+import { getAuthServiceFactory } from '@/lib/auth/server';
+import { signOut } from '@/lib/auth/server/actions';
 
 export default async function AuthButton() {
-  const session = await getSession();
-
-  const user = session?.session?.user;
+  const authServiceFactory = await getAuthServiceFactory();
+  const authService = await authServiceFactory.fromServerContext();
+  const user = await authService.getUser();
 
   return user ? (
     <div className="flex items-center gap-4">
