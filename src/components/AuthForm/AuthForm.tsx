@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useMemo } from 'react';
+import { useActionState } from 'react';
 import classes from './AuthForm.module.scss';
 import { clsx } from 'clsx';
 import { Field, Form } from 'react-final-form';
@@ -39,9 +39,7 @@ export const AuthForm = ({
 }: AuthFormProps) => {
   const [type, toggle] = useToggle(['login', 'register']);
 
-  const submitAction = useMemo(() => {
-    return type === 'login' ? onSignInAction : onSignUpAction;
-  }, [type, onSignInAction, onSignUpAction]);
+  const submitAction = type === 'login' ? onSignInAction : onSignUpAction;
 
   const [state, formAction, isPending] = useActionState<
     AuthActionState,
@@ -73,9 +71,9 @@ export const AuthForm = ({
           </Alert>
         )}
         <Form
-          onSubmit={() => {}}
+          onSubmit={formAction}
           render={({ handleSubmit }) => (
-            <form action={formAction} onSubmit={handleSubmit}>
+            <form action={handleSubmit as typeof formAction}>
               <Stack>
                 <Field
                   name="email"
