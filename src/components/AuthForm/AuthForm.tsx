@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useActionState, useMemo } from 'react';
 import classes from './AuthForm.module.scss';
 import { clsx } from 'clsx';
 import { Field, Form } from 'react-final-form';
@@ -18,20 +18,37 @@ import {
   Title,
 } from '@mantine/core';
 import { upperFirst, useToggle } from '@mantine/hooks';
+import { AuthActionState } from '@/lib/auth/server/actions';
 
 export interface AuthFormProps {
-  onSignInAction: (data: FormData) => Promise<void>;
-  onSignUpAction: (data: FormData) => Promise<void>;
+  onSignInAction: (
+    prevState: AuthActionState,
+    formData: FormData,
+  ) => Promise<AuthActionState>;
+  onSignUpAction: (
+    prevState: AuthActionState,
+    formData: FormData,
+  ) => Promise<AuthActionState>;
   message?: string;
 }
 
 export const AuthForm = ({
   onSignInAction,
   onSignUpAction,
-  message: initialMessage,
+  message,
 }: AuthFormProps) => {
   const [type, toggle] = useToggle(['login', 'register']);
-  const [message, setMessage] = useState(initialMessage);
+
+  const submitAction = useMemo(() => {
+    return type === 'login' ? onSignInAction : onSignUpAction;
+  }, [type, onSignInAction, onSignUpAction]);
+
+  const [state, formAction, isPending] = useActionState<
+    AuthActionState,
+    FormData
+  >(submitAction, {
+    message,
+  });
 
   return (
     <div className={classes.wrapper}>
@@ -42,7 +59,7 @@ export const AuthForm = ({
         <Text size="lg" className={classes.description}>
           Welcome to Darchei Noam Ways
         </Text>
-        {message && (
+        {state.message && (
           <Alert
             variant="filled"
             color="schoolBusYellow"
@@ -52,28 +69,13 @@ export const AuthForm = ({
             }}
             icon={<TbInfoCircle />}
           >
-            {message}
+            {state.message}
           </Alert>
         )}
         <Form
-          onSubmit={
-            type === 'login'
-              ? async (data: FormData) => {
-                  try {
-                    await onSignInAction(data);
-                  } catch (error) {
-                    setMessage((error as Error).message);
-                  }
-                }
-              : async (data: FormData) => {
-                  await onSignUpAction(data);
-                  setMessage(
-                    'A confirmation link has been sent to your email.',
-                  );
-                }
-          }
+          onSubmit={() => {}}
           render={({ handleSubmit }) => (
-            <form onSubmit={handleSubmit}>
+            <form action={formAction} onSubmit={handleSubmit}>
               <Stack>
                 <Field
                   name="email"
@@ -149,6 +151,7 @@ export const AuthForm = ({
                 <Button
                   type="submit"
                   radius="lg"
+                  loading={isPending}
                   className={classes.primaryButton}
                 >
                   {upperFirst(type)}

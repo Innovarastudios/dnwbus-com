@@ -26,7 +26,11 @@ const authSchema = vine.object({
 
 const authValidator = vine.compile(authSchema);
 
-export async function signIn(formData: unknown) {
+export interface AuthActionState {
+  message?: string;
+}
+
+export async function signIn(prevState: AuthActionState, formData: FormData): Promise<AuthActionState> {
   const data = await authValidator.validate(
     formData instanceof FormData
       ? Object.fromEntries(formData.entries())
@@ -39,7 +43,9 @@ export async function signIn(formData: unknown) {
     await authService.signIn(data.email, data.password);
   } catch (err) {
     console.error(err);
-    throw new Error('Invalid email or password', { cause: err });
+    return {
+      message: 'Invalid email or password',
+    };
   }
   const isAdmin = await authService.isAdmin();
 
@@ -47,7 +53,7 @@ export async function signIn(formData: unknown) {
   redirect(isAdmin ? '/portal/admin' : '/portal');
 }
 
-export async function signUp(formData: unknown) {
+export async function signUp(prevState: AuthActionState, formData: FormData): Promise<AuthActionState> {
   try {
     const data = await authValidator.validate(
       formData instanceof FormData
@@ -60,11 +66,15 @@ export async function signUp(formData: unknown) {
   } catch (err) {
     if (err instanceof errors.E_VALIDATION_ERROR) {
       console.log(err.messages);
-    } else {
-      console.error(err);
+      return {
+        message: err.toString(),
+      };
     }
-    return redirect('/error');
+
+    console.error(err);
+    redirect('/error');
   }
 
   revalidatePath('/', 'layout');
+  return {};
 }
