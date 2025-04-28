@@ -1,7 +1,7 @@
 'use server';
 
 import Link from 'next/link';
-import { getAuthServiceFactory } from '@/lib/auth';
+import { getAuthServiceFactory } from '@/lib/auth/server';
 
 export default async function AdminButton() {
   const authServiceFactory = await getAuthServiceFactory();

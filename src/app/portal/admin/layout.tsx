@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { getAuthServiceFactory } from '@/lib/auth';
-import { signOut } from '@/lib/auth/actions';
+import { getAuthServiceFactory } from '@/lib/auth/server';
+import { signOut } from '@/lib/auth/server/actions';
 import { AdminWrapper } from './wrapper';
 
 export default async function AdminLayout({

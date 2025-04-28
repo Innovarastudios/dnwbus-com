@@ -1,11 +1,11 @@
 import { AuthServiceFactory } from './interface';
-import { Singleton } from '../../server';
+import { Singleton } from '@/lib/server';
 
 const authServiceFactory = new Singleton<AuthServiceFactory>('authServiceFactory');
 
 export async function getAuthServiceFactory(): Promise<AuthServiceFactory> {
   return authServiceFactory.currentOrInit(async () => {
-    const { SupabaseAuthServiceFactory } = await import('../supabase-auth');
+    const { SupabaseAuthServiceFactory } = await import('../supabase/server');
     return new SupabaseAuthServiceFactory();
   });
 }

@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
-import { AuthService, User } from "./server/interface";
-import { AuthServiceFactory } from "./server/interface";
+import { AuthServiceFactory, AuthService, User } from "@/lib/auth/server/interface";
 import { createServerClient } from "@supabase/ssr";
 import { SupabaseClient } from "@supabase/supabase-js";
 import { jwtDecode, JwtPayload } from "jwt-decode";
-import { clientFromServerContext } from "../supabase/server";
+import { clientFromServerContext } from "@/lib/supabase/server";
 
 export class SupabaseAuthServiceFactory implements AuthServiceFactory {
   async fromRequest(request: NextRequest, setResponse: (response: NextResponse) => void): Promise<AuthService> {
