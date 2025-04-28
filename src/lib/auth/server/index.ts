@@ -1,7 +1,9 @@
-import { AuthServiceFactory } from './interface';
 import { Singleton } from '@/lib/server';
+import { AuthServiceFactory } from './interface';
 
-const authServiceFactory = new Singleton<AuthServiceFactory>('authServiceFactory');
+const authServiceFactory = new Singleton<AuthServiceFactory>(
+  'authServiceFactory',
+);
 
 export async function getAuthServiceFactory(): Promise<AuthServiceFactory> {
   return authServiceFactory.currentOrInit(async () => {

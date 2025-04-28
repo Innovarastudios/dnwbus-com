@@ -1,10 +1,9 @@
 'use server';
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { getAuthServiceFactory } from "./index";
-import { errors } from "@vinejs/vine";
-import vine from "@vinejs/vine";
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import vine, { errors } from '@vinejs/vine';
+import { getAuthServiceFactory } from './index';
 
 export async function signOut() {
   const authServiceFactory = await getAuthServiceFactory();

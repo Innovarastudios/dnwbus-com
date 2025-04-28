@@ -10,7 +10,10 @@ export async function middleware(request: NextRequest) {
     response = newResponse;
   };
   const authServiceFactory = await getAuthServiceFactory();
-  const authService = await authServiceFactory.fromRequest(request, setResponse);
+  const authService = await authServiceFactory.fromRequest(
+    request,
+    setResponse,
+  );
 
   const isUserAuthenticated = await authService.isUserAuthenticated();
   if (!isUserAuthenticated && request.nextUrl.pathname.startsWith('/portal')) {

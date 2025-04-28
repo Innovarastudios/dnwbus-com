@@ -1,13 +1,19 @@
-import { NextResponse } from "next/server";
-import { NextRequest } from "next/server";
-import { AuthServiceFactory, AuthService, User } from "@/lib/auth/server/interface";
-import { createServerClient } from "@supabase/ssr";
-import { SupabaseClient } from "@supabase/supabase-js";
-import { jwtDecode, JwtPayload } from "jwt-decode";
-import { clientFromServerContext } from "@/lib/supabase/server";
+import { NextRequest, NextResponse } from 'next/server';
+import { createServerClient } from '@supabase/ssr';
+import { SupabaseClient } from '@supabase/supabase-js';
+import { jwtDecode, JwtPayload } from 'jwt-decode';
+import {
+  AuthService,
+  AuthServiceFactory,
+  User,
+} from '@/lib/auth/server/interface';
+import { clientFromServerContext } from '@/lib/supabase/server';
 
 export class SupabaseAuthServiceFactory implements AuthServiceFactory {
-  async fromRequest(request: NextRequest, setResponse: (response: NextResponse) => void): Promise<AuthService> {
+  async fromRequest(
+    request: NextRequest,
+    setResponse: (response: NextResponse) => void,
+  ): Promise<AuthService> {
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -49,7 +55,7 @@ class SupabaseAuthService implements AuthService {
     const {
       data: { session },
     } = await this.supabase.auth.getSession();
-  
+
     if (!session) {
       return false;
     }
@@ -60,11 +66,11 @@ class SupabaseAuthService implements AuthService {
     const {
       data: { session },
     } = await this.supabase.auth.getSession();
-  
+
     if (!session) {
       return false;
     }
-  
+
     const jwt: JwtPayload & {
       user_role?: 'admin';
     } = jwtDecode(session.access_token);
@@ -76,7 +82,7 @@ class SupabaseAuthService implements AuthService {
     const {
       data: { session },
     } = await this.supabase.auth.getSession();
-    
+
     if (!session) {
       return undefined;
     }
@@ -94,7 +100,7 @@ class SupabaseAuthService implements AuthService {
   }
 
   async signUp(email: string, password: string): Promise<void> {
-    const {error} = await this.supabase.auth.signUp({
+    const { error } = await this.supabase.auth.signUp({
       email,
       password,
       options: {

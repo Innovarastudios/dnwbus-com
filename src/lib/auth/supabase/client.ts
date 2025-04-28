@@ -1,6 +1,6 @@
-import { AuthClient, User } from "@/lib/auth/client/interface";
-import { getOrCreateClient } from "@/lib/supabase/client";
-import { User as SupabaseUser } from "@supabase/supabase-js";
+import { User as SupabaseUser } from '@supabase/supabase-js';
+import { AuthClient, User } from '@/lib/auth/client/interface';
+import { getOrCreateClient } from '@/lib/supabase/client';
 
 export class SupabaseAuthClient implements AuthClient {
   private supabase = getOrCreateClient();
@@ -21,7 +21,7 @@ export class SupabaseAuthClient implements AuthClient {
     return false;
   };
 
-  async getUser(): Promise<SupabaseUser & User | undefined> {
+  async getUser(): Promise<(SupabaseUser & User) | undefined> {
     const { data, error } = await this.supabase.auth.getUser();
     if (error) {
       throw error;
@@ -33,7 +33,7 @@ export class SupabaseAuthClient implements AuthClient {
       };
     }
     return undefined;
-  };
+  }
 
   signOut = async () => {
     const { error } = await this.supabase.auth.signOut();
@@ -43,7 +43,10 @@ export class SupabaseAuthClient implements AuthClient {
   };
 
   signIn = async (email: string, password: string) => {
-    const { error } = await this.supabase.auth.signInWithPassword({ email, password });
+    const { error } = await this.supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
     if (error) {
       throw error;
     }
@@ -57,12 +60,9 @@ export class SupabaseAuthClient implements AuthClient {
   };
 
   forgotPassword = async (email: string) => {
-    const { error } = await this.supabase.auth.resetPasswordForEmail(
-      email,
-      {
-        redirectTo: `${window.location.origin}/update-password`,
-      },
-    );
+    const { error } = await this.supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/update-password`,
+    });
 
     if (error) {
       throw error;
@@ -76,4 +76,3 @@ export class SupabaseAuthClient implements AuthClient {
     }
   };
 }
-

@@ -1,7 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from 'next/server';
 
 export interface AuthServiceFactory {
-  fromRequest: (request: NextRequest, setResponse: (response: NextResponse) => void) => Promise<AuthService>;
+  fromRequest: (
+    request: NextRequest,
+    setResponse: (response: NextResponse) => void,
+  ) => Promise<AuthService>;
   fromServerContext: () => Promise<AuthService>;
 }
 

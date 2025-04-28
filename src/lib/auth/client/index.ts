@@ -1,5 +1,5 @@
-import { Singleton } from "@/lib/client";
-import { AuthClient } from "./interface";
+import { Singleton } from '@/lib/client';
+import { AuthClient } from './interface';
 
 const authClient = new Singleton<AuthClient>();
 
