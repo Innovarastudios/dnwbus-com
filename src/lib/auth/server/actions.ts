@@ -36,7 +36,12 @@ export async function signIn(formData: unknown) {
 
   const authServiceFactory = await getAuthServiceFactory();
   const authService = await authServiceFactory.fromServerContext();
-  await authService.signIn(data.email, data.password);
+  try {
+    await authService.signIn(data.email, data.password);
+  } catch (err) {
+    console.error(err);
+    throw new Error('Invalid email or password', { cause: err });
+  }
   const isAdmin = await authService.isAdmin();
 
   revalidatePath('/', 'layout');
