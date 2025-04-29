@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import { getAuthServiceFactory } from '@/lib/auth/server';
-import { signOut } from '@/lib/auth/server/actions';
 import { AdminWrapper } from './wrapper';
 
 export default async function AdminLayout({
@@ -16,5 +15,5 @@ export default async function AdminLayout({
     return notFound();
   }
 
-  return <AdminWrapper logoutAction={signOut}>{children}</AdminWrapper>;
+  return <AdminWrapper>{children}</AdminWrapper>;
 }

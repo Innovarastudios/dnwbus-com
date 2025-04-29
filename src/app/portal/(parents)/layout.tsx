@@ -1,7 +1,6 @@
 import React from 'react';
 import { PortalHeader } from '@/components/PortalHeader/PortalHeader';
 import { getAuthServiceFactory } from '@/lib/auth/server';
-import { signOut } from '@/lib/auth/server/actions';
 
 export default async function PortalLayout({
   children,
@@ -14,7 +13,7 @@ export default async function PortalLayout({
 
   return (
     <>
-      <PortalHeader isAdmin={isAdmin} onLogoutAction={signOut} />
+      <PortalHeader isAdmin={isAdmin} />
       {children}
     </>
   );

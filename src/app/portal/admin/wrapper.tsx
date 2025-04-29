@@ -1,19 +1,23 @@
 'use client';
 
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, useCallback } from 'react';
 import { Refine } from '@refinedev/core';
 import routerProvider from '@refinedev/nextjs-router';
 import { dataProvider } from '@refinedev/supabase';
 import { AdminLayout } from '@/components/admin';
+import { getAuthClient } from '@/lib/auth/client';
 import authProvider from '@/lib/refine/authProvider';
 import { getOrCreateClient } from '@/lib/supabase/client';
 
-export type AdminWrapperProps = PropsWithChildren<{
-  logoutAction: () => void;
-}>;
+export type AdminWrapperProps = PropsWithChildren;
 
-export const AdminWrapper = ({ children, logoutAction }: AdminWrapperProps) => {
+export const AdminWrapper = ({ children }: AdminWrapperProps) => {
   const supabase = getOrCreateClient();
+
+  const onLogout = useCallback(async () => {
+    const authClient = await getAuthClient();
+    await authClient.signOut();
+  }, []);
 
   return (
     <Refine
@@ -47,7 +51,7 @@ export const AdminWrapper = ({ children, logoutAction }: AdminWrapperProps) => {
         },
       ]}
     >
-      <AdminLayout logoutAction={logoutAction}>{children}</AdminLayout>
+      <AdminLayout onLogout={onLogout}>{children}</AdminLayout>
     </Refine>
   );
 };
