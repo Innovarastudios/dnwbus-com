@@ -33,6 +33,9 @@ export const parameters = {
   chromatic: {
     modes: allModes,
   },
+  nextjs: {
+    appDirectory: true,
+  },
 };
 
 const BODY_CLASSES = [abolition.variable, roboto.variable];
