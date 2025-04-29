@@ -33,7 +33,7 @@
     "@refinedev/react-table": "^5.6.15",
     "@refinedev/supabase": "^5.9.6",
     "@refinedev/ui-types": "^1.23.1",
-    "@supabase/ssr": "^0.5.2",
+    "@supabase/ssr": "^0.6.0",
     "@supabase/supabase-js": "^2.47.3",
     "@tanstack/react-table": "^8.20.6",
     "@vinejs/vine": "^3.0.0",
