@@ -22,7 +22,7 @@ import {
   type BoxProps,
   type CardProps,
 } from '@mantine/core';
-import { FormContext } from '@/contexts/form-context';
+import { useForm } from '@mantine/form';
 import type { FormPropsType } from '../..';
 import {
   cardStyles,
@@ -34,7 +34,7 @@ import {
 type ResetPassworProps = ForgotPasswordPageProps<
   BoxProps,
   CardProps,
-  FormPropsType
+  FormPropsType<ForgotPasswordFormTypes>
 >;
 
 /**
@@ -50,7 +50,6 @@ export const ForgotPasswordPage: React.FC<ResetPassworProps> = ({
   title,
   mutationVariables,
 }) => {
-  const { useForm, FormProvider } = FormContext;
   const { onSubmit: onSubmitProp, ...useFormProps } = formProps || {};
   const translate = useTranslate();
   const routerType = useRouterType();
@@ -64,8 +63,8 @@ export const ForgotPasswordPage: React.FC<ResetPassworProps> = ({
       email: '',
     },
     validate: {
-      email: (value: any) =>
-        /^\S+@\S+$/.test(value)
+      email: (value) =>
+        /^\S+@\S+$/.test(value ?? '')
           ? null
           : translate(
               'pages.forgotPassword.errors.validEmail',
@@ -88,49 +87,44 @@ export const ForgotPasswordPage: React.FC<ResetPassworProps> = ({
         {translate('pages.forgotPassword.title', 'Forgot your password?')}
       </Title>
       <Space h="lg" />
-      <FormProvider form={form}>
-        <form
-          onSubmit={onSubmit((values: any) => {
-            if (onSubmitProp) {
-              return onSubmitProp(values);
-            }
-            return forgotPassword({ ...mutationVariables, ...values });
-          })}
-        >
-          <TextInput
-            name="email"
-            label={translate('pages.forgotPassword.fields.email', 'Email')}
-            placeholder={translate(
-              'pages.forgotPassword.fields.email',
-              'Email',
-            )}
-            {...getInputProps('email')}
-          />
+      <form
+        onSubmit={onSubmit((values: any) => {
+          if (onSubmitProp) {
+            return onSubmitProp(values);
+          }
+          return forgotPassword({ ...mutationVariables, ...values });
+        })}
+      >
+        <TextInput
+          name="email"
+          label={translate('pages.forgotPassword.fields.email', 'Email')}
+          placeholder={translate('pages.forgotPassword.fields.email', 'Email')}
+          {...getInputProps('email')}
+        />
 
-          {loginLink ?? (
-            <Group mt="md" justify={loginLink ? 'left' : 'right'}>
-              <Text size="xs">
-                {translate(
-                  'pages.forgotPassword.buttons.haveAccount',
-                  translate(
-                    'pages.login.forgotPassword.haveAccount',
-                    'Have an account? ',
-                  ),
-                )}{' '}
-                <Anchor component={ActiveLink as any} to="/login" weight={700}>
-                  {translate('pages.forgotPassword.signin', 'Sign in')}
-                </Anchor>
-              </Text>
-            </Group>
+        {loginLink ?? (
+          <Group mt="md" justify={loginLink ? 'left' : 'right'}>
+            <Text size="xs">
+              {translate(
+                'pages.forgotPassword.buttons.haveAccount',
+                translate(
+                  'pages.login.forgotPassword.haveAccount',
+                  'Have an account? ',
+                ),
+              )}{' '}
+              <Anchor component={ActiveLink as any} to="/login" weight={700}>
+                {translate('pages.forgotPassword.signin', 'Sign in')}
+              </Anchor>
+            </Text>
+          </Group>
+        )}
+        <Button mt="lg" fullWidth size="md" type="submit" loading={isLoading}>
+          {translate(
+            'pages.forgotPassword.buttons.submit',
+            'Send reset instructions',
           )}
-          <Button mt="lg" fullWidth size="md" type="submit" loading={isLoading}>
-            {translate(
-              'pages.forgotPassword.buttons.submit',
-              'Send reset instructions',
-            )}
-          </Button>
-        </form>
-      </FormProvider>
+        </Button>
+      </form>
     </Card>
   );
 
