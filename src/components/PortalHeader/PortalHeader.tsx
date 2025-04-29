@@ -1,5 +1,6 @@
 'use client';
 
+import { useCallback } from 'react';
 import Link from 'next/link';
 import classes from './PortalHeader.module.scss';
 import {
@@ -15,6 +16,7 @@ import {
   Text,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { getAuthClient } from '@/lib/auth/client';
 import { DnwLogo } from '../DnwLogo';
 
 const links = [
@@ -36,15 +38,16 @@ function LogoWithTitle() {
 
 export interface PortalHeaderProps {
   isAdmin?: boolean;
-  onLogoutAction: () => void;
 }
 
-export const PortalHeader = ({
-  isAdmin,
-  onLogoutAction,
-}: PortalHeaderProps) => {
+export const PortalHeader = ({ isAdmin }: PortalHeaderProps) => {
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
     useDisclosure(false);
+
+  const onLogout = useCallback(async () => {
+    const authClient = await getAuthClient();
+    await authClient.signOut();
+  }, []);
 
   const items = links.map((link) => (
     <Link key={link.label} href={link.link} className={classes.link}>
@@ -66,7 +69,7 @@ export const PortalHeader = ({
                 Admin Portal
               </Button>
             )}
-            <Button onClick={onLogoutAction} className={classes.logoutButton}>
+            <Button onClick={onLogout} className={classes.logoutButton}>
               Log out
             </Button>
           </Group>
@@ -102,7 +105,7 @@ export const PortalHeader = ({
         }}
         zIndex={1000000}
       >
-        <ScrollArea h="calc(100vh - 80px" mx="-md">
+        <ScrollArea h="calc(100vh - 80px)" mx="-md">
           <Divider my="sm" />
 
           {items}
@@ -115,7 +118,7 @@ export const PortalHeader = ({
                 Admin Portal
               </Button>
             )}
-            <Button onClick={onLogoutAction} className={classes.logoutButton}>
+            <Button onClick={onLogout} className={classes.logoutButton}>
               Log out
             </Button>
           </Group>

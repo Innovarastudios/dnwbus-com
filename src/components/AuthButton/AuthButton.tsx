@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { getAuthServiceFactory } from '@/lib/auth/server';
-import { signOut } from '@/lib/auth/server/actions';
+import { LogoutButton } from './LogoutButton';
 
 export default async function AuthButton() {
   const authServiceFactory = await getAuthServiceFactory();
@@ -12,11 +12,7 @@ export default async function AuthButton() {
   return user ? (
     <div className="flex items-center gap-4">
       Hey, {user.email}!
-      <form action={signOut}>
-        <button className="py-2 px-4 rounded-md no-underline bg-btn-background hover:bg-btn-background-hover">
-          Logout
-        </button>
-      </form>
+      <LogoutButton />
     </div>
   ) : (
     <Link

@@ -42,11 +42,11 @@ function LogoWithTitle() {
 }
 
 export interface AdminHeaderProps {
-  onLogoutAction: () => void;
+  onLogout: () => void;
   leftSection?: ReactNode;
 }
 
-export const AdminHeader = ({ onLogoutAction }: AdminHeaderProps) => {
+export const AdminHeader = ({ onLogout }: AdminHeaderProps) => {
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
     useDisclosure(false);
 
@@ -65,7 +65,7 @@ export const AdminHeader = ({ onLogoutAction }: AdminHeaderProps) => {
             {items}
           </Group>
           <Group visibleFrom="xs">
-            <Button onClick={onLogoutAction} className={classes.logoutButton}>
+            <Button onClick={onLogout} className={classes.logoutButton}>
               Log out
             </Button>
           </Group>
@@ -109,7 +109,7 @@ export const AdminHeader = ({ onLogoutAction }: AdminHeaderProps) => {
           <Divider my="sm" />
 
           <Group justify="center" grow pb="xl" px="md">
-            <Button onClick={onLogoutAction} className={classes.logoutButton}>
+            <Button onClick={onLogout} className={classes.logoutButton}>
               Log out
             </Button>
           </Group>
