@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useCallback, useMemo } from 'react';
 import classes from './AuthForm.module.scss';
 import { clsx } from 'clsx';
 import { Field, Form } from 'react-final-form';
@@ -39,14 +39,43 @@ export const AuthForm = ({
 }: AuthFormProps) => {
   const [type, toggle] = useToggle(['login', 'register']);
 
-  const submitAction = type === 'login' ? onSignInAction : onSignUpAction;
-
-  const [state, formAction, isPending] = useActionState<
+  const [signInState, signInFormAction, signInIsPending] = useActionState<
     AuthActionState,
     FormData
-  >(submitAction, {
+  >(onSignInAction, {
     message,
   });
+
+  const [signUpState, signUpFormAction, signUpIsPending] = useActionState<
+    AuthActionState,
+    FormData
+  >(onSignUpAction, {
+    message,
+  });
+
+  const state = useMemo(() => {
+    if (type === 'login') {
+      return signInState;
+    }
+    return signUpState;
+  }, [type, signInState, signUpState]);
+
+  const formAction = useCallback(
+    (payload: FormData) => {
+      if (type === 'login') {
+        return signInFormAction(payload);
+      }
+      return signUpFormAction(payload);
+    },
+    [type, signInFormAction, signUpFormAction],
+  );
+
+  const isPending = useMemo(() => {
+    if (type === 'login') {
+      return signInIsPending;
+    }
+    return signUpIsPending;
+  }, [type, signInIsPending, signUpIsPending]);
 
   return (
     <div className={classes.wrapper}>
