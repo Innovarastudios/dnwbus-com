@@ -17,7 +17,7 @@ import {
   type BoxProps,
   type CardProps,
 } from '@mantine/core';
-import { FormContext } from '@/contexts';
+import { useForm } from '@mantine/form';
 import type { FormPropsType } from '../..';
 import {
   cardStyles,
@@ -29,7 +29,7 @@ import {
 type UpdatePassworProps = UpdatePasswordPageProps<
   BoxProps,
   CardProps,
-  FormPropsType
+  FormPropsType<UpdatePasswordFormTypes>
 >;
 
 /**
@@ -44,7 +44,6 @@ export const UpdatePasswordPage: React.FC<UpdatePassworProps> = ({
   title,
   mutationVariables,
 }) => {
-  const { useForm, FormProvider } = FormContext;
   const { onSubmit: onSubmitProp, ...useFormProps } = formProps || {};
   const translate = useTranslate();
 
@@ -82,41 +81,39 @@ export const UpdatePasswordPage: React.FC<UpdatePassworProps> = ({
         {translate('pages.updatePassword.title', 'Set New Password')}
       </Title>
       <Space h="lg" />
-      <FormProvider form={form}>
-        <form
-          onSubmit={onSubmit((values: any) => {
-            if (onSubmitProp) {
-              return onSubmitProp(values);
-            }
-            return updatePassword({ ...mutationVariables, ...values });
-          })}
-        >
-          <TextInput
-            name="password"
-            type="password"
-            label={translate(
-              'pages.updatePassword.fields.password',
-              'New Password',
-            )}
-            placeholder="●●●●●●●●"
-            {...getInputProps('password')}
-          />
-          <TextInput
-            mt="md"
-            name="confirmPassword"
-            type="password"
-            label={translate(
-              'pages.updatePassword.fields.confirmPassword',
-              'Confirm New Password',
-            )}
-            placeholder="●●●●●●●●"
-            {...getInputProps('confirmPassword')}
-          />
-          <Button mt="lg" fullWidth size="md" type="submit" loading={isLoading}>
-            {translate('pages.updatePassword.buttons.submit', 'Update')}
-          </Button>
-        </form>
-      </FormProvider>
+      <form
+        onSubmit={onSubmit((values: any) => {
+          if (onSubmitProp) {
+            return onSubmitProp(values);
+          }
+          return updatePassword({ ...mutationVariables, ...values });
+        })}
+      >
+        <TextInput
+          name="password"
+          type="password"
+          label={translate(
+            'pages.updatePassword.fields.password',
+            'New Password',
+          )}
+          placeholder="●●●●●●●●"
+          {...getInputProps('password')}
+        />
+        <TextInput
+          mt="md"
+          name="confirmPassword"
+          type="password"
+          label={translate(
+            'pages.updatePassword.fields.confirmPassword',
+            'Confirm New Password',
+          )}
+          placeholder="●●●●●●●●"
+          {...getInputProps('confirmPassword')}
+        />
+        <Button mt="lg" fullWidth size="md" type="submit" loading={isLoading}>
+          {translate('pages.updatePassword.buttons.submit', 'Update')}
+        </Button>
+      </form>
     </Card>
   );
 

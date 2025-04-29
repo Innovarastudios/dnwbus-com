@@ -26,7 +26,7 @@ import {
   type BoxProps,
   type CardProps,
 } from '@mantine/core';
-import { FormContext } from '@/contexts';
+import { useForm } from '@mantine/form';
 import type { FormPropsType } from '../..';
 import {
   cardStyles,
@@ -35,7 +35,11 @@ import {
   titleStyles,
 } from '../styles';
 
-type RegisterProps = RegisterPageProps<BoxProps, CardProps, FormPropsType>;
+type RegisterProps = RegisterPageProps<
+  BoxProps,
+  CardProps,
+  FormPropsType<RegisterFormTypes>
+>;
 
 /**
  * The register page will be used to register new users. You can use the following props for the <AuthPage> component when the type is "register".
@@ -52,7 +56,6 @@ export const RegisterPage: React.FC<RegisterProps> = ({
   hideForm,
   mutationVariables,
 }) => {
-  const { useForm, FormProvider } = FormContext;
   const { onSubmit: onSubmitProp, ...useFormProps } = formProps || {};
   const translate = useTranslate();
   const routerType = useRouterType();
@@ -137,39 +140,31 @@ export const RegisterPage: React.FC<RegisterProps> = ({
       <Space h="lg" />
       {renderProviders()}
       {!hideForm && (
-        <FormProvider form={form}>
-          <form
-            onSubmit={onSubmit((values: any) => {
-              if (onSubmitProp) {
-                return onSubmitProp(values);
-              }
-              return register({ ...mutationVariables, ...values });
-            })}
-          >
-            <TextInput
-              name="email"
-              label={translate('pages.register.fields.email', 'Email')}
-              placeholder={translate('pages.register.fields.email', 'Email')}
-              {...getInputProps('email')}
-            />
-            <PasswordInput
-              mt="md"
-              name="password"
-              label={translate('pages.register.fields.password', 'Password')}
-              placeholder="●●●●●●●●"
-              {...getInputProps('password')}
-            />
-            <Button
-              mt="md"
-              fullWidth
-              size="md"
-              type="submit"
-              loading={isLoading}
-            >
-              {translate('pages.register.buttons.submit', 'Sign up')}
-            </Button>
-          </form>
-        </FormProvider>
+        <form
+          onSubmit={onSubmit((values: any) => {
+            if (onSubmitProp) {
+              return onSubmitProp(values);
+            }
+            return register({ ...mutationVariables, ...values });
+          })}
+        >
+          <TextInput
+            name="email"
+            label={translate('pages.register.fields.email', 'Email')}
+            placeholder={translate('pages.register.fields.email', 'Email')}
+            {...getInputProps('email')}
+          />
+          <PasswordInput
+            mt="md"
+            name="password"
+            label={translate('pages.register.fields.password', 'Password')}
+            placeholder="●●●●●●●●"
+            {...getInputProps('password')}
+          />
+          <Button mt="md" fullWidth size="md" type="submit" loading={isLoading}>
+            {translate('pages.register.buttons.submit', 'Sign up')}
+          </Button>
+        </form>
       )}
       {loginLink ?? (
         <Group mt="md" justify="center">

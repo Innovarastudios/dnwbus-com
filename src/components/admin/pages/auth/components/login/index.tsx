@@ -27,7 +27,7 @@ import {
   type BoxProps,
   type CardProps,
 } from '@mantine/core';
-import { FormContext } from '@/contexts';
+import { useForm } from '@mantine/form';
 import type { FormPropsType } from '../..';
 import {
   cardStyles,
@@ -36,7 +36,11 @@ import {
   titleStyles,
 } from '../styles';
 
-type LoginProps = LoginPageProps<BoxProps, CardProps, FormPropsType>;
+type LoginProps = LoginPageProps<
+  BoxProps,
+  CardProps,
+  FormPropsType<LoginFormTypes>
+>;
 
 /**
  * **refine** has a default login page form which is served on `/login` route when the `authProvider` configuration is provided.
@@ -55,7 +59,6 @@ export const LoginPage: React.FC<LoginProps> = ({
   hideForm,
   mutationVariables,
 }) => {
-  const { useForm, FormProvider } = FormContext;
   const { onSubmit: onSubmitProp, ...useFormProps } = formProps || {};
   const translate = useTranslate();
   const routerType = useRouterType();
@@ -135,66 +138,58 @@ export const LoginPage: React.FC<LoginProps> = ({
       <Space h="lg" />
       {renderProviders()}
       {!hideForm && (
-        <FormProvider form={form}>
-          <form
-            onSubmit={onSubmit((values: any) => {
-              if (onSubmitProp) {
-                return onSubmitProp(values);
-              }
-              return login({ ...mutationVariables, ...values });
-            })}
-          >
-            <TextInput
-              name="email"
-              label={translate('pages.login.fields.email', 'Email')}
-              placeholder={translate('pages.login.fields.email', 'Email')}
-              {...getInputProps('email')}
-            />
-            <PasswordInput
-              name="password"
-              autoComplete="current-password"
-              mt="md"
-              label={translate('pages.login.fields.password', 'Password')}
-              placeholder="●●●●●●●●"
-              {...getInputProps('password')}
-            />
-            <Flex mt="md" align="center" justify="space-between">
-              {rememberMe ?? (
-                <Checkbox
-                  label={translate(
-                    'pages.login.buttons.rememberMe',
-                    'Remember me',
-                  )}
-                  size="xs"
-                  {...getInputProps('remember', {
-                    type: 'checkbox',
-                  })}
-                />
-              )}
-              {forgotPasswordLink ?? (
-                <Anchor
-                  component={ActiveLink as any}
-                  to="/forgot-password"
-                  size="xs"
-                >
-                  {translate(
-                    'pages.login.buttons.forgotPassword',
-                    'Forgot password?',
-                  )}
-                </Anchor>
-              )}
-            </Flex>
-            <Button
-              mt="md"
-              fullWidth
-              size="md"
-              type="submit"
-              loading={isLoading}
-            >
-              {translate('pages.login.signin', 'Sign in')}
-            </Button>
-          </form>
-        </FormProvider>
+        <form
+          onSubmit={onSubmit((values: any) => {
+            if (onSubmitProp) {
+              return onSubmitProp(values);
+            }
+            return login({ ...mutationVariables, ...values });
+          })}
+        >
+          <TextInput
+            name="email"
+            label={translate('pages.login.fields.email', 'Email')}
+            placeholder={translate('pages.login.fields.email', 'Email')}
+            {...getInputProps('email')}
+          />
+          <PasswordInput
+            name="password"
+            autoComplete="current-password"
+            mt="md"
+            label={translate('pages.login.fields.password', 'Password')}
+            placeholder="●●●●●●●●"
+            {...getInputProps('password')}
+          />
+          <Flex mt="md" align="center" justify="space-between">
+            {rememberMe ?? (
+              <Checkbox
+                label={translate(
+                  'pages.login.buttons.rememberMe',
+                  'Remember me',
+                )}
+                size="xs"
+                {...getInputProps('remember', {
+                  type: 'checkbox',
+                })}
+              />
+            )}
+            {forgotPasswordLink ?? (
+              <Anchor
+                component={ActiveLink as any}
+                to="/forgot-password"
+                size="xs"
+              >
+                {translate(
+                  'pages.login.buttons.forgotPassword',
+                  'Forgot password?',
+                )}
+              </Anchor>
+            )}
+          </Flex>
+          <Button mt="md" fullWidth size="md" type="submit" loading={isLoading}>
+            {translate('pages.login.signin', 'Sign in')}
+          </Button>
+        </form>
       )}
       {registerLink ?? (
         <Text mt="md" size="xs" ta="center">
