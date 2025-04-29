@@ -65,7 +65,7 @@
     "@storybook/react": "^8.4.7",
     "@storybook/test": "^8.4.7",
     "@types/lodash-es": "^4.17.12",
-    "@types/node": "22.10.2",
+    "@types/node": "22.15.3",
     "@types/react": "~19.1.0",
     "@types/react-dom": "~19.1.0",
     "chromatic": "^11.20.2",
