@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { AuthForm } from './AuthForm';
+import { SignupForm } from './SignupForm';
 
 const meta = {
-  component: AuthForm,
-} satisfies Meta<typeof AuthForm>;
+  component: SignupForm,
+} satisfies Meta<typeof SignupForm>;
 
 export default meta;
 

@@ -1,4 +1,4 @@
-import { AuthForm } from '@/components/AuthForm/AuthForm';
+import { LoginForm } from '@/components/LoginForm/LoginForm';
 
 export default async function Login({
   searchParams,
@@ -6,5 +6,5 @@ export default async function Login({
   searchParams: Promise<{ message: string }>;
 }) {
   const { message } = await searchParams;
-  return <AuthForm message={message} />;
+  return <LoginForm message={message} />;
 }

@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import classes from './AuthForm.module.scss';
+import classes from './LoginForm.module.scss';
 import { clsx } from 'clsx';
 import { TbInfoCircle } from 'react-icons/tb';
 import {
@@ -18,15 +19,13 @@ import {
   Title,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { upperFirst, useToggle } from '@mantine/hooks';
 import { getAuthClient } from '@/lib/auth/client';
 
-export interface AuthFormProps {
+export interface LoginFormProps {
   message?: string;
 }
 
-export const AuthForm = ({ message: initialMessage }: AuthFormProps) => {
-  const [type, toggle] = useToggle(['login', 'register']);
+export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
   const [message, setMessage] = useState(initialMessage);
   const router = useRouter();
 
@@ -46,9 +45,9 @@ export const AuthForm = ({ message: initialMessage }: AuthFormProps) => {
 
   return (
     <div className={classes.wrapper}>
-      <Paper className={classes.authForm}>
+      <Paper className={classes.loginForm}>
         <Title size="xl" className={classes.title}>
-          {upperFirst(type)}
+          Login
         </Title>
         <Text size="lg" className={classes.description}>
           Welcome to Darchei Noam Ways
@@ -69,23 +68,13 @@ export const AuthForm = ({ message: initialMessage }: AuthFormProps) => {
         <form
           onSubmit={form.onSubmit(async (values) => {
             const authClient = await getAuthClient();
-            if (type === 'login') {
-              try {
-                await authClient.signIn(values.email, values.password);
-                const isAdmin = await authClient.isAdmin();
-                router.push(isAdmin ? '/portal/admin' : '/portal');
-              } catch (error) {
-                console.error(error);
-                setMessage('Invalid email or password');
-              }
-            } else {
-              try {
-                await authClient.signUp(values.email, values.password);
-                setMessage('A confirmation link has been sent to your email.');
-              } catch (error) {
-                console.error(error);
-                router.push('/error');
-              }
+            try {
+              await authClient.signIn(values.email, values.password);
+              const isAdmin = await authClient.isAdmin();
+              router.push(isAdmin ? '/portal/admin' : '/portal');
+            } catch (error) {
+              console.error(error);
+              setMessage('Invalid email or password');
             }
           })}
         >
@@ -131,21 +120,17 @@ export const AuthForm = ({ message: initialMessage }: AuthFormProps) => {
 
           <Group justify="space-between" mt="xl">
             <Text size="sm">
-              {type === 'register'
-                ? 'Already have an account?'
-                : "Don't have an account?"}
-              &nbsp;
+              Don't have an account? &nbsp;
               <Anchor
-                component="button"
-                type="button"
-                onClick={() => toggle()}
+                component={Link}
+                href="/signup"
                 className={classes.toggle}
               >
-                {type === 'register' ? 'Login' : 'Register'}
+                Register
               </Anchor>
             </Text>
             <Button type="submit" radius="lg" className={classes.primaryButton}>
-              {upperFirst(type)}
+              Login
             </Button>
           </Group>
         </form>
