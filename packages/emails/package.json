@@ -1,0 +1,22 @@
+{
+  "name": "emails",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "email dev",
+    "build": "tsx scripts/build.ts"
+  },
+  "devDependencies": {
+    "react-email": "4.0.16",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@react-email/components": "0.0.41",
+    "fast-glob": "^3.3.3",
+    "magicast": "^0.3.5",
+    "pkg-types": "^2.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

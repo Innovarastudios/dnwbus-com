@@ -18,7 +18,8 @@
     "fix:prettier": "prettier --write \"**/*.{ts,tsx}\"",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "chromatic": "chromatic --exit-zero-on-changes --exit-once-uploaded"
+    "chromatic": "chromatic --exit-zero-on-changes --exit-once-uploaded",
+    "supabase:codegen": "cp node_modules/emails/dist/*.tsx supabase/functions/send-email/_templates/"
   },
   "keywords": [],
   "author": "",
@@ -74,6 +75,7 @@
     "chromatic": "^11.20.2",
     "eslint": "^9",
     "eslint-config-next": "^15.1.0",
+    "emails": "workspace:*",
     "npm-run-all2": "^7.0.0",
     "postcss": "^8.4.49",
     "postcss-preset-mantine": "^1.17.0",

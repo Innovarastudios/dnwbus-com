@@ -7,20 +7,20 @@ import {
   Link,
   Preview,
   Text,
-} from 'npm:@react-email/components@0.0.22';
-import * as React from 'npm:react@18.3.1';
+} from 'npm:@react-email/components@0.0.41';
+import * as React from 'npm:react@^19.1.0';
 
-interface InviteEmailProps {
+interface SignupEmailProps {
   site_url: string;
   email_action_type: string;
   token_hash: string;
 }
 
-export const InviteEmail = ({
+export const SignupEmail = ({
   site_url,
   email_action_type,
   token_hash,
-}: InviteEmailProps) => (
+}: SignupEmailProps) => (
   <Html>
     <Head />
     <Preview>Confirm your email to sign in to the DNW Portal</Preview>
@@ -65,7 +65,7 @@ export const InviteEmail = ({
   </Html>
 );
 
-export default InviteEmail;
+export default SignupEmail;
 
 const main = {
   backgroundColor: '#ffffff',
