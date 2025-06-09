@@ -1,10 +1,17 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { mapValues } from 'lodash-es';
+import { Money } from 'ts-money';
 import { Button, Container, Group, Stack, Stepper, Title } from '@mantine/core';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import { Json } from '@/components/Json';
-import { ChildInfo, ChildInfoStep } from './steps/ChildInfoStep';
+import {
+  ChildInfo,
+  ChildInfoStep,
+  RouteOption,
+  SchoolOption,
+} from './steps/ChildInfoStep';
 import { ParentInfoStep } from './steps/ParentInfoStep';
 import { ReviewStep } from './steps/ReviewStep';
 
@@ -19,9 +26,23 @@ export interface RegistrationFormProps {
     address?: string;
     address_components?: GeocodedAddress;
   };
+  schools: SchoolOption[];
+  routeOptionsBySchool: Record<
+    string,
+    {
+      id: string;
+      name: string;
+      price_units: number;
+      price_currency: string;
+    }[]
+  >;
 }
 
-export function RegistrationForm({ initialData }: RegistrationFormProps) {
+export function RegistrationForm({
+  initialData,
+  schools,
+  routeOptionsBySchool,
+}: RegistrationFormProps) {
   const [active, setActive] = useState(0);
 
   // State for parent info form
@@ -61,7 +82,18 @@ export function RegistrationForm({ initialData }: RegistrationFormProps) {
             <ParentInfoStep value={parentInfo} onChange={setParentInfo} />
           </Stepper.Step>
           <Stepper.Step label="Child Information">
-            <ChildInfoStep value={childrenInfo} onChange={setChildrenInfo} />
+            <ChildInfoStep
+              value={childrenInfo}
+              onChange={setChildrenInfo}
+              schools={schools}
+              routeOptionsBySchool={mapValues(routeOptionsBySchool, (opts) => {
+                return opts.map((opt) => ({
+                  id: opt.id,
+                  name: opt.name,
+                  price: new Money(opt.price_units, opt.price_currency),
+                }));
+              })}
+            />
           </Stepper.Step>
           <Stepper.Step label="Review">
             <ReviewStep />

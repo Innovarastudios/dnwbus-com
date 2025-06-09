@@ -42,5 +42,67 @@ export default async function RegisterPage() {
     id: user!.id,
   };
 
-  return <RegistrationForm initialData={data} />;
+  const { data: schoolsData = [] } = await supabase
+    .schema('public')
+    .from('schools')
+    .select('id, name, code');
+
+  const { data: routeOptionsData = [] } = await supabase
+    .schema('public')
+    .from('route_options')
+    .select('id, name, price_units, price_currency');
+
+  const { data: routeOptionsBySchoolData = [] } = await supabase
+    .schema('public')
+    .from('school_route_options')
+    .select('id, school_id, route_option_id');
+
+  const routeOptionsById = routeOptionsData!.reduce(
+    (acc, curr) => {
+      acc[curr.id] = curr;
+      return acc;
+    },
+    {} as Record<
+      string,
+      {
+        id: string;
+        name: string;
+        price_units: number;
+        price_currency: string;
+      }
+    >,
+  );
+
+  const routeOptionsBySchool = routeOptionsBySchoolData!.reduce(
+    (acc, curr) => {
+      if (!acc[curr.school_id]) {
+        acc[curr.school_id] = [];
+      }
+      acc[curr.school_id].push(routeOptionsById[curr.route_option_id]);
+      return acc;
+    },
+    {} as Record<
+      string,
+      {
+        id: string;
+        name: string;
+        price_units: number;
+        price_currency: string;
+      }[]
+    >,
+  );
+
+  return (
+    <RegistrationForm
+      initialData={data}
+      schools={
+        schoolsData as {
+          id: string;
+          name: string;
+          code: string;
+        }[]
+      }
+      routeOptionsBySchool={routeOptionsBySchool}
+    />
+  );
 }

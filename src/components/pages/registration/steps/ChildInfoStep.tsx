@@ -1,4 +1,5 @@
 import React, { Dispatch, SetStateAction } from 'react';
+import { Money } from 'ts-money';
 import {
   Box,
   Button,
@@ -17,33 +18,39 @@ export interface ChildInfo {
   route_option_id: string;
 }
 
+export interface SchoolOption {
+  id: string;
+  name: string;
+  code: string;
+}
+
+export interface RouteOption {
+  id: string;
+  name: string;
+  price: Money;
+}
+
+function formatRouteOption(routeOption: RouteOption) {
+  return `${routeOption.name} (${routeOption.price.getCurrencyInfo().symbol_native}${routeOption.price.toString()})`;
+}
+
+function formatSchool(school: SchoolOption) {
+  return `${school.name} (${school.code})`;
+}
+
 interface ChildInfoStepProps {
   value: ChildInfo[];
   onChange: Dispatch<SetStateAction<ChildInfo[]>>;
+  schools: SchoolOption[];
+  routeOptionsBySchool: Record<string, RouteOption[]>;
 }
 
-export function ChildInfoStep({ value, onChange }: ChildInfoStepProps) {
-  // // Fetch all schools for the dropdown
-  // const { selectProps: schoolSelectProps, options: schoolOptions } =
-  //   useSelect<ISchool>({
-  //     resource: 'schools',
-  //     optionValue: (school) => school.id,
-  //     optionLabel: (school) => school.name,
-  //   });
-
-  // // Helper to get route options for a given school
-  // const useRouteOptions = (schoolId: string | null) => {
-  //   return useSelect<IRouteOption>({
-  //     resource: 'school_route_options',
-  //     filters: schoolId
-  //       ? [{ field: 'school_id', operator: 'eq', value: schoolId }]
-  //       : [],
-  //     meta: { select: '*, route_options(name)' },
-  //     optionValue: (item: any) => item.route_option_id,
-  //     optionLabel: (item: any) => item.route_options?.name || '',
-  //   });
-  // };
-
+export function ChildInfoStep({
+  value,
+  onChange,
+  schools,
+  routeOptionsBySchool,
+}: ChildInfoStepProps) {
   const handleChildChange = (idx: number, child: Partial<ChildInfo>) => {
     onChange((prev) =>
       prev.map((c, i) => (i === idx ? { ...c, ...child } : c)),
@@ -64,9 +71,12 @@ export function ChildInfoStep({ value, onChange }: ChildInfoStepProps) {
   return (
     <Stack>
       {value.map((child, idx) => {
-        // const { selectProps: routeOptionSelectProps } = useRouteOptions(
-        //   child.school_id || null,
-        // );
+        const routeOptions = routeOptionsBySchool[child.school_id];
+        const school = schools.find((s) => s.id === child.school_id);
+        const routeOption = routeOptions?.find(
+          (r) => r.id === child.route_option_id,
+        );
+
         return (
           <Box
             key={idx}
@@ -94,13 +104,21 @@ export function ChildInfoStep({ value, onChange }: ChildInfoStepProps) {
                   handleChildChange(idx, { name: e.target.value })
                 }
               />
-              <TextInput
+              <Select
                 label="Grade"
-                placeholder="Enter grade"
+                placeholder="Select grade"
                 value={child.grade}
-                onChange={(e) =>
-                  handleChildChange(idx, { grade: e.target.value })
+                onChange={(grade) =>
+                  handleChildChange(idx, { grade: grade || '' })
                 }
+                data={[
+                  { value: 'Kindergarten', label: 'Kindergarten' },
+                  ...Array.from({ length: 12 }, (_, i) => ({
+                    value: String(i + 1),
+                    label: `Grade ${i + 1}`,
+                  })),
+                  { value: 'Yeshiva', label: 'Yeshiva' },
+                ]}
               />
               <TextInput
                 label="Age"
@@ -111,18 +129,21 @@ export function ChildInfoStep({ value, onChange }: ChildInfoStepProps) {
                 }
               />
             </Group>
-            {/* <Group grow mt="xs">
+            <Group grow mt="xs">
               <Select
                 label="School"
                 placeholder="Select school"
-                value={child.school_id}
-                onChange={(school_id) =>
+                value={school ? formatSchool(school) : ''}
+                onChange={(formattedSchool) => {
+                  const school = schools.find(
+                    (s) => formatSchool(s) === formattedSchool,
+                  );
                   handleChildChange(idx, {
-                    school_id: school_id || '',
+                    school_id: school?.id || '',
                     route_option_id: '',
-                  })
-                }
-                {...schoolSelectProps}
+                  });
+                }}
+                data={schools.map(formatSchool)}
               />
               <Select
                 label="Route Option"
@@ -131,16 +152,19 @@ export function ChildInfoStep({ value, onChange }: ChildInfoStepProps) {
                     ? 'Select route option'
                     : 'Select school first'
                 }
-                value={child.route_option_id}
-                onChange={(route_option_id) =>
+                value={routeOption ? formatRouteOption(routeOption) : ''}
+                onChange={(formattedRouteOption) => {
+                  const routeOption = routeOptions?.find(
+                    (r) => formatRouteOption(r) === formattedRouteOption,
+                  );
                   handleChildChange(idx, {
-                    route_option_id: route_option_id || '',
-                  })
-                }
-                disabled={!child.school_id}
-                {...routeOptionSelectProps}
+                    route_option_id: routeOption?.id || '',
+                  });
+                }}
+                disabled={!routeOptions}
+                data={routeOptions?.map(formatRouteOption)}
               />
-            </Group> */}
+            </Group>
           </Box>
         );
       })}

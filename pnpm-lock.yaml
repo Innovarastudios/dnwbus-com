@@ -92,6 +92,9 @@ importers:
       remark-gfm:
         specifier: ^4.0.0
         version: 4.0.1
+      ts-money:
+        specifier: ^0.4.8
+        version: 0.4.8
       valibot:
         specifier: 1.0.0
         version: 1.0.0(typescript@5.8.3)
@@ -6379,6 +6382,9 @@ packages:
   ts-dedent@2.2.0:
     resolution: {integrity: sha512-q5W7tVM71e2xjHZTlgfTDoPF/SmqKG5hddq9SzR49CH2hayqRKJtQ4mtRlSxKaJlR/+9rEM+mnBHf7I2/BQcpQ==}
     engines: {node: '>=6.10'}
+
+  ts-money@0.4.8:
+    resolution: {integrity: sha512-tYOzrAzyhfp4+GWLcXSlgPKbQIhGBR33/bVuzY5EPQceBHiH6YPo+lDkYusKXsCVb4hNAZtld44qjSdaQcNTig==}
 
   ts-pnp@1.2.0:
     resolution: {integrity: sha512-csd+vJOb/gkzvcCHgTGSChYpy5f1/XKNsmvBGO4JXS+z1v2HobugDz4s1IeFXM3wZB44uczs+eazB5Q/ccdhQw==}
@@ -14312,6 +14318,10 @@ snapshots:
       typescript: 5.8.3
 
   ts-dedent@2.2.0: {}
+
+  ts-money@0.4.8:
+    dependencies:
+      lodash: 4.17.21
 
   ts-pnp@1.2.0(typescript@5.8.3):
     optionalDependencies:
