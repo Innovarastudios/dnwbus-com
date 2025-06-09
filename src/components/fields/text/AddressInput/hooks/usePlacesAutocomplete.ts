@@ -5,12 +5,17 @@ import {
 } from '../utils/googlemaps';
 import { usePlacesApi } from './usePlacesApi';
 
+export type GeocodedAddress = StructuredAddress & {
+  latitude: number;
+  longitude: number;
+};
+
 export interface UsePlacesAutocompleteResult {
   suggestions?: google.maps.places.PlacePrediction[];
   fetchSuggestions: (input: string) => Promise<void>;
   selectSuggestion: (
     suggestion: google.maps.places.PlacePrediction,
-  ) => Promise<StructuredAddress>;
+  ) => Promise<GeocodedAddress>;
   isReady: boolean;
   isLoading: boolean;
 }
@@ -71,7 +76,7 @@ export function usePlacesAutocomplete(): UsePlacesAutocompleteResult {
     async (suggestion: google.maps.places.PlacePrediction) => {
       const place = suggestion.toPlace();
       await place.fetchFields({
-        fields: ['addressComponents'],
+        fields: ['addressComponents', 'location'],
       });
 
       const structuredAddress = getStructuredAddressComponents(
@@ -80,7 +85,11 @@ export function usePlacesAutocomplete(): UsePlacesAutocompleteResult {
 
       refreshToken();
 
-      return structuredAddress;
+      return {
+        ...structuredAddress,
+        latitude: place.location!.lat(),
+        longitude: place.location!.lng(),
+      };
     },
     [refreshToken],
   );

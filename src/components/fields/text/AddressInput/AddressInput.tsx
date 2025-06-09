@@ -6,13 +6,15 @@ import {
   TextInput,
   useCombobox,
 } from '@mantine/core';
-import { usePlacesAutocomplete } from './hooks/usePlacesAutocomplete';
-import { StructuredAddress } from './utils/googlemaps';
+import {
+  GeocodedAddress,
+  usePlacesAutocomplete,
+} from './hooks/usePlacesAutocomplete';
 
 interface AddressInputProps {
   value: string;
   onChange: (value: string) => void;
-  onSelect: (value: StructuredAddress) => void;
+  onSelect: (value: GeocodedAddress) => void;
 }
 
 export function AddressInput({ value, onChange, onSelect }: AddressInputProps) {
@@ -28,12 +30,13 @@ export function AddressInput({ value, onChange, onSelect }: AddressInputProps) {
 
   const handleOptionSubmit = useCallback(
     async (optionValue: string) => {
-      onChange(optionValue);
       combobox.closeDropdown();
 
       const item = suggestions?.find((suggestion) => {
         return suggestion.text.text === optionValue;
       });
+
+      onChange(item?.text.text ?? optionValue);
 
       if (item) {
         const structured = await selectSuggestion(item);

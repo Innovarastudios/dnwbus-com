@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 import { Group, Stack, TextInput } from '@mantine/core';
 import { AddressInput } from '@/components/fields/text/AddressInput/AddressInput';
-import { StructuredAddress } from '@/components/fields/text/AddressInput/utils/googlemaps';
+import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import { PrefixSelect } from '@/components/fields/text/PrefixSelect';
 
 export interface ParentInfo {
@@ -11,12 +11,12 @@ export interface ParentInfo {
   email: string;
   phone_number: string;
   address: string;
-  address_components: StructuredAddress | null;
+  address_components: GeocodedAddress | null;
 }
 
 interface ParentInfoStepProps {
   value: ParentInfo;
-  onChange: (value: ParentInfo) => void;
+  onChange: Dispatch<SetStateAction<ParentInfo>>;
 }
 
 export function ParentInfoStep({ value, onChange }: ParentInfoStepProps) {
@@ -59,9 +59,9 @@ export function ParentInfoStep({ value, onChange }: ParentInfoStepProps) {
       />
       <AddressInput
         value={value.address}
-        onChange={(address) => onChange({ ...value, address })}
+        onChange={(address) => onChange((val) => ({ ...val, address }))}
         onSelect={(address) =>
-          onChange({ ...value, address_components: address })
+          onChange((val) => ({ ...val, address_components: address }))
         }
       />
     </Stack>

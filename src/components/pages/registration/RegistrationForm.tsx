@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import { Button, Container, Group, Stack, Stepper, Title } from '@mantine/core';
-import { StructuredAddress } from '@/components/fields/text/AddressInput/utils/googlemaps';
+import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import { Json } from '@/components/Json';
 import { ChildInfoStep } from './steps/ChildInfoStep';
 import { ParentInfoStep } from './steps/ParentInfoStep';
@@ -17,7 +17,7 @@ export interface RegistrationFormProps {
     phone_number?: string;
     email?: string;
     address?: string;
-    address_components?: StructuredAddress;
+    address_components?: GeocodedAddress;
   };
 }
 
