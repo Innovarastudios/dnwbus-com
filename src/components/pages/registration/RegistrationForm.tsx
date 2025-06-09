@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react';
 import { Button, Container, Group, Stack, Stepper, Title } from '@mantine/core';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import { Json } from '@/components/Json';
-import { ChildInfoStep } from './steps/ChildInfoStep';
+import { ChildInfo, ChildInfoStep } from './steps/ChildInfoStep';
 import { ParentInfoStep } from './steps/ParentInfoStep';
 import { ReviewStep } from './steps/ReviewStep';
 
@@ -35,6 +35,8 @@ export function RegistrationForm({ initialData }: RegistrationFormProps) {
     address_components: initialData?.address_components || null,
   });
 
+  const [childrenInfo, setChildrenInfo] = useState<ChildInfo[]>([]);
+
   const nextStep = useCallback(async () => {
     if (active === 0) {
       const response = await fetch('/api/registration/parent_info', {
@@ -59,7 +61,7 @@ export function RegistrationForm({ initialData }: RegistrationFormProps) {
             <ParentInfoStep value={parentInfo} onChange={setParentInfo} />
           </Stepper.Step>
           <Stepper.Step label="Child Information">
-            <ChildInfoStep />
+            <ChildInfoStep value={childrenInfo} onChange={setChildrenInfo} />
           </Stepper.Step>
           <Stepper.Step label="Review">
             <ReviewStep />

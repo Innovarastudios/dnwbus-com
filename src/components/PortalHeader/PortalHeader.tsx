@@ -2,6 +2,7 @@
 
 import { useCallback } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import classes from './PortalHeader.module.scss';
 import {
   Burger,
@@ -44,9 +45,10 @@ export const PortalHeader = ({ isAdmin }: PortalHeaderProps) => {
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
     useDisclosure(false);
 
+  const router = useRouter();
+
   const onLogout = useCallback(async () => {
-    const authClient = await getAuthClient();
-    await authClient.signOut();
+    router.push('/logout');
   }, []);
 
   const items = links.map((link) => (

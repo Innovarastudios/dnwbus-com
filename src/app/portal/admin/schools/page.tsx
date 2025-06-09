@@ -15,6 +15,7 @@ const columns: ColumnDef<ISchool>[] = [
     meta: { filterOperator: 'contains' },
   },
   { id: 'code', header: 'Code', accessorKey: 'code' },
+  { id: 'type', header: 'Type', accessorKey: 'type' },
   {
     id: 'actions',
     header: 'Actions',

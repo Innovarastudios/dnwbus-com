@@ -30,24 +30,28 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
           list: '/portal/admin/schools',
           create: '/portal/admin/schools/create',
           show: '/portal/admin/schools/show/:id',
+          edit: '/portal/admin/schools/edit/:id',
         },
         {
           name: 'stops',
           list: '/portal/admin/stops',
           create: '/portal/admin/stops/create',
           show: '/portal/admin/stops/show/:id',
+          edit: '/portal/admin/stops/edit/:id',
         },
         {
           name: 'routes',
           list: '/portal/admin/routes',
           create: '/portal/admin/routes/create',
           show: '/portal/admin/routes/show/:id',
+          edit: '/portal/admin/routes/edit/:id',
         },
         {
           name: 'route_options',
           list: '/portal/admin/route_options',
           create: '/portal/admin/route_options/create',
           show: '/portal/admin/route_options/show/:id',
+          edit: '/portal/admin/route_options/edit/:id',
         },
       ]}
     >

@@ -18,19 +18,8 @@ const authProvider: AuthProvider = {
       };
     }
   },
-  register: async ({ email, password }) => {
-    try {
-      const authClient = await getAuthClient();
-      await authClient.signUp(email, password);
-      return {
-        success: true,
-      };
-    } catch (error: unknown) {
-      return {
-        success: false,
-        error: error as HttpError | Error | undefined,
-      };
-    }
+  register: async () => {
+    throw new Error('Not implemented');
   },
   forgotPassword: async ({ email }) => {
     try {

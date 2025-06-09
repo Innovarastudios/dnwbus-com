@@ -133,7 +133,7 @@ export const useForm = <
   });
 
   const {
-    setValues,
+    initialize,
     onSubmit: onMantineSubmit,
     isDirty,
     resetDirty,
@@ -193,27 +193,10 @@ export const useForm = <
   const { query, formLoading, onFinish, onFinishAutoSave } = useFormCoreResult;
 
   useEffect(() => {
-    if (typeof query?.data !== 'undefined') {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const fields: any = {};
-
-      const registeredFields = flattenObjectKeys(rest.initialValues ?? {});
-
-      const data = query?.data?.data ?? {};
-
-      Object.keys(registeredFields).forEach((key) => {
-        const hasValue = has(data, key);
-        const dataValue = get(data, key);
-
-        if (hasValue) {
-          set(fields, key, dataValue);
-        }
-      });
-
-      setValues(fields);
-      resetDirty(fields);
+    if (query?.data?.data) {
+      initialize(query.data.data as unknown as TVariables);
     }
-  }, [query?.data, resetDirty, rest.initialValues, setValues]);
+  }, [query?.data]);
 
   const isValuesChanged = isDirty();
 

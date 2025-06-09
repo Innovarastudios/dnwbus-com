@@ -1,9 +1,16 @@
 export type ID = string;
 
+export enum SchoolType {
+  Elementary = 'Elementary',
+  HighSchool = 'High School',
+  Minyan = 'Minyan',
+}
+
 export type ISchool = {
   id: ID;
   name: string;
   code: string;
+  type: SchoolType;
 };
 
 export type IStop = {
