@@ -1,0 +1,11 @@
+import { z } from 'zod';
+
+export const envSchema = z.object({
+  NEXT_PUBLIC_SUPABASE_URL: z.string(),
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string(),
+  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string(),
+});
+
+export type Env = z.infer<typeof envSchema>;
+
+export const env = envSchema.parse(process.env);

@@ -1,12 +1,5 @@
-import AdminButton from '@/components/AdminButton/AdminButton';
-import AuthButton from '@/components/AuthButton/AuthButton';
+import { EmptyState } from '@/components/EmptyState/EmptyState';
 
 export default async function Page() {
-  return (
-    <div>
-      <h1>Hello, User!</h1>
-      <AuthButton />
-      <AdminButton />
-    </div>
-  );
+  return <EmptyState />;
 }

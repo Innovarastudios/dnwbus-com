@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { Singleton } from '../server';
+import { config } from '../config';
 
 const serverClient = new Singleton<SupabaseClient>('supabaseClient');
 
@@ -12,8 +13,8 @@ export async function clientFromServerContext(): Promise<SupabaseClient> {
     const cookieStore = await cookies();
 
     return createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      config.supabase.url,
+      config.supabase.anonKey,
       {
         cookies: {
           getAll() {

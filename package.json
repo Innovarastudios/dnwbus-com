@@ -24,6 +24,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@googlemaps/js-api-loader": "^1.16.8",
     "@mantine/core": "^7.15.0",
     "@mantine/form": "^7.15.1",
     "@mantine/hooks": "^7.15.0",
@@ -51,7 +52,8 @@
     "react-markdown": "^10.0.0",
     "refantine": "^7.0.1",
     "remark-gfm": "^4.0.0",
-    "valibot": "1.0.0"
+    "valibot": "1.0.0",
+    "zod": "^3.25.56"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
@@ -64,6 +66,7 @@
     "@storybook/nextjs": "^8.4.7",
     "@storybook/react": "^8.4.7",
     "@storybook/test": "^8.4.7",
+    "@types/google.maps": "^3.58.1",
     "@types/lodash-es": "^4.17.12",
     "@types/node": "22.15.3",
     "@types/react": "~19.1.0",

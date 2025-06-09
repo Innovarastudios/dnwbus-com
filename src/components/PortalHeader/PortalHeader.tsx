@@ -21,7 +21,7 @@ import { DnwLogo } from '../DnwLogo';
 
 const links = [
   { link: '/portal', label: 'Portal Home' },
-  { link: '/under-construction', label: 'Registration' },
+  { link: '/portal/register', label: 'Register' },
   { link: '/', label: 'Back to site' },
 ];
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { SignUpData } from '../shared';
 
 export interface AuthServiceFactory {
   fromRequest: (
@@ -14,9 +15,10 @@ export interface AuthService {
   getUser: () => Promise<User | undefined>;
   signOut: () => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string) => Promise<void>;
+  signUp: (email: string, password: string, data: SignUpData) => Promise<void>;
 }
 
 export interface User {
+  id: string;
   email?: string;
 }

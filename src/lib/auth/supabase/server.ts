@@ -8,6 +8,7 @@ import {
   User,
 } from '@/lib/auth/server/interface';
 import { clientFromServerContext } from '@/lib/supabase/server';
+import { config } from '@/lib/config';
 
 export class SupabaseAuthServiceFactory implements AuthServiceFactory {
   async fromRequest(
@@ -15,8 +16,8 @@ export class SupabaseAuthServiceFactory implements AuthServiceFactory {
     setResponse: (response: NextResponse) => void,
   ): Promise<AuthService> {
     const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      config.supabase.url,
+      config.supabase.anonKey,
       {
         cookies: {
           getAll() {
@@ -89,6 +90,7 @@ class SupabaseAuthService implements AuthService {
 
     return {
       email: session.user.email,
+      id: session.user.id,
     };
   }
 

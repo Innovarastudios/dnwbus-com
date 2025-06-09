@@ -14,13 +14,13 @@ import {
   Group,
   Paper,
   PasswordInput,
-  Select,
   Stack,
   Text,
   TextInput,
   Title,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import { PrefixSelect } from '@/components/fields/text/PrefixSelect';
 import { getAuthClient } from '@/lib/auth/client';
 
 export interface SignupFormProps {
@@ -35,10 +35,11 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
     initialValues: {
       firstName: '',
       lastName: '',
+      prefix: '',
+      phoneNumber: '',
       email: '',
       password: '',
       confirmPassword: '',
-      prefix: '',
     },
     validate: {
       firstName: (value) =>
@@ -46,6 +47,8 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
       lastName: (value) =>
         value.length === 0 ? 'Last name is required' : null,
       email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Invalid email'),
+      phoneNumber: (value) =>
+        value.length === 0 ? 'Phone number is required' : null,
       password: (value) =>
         value.length < 8 || value.length > 32
           ? 'Password must be 8-32 characters long'
@@ -81,7 +84,12 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
           onSubmit={form.onSubmit(async (values) => {
             const authClient = await getAuthClient();
             try {
-              await authClient.signUp(values.email, values.password);
+              await authClient.signUp(values.email, values.password, {
+                first_name: values.firstName,
+                last_name: values.lastName,
+                prefix: values.prefix || undefined,
+                phone_number: values.phoneNumber,
+              });
               setMessage('A confirmation link has been sent to your email.');
             } catch (error) {
               console.error(error);
@@ -92,11 +100,13 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
           <Stack>
             <Grid>
               <Grid.Col span={{ base: 12, sm: 3 }}>
-                <Select
+                <PrefixSelect
                   label="Prefix"
                   placeholder="Select prefix (optional)"
-                  data={['', 'Mr.', 'Mrs.', 'Miss', 'Dr.', 'Rabbi']}
-                  {...form.getInputProps('prefix')}
+                  value={form.values.prefix || null}
+                  onChange={(v) => form.setFieldValue('prefix', v || '')}
+                  error={form.isTouched('prefix') && form.errors.prefix}
+                  radius="md"
                   classNames={{
                     input: clsx({
                       [classes.inputError]:
@@ -104,8 +114,6 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                     }),
                     error: classes.errorText,
                   }}
-                  error={form.isTouched('prefix') && form.errors.prefix}
-                  radius="md"
                 />
               </Grid.Col>
               <Grid.Col span={{ base: 12, sm: 9 }}>

@@ -1,5 +1,6 @@
 import { User as SupabaseUser } from '@supabase/supabase-js';
 import { AuthClient, User } from '@/lib/auth/client/interface';
+import { SignUpData } from '@/lib/auth/shared';
 import { getOrCreateClient } from '@/lib/supabase/client';
 
 export class SupabaseAuthClient implements AuthClient {
@@ -52,8 +53,15 @@ export class SupabaseAuthClient implements AuthClient {
     }
   };
 
-  signUp = async (email: string, password: string) => {
-    const { error } = await this.supabase.auth.signUp({ email, password });
+  signUp = async (email: string, password: string, data: SignUpData) => {
+    const { error } = await this.supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data,
+      },
+    });
+
     if (error) {
       throw error;
     }
