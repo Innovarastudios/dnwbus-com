@@ -14,6 +14,9 @@ importers:
       '@highlight-run/next':
         specifier: ^7.9.28
         version: 7.9.28(@opentelemetry/api@1.9.0)(next@15.3.1(@babel/core@7.26.0)(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.87.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      '@highlight-run/node':
+        specifier: ^3.12.12
+        version: 3.12.12(@opentelemetry/api@1.9.0)
       '@mantine/core':
         specifier: ^7.15.0
         version: 7.17.5(@mantine/hooks@7.17.5(react@19.1.0))(@types/react@19.1.2)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)

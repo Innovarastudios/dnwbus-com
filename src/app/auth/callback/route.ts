@@ -1,9 +1,9 @@
 import { redirect } from 'next/navigation';
-import { NextRequest } from 'next/server';
 import { type EmailOtpType } from '@supabase/supabase-js';
 import { clientFromServerContext } from '@/lib/supabase/server';
+import { withAppRouterHighlight } from '@/lib/utils/highlight';
 
-export async function GET(request: NextRequest) {
+export const GET = withAppRouterHighlight(async (request: Request) => {
   const { searchParams } = new URL(request.url);
   const token_hash = searchParams.get('token_hash');
   const type = searchParams.get('type') as EmailOtpType | null;
@@ -24,4 +24,4 @@ export async function GET(request: NextRequest) {
 
   // redirect the user to an error page with some instructions
   redirect('/error');
-}
+});

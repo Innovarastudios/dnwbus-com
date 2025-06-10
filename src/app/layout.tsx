@@ -15,6 +15,7 @@ import {
   MantineProvider,
 } from '@mantine/core';
 import { Notifications } from '@mantine/notifications';
+import { ErrorBoundary } from '@/components/ErrorBoundary/ErrorBoundary';
 import { config } from '@/lib/config';
 import { abolition, roboto, theme } from '@/theme';
 
@@ -32,25 +33,27 @@ export default async function RootLayout({
     <>
       <HighlightInit
         projectId={config.highlight.projectId}
-        serviceName="dnwbus-com"
+        serviceName={config.highlight.serviceName}
         tracingOrigins
         networkRecording={{
           enabled: true,
           recordHeadersAndBody: true,
-          urlBlocklist: [],
         }}
+        excludedHostnames={['localhost']}
       />
       <html lang="en" {...mantineHtmlProps}>
         <head>
           <ColorSchemeScript />
         </head>
         <body className={`${abolition.variable} ${roboto.variable}`}>
-          <MantineProvider theme={theme}>
-            <Notifications />
-            {children}
-          </MantineProvider>
-          <Analytics />
-          <SpeedInsights />
+          <ErrorBoundary>
+            <MantineProvider theme={theme}>
+              <Notifications />
+              {children}
+            </MantineProvider>
+            <Analytics />
+            <SpeedInsights />
+          </ErrorBoundary>
         </body>
       </html>
     </>

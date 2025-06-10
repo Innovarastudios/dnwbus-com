@@ -1,13 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getAuthServiceFactory } from '@/lib/auth/server';
 import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
-import { StudentGrade } from '@/lib/registration/interfaces';
-import {
-  RegistrationFormRepository,
-  Student,
-} from '@/lib/registration/registration';
+import { RegistrationFormRepository } from '@/lib/registration/registration';
 import { clientFromServerContext } from '@/lib/supabase/server';
+import { withAppRouterHighlight } from '@/lib/utils/highlight';
 
 const schema = z.object({
   id: z.number(),
@@ -28,7 +25,7 @@ const schema = z.object({
   use_parent_address: z.boolean(),
 });
 
-export const POST = async (request: NextRequest) => {
+export const POST = withAppRouterHighlight(async (request: Request) => {
   const body = await request.json();
   const parsed = schema.parse(body);
   console.log('🚀 ~ POST ~ parsed:', parsed);
@@ -70,4 +67,4 @@ export const POST = async (request: NextRequest) => {
   await registrationForm.submit();
 
   return new NextResponse('OK', { headers: response?.headers });
-};
+});

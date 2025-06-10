@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { highlightMiddleware } from '@highlight-run/next/server';
 import { getAuthServiceFactory } from '@/lib/auth/server';
 
 export async function middleware(request: NextRequest) {
+  await highlightMiddleware(request);
+
   let response = NextResponse.next({
     request,
   });

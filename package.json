@@ -27,6 +27,7 @@
   "dependencies": {
     "@googlemaps/js-api-loader": "^1.16.8",
     "@highlight-run/next": "^7.9.28",
+    "@highlight-run/node": "^3.12.12",
     "@mantine/core": "^7.15.0",
     "@mantine/form": "^7.15.1",
     "@mantine/hooks": "^7.15.0",

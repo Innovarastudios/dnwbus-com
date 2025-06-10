@@ -1,7 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getAuthServiceFactory } from '@/lib/auth/server';
 import { clientFromServerContext } from '@/lib/supabase/server';
+import { withAppRouterHighlight } from '@/lib/utils/highlight';
 
 const schema = z.object({
   id: z.string().optional(),
@@ -23,7 +24,7 @@ const schema = z.object({
   }),
 });
 
-export const POST = async (request: NextRequest) => {
+export const POST = withAppRouterHighlight(async (request: Request) => {
   const body = await request.json();
   const parsed = schema.parse(body);
   console.log('🚀 ~ POST ~ parsed:', parsed);
@@ -106,4 +107,4 @@ export const POST = async (request: NextRequest) => {
       headers: response?.headers,
     });
   }
-};
+});

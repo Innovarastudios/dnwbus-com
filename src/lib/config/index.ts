@@ -10,5 +10,6 @@ export const config = {
   },
   highlight: {
     projectId: env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID,
+    serviceName: 'dnwbus-com',
   },
 };
