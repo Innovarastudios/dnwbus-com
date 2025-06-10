@@ -1,7 +1,8 @@
 'use client';
 
-import { ReactNode } from 'react';
+import { ReactNode, useCallback } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import classes from './AdminHeader.module.scss';
 import {
   Burger,
@@ -16,6 +17,7 @@ import {
   Text,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { getAuthClient } from '@/lib/auth/client';
 import { DnwLogo } from '../../../DnwLogo';
 
 const links = [
@@ -30,11 +32,11 @@ function LogoWithTitle() {
       component={Link}
       href="/portal/admin"
       td="none"
-      gap={4}
+      gap={6}
       align="center"
     >
       <DnwLogo height={20} alt="DNW" />
-      <Text ff="heading" mt={-4} c="white" size="xl">
+      <Text ff="heading" c="white" size="xl">
         Admin Portal
       </Text>
     </Flex>
@@ -49,6 +51,18 @@ export interface AdminHeaderProps {
 export const AdminHeader = ({ onLogout }: AdminHeaderProps) => {
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
     useDisclosure(false);
+
+  const router = useRouter();
+
+  const handleLogout = useCallback(async () => {
+    const authClient = await getAuthClient();
+    try {
+      await authClient.signOut();
+    } catch (e) {
+      // Optionally handle error
+    }
+    router.push('/logout');
+  }, [router]);
 
   const items = links.map((link) => (
     <Link key={link.label} href={link.link} className={classes.link}>
@@ -65,7 +79,7 @@ export const AdminHeader = ({ onLogout }: AdminHeaderProps) => {
             {items}
           </Group>
           <Group visibleFrom="xs">
-            <Button onClick={onLogout} className={classes.logoutButton}>
+            <Button onClick={handleLogout} className={classes.logoutButton}>
               Log out
             </Button>
           </Group>
@@ -109,7 +123,7 @@ export const AdminHeader = ({ onLogout }: AdminHeaderProps) => {
           <Divider my="sm" />
 
           <Group justify="center" grow pb="xl" px="md">
-            <Button onClick={onLogout} className={classes.logoutButton}>
+            <Button onClick={handleLogout} className={classes.logoutButton}>
               Log out
             </Button>
           </Group>

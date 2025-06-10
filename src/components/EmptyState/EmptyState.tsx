@@ -55,6 +55,7 @@ export const EmptyState = ({
           size="md"
           radius="md"
           color="schoolBusYellow"
+          variant="filled"
         >
           {buttonText}
         </Button>

@@ -1,6 +1,8 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import classes from './SiteHeader.module.scss';
 import {
   Burger,
@@ -14,6 +16,7 @@ import {
   Text,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { useAuthClient } from '@/hooks/useAuthClient';
 import { DnwLogo } from '../DnwLogo';
 
 const links = [
@@ -26,9 +29,9 @@ const links = [
 
 function LogoWithTitle() {
   return (
-    <Flex component={Link} href="/" td="none" gap={4} align="center">
+    <Flex component={Link} href="/" td="none" gap={6} align="center">
       <DnwLogo height={20} />
-      <Text ff="heading" mt={-4} c="white" size="xl">
+      <Text ff="heading" c="white" size="xl">
         Darchei Noam Ways
       </Text>
     </Flex>
@@ -39,11 +42,58 @@ export function SiteHeader() {
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
     useDisclosure(false);
 
+  const [isUserAuthenticated, setIsUserAuthenticated] = useState(false);
+
+  const router = useRouter();
+  const authClient = useAuthClient();
+
+  // Logout handler
+  const handleLogout = async () => {
+    if (authClient) {
+      try {
+        await authClient.signOut(); // client-side sign out
+      } catch (e) {
+        // Optionally handle error
+      }
+    }
+    router.push('/logout'); // server-side sign out and redirect
+  };
+
   const items = links.map((link) => (
     <Link key={link.label} href={link.link} className={classes.link}>
       {link.label}
     </Link>
   ));
+
+  useEffect(() => {
+    if (!authClient) {
+      return;
+    }
+
+    authClient.isUserAuthenticated().then((isAuthenticated) => {
+      setIsUserAuthenticated(isAuthenticated);
+    });
+  }, [authClient]);
+
+  const authItems = isUserAuthenticated ? (
+    <>
+      <Button variant="default" onClick={handleLogout}>
+        Log out
+      </Button>
+      <Button component={Link} href="/portal" variant="filled">
+        Portal
+      </Button>
+    </>
+  ) : (
+    <>
+      <Button variant="default" component={Link} href="/login">
+        Log in
+      </Button>
+      <Button component={Link} href="/signup" variant="filled">
+        Sign up
+      </Button>
+    </>
+  );
 
   return (
     <>
@@ -54,14 +104,7 @@ export function SiteHeader() {
             {items}
           </Group>
 
-          <Group visibleFrom="sm">
-            <Button variant="default" component={Link} href="/login">
-              Log in
-            </Button>
-            <Button component={Link} href="/signup" variant="filled">
-              Sign up
-            </Button>
-          </Group>
+          <Group visibleFrom="sm">{authItems}</Group>
 
           <Burger
             color="white"
@@ -102,12 +145,7 @@ export function SiteHeader() {
           <Divider my="sm" />
 
           <Group justify="center" grow pb="xl" px="md">
-            <Button variant="default" component={Link} href="/login">
-              Log in
-            </Button>
-            <Button component={Link} href="/signup" variant="filled">
-              Sign up
-            </Button>
+            {authItems}
           </Group>
         </ScrollArea>
       </Drawer>

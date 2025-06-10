@@ -1,3 +1,5 @@
+import { formatRelative } from 'date-fns';
+import { Button, Container, Paper, Stack, Text } from '@mantine/core';
 import {
   EmptyState,
   IllustrationType,
@@ -50,4 +52,24 @@ export default async function Page() {
       />
     );
   }
+
+  return (
+    <Container size="md">
+      <Stack>
+        {registrationForms.map((form) => (
+          <Paper key={form.id}>
+            <Text fw={600} size="xl">
+              {form.schoolYear}
+            </Text>
+            <Text>
+              {form.isSubmitted()
+                ? `Submitted ${formatRelative(form.submittedAt!, new Date())}`
+                : 'Not submitted'}
+            </Text>
+            <Button>View</Button>
+          </Paper>
+        ))}
+      </Stack>
+    </Container>
+  );
 }

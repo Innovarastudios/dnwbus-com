@@ -4,7 +4,7 @@ import classes from './theme.module.scss';
 import { createTheme, MantineColorsTuple } from '@mantine/core';
 
 export const abolition = localFont({
-  src: './assets/fonts/Abolition-Regular2.woff2',
+  src: './assets/fonts/abolition-normal.woff2',
   display: 'swap',
   variable: '--font-abolition',
 });
@@ -66,6 +66,9 @@ export const theme = createTheme({
     Button: {
       classNames: {
         root: classes.buttonRoot,
+      },
+      defaultProps: {
+        variant: 'filled',
       },
     },
     Pagination: {

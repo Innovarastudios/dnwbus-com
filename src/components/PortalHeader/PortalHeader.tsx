@@ -28,9 +28,9 @@ const links = [
 
 function LogoWithTitle() {
   return (
-    <Flex component={Link} href="/portal" td="none" gap={4} align="center">
+    <Flex component={Link} href="/portal" td="none" gap={6} align="center">
       <DnwLogo height={20} alt="DNW" />
-      <Text ff="heading" mt={-4} c="white" size="xl">
+      <Text ff="heading" c="white" size="xl">
         Parent Portal
       </Text>
     </Flex>
@@ -48,8 +48,14 @@ export const PortalHeader = ({ isAdmin }: PortalHeaderProps) => {
   const router = useRouter();
 
   const onLogout = useCallback(async () => {
+    const authClient = await getAuthClient();
+    try {
+      await authClient.signOut();
+    } catch (e) {
+      // Optionally handle error
+    }
     router.push('/logout');
-  }, []);
+  }, [router]);
 
   const items = links.map((link) => (
     <Link key={link.label} href={link.link} className={classes.link}>

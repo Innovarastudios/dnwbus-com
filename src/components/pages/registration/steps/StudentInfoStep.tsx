@@ -45,19 +45,19 @@ function formatSchool(school: SchoolOption) {
   return `${school.name} (${school.code})`;
 }
 
-interface ChildInfoStepProps {
+interface StudentInfoStepProps {
   value: ChildInfo[];
   onChange: Dispatch<SetStateAction<ChildInfo[]>>;
   schools: SchoolOption[];
   routeOptionsBySchool: Record<number, RouteOption[]>;
 }
 
-export function ChildInfoStep({
+export function StudentInfoStep({
   value,
   onChange,
   schools,
   routeOptionsBySchool,
-}: ChildInfoStepProps) {
+}: StudentInfoStepProps) {
   const handleChildChange = (idx: number, child: Partial<ChildInfo>) => {
     onChange((prev) =>
       prev.map((c, i) => (i === idx ? { ...c, ...child } : c)),

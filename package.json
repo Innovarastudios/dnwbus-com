@@ -40,6 +40,7 @@
     "@tanstack/react-table": "^8.20.6",
     "@vinejs/vine": "^3.0.0",
     "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
     "dayjs": "^1.11.13",
     "final-form": "^4.20.10",
     "jwt-decode": "^4.0.0",

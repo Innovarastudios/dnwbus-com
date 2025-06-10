@@ -113,9 +113,13 @@ export class RegistrationForm {
   }
 
   async submit(): Promise<void> {
+    await this.validate();
+
+    const { submittedAt, createdAt, updatedAt, id, ...rest } = this.data;
+
     await this.persistenceService.updateRegistrationForm(this.data.id, {
-      ...this.data,
-      submittedAt: new Date(), // TODO: set submittedAt to current date
+      ...rest,
+      submittedAt: new Date(),
     });
   }
 
@@ -128,6 +132,10 @@ export class RegistrationForm {
 
   isSubmitted(): boolean {
     return this.data.submittedAt != null;
+  }
+
+  get submittedAt(): Date | null | undefined {
+    return this.data.submittedAt;
   }
 }
 

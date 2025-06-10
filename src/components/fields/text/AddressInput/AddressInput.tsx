@@ -15,9 +15,15 @@ interface AddressInputProps {
   value: string;
   onChange: (value: string) => void;
   onSelect: (value: GeocodedAddress) => void;
+  disabled?: boolean;
 }
 
-export function AddressInput({ value, onChange, onSelect }: AddressInputProps) {
+export function AddressInput({
+  value,
+  onChange,
+  onSelect,
+  disabled = false,
+}: AddressInputProps) {
   const {
     suggestions,
     fetchSuggestions,
@@ -53,11 +59,11 @@ export function AddressInput({ value, onChange, onSelect }: AddressInputProps) {
       onOptionSubmit={handleOptionSubmit}
       withinPortal={false}
       store={combobox}
+      disabled={disabled}
     >
       <Combobox.Target>
         <TextInput
-          label="Pick value or type anything"
-          placeholder="Search groceries"
+          placeholder="123 Main St"
           value={value}
           onChange={(event) => {
             onChange(event.currentTarget.value);
@@ -74,6 +80,7 @@ export function AddressInput({ value, onChange, onSelect }: AddressInputProps) {
           }}
           onBlur={() => combobox.closeDropdown()}
           rightSection={isLoading && <Loader size={18} />}
+          disabled={disabled}
         />
       </Combobox.Target>
 

@@ -1,11 +1,11 @@
 'use client';
 
 import { PropsWithChildren, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import { Refine } from '@refinedev/core';
 import routerProvider from '@refinedev/nextjs-router';
 import { dataProvider } from '@refinedev/supabase';
 import { AdminLayout } from '@/components/admin';
-import { getAuthClient } from '@/lib/auth/client';
 import authProvider from '@/lib/refine/authProvider';
 import { getOrCreateClient } from '@/lib/supabase/client';
 
@@ -13,10 +13,10 @@ export type AdminWrapperProps = PropsWithChildren;
 
 export const AdminWrapper = ({ children }: AdminWrapperProps) => {
   const supabase = getOrCreateClient();
+  const router = useRouter();
 
   const onLogout = useCallback(async () => {
-    const authClient = await getAuthClient();
-    await authClient.signOut();
+    router.push('/logout');
   }, []);
 
   return (

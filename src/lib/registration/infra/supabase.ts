@@ -41,6 +41,19 @@ export class SupabaseRegistrationFormPersistenceService
     return result as RegistrationFormDto;
   }
 
+  private toRow(
+    registrationForm: Partial<RegistrationFormDto>,
+  ): Record<string, any> {
+    let result: Record<string, any> = {};
+    for (const [key, dbKey] of Object.entries(KEY_TO_DB_COLUMN)) {
+      const value = registrationForm[key as keyof RegistrationFormDto];
+      if (value !== undefined) {
+        result[dbKey] = value;
+      }
+    }
+    return result;
+  }
+
   private fromStudentRow(row: Record<string, any>): StudentDto {
     let result: Record<string, any> = {};
     for (const [key, dbKey] of Object.entries(STUDENT_KEY_TO_DB_COLUMN)) {
@@ -105,7 +118,7 @@ export class SupabaseRegistrationFormPersistenceService
   ): Promise<RegistrationFormDto> {
     const { data, error } = await this.supabase
       .from('registration_forms')
-      .update(registrationForm)
+      .update(this.toRow(registrationForm))
       .eq('id', id)
       .select(DB_KEYS.join(', '))
       .single();
