@@ -1,9 +1,9 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { SignUpData } from '../shared';
 
 export interface AuthServiceFactory {
   fromRequest: (
-    request: Request,
+    request: NextRequest,
     setResponse: (response: NextResponse) => void,
   ) => Promise<AuthService>;
   fromServerContext: () => Promise<AuthService>;

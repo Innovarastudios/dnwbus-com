@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getAuthServiceFactory } from '@/lib/auth/server';
 import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
@@ -32,9 +32,12 @@ export const POST = withAppRouterHighlight(async (request: Request) => {
 
   const supabase = await clientFromServerContext();
   const authServiceFactory = await getAuthServiceFactory();
-  const authService = await authServiceFactory.fromRequest(request, (res) => {
-    response = res;
-  });
+  const authService = await authServiceFactory.fromRequest(
+    request as NextRequest,
+    (res) => {
+      response = res;
+    },
+  );
   const user = await authService.getUser();
 
   const registrationFormPersistenceService =

@@ -7,8 +7,8 @@ import {
   AuthServiceFactory,
   User,
 } from '@/lib/auth/server/interface';
-import { clientFromServerContext } from '@/lib/supabase/server';
 import { config } from '@/lib/config';
+import { clientFromServerContext } from '@/lib/supabase/server';
 
 export class SupabaseAuthServiceFactory implements AuthServiceFactory {
   async fromRequest(
