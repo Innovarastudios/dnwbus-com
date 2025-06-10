@@ -6,6 +6,7 @@ import '@/styles/global.scss';
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
 
+import { Analytics } from '@vercel/analytics/next';
 import {
   ColorSchemeScript,
   mantineHtmlProps,
@@ -34,6 +35,7 @@ export default async function RootLayout({
           <Notifications />
           {children}
         </MantineProvider>
+        <Analytics />
       </body>
     </html>
   );
