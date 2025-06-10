@@ -8,4 +8,7 @@ export const config = {
   googleMaps: {
     apiKey: env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
   },
+  highlight: {
+    projectId: env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID,
+  },
 };

@@ -6,6 +6,7 @@ import '@/styles/global.scss';
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
 
+import { HighlightInit } from '@highlight-run/next/client';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import {
@@ -14,6 +15,7 @@ import {
   MantineProvider,
 } from '@mantine/core';
 import { Notifications } from '@mantine/notifications';
+import { config } from '@/lib/config';
 import { abolition, roboto, theme } from '@/theme';
 
 export const metadata = {
@@ -27,18 +29,30 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" {...mantineHtmlProps}>
-      <head>
-        <ColorSchemeScript />
-      </head>
-      <body className={`${abolition.variable} ${roboto.variable}`}>
-        <MantineProvider theme={theme}>
-          <Notifications />
-          {children}
-        </MantineProvider>
-        <Analytics />
-        <SpeedInsights />
-      </body>
-    </html>
+    <>
+      <HighlightInit
+        projectId={config.highlight.projectId}
+        serviceName="dnwbus-com"
+        tracingOrigins
+        networkRecording={{
+          enabled: true,
+          recordHeadersAndBody: true,
+          urlBlocklist: [],
+        }}
+      />
+      <html lang="en" {...mantineHtmlProps}>
+        <head>
+          <ColorSchemeScript />
+        </head>
+        <body className={`${abolition.variable} ${roboto.variable}`}>
+          <MantineProvider theme={theme}>
+            <Notifications />
+            {children}
+          </MantineProvider>
+          <Analytics />
+          <SpeedInsights />
+        </body>
+      </html>
+    </>
   );
 }

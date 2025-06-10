@@ -1,3 +1,4 @@
+import { H } from '@highlight-run/next/client';
 import { JwtPayload, User as SupabaseUser } from '@supabase/supabase-js';
 import { jwtDecode } from 'jwt-decode';
 import { AuthClient, User } from '@/lib/auth/client/interface';
@@ -57,6 +58,7 @@ export class SupabaseAuthClient implements AuthClient {
     if (error) {
       throw error;
     }
+    H.identify(email);
   };
 
   signUp = async (email: string, password: string, data: SignUpData) => {
@@ -71,6 +73,7 @@ export class SupabaseAuthClient implements AuthClient {
     if (error) {
       throw error;
     }
+    H.identify(email);
   };
 
   forgotPassword = async (email: string) => {
