@@ -64,3 +64,13 @@ export type IRouteOptionEntitlement = {
   route_option_id: ID;
   route_run_id: ID;
 };
+
+export type IUser = {
+  id: ID;
+  email: string;
+  first_name: string;
+  last_name: string;
+  prefix?: string;
+  phone_number?: string;
+  roles: string[];
+};

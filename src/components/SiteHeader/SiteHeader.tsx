@@ -4,7 +4,7 @@ import Link from 'next/link';
 import classes from './SiteHeader.module.scss';
 import {
   Burger,
-  // Button,
+  Button,
   Container,
   Divider,
   Drawer,
@@ -18,7 +18,6 @@ import { DnwLogo } from '../DnwLogo';
 
 const links = [
   { link: '/', label: 'Home' },
-  { link: '/under-construction', label: 'Registration' },
   { link: '/under-construction', label: 'Make a Payment' },
   { link: '/under-construction', label: 'Charters' },
   { link: '/under-construction', label: 'Policies' },
@@ -51,15 +50,24 @@ export function SiteHeader() {
       <header className={classes.header}>
         <Container size="md" className={classes.inner}>
           <LogoWithTitle />
-          <Group gap={5} visibleFrom="xs">
+          <Group gap={5} visibleFrom="sm">
             {items}
+          </Group>
+
+          <Group visibleFrom="sm">
+            <Button variant="default" component={Link} href="/login">
+              Log in
+            </Button>
+            <Button component={Link} href="/signup" variant="filled">
+              Sign up
+            </Button>
           </Group>
 
           <Burger
             color="white"
             opened={drawerOpened}
             onClick={toggleDrawer}
-            hiddenFrom="xs"
+            hiddenFrom="sm"
             aria-label={drawerOpened ? 'Close navigation' : 'Open navigation'}
             size="sm"
           />
@@ -93,10 +101,14 @@ export function SiteHeader() {
 
           <Divider my="sm" />
 
-          {/* <Group justify="center" grow pb="xl" px="md">
-            <Button variant="default">Log in</Button>
-            <Button>Sign up</Button>
-          </Group> */}
+          <Group justify="center" grow pb="xl" px="md">
+            <Button variant="default" component={Link} href="/login">
+              Log in
+            </Button>
+            <Button component={Link} href="/signup" variant="filled">
+              Sign up
+            </Button>
+          </Group>
         </ScrollArea>
       </Drawer>
     </>

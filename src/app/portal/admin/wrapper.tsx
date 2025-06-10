@@ -53,6 +53,13 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
           show: '/portal/admin/route_options/show/:id',
           edit: '/portal/admin/route_options/edit/:id',
         },
+        {
+          name: 'user_admin_view',
+          options: { label: 'Users' },
+          list: '/portal/admin/users',
+          show: '/portal/admin/users/show/:id',
+          edit: '/portal/admin/users/edit/:id',
+        },
       ]}
     >
       <AdminLayout onLogout={onLogout}>{children}</AdminLayout>
