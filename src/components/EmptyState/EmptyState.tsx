@@ -3,28 +3,60 @@ import Link from 'next/link';
 import { Box, Button, Stack, Text, Title } from '@mantine/core';
 import { layoutStyles } from '@/components/admin/pages/auth/components/styles';
 import noData from './images/no-data.svg';
+import inProgress from './images/progress.svg';
 
-export const EmptyState = () => {
+export enum IllustrationType {
+  NoData = 'NoData',
+  InProgress = 'InProgress',
+}
+
+function illustrationByType(type: IllustrationType) {
+  switch (type) {
+    case IllustrationType.NoData:
+      return noData;
+    case IllustrationType.InProgress:
+      return inProgress;
+  }
+}
+
+interface EmptyStateProps {
+  title: string;
+  description: string;
+  buttonText: string;
+  buttonHref: string;
+  illustrationType: IllustrationType;
+}
+
+export const EmptyState = ({
+  title,
+  description,
+  buttonText,
+  buttonHref,
+  illustrationType,
+}: EmptyStateProps) => {
   return (
     <Box style={layoutStyles}>
       <Stack align="center" gap="md">
-        <Image src={noData} alt="No data" width={200} height={200} />
+        <Image
+          src={illustrationByType(illustrationType)}
+          alt={illustrationType}
+          width={200}
+          height={200}
+        />
         <Title order={2} ta="center">
-          Let&apos;s get you registered
+          {title}
         </Title>
         <Text c="dimmed" ta="center" maw={360}>
-          You haven&apos;t registered yet for the 2025-2026 school year. Once
-          you register, you&apos;ll be able to view and manage your registration
-          here.
+          {description}
         </Text>
         <Button
           component={Link}
-          href="/portal/register"
+          href={buttonHref}
           size="md"
           radius="md"
           color="schoolBusYellow"
         >
-          Register Now
+          {buttonText}
         </Button>
       </Stack>
     </Box>

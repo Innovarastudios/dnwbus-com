@@ -1,12 +1,39 @@
 import { RegistrationForm } from '@/components/pages/registration/RegistrationForm';
 import { getAuthServiceFactory } from '@/lib/auth/server';
+import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
+import { RegistrationFormRepository } from '@/lib/registration/registration';
 import { clientFromServerContext } from '@/lib/supabase/server';
+
+const currentYear = new Date().getFullYear();
 
 export default async function RegisterPage() {
   const supabase = await clientFromServerContext();
+
   const authServiceFactory = await getAuthServiceFactory();
   const authService = await authServiceFactory.fromServerContext();
   const user = await authService.getUser();
+
+  const registrationFormPersistenceService =
+    new SupabaseRegistrationFormPersistenceService(supabase);
+  const registrationFormRepository = new RegistrationFormRepository(
+    registrationFormPersistenceService,
+  );
+
+  const registrationForms =
+    await registrationFormRepository.getRegistrationFormsByUserId(user!.id);
+  let currentRegistrationForm = registrationForms.find(
+    (form) => form.schoolYear === currentYear,
+  );
+
+  if (!currentRegistrationForm) {
+    currentRegistrationForm =
+      await registrationFormRepository.createRegistrationForm(
+        user!.id,
+        currentYear,
+      );
+  }
+
+  const students = await currentRegistrationForm.getStudents();
 
   const { data: profileData } = await supabase
     .schema('public')
@@ -39,13 +66,14 @@ export default async function RegisterPage() {
       longitude: addressesData?.longitude,
     },
     email: user!.email,
-    id: user!.id,
+    id: currentRegistrationForm.id,
+    students: students.map((student) => student.toDto()),
   };
 
   const { data: schoolsData = [] } = await supabase
     .schema('public')
     .from('schools')
-    .select('id, name, code');
+    .select('id, name, code, type, disclaimer');
 
   const { data: routeOptionsData = [] } = await supabase
     .schema('public')
@@ -65,7 +93,7 @@ export default async function RegisterPage() {
     {} as Record<
       string,
       {
-        id: string;
+        id: number;
         name: string;
         price_units: number;
         price_currency: string;
@@ -84,7 +112,7 @@ export default async function RegisterPage() {
     {} as Record<
       string,
       {
-        id: string;
+        id: number;
         name: string;
         price_units: number;
         price_currency: string;
@@ -97,9 +125,11 @@ export default async function RegisterPage() {
       initialData={data}
       schools={
         schoolsData as {
-          id: string;
+          id: number;
           name: string;
           code: string;
+          type: string;
+          disclaimer?: string;
         }[]
       }
       routeOptionsBySchool={routeOptionsBySchool}

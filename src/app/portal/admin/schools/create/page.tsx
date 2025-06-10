@@ -1,6 +1,6 @@
 'use client';
 
-import { ScrollArea, Select, TextInput } from '@mantine/core';
+import { ScrollArea, Select, Textarea, TextInput } from '@mantine/core';
 import { Create } from '@/components/admin';
 import { useForm } from '@/hooks/admin';
 import { SchoolType } from '@/types/admin';
@@ -10,6 +10,8 @@ export default function SchoolList() {
     initialValues: {
       name: '',
       code: '',
+      type: SchoolType.Elementary,
+      disclaimer: '',
     },
   });
 
@@ -42,6 +44,13 @@ export default function SchoolList() {
               { value: SchoolType.Minyan, label: 'Minyan' },
             ]}
             {...getInputProps('type')}
+          />
+          <Textarea
+            mt={8}
+            id="disclaimer"
+            label="Disclaimer"
+            placeholder="Disclaimer"
+            {...getInputProps('disclaimer')}
           />
         </form>
       </Create>

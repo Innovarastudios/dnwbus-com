@@ -1,31 +1,38 @@
 import React, { Dispatch, SetStateAction } from 'react';
+import { groupBy } from 'lodash-es';
+import { TbInfoCircle } from 'react-icons/tb';
 import { Money } from 'ts-money';
 import {
+  Alert,
   Box,
   Button,
   Group,
+  NumberInput,
   Select,
   Stack,
   TextInput,
   Title,
 } from '@mantine/core';
+import { StudentGrade } from '@/lib/registration/interfaces';
 
 export interface ChildInfo {
   name: string;
-  grade: string;
-  age: string;
-  school_id: string;
-  route_option_id: string;
+  grade?: StudentGrade;
+  age?: number;
+  school_id?: number;
+  route_option_id?: number;
 }
 
 export interface SchoolOption {
-  id: string;
+  id: number;
   name: string;
   code: string;
+  type: string;
+  disclaimer?: string;
 }
 
 export interface RouteOption {
-  id: string;
+  id: number;
   name: string;
   price: Money;
 }
@@ -42,7 +49,7 @@ interface ChildInfoStepProps {
   value: ChildInfo[];
   onChange: Dispatch<SetStateAction<ChildInfo[]>>;
   schools: SchoolOption[];
-  routeOptionsBySchool: Record<string, RouteOption[]>;
+  routeOptionsBySchool: Record<number, RouteOption[]>;
 }
 
 export function ChildInfoStep({
@@ -58,20 +65,21 @@ export function ChildInfoStep({
   };
 
   const handleAddChild = () => {
-    onChange((prev) => [
-      ...prev,
-      { name: '', grade: '', age: '', school_id: '', route_option_id: '' },
-    ]);
+    onChange((prev) => [...prev, { name: '' }]);
   };
 
   const handleRemoveChild = (idx: number) => {
     onChange((prev) => prev.filter((_, i) => i !== idx));
   };
 
+  const schoolsByType = groupBy(schools, 'type');
+
   return (
     <Stack>
       {value.map((child, idx) => {
-        const routeOptions = routeOptionsBySchool[child.school_id];
+        const routeOptions = child.school_id
+          ? routeOptionsBySchool[child.school_id]
+          : [];
         const school = schools.find((s) => s.id === child.school_id);
         const routeOption = routeOptions?.find(
           (r) => r.id === child.route_option_id,
@@ -109,7 +117,7 @@ export function ChildInfoStep({
                 placeholder="Select grade"
                 value={child.grade}
                 onChange={(grade) =>
-                  handleChildChange(idx, { grade: grade || '' })
+                  handleChildChange(idx, { grade: grade as StudentGrade })
                 }
                 data={[
                   { value: 'Kindergarten', label: 'Kindergarten' },
@@ -120,13 +128,11 @@ export function ChildInfoStep({
                   { value: 'Yeshiva', label: 'Yeshiva' },
                 ]}
               />
-              <TextInput
+              <NumberInput
                 label="Age"
                 placeholder="Enter age"
                 value={child.age}
-                onChange={(e) =>
-                  handleChildChange(idx, { age: e.target.value })
-                }
+                onChange={(val) => handleChildChange(idx, { age: Number(val) })}
               />
             </Group>
             <Group grow mt="xs">
@@ -138,12 +144,28 @@ export function ChildInfoStep({
                   const school = schools.find(
                     (s) => formatSchool(s) === formattedSchool,
                   );
+                  const initialRouteOptionId = school
+                    ? routeOptionsBySchool[school.id][0].id
+                    : undefined;
                   handleChildChange(idx, {
-                    school_id: school?.id || '',
-                    route_option_id: '',
+                    school_id: school?.id,
+                    route_option_id: initialRouteOptionId,
                   });
                 }}
-                data={schools.map(formatSchool)}
+                data={[
+                  {
+                    group: 'Elementary',
+                    items: schoolsByType['Elementary'].map(formatSchool),
+                  },
+                  {
+                    group: 'High School',
+                    items: schoolsByType['High School'].map(formatSchool),
+                  },
+                  {
+                    group: 'Minyan',
+                    items: schoolsByType['Minyan'].map(formatSchool),
+                  },
+                ]}
               />
               <Select
                 label="Route Option"
@@ -158,13 +180,24 @@ export function ChildInfoStep({
                     (r) => formatRouteOption(r) === formattedRouteOption,
                   );
                   handleChildChange(idx, {
-                    route_option_id: routeOption?.id || '',
+                    route_option_id: routeOption?.id,
                   });
                 }}
                 disabled={!routeOptions}
                 data={routeOptions?.map(formatRouteOption)}
               />
             </Group>
+            {school?.disclaimer && (
+              <Alert
+                variant="light"
+                color="blue"
+                title="Disclaimer"
+                mt="sm"
+                icon={<TbInfoCircle />}
+              >
+                {school.disclaimer}
+              </Alert>
+            )}
           </Box>
         );
       })}

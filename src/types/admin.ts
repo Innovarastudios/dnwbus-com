@@ -11,6 +11,7 @@ export type ISchool = {
   name: string;
   code: string;
   type: SchoolType;
+  disclaimer?: string;
 };
 
 export type IStop = {

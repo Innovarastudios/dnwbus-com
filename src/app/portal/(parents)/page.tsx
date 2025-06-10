@@ -1,5 +1,53 @@
-import { EmptyState } from '@/components/EmptyState/EmptyState';
+import {
+  EmptyState,
+  IllustrationType,
+} from '@/components/EmptyState/EmptyState';
+import { getAuthServiceFactory } from '@/lib/auth/server';
+import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
+import { RegistrationFormRepository } from '@/lib/registration/registration';
+import { clientFromServerContext } from '@/lib/supabase/server';
+
+const currentYear = new Date().getFullYear();
 
 export default async function Page() {
-  return <EmptyState />;
+  const supabase = await clientFromServerContext();
+  const registrationFormPersistenceService =
+    new SupabaseRegistrationFormPersistenceService(supabase);
+  const registrationFormRepository = new RegistrationFormRepository(
+    registrationFormPersistenceService,
+  );
+  const authServiceFactory = await getAuthServiceFactory();
+  const authService = await authServiceFactory.fromServerContext();
+  const user = await authService.getUser();
+
+  const registrationForms =
+    await registrationFormRepository.getRegistrationFormsByUserId(user!.id);
+
+  const currentRegistrationForm = registrationForms.find(
+    (form) => form.schoolYear === currentYear,
+  );
+
+  if (!currentRegistrationForm) {
+    return (
+      <EmptyState
+        title="Let's get you registered"
+        description="You haven't registered yet for the 2025-2026 school year. Once you register, you'll be able to view and manage your registration here."
+        buttonText="Register Now"
+        buttonHref="/portal/register"
+        illustrationType={IllustrationType.NoData}
+      />
+    );
+  }
+
+  if (!currentRegistrationForm.isSubmitted()) {
+    return (
+      <EmptyState
+        title="Pick up where you left off"
+        description="You've started your registration for the 2025-2026 school year, but haven't finished it yet. You can continue where you left off by clicking the button below."
+        buttonText="Continue Registration"
+        buttonHref={`/portal/register`}
+        illustrationType={IllustrationType.InProgress}
+      />
+    );
+  }
 }
