@@ -7,6 +7,7 @@ import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
 
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import {
   ColorSchemeScript,
   mantineHtmlProps,
@@ -36,6 +37,7 @@ export default async function RootLayout({
           {children}
         </MantineProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
