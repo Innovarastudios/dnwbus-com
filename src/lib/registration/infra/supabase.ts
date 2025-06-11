@@ -33,8 +33,8 @@ export class SupabaseRegistrationFormPersistenceService
 {
   constructor(private readonly supabase: SupabaseClient) {}
 
-  private fromRow(row: Record<string, any>): RegistrationFormDto {
-    let result: Record<string, any> = {};
+  private fromRow(row: Record<string, unknown>): RegistrationFormDto {
+    const result: Record<string, unknown> = {};
     for (const [key, dbKey] of Object.entries(KEY_TO_DB_COLUMN)) {
       result[key] = row[dbKey];
     }
@@ -43,8 +43,8 @@ export class SupabaseRegistrationFormPersistenceService
 
   private toRow(
     registrationForm: Partial<RegistrationFormDto>,
-  ): Record<string, any> {
-    let result: Record<string, any> = {};
+  ): Record<string, unknown> {
+    const result: Record<string, unknown> = {};
     for (const [key, dbKey] of Object.entries(KEY_TO_DB_COLUMN)) {
       const value = registrationForm[key as keyof RegistrationFormDto];
       if (value !== undefined) {
@@ -54,8 +54,8 @@ export class SupabaseRegistrationFormPersistenceService
     return result;
   }
 
-  private fromStudentRow(row: Record<string, any>): StudentDto {
-    let result: Record<string, any> = {};
+  private fromStudentRow(row: Record<string, unknown>): StudentDto {
+    const result: Record<string, unknown> = {};
     for (const [key, dbKey] of Object.entries(STUDENT_KEY_TO_DB_COLUMN)) {
       result[key] = row[dbKey];
     }

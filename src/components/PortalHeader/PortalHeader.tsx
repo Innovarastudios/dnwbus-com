@@ -51,7 +51,7 @@ export const PortalHeader = ({ isAdmin }: PortalHeaderProps) => {
     const authClient = await getAuthClient();
     try {
       await authClient.signOut();
-    } catch (e) {
+    } catch {
       // Optionally handle error
     }
     router.push('/logout');

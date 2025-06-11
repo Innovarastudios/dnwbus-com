@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react';
 import {
-  Autocomplete,
   Combobox,
   Loader,
   TextInput,

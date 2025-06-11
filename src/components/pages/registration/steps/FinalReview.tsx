@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Money } from 'ts-money';
 import {
   Box,
@@ -11,12 +11,11 @@ import {
 } from '@mantine/core';
 import { AddressInput } from '@/components/fields/text/AddressInput/AddressInput';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
-import { ChildInfo, RouteOption, SchoolOption } from './StudentInfoStep';
+import { ChildInfo, RouteOption } from './StudentInfoStep';
 
 interface FinalReviewProps {
-  parentInfo: any;
+  parentInfo: Record<string, unknown>;
   childrenInfo: ChildInfo[];
-  schools: SchoolOption[];
   routeOptionsBySchool: Record<number, RouteOption[]>;
   billingAddress: string;
   billingAddressComponents: GeocodedAddress | null;
@@ -35,7 +34,6 @@ const IS_LATE = false; // TODO: Replace with real logic
 export const FinalReview: React.FC<FinalReviewProps> = ({
   parentInfo,
   childrenInfo,
-  schools,
   routeOptionsBySchool,
   billingAddress,
   billingAddressComponents,

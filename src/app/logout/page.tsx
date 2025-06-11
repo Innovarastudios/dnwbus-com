@@ -6,7 +6,7 @@ export default async function LogoutPage() {
     const authServiceFactory = await getAuthServiceFactory();
     const authService = await authServiceFactory.fromServerContext();
     await authService.signOut();
-  } catch (e) {
+  } catch {
     // Ignore session missing errors
   }
   return redirect('/');

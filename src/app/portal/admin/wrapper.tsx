@@ -17,7 +17,7 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
 
   const onLogout = useCallback(async () => {
     router.push('/logout');
-  }, []);
+  }, [router]);
 
   return (
     <Refine
