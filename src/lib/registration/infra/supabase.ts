@@ -38,7 +38,7 @@ export class SupabaseRegistrationFormPersistenceService
     for (const [key, dbKey] of Object.entries(KEY_TO_DB_COLUMN)) {
       result[key] = row[dbKey];
     }
-    return result as RegistrationFormDto;
+    return result as unknown as RegistrationFormDto;
   }
 
   private toRow(
@@ -59,7 +59,7 @@ export class SupabaseRegistrationFormPersistenceService
     for (const [key, dbKey] of Object.entries(STUDENT_KEY_TO_DB_COLUMN)) {
       result[key] = row[dbKey];
     }
-    return result as StudentDto;
+    return result as unknown as StudentDto;
   }
 
   async getRegistrationFormById(id: number): Promise<RegistrationFormDto> {
@@ -73,7 +73,11 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return this.fromRow(data);
+    if (!data) {
+      throw new Error(`Registration form with id ${id} not found`);
+    }
+
+    return this.fromRow(data as unknown as Record<string, unknown>);
   }
 
   async getRegistrationFormsByUserId(
@@ -88,7 +92,7 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return data?.map(this.fromRow) ?? [];
+    return data?.map((row) => this.fromRow(row as unknown as Record<string, unknown>)) ?? [];
   }
   async createRegistrationForm(
     userId: string,
@@ -107,7 +111,11 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return this.fromRow(data);
+    if (!data) {
+      throw new Error('Failed to create registration form');
+    }
+
+    return this.fromRow(data as unknown as Record<string, unknown>);
   }
   async updateRegistrationForm(
     id: number,
@@ -127,7 +135,11 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return this.fromRow(data);
+    if (!data) {
+      throw new Error(`Registration form with id ${id} not found`);
+    }
+
+    return this.fromRow(data as unknown as Record<string, unknown>);
   }
   async deleteRegistrationForm(id: number): Promise<void> {
     const { error } = await this.supabase
@@ -151,7 +163,7 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return data?.map(this.fromStudentRow) ?? [];
+    return data?.map((row) => this.fromStudentRow(row as unknown as Record<string, unknown>)) ?? [];
   }
 
   async getStudentById(id: number): Promise<StudentDto> {
@@ -165,7 +177,11 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return this.fromStudentRow(data);
+    if (!data) {
+      throw new Error(`Student with id ${id} not found`);
+    }
+
+    return this.fromStudentRow(data as unknown as Record<string, unknown>);
   }
 
   async createStudentForRegistrationForm(
@@ -189,7 +205,11 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return this.fromStudentRow(data);
+    if (!data) {
+      throw new Error('Failed to create student');
+    }
+
+    return this.fromStudentRow(data as unknown as Record<string, unknown>);
   }
   async deleteStudent(id: number): Promise<void> {
     const { error } = await this.supabase
@@ -216,7 +236,11 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return this.fromStudentRow(data);
+    if (!data) {
+      throw new Error(`Student with id ${id} not found`);
+    }
+
+    return this.fromStudentRow(data as unknown as Record<string, unknown>);
   }
 
   async getRouteOptionIdsBySchoolId(schoolId: number): Promise<number[]> {

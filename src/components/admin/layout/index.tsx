@@ -5,10 +5,8 @@ import { AdminHeader } from './header';
 import { AdminSider } from './sider';
 
 export const AdminLayout: React.FC<
-  PropsWithChildren<{
-    onLogout: () => void;
-  }>
-> = ({ onLogout, children }) => {
+  PropsWithChildren
+> = ({ children }) => {
   const [navOpened, { toggle: toggleNav }] = useDisclosure();
 
   const collapsed = !navOpened;
@@ -24,7 +22,6 @@ export const AdminLayout: React.FC<
       padding="md"
     >
       <AdminHeader
-        onLogout={onLogout}
         leftSection={
           <Burger
             color="white"
