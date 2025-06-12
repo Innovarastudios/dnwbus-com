@@ -42,8 +42,14 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
   setBillingAddress,
   setBillingAddressComponents,
 }) => {
-  // Calculate subtotal
-  let subtotal = new Money(0, CURRENCY);
+  // Calculate subtotal with door-to-door fees
+  let baseSubtotal = new Money(0, CURRENCY);
+  let doorToDoorPerFamilyTotal = new Money(0, CURRENCY);
+  let doorToDoorPerStudentTotal = new Money(0, CURRENCY);
+
+  // Track unique families requesting door-to-door (one fee per family even with multiple children)
+  const familiesRequestingDoorToDoor = new Set<number>();
+
   childrenInfo.forEach((child) => {
     const routeOptions = child.school_id
       ? routeOptionsBySchool[child.school_id]
@@ -52,9 +58,39 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
       (r) => r.id === child.route_option_id,
     );
     if (routeOption) {
-      subtotal = subtotal.add(routeOption.price);
+      // Base price
+      baseSubtotal = baseSubtotal.add(routeOption.price);
+
+      // Door-to-door fees
+      if (child.door_to_door_selected && routeOption.is_door_to_door_offered) {
+        // Per-family fee (only charge once per family)
+        if (
+          routeOption.door_to_door_price_per_family_units &&
+          !familiesRequestingDoorToDoor.has(1)
+        ) {
+          const familyFee = new Money(
+            routeOption.door_to_door_price_per_family_units,
+            CURRENCY,
+          );
+          doorToDoorPerFamilyTotal = doorToDoorPerFamilyTotal.add(familyFee);
+          familiesRequestingDoorToDoor.add(1); // Track that family fee has been added
+        }
+
+        // Per-student fee
+        if (routeOption.door_to_door_price_per_student_units) {
+          const studentFee = new Money(
+            routeOption.door_to_door_price_per_student_units,
+            CURRENCY,
+          );
+          doorToDoorPerStudentTotal = doorToDoorPerStudentTotal.add(studentFee);
+        }
+      }
     }
   });
+
+  const subtotal = baseSubtotal
+    .add(doorToDoorPerFamilyTotal)
+    .add(doorToDoorPerStudentTotal);
 
   // HST
   const hst = new Money(Math.round(subtotal.amount * HST_RATE), CURRENCY);
@@ -80,8 +116,34 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
       <Box>
         <Stack gap={4}>
           <Group justify="space-between">
-            <Text>Subtotal (before tax)</Text>
+            <Text>Base Subtotal</Text>
             <Text>
+              {baseSubtotal.getCurrencyInfo().symbol_native}
+              {baseSubtotal.toString()}
+            </Text>
+          </Group>
+          {doorToDoorPerFamilyTotal.amount > 0 && (
+            <Group justify="space-between">
+              <Text c="green">Door-to-Door (Per Family)</Text>
+              <Text c="green">
+                +{doorToDoorPerFamilyTotal.getCurrencyInfo().symbol_native}
+                {doorToDoorPerFamilyTotal.toString()}
+              </Text>
+            </Group>
+          )}
+          {doorToDoorPerStudentTotal.amount > 0 && (
+            <Group justify="space-between">
+              <Text c="green">Door-to-Door (Per Student)</Text>
+              <Text c="green">
+                +{doorToDoorPerStudentTotal.getCurrencyInfo().symbol_native}
+                {doorToDoorPerStudentTotal.toString()}
+              </Text>
+            </Group>
+          )}
+          <Divider my="xs" />
+          <Group justify="space-between">
+            <Text fw={600}>Subtotal (before tax)</Text>
+            <Text fw={600}>
               {subtotal.getCurrencyInfo().symbol_native}
               {subtotal.toString()}
             </Text>
@@ -94,8 +156,8 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
             </Text>
           </Group>
           <Group justify="space-between">
-            <Text>Total (with tax)</Text>
-            <Text>
+            <Text fw={600}>Total (with tax)</Text>
+            <Text fw={600}>
               {total.getCurrencyInfo().symbol_native}
               {total.toString()}
             </Text>

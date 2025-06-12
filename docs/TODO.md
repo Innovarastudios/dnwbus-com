@@ -14,9 +14,10 @@
   - [x] Display door-to-door availability and pricing clearly
   - [x] Allow selection between standard and door-to-door service
   - [x] Collect door-to-door specific information (pickup address, special instructions)
-- [ ] **Price Calculation**: Update pricing logic to include door-to-door fees
-  - [ ] Show breakdown of standard price + door-to-door fees in review steps
-  - [ ] Handle per-family vs per-student pricing correctly
+- [x] **Price Calculation**: Update pricing logic to include door-to-door fees
+  - [x] Show breakdown of standard price + door-to-door fees in review steps
+  - [x] Handle per-family vs per-student pricing correctly
+  - [x] Handle UI for selecting door to door pricing with multiple children
 
 ### Other Registration Improvements
 - [ ] Make full terms and conditions visible on the review/consent step (not hidden behind a link)
