@@ -1,6 +1,6 @@
 -- Add door-to-door service fields to route_options table
 alter table "public"."route_options" 
-add column "is_door_to_door_offered" boolean not null default false,
+add column "is_door_to_door_offered" boolean not null default true,
 add column "door_to_door_price_per_family_units" bigint null,
 add column "door_to_door_price_per_student_units" bigint null;
 
