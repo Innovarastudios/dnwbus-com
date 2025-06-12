@@ -30,7 +30,7 @@ jobs:
       - name: Install Vercel CLI
         run: pnpm add -g vercel
       - name: Link Vercel Project
-        run: vercel link --yes --token ${{ secrets.VERCEL_TOKEN }} --project ${{ secrets.VERCEL_PROJECT_ID }} --org ${{ secrets.VERCEL_ORG_ID }}
+        run: vercel link --yes --token ${{ secrets.VERCEL_TOKEN }} --project ${{ secrets.VERCEL_PROJECT_ID }}
       - name: Pull Vercel Environment Variables
         run: vercel env pull .env.local --yes --token ${{ secrets.VERCEL_TOKEN }}
       - name: Export env vars
