@@ -27,12 +27,18 @@ jobs:
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install
+      - name: Install Vercel CLI
+        run: pnpm add -g vercel
+      - name: Pull Vercel Environment Variables
+        run: vercel env pull .env.local --yes
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Export env vars
+        run: |
+          set -a
+          source .env.local
+          set +a
       - name: Run Chromatic
         uses: chromaui/action@latest
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: ""
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
-          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ""
-          NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID: ""
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
