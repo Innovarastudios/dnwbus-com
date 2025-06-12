@@ -23,6 +23,7 @@ export interface Student {
   grade?: StudentGrade;
   school_id?: string;
   route_option_id?: string;
+  requested_door_to_door?: boolean;
 }
 
 export interface RegistrationForm {

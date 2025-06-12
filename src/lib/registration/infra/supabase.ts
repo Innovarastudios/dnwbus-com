@@ -24,6 +24,7 @@ const STUDENT_KEY_TO_DB_COLUMN = {
   grade: 'grade',
   schoolId: 'school_id',
   routeOptionId: 'route_option_id',
+  requestedDoorToDoor: 'requested_door_to_door',
 };
 
 const STUDENT_DB_KEYS = Object.values(STUDENT_KEY_TO_DB_COLUMN);
@@ -205,6 +206,7 @@ export class SupabaseRegistrationFormPersistenceService
         grade: student.grade,
         school_id: student.schoolId,
         route_option_id: student.routeOptionId,
+        requested_door_to_door: student.requestedDoorToDoor,
       })
       .select(STUDENT_DB_KEYS.join(', '))
       .single();
@@ -235,7 +237,14 @@ export class SupabaseRegistrationFormPersistenceService
   ): Promise<StudentDto> {
     const { data, error } = await this.supabase
       .from('students')
-      .update(student)
+      .update({
+        name: student.name,
+        age: student.age,
+        grade: student.grade,
+        school_id: student.schoolId,
+        route_option_id: student.routeOptionId,
+        requested_door_to_door: student.requestedDoorToDoor,
+      })
       .eq('id', id)
       .select(STUDENT_DB_KEYS.join(', '))
       .single();

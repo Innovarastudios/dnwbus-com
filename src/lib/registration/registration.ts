@@ -162,6 +162,10 @@ export class Student {
     return this.data.routeOptionId;
   }
 
+  get requestedDoorToDoor(): boolean {
+    return this.data.requestedDoorToDoor;
+  }
+
   toDto(): Omit<StudentDto, 'id' | 'registrationFormId'> {
     return {
       age: this.age,
@@ -169,6 +173,7 @@ export class Student {
       name: this.name,
       schoolId: this.schoolId,
       routeOptionId: this.routeOptionId,
+      requestedDoorToDoor: this.requestedDoorToDoor,
     };
   }
 }

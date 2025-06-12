@@ -32,6 +32,7 @@ export interface StudentDto {
   grade: StudentGrade;
   schoolId: number;
   routeOptionId: number;
+  requestedDoorToDoor: boolean;
 }
 
 export interface RegistrationFormPersistenceService {

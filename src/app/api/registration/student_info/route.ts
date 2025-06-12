@@ -16,6 +16,7 @@ const studentSchema = z.object({
   grade: z.nativeEnum(StudentGrade),
   school_id: z.number(),
   route_option_id: z.number(),
+  door_to_door_selected: z.boolean().optional(),
 });
 
 const schema = z.object({
@@ -70,6 +71,7 @@ export const POST = withAppRouterHighlight(async (request: Request) => {
       grade: student.grade,
       schoolId: student.school_id,
       routeOptionId: student.route_option_id,
+      requestedDoorToDoor: student.door_to_door_selected || false,
     });
   });
 
