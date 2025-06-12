@@ -29,5 +29,10 @@ jobs:
         run: pnpm install
       - name: Run Chromatic
         uses: chromaui/action@latest
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
+          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ""
+          NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID: ""
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
