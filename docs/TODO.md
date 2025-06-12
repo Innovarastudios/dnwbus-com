@@ -3,9 +3,9 @@
 ## 1. Registration Flow Improvements
 
 ### Door-to-Door Service Feature
-- [ ] **Database Schema**: Add boolean field `is_door_to_door_offered` to route_options table
-- [ ] **Database Schema**: Add `door_to_door_price_per_family_units` (bigint) to route_options table
-- [ ] **Database Schema**: Add `door_to_door_price_per_student_units` (bigint) to route_options table
+- [x] **Database Schema**: Add boolean field `is_door_to_door_offered` to route_options table
+- [x] **Database Schema**: Add `door_to_door_price_per_family_units` (bigint) to route_options table
+- [x] **Database Schema**: Add `door_to_door_price_per_student_units` (bigint) to route_options table
 - [ ] **Admin Interface**: Update route options admin forms to manage door-to-door settings
   - [ ] Add checkbox for "Offer Door-to-Door Service"
   - [ ] Add price inputs for per-family and per-student door-to-door fees
