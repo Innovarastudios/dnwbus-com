@@ -20,7 +20,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "chromatic": "chromatic --exit-zero-on-changes --exit-once-uploaded",
-    "supabase:codegen": "cp node_modules/emails/dist/*.tsx supabase/functions/send-email/_templates/"
+    "supabase:codegen": "cp node_modules/emails/dist/*.tsx supabase/functions/send-email/_templates/",
+    "e2e": "NODE_OPTIONS=\"--import tsx\" cucumber-js"
   },
   "keywords": [],
   "author": "",
@@ -64,8 +65,10 @@
     "zod": "^3.25.56"
   },
   "devDependencies": {
+    "@cucumber/cucumber": "^11.3.0",
     "@eslint/eslintrc": "^3.3.1",
     "@ianvs/prettier-plugin-sort-imports": "^4.4.0",
+    "@playwright/test": "^1.53.0",
     "@storybook/addon-actions": "^8.4.7",
     "@storybook/addon-backgrounds": "^8.4.7",
     "@storybook/addon-essentials": "^8.4.7",
@@ -92,6 +95,7 @@
     "storybook": "^8.4.7",
     "stylelint": "^16.11.0",
     "stylelint-config-standard-scss": "^14.0.0",
+    "tsx": "^4.19.4",
     "typescript": "^5.7.2"
   },
   "packageManager": "pnpm@10.10.0+sha512.d615db246fe70f25dcfea6d8d73dee782ce23e2245e3c4f6f888249fb568149318637dca73c2c5c8ef2a4ca0d5657fb9567188bfab47f566d1ee6ce987815c39"

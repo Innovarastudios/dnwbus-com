@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import classes from './SignupForm.module.scss';
 import { clsx } from 'clsx';
 import { TbInfoCircle } from 'react-icons/tb';
@@ -29,7 +28,6 @@ export interface SignupFormProps {
 
 export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
   const [message, setMessage] = useState(initialMessage);
-  const router = useRouter();
 
   const form = useForm({
     initialValues: {
@@ -93,7 +91,7 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
               setMessage('A confirmation link has been sent to your email.');
             } catch (error) {
               console.error(error);
-              router.push('/error');
+              setMessage('An error occurred during signup. Please try again.');
             }
           })}
         >
@@ -150,6 +148,23 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                 required: classes.required,
               }}
               error={form.isTouched('lastName') && form.errors.lastName}
+              radius="md"
+            />
+
+            <TextInput
+              required
+              label="Phone Number"
+              placeholder="555-123-4567"
+              {...form.getInputProps('phoneNumber')}
+              classNames={{
+                input: clsx({
+                  [classes.inputError]:
+                    form.isTouched('phoneNumber') && form.errors.phoneNumber,
+                }),
+                error: classes.errorText,
+                required: classes.required,
+              }}
+              error={form.isTouched('phoneNumber') && form.errors.phoneNumber}
               radius="md"
             />
 

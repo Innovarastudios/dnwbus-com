@@ -11,12 +11,11 @@ import {
 } from '@mantine/core';
 import { AddressInput } from '@/components/fields/text/AddressInput/AddressInput';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
-import { ChildInfo, RouteOption, SchoolOption } from './StudentInfoStep';
+import { ChildInfo, RouteOption } from './StudentInfoStep';
 
 interface FinalReviewProps {
   parentInfo: Record<string, unknown>;
   childrenInfo: ChildInfo[];
-  schools: SchoolOption[];
   routeOptionsBySchool: Record<number, RouteOption[]>;
   billingAddress: string;
   billingAddressComponents: GeocodedAddress | null;

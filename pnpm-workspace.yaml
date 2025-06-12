@@ -1,3 +1,10 @@
 packages:
-  - '.'
-  - 'packages/*'
+  - .
+  - packages/*
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - '@vercel/speed-insights'
+  - core-js-pure
+  - esbuild
+  - protobufjs
+  - sharp

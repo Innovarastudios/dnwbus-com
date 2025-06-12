@@ -27,6 +27,17 @@ jobs:
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install
+      - name: Install Vercel CLI
+        run: pnpm add -g vercel
+      - name: Link Vercel Project
+        run: vercel link --yes --token ${{ secrets.VERCEL_TOKEN }} --project ${{ secrets.VERCEL_PROJECT_ID }}
+      - name: Pull Vercel Environment Variables
+        run: vercel env pull .env.local --yes --token ${{ secrets.VERCEL_TOKEN }}
+      - name: Export env vars
+        run: |
+          set -a
+          source .env.local
+          set +a
       - name: Run Chromatic
         uses: chromaui/action@latest
         with:

@@ -9,9 +9,6 @@ import {
   type UseFormProps as UseFormCoreProps,
   type UseFormReturnType as UseFormReturnTypeCore,
 } from '@refinedev/core';
-
-import 'lodash-es';
-
 import {
   useForm as useMantineForm,
   type UseFormInput,
