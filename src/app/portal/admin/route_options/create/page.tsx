@@ -15,7 +15,7 @@ export default function RouteOptionCreate() {
     initialValues: {
       name: '',
       price_units: 0,
-      is_door_to_door_offered: false,
+      is_door_to_door_offered: true,
       door_to_door_price_per_family_units: null,
       door_to_door_price_per_student_units: null,
     },

@@ -1,6 +1,16 @@
 'use client';
 
 import { useShow } from '@refinedev/core';
+import {
+  Badge,
+  Card,
+  Group,
+  ScrollArea,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
+import { Show } from '@/components/admin';
 import { RouteOptionEntitlementsList } from '@/components/admin/route_options/RouteOptionEntitlementsList';
 import { IRouteOption } from '@/types/admin';
 
@@ -14,18 +24,72 @@ export default function RouteOptionShow() {
   const routeOptionData = data?.data;
 
   return (
-    <div>
-      {isLoading && <p>Loading...</p>}
-      {!isLoading && (
-        <>
-          <h1>{routeOptionData?.name}</h1>
-          <p>
-            Price: ${((routeOptionData?.price_units ?? 0) / 100).toFixed(2)}{' '}
-            {routeOptionData?.price_currency}
-          </p>
+    <ScrollArea>
+      <Show isLoading={isLoading}>
+        <Stack>
+          <Card withBorder padding="lg">
+            <Stack>
+              <Title order={2}>{routeOptionData?.name}</Title>
+
+              <Group>
+                <Text fw={600}>Base Price:</Text>
+                <Text>
+                  ${((routeOptionData?.price_units ?? 0) / 100).toFixed(2)}{' '}
+                  {routeOptionData?.price_currency}
+                </Text>
+              </Group>
+
+              <Group>
+                <Text fw={600}>Door-to-Door Service:</Text>
+                {routeOptionData?.is_door_to_door_offered ? (
+                  <Badge color="green" variant="light">
+                    Available
+                  </Badge>
+                ) : (
+                  <Badge color="gray" variant="light">
+                    Not Available
+                  </Badge>
+                )}
+              </Group>
+
+              {routeOptionData?.is_door_to_door_offered && (
+                <Stack gap="xs">
+                  {routeOptionData.door_to_door_price_per_family_units !==
+                    null && (
+                    <Group>
+                      <Text fw={600}>Door-to-Door Fee (Per Family):</Text>
+                      <Text>
+                        +$
+                        {(
+                          routeOptionData.door_to_door_price_per_family_units /
+                          100
+                        ).toFixed(2)}{' '}
+                        {routeOptionData.price_currency}
+                      </Text>
+                    </Group>
+                  )}
+                  {routeOptionData.door_to_door_price_per_student_units !==
+                    null && (
+                    <Group>
+                      <Text fw={600}>Door-to-Door Fee (Per Student):</Text>
+                      <Text>
+                        +$
+                        {(
+                          routeOptionData.door_to_door_price_per_student_units /
+                          100
+                        ).toFixed(2)}{' '}
+                        {routeOptionData.price_currency}
+                      </Text>
+                    </Group>
+                  )}
+                </Stack>
+              )}
+            </Stack>
+          </Card>
+
           <RouteOptionEntitlementsList routeOptionId={routeOptionData!.id} />
-        </>
-      )}
-    </div>
+        </Stack>
+      </Show>
+    </ScrollArea>
   );
 }
