@@ -46,6 +46,9 @@ export interface RegistrationFormProps {
       name: string;
       price_units: number;
       price_currency: string;
+      is_door_to_door_offered: boolean;
+      door_to_door_price_per_family_units: number | null;
+      door_to_door_price_per_student_units: number | null;
     }[]
   >;
 }
@@ -184,6 +187,11 @@ export function RegistrationForm({
         id: opt.id,
         name: opt.name,
         price: new Money(opt.price_units, opt.price_currency),
+        is_door_to_door_offered: opt.is_door_to_door_offered,
+        door_to_door_price_per_family_units:
+          opt.door_to_door_price_per_family_units,
+        door_to_door_price_per_student_units:
+          opt.door_to_door_price_per_student_units,
       }));
     },
   );

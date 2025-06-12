@@ -4,12 +4,16 @@ import { TbInfoCircle } from 'react-icons/tb';
 import { Money } from 'ts-money';
 import {
   Alert,
+  Badge,
   Box,
   Button,
+  Checkbox,
   Group,
   NumberInput,
   Select,
   Stack,
+  Text,
+  Textarea,
   TextInput,
   Title,
 } from '@mantine/core';
@@ -21,6 +25,9 @@ export interface ChildInfo {
   age?: number;
   school_id?: number;
   route_option_id?: number;
+  door_to_door_selected?: boolean;
+  door_to_door_pickup_address?: string;
+  door_to_door_special_instructions?: string;
 }
 
 export interface SchoolOption {
@@ -35,10 +42,17 @@ export interface RouteOption {
   id: number;
   name: string;
   price: Money;
+  is_door_to_door_offered: boolean;
+  door_to_door_price_per_family_units: number | null;
+  door_to_door_price_per_student_units: number | null;
 }
 
 function formatRouteOption(routeOption: RouteOption) {
-  return `${routeOption.name} (${routeOption.price.getCurrencyInfo().symbol_native}${routeOption.price.toString()})`;
+  const basePrice = `${routeOption.price.getCurrencyInfo().symbol_native}${routeOption.price.toString()}`;
+  const doorToDoorIndicator = routeOption.is_door_to_door_offered
+    ? ' [Door-to-Door Available]'
+    : '';
+  return `${routeOption.name} (${basePrice}${doorToDoorIndicator})`;
 }
 
 function formatSchool(school: SchoolOption) {
@@ -197,6 +211,100 @@ export function StudentInfoStep({
               >
                 {school.disclaimer}
               </Alert>
+            )}
+
+            {/* Door-to-Door Service Options */}
+            {routeOption?.is_door_to_door_offered && (
+              <Box
+                mt="md"
+                p="sm"
+                style={{ backgroundColor: '#f8f9fa', borderRadius: 4 }}
+              >
+                <Stack gap="xs">
+                  <Group>
+                    <Badge color="green" variant="light">
+                      Door-to-Door Available
+                    </Badge>
+                    <Text size="sm" c="dimmed">
+                      Additional service for convenient pickup and drop-off
+                    </Text>
+                  </Group>
+
+                  {(routeOption.door_to_door_price_per_family_units ||
+                    routeOption.door_to_door_price_per_student_units) && (
+                    <Text size="sm" fw={500}>
+                      Additional Fees:
+                      {routeOption.door_to_door_price_per_family_units && (
+                        <>
+                          {' '}
+                          +$
+                          {(
+                            routeOption.door_to_door_price_per_family_units /
+                            100
+                          ).toFixed(2)}
+                          /family
+                        </>
+                      )}
+                      {routeOption.door_to_door_price_per_family_units &&
+                        routeOption.door_to_door_price_per_student_units &&
+                        ', '}
+                      {routeOption.door_to_door_price_per_student_units && (
+                        <>
+                          {' '}
+                          +$
+                          {(
+                            routeOption.door_to_door_price_per_student_units /
+                            100
+                          ).toFixed(2)}
+                          /student
+                        </>
+                      )}
+                    </Text>
+                  )}
+
+                  <Checkbox
+                    label="Request Door-to-Door Service"
+                    checked={child.door_to_door_selected || false}
+                    onChange={(event) =>
+                      handleChildChange(idx, {
+                        door_to_door_selected: event.currentTarget.checked,
+                        // Clear fields when unchecked
+                        ...(!event.currentTarget.checked && {
+                          door_to_door_pickup_address: '',
+                          door_to_door_special_instructions: '',
+                        }),
+                      })
+                    }
+                  />
+
+                  {child.door_to_door_selected && (
+                    <Stack gap="xs">
+                      <TextInput
+                        label="Pickup Address"
+                        placeholder="Enter the address where your child should be picked up"
+                        value={child.door_to_door_pickup_address || ''}
+                        onChange={(e) =>
+                          handleChildChange(idx, {
+                            door_to_door_pickup_address: e.target.value,
+                          })
+                        }
+                        required
+                      />
+                      <Textarea
+                        label="Special Instructions (Optional)"
+                        placeholder="Any special instructions for pickup/drop-off (e.g., apartment number, contact info, etc.)"
+                        value={child.door_to_door_special_instructions || ''}
+                        onChange={(e) =>
+                          handleChildChange(idx, {
+                            door_to_door_special_instructions: e.target.value,
+                          })
+                        }
+                        rows={3}
+                      />
+                    </Stack>
+                  )}
+                </Stack>
+              </Box>
             )}
           </Box>
         );

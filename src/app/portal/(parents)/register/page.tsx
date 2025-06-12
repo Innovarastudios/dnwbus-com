@@ -78,7 +78,9 @@ export default async function RegisterPage() {
   const { data: routeOptionsData = [] } = await supabase
     .schema('public')
     .from('route_options')
-    .select('id, name, price_units, price_currency');
+    .select(
+      'id, name, price_units, price_currency, is_door_to_door_offered, door_to_door_price_per_family_units, door_to_door_price_per_student_units',
+    );
 
   const { data: routeOptionsBySchoolData = [] } = await supabase
     .schema('public')
@@ -97,6 +99,9 @@ export default async function RegisterPage() {
         name: string;
         price_units: number;
         price_currency: string;
+        is_door_to_door_offered: boolean;
+        door_to_door_price_per_family_units: number | null;
+        door_to_door_price_per_student_units: number | null;
       }
     >,
   );
@@ -116,6 +121,9 @@ export default async function RegisterPage() {
         name: string;
         price_units: number;
         price_currency: string;
+        is_door_to_door_offered: boolean;
+        door_to_door_price_per_family_units: number | null;
+        door_to_door_price_per_student_units: number | null;
       }[]
     >,
   );

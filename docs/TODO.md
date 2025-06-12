@@ -10,10 +10,10 @@
   - [x] Add checkbox for "Offer Door-to-Door Service"
   - [x] Add price inputs for per-family and per-student door-to-door fees
   - [x] Update route options list view to show door-to-door availability
-- [ ] **Registration Form**: Update route option selection to show door-to-door options
-  - [ ] Display door-to-door availability and pricing clearly
-  - [ ] Allow selection between standard and door-to-door service
-  - [ ] Collect door-to-door specific information (pickup address, special instructions)
+- [x] **Registration Form**: Update route option selection to show door-to-door options
+  - [x] Display door-to-door availability and pricing clearly
+  - [x] Allow selection between standard and door-to-door service
+  - [x] Collect door-to-door specific information (pickup address, special instructions)
 - [ ] **Price Calculation**: Update pricing logic to include door-to-door fees
   - [ ] Show breakdown of standard price + door-to-door fees in review steps
   - [ ] Handle per-family vs per-student pricing correctly
