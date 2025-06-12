@@ -162,7 +162,18 @@ export function RegistrationForm({
     } finally {
       setIsLoading(false);
     }
-  }, [active, parentInfo, childrenInfo, initialData?.id, isAllAcknowledged, billingAddress, billingAddressComponents, finalReviewMode, router, useParentAddress]);
+  }, [
+    active,
+    parentInfo,
+    childrenInfo,
+    initialData?.id,
+    isAllAcknowledged,
+    billingAddress,
+    billingAddressComponents,
+    finalReviewMode,
+    router,
+    useParentAddress,
+  ]);
   const prevStep = () =>
     setActive((current) => (current > 0 ? current - 1 : current));
 

@@ -92,7 +92,11 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return data?.map((row) => this.fromRow(row as unknown as Record<string, unknown>)) ?? [];
+    return (
+      data?.map((row) =>
+        this.fromRow(row as unknown as Record<string, unknown>),
+      ) ?? []
+    );
   }
   async createRegistrationForm(
     userId: string,
@@ -163,7 +167,11 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return data?.map((row) => this.fromStudentRow(row as unknown as Record<string, unknown>)) ?? [];
+    return (
+      data?.map((row) =>
+        this.fromStudentRow(row as unknown as Record<string, unknown>),
+      ) ?? []
+    );
   }
 
   async getStudentById(id: number): Promise<StudentDto> {

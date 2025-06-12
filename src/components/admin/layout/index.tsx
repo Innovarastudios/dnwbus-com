@@ -4,9 +4,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { AdminHeader } from './header';
 import { AdminSider } from './sider';
 
-export const AdminLayout: React.FC<
-  PropsWithChildren
-> = ({ children }) => {
+export const AdminLayout: React.FC<PropsWithChildren> = ({ children }) => {
   const [navOpened, { toggle: toggleNav }] = useDisclosure();
 
   const collapsed = !navOpened;

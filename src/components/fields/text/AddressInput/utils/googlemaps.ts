@@ -11,7 +11,9 @@ export interface StructuredAddress {
  * The logic for extracting these components is based on the example at:
  * https://developers.google.com/maps/documentation/javascript/examples/places-autocomplete-addressform
  */
-export function getStructuredAddressComponents(addressComponents: google.maps.places.AddressComponent[]) : StructuredAddress {
+export function getStructuredAddressComponents(
+  addressComponents: google.maps.places.AddressComponent[],
+): StructuredAddress {
   const address: StructuredAddress = {
     addressLine1: '',
     addressLine2: '',

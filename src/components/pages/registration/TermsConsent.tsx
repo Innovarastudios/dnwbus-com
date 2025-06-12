@@ -1,10 +1,6 @@
 import { ReactNode, useState } from 'react';
 import Link from 'next/link';
-import {
-  TbCircleCheck,
-  TbInfoCircle,
-  TbPhoneCall,
-} from 'react-icons/tb';
+import { TbCircleCheck, TbInfoCircle, TbPhoneCall } from 'react-icons/tb';
 import {
   Alert,
   Button,
@@ -40,8 +36,12 @@ const SECTION_CONTENT: Record<
         .
       </Text>,
       <Text key="first-come">Busing is first come, first served.</Text>,
-      <Text key="minimum-req">Routes are subject to minimum registration requirements.</Text>,
-      <Text key="waitlist">Once a bus is full, families will be waitlisted.</Text>,
+      <Text key="minimum-req">
+        Routes are subject to minimum registration requirements.
+      </Text>,
+      <Text key="waitlist">
+        Once a bus is full, families will be waitlisted.
+      </Text>,
     ],
     link: '/terms-and-conditions',
   },
@@ -115,8 +115,8 @@ export function TermsConsent({
         title="You're almost done"
         icon={<TbInfoCircle />}
       >
-        Congratulations! You&apos;re almost done with your registration. Before you
-        can submit your registration, please review the following terms and
+        Congratulations! You&apos;re almost done with your registration. Before
+        you can submit your registration, please review the following terms and
         policies.
       </Alert>
       <Grid gutter="xl">
