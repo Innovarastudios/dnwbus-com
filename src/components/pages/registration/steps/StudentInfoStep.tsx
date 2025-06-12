@@ -268,41 +268,9 @@ export function StudentInfoStep({
                     onChange={(event) =>
                       handleChildChange(idx, {
                         door_to_door_selected: event.currentTarget.checked,
-                        // Clear fields when unchecked
-                        ...(!event.currentTarget.checked && {
-                          door_to_door_pickup_address: '',
-                          door_to_door_special_instructions: '',
-                        }),
                       })
                     }
                   />
-
-                  {child.door_to_door_selected && (
-                    <Stack gap="xs">
-                      <TextInput
-                        label="Pickup Address"
-                        placeholder="Enter the address where your child should be picked up"
-                        value={child.door_to_door_pickup_address || ''}
-                        onChange={(e) =>
-                          handleChildChange(idx, {
-                            door_to_door_pickup_address: e.target.value,
-                          })
-                        }
-                        required
-                      />
-                      <Textarea
-                        label="Special Instructions (Optional)"
-                        placeholder="Any special instructions for pickup/drop-off (e.g., apartment number, contact info, etc.)"
-                        value={child.door_to_door_special_instructions || ''}
-                        onChange={(e) =>
-                          handleChildChange(idx, {
-                            door_to_door_special_instructions: e.target.value,
-                          })
-                        }
-                        rows={3}
-                      />
-                    </Stack>
-                  )}
                 </Stack>
               </Box>
             )}
