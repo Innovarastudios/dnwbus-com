@@ -220,7 +220,6 @@ export function RegistrationForm({
                   <FinalReview
                     parentInfo={parentInfo}
                     childrenInfo={childrenInfo}
-                    schools={schools}
                     routeOptionsBySchool={formattedRouteOptionsBySchool}
                     billingAddress={billingAddress}
                     billingAddressComponents={billingAddressComponents}

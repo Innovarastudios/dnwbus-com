@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import classes from './SignupForm.module.scss';
 import { clsx } from 'clsx';
 import { TbInfoCircle } from 'react-icons/tb';
@@ -29,7 +28,6 @@ export interface SignupFormProps {
 
 export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
   const [message, setMessage] = useState(initialMessage);
-  const router = useRouter();
 
   const form = useForm({
     initialValues: {
