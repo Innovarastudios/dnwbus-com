@@ -1,6 +1,6 @@
 'use client';
 
-import { MultiSelect, ScrollArea, Select, TextInput } from '@mantine/core';
+import { MultiSelect, ScrollArea, TextInput } from '@mantine/core';
 import { Edit } from '@/components/admin';
 import { useForm } from '@/hooks/admin';
 import { IUser } from '@/types/admin';

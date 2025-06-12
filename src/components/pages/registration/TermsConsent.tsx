@@ -1,11 +1,6 @@
 import { ReactNode, useState } from 'react';
 import Link from 'next/link';
-import {
-  TbCheck,
-  TbCircleCheck,
-  TbInfoCircle,
-  TbPhoneCall,
-} from 'react-icons/tb';
+import { TbCircleCheck, TbInfoCircle, TbPhoneCall } from 'react-icons/tb';
 import {
   Alert,
   Button,
@@ -27,7 +22,7 @@ const SECTION_CONTENT: Record<
   terms: {
     title: 'Terms and Conditions',
     points: [
-      <Text>
+      <Text key="contact">
         Registration is not valid if the family has any outstanding balance. If
         this is the case for your family, please contact our office at{' '}
         <Button
@@ -40,9 +35,13 @@ const SECTION_CONTENT: Record<
         </Button>
         .
       </Text>,
-      <Text>Busing is first come, first served.</Text>,
-      <Text>Routes are subject to minimum registration requirements.</Text>,
-      <Text>Once a bus is full, families will be waitlisted.</Text>,
+      <Text key="first-come">Busing is first come, first served.</Text>,
+      <Text key="minimum-req">
+        Routes are subject to minimum registration requirements.
+      </Text>,
+      <Text key="waitlist">
+        Once a bus is full, families will be waitlisted.
+      </Text>,
     ],
     link: '/terms-and-conditions',
   },
@@ -54,7 +53,7 @@ const SECTION_CONTENT: Record<
   payment: {
     title: 'Payment Terms',
     points: [
-      <Stack>
+      <Stack key="deposit">
         <Text>
           A deposit of <strong>$100 per child</strong> is required to finalize
           registration
@@ -72,7 +71,7 @@ const SECTION_CONTENT: Record<
           </Stack>
         </Group>
       </Stack>,
-      <Stack>
+      <Stack key="payment-methods">
         <Text>
           Payments are accepted <strong>only over 10 months</strong> via:
         </Text>
@@ -116,8 +115,8 @@ export function TermsConsent({
         title="You're almost done"
         icon={<TbInfoCircle />}
       >
-        Congratulations! You're almost done with your registration. Before you
-        can submit your registration, please review the following terms and
+        Congratulations! You&apos;re almost done with your registration. Before
+        you can submit your registration, please review the following terms and
         policies.
       </Alert>
       <Grid gutter="xl">

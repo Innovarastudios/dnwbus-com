@@ -120,7 +120,7 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
 
           <Group justify="space-between" mt="xl">
             <Text size="sm">
-              Don't have an account? &nbsp;
+              Don&apos;t have an account? &nbsp;
               <Anchor
                 component={Link}
                 href="/signup"

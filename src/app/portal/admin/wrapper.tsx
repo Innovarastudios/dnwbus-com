@@ -1,7 +1,6 @@
 'use client';
 
-import { PropsWithChildren, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
+import { PropsWithChildren } from 'react';
 import { Refine } from '@refinedev/core';
 import routerProvider from '@refinedev/nextjs-router';
 import { dataProvider } from '@refinedev/supabase';
@@ -13,11 +12,6 @@ export type AdminWrapperProps = PropsWithChildren;
 
 export const AdminWrapper = ({ children }: AdminWrapperProps) => {
   const supabase = getOrCreateClient();
-  const router = useRouter();
-
-  const onLogout = useCallback(async () => {
-    router.push('/logout');
-  }, []);
 
   return (
     <Refine
@@ -62,7 +56,7 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
         },
       ]}
     >
-      <AdminLayout onLogout={onLogout}>{children}</AdminLayout>
+      <AdminLayout>{children}</AdminLayout>
     </Refine>
   );
 };

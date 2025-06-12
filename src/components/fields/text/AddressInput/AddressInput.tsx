@@ -1,11 +1,5 @@
 import React, { useCallback } from 'react';
-import {
-  Autocomplete,
-  Combobox,
-  Loader,
-  TextInput,
-  useCombobox,
-} from '@mantine/core';
+import { Combobox, Loader, TextInput, useCombobox } from '@mantine/core';
 import {
   GeocodedAddress,
   usePlacesAutocomplete,

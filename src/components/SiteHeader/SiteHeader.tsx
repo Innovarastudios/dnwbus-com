@@ -52,7 +52,7 @@ export function SiteHeader() {
     if (authClient) {
       try {
         await authClient.signOut(); // client-side sign out
-      } catch (e) {
+      } catch {
         // Optionally handle error
       }
     }

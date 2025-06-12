@@ -115,7 +115,7 @@ export class RegistrationForm {
   async submit(): Promise<void> {
     await this.validate();
 
-    const { submittedAt, createdAt, updatedAt, id, ...rest } = this.data;
+    const { ...rest } = this.data;
 
     await this.persistenceService.updateRegistrationForm(this.data.id, {
       ...rest,

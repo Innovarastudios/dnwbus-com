@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { fn } from '@storybook/test';
 import { AddressInput } from './AddressInput';
 
-export default {
+const meta = {
   title: 'Registration/AddressInput',
   component: AddressInput,
 };
+
+export default meta;
 
 export const Default = () => {
   const [value, setValue] = useState('');

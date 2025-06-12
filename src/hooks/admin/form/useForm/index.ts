@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import {
-  flattenObjectKeys,
   useForm as useFormCore,
   useRefineContext,
   useTranslate,
@@ -10,7 +9,9 @@ import {
   type UseFormProps as UseFormCoreProps,
   type UseFormReturnType as UseFormReturnTypeCore,
 } from '@refinedev/core';
-import { get, has, set } from 'lodash-es';
+
+import 'lodash-es';
+
 import {
   useForm as useMantineForm,
   type UseFormInput,
@@ -136,7 +137,6 @@ export const useForm = <
     initialize,
     onSubmit: onMantineSubmit,
     isDirty,
-    resetDirty,
     setFieldError,
     values,
   } = useMantineFormResult;
@@ -196,7 +196,7 @@ export const useForm = <
     if (query?.data?.data) {
       initialize(query.data.data as unknown as TVariables);
     }
-  }, [query?.data]);
+  }, [query?.data, initialize]);
 
   const isValuesChanged = isDirty();
 

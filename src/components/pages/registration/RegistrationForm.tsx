@@ -6,7 +6,6 @@ import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
 import {
   Button,
-  Checkbox,
   Container,
   Grid,
   Group,
@@ -163,7 +162,18 @@ export function RegistrationForm({
     } finally {
       setIsLoading(false);
     }
-  }, [active, parentInfo, childrenInfo, initialData?.id, isAllAcknowledged]);
+  }, [
+    active,
+    parentInfo,
+    childrenInfo,
+    initialData?.id,
+    isAllAcknowledged,
+    billingAddress,
+    billingAddressComponents,
+    finalReviewMode,
+    router,
+    useParentAddress,
+  ]);
   const prevStep = () =>
     setActive((current) => (current > 0 ? current - 1 : current));
 

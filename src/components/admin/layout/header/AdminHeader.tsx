@@ -44,11 +44,10 @@ function LogoWithTitle() {
 }
 
 export interface AdminHeaderProps {
-  onLogout: () => void;
   leftSection?: ReactNode;
 }
 
-export const AdminHeader = ({ onLogout }: AdminHeaderProps) => {
+export const AdminHeader = ({}: AdminHeaderProps) => {
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
     useDisclosure(false);
 
@@ -58,7 +57,7 @@ export const AdminHeader = ({ onLogout }: AdminHeaderProps) => {
     const authClient = await getAuthClient();
     try {
       await authClient.signOut();
-    } catch (e) {
+    } catch {
       // Optionally handle error
     }
     router.push('/logout');

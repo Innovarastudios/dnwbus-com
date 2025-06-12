@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Money } from 'ts-money';
 import {
   Box,
@@ -14,7 +14,7 @@ import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/use
 import { ChildInfo, RouteOption, SchoolOption } from './StudentInfoStep';
 
 interface FinalReviewProps {
-  parentInfo: any;
+  parentInfo: Record<string, unknown>;
   childrenInfo: ChildInfo[];
   schools: SchoolOption[];
   routeOptionsBySchool: Record<number, RouteOption[]>;
@@ -35,7 +35,6 @@ const IS_LATE = false; // TODO: Replace with real logic
 export const FinalReview: React.FC<FinalReviewProps> = ({
   parentInfo,
   childrenInfo,
-  schools,
   routeOptionsBySchool,
   billingAddress,
   billingAddressComponents,
@@ -165,7 +164,9 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
         />
 
         <AddressInput
-          value={useParentAddress ? parentInfo.address : billingAddress}
+          value={
+            useParentAddress ? (parentInfo.address as string) : billingAddress
+          }
           onChange={setBillingAddress}
           onSelect={setBillingAddressComponents}
           disabled={useParentAddress}
