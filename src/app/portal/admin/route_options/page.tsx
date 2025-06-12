@@ -2,7 +2,15 @@
 
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
-import { Group, Pagination, ScrollArea, Table } from '@mantine/core';
+import {
+  Badge,
+  Group,
+  Pagination,
+  ScrollArea,
+  Stack,
+  Table,
+  Text,
+} from '@mantine/core';
 import { DeleteButton, EditButton, List, ShowButton } from '@/components/admin';
 import { IRouteOption } from '@/types/admin';
 
@@ -16,10 +24,41 @@ const columns: ColumnDef<IRouteOption>[] = [
   },
   {
     id: 'price_units',
-    header: 'Price',
+    header: 'Base Price',
     accessorKey: 'price_units',
     cell: function render({ getValue }) {
       return `$${((getValue() as number) / 100).toFixed(2)}`;
+    },
+  },
+  {
+    id: 'is_door_to_door_offered',
+    header: 'Door-to-Door',
+    accessorKey: 'is_door_to_door_offered',
+    cell: function render({ getValue, row }) {
+      const isDoorToDoorOffered = getValue() as boolean;
+      const perFamily = row.original.door_to_door_price_per_family_units;
+      const perStudent = row.original.door_to_door_price_per_student_units;
+
+      if (!isDoorToDoorOffered) {
+        return (
+          <Badge color="gray" variant="light">
+            Not Available
+          </Badge>
+        );
+      }
+
+      return (
+        <Stack gap={4}>
+          <Badge color="green" variant="light">
+            Available
+          </Badge>
+          <Text size="xs">
+            {perFamily && `+$${(perFamily / 100).toFixed(2)}/family`}
+            {perFamily && perStudent && ', '}
+            {perStudent && `+$${(perStudent / 100).toFixed(2)}/student`}
+          </Text>
+        </Stack>
+      );
     },
   },
   {

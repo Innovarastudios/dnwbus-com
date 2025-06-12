@@ -6,10 +6,10 @@
 - [x] **Database Schema**: Add boolean field `is_door_to_door_offered` to route_options table
 - [x] **Database Schema**: Add `door_to_door_price_per_family_units` (bigint) to route_options table
 - [x] **Database Schema**: Add `door_to_door_price_per_student_units` (bigint) to route_options table
-- [ ] **Admin Interface**: Update route options admin forms to manage door-to-door settings
-  - [ ] Add checkbox for "Offer Door-to-Door Service"
-  - [ ] Add price inputs for per-family and per-student door-to-door fees
-  - [ ] Update route options list view to show door-to-door availability
+- [x] **Admin Interface**: Update route options admin forms to manage door-to-door settings
+  - [x] Add checkbox for "Offer Door-to-Door Service"
+  - [x] Add price inputs for per-family and per-student door-to-door fees
+  - [x] Update route options list view to show door-to-door availability
 - [ ] **Registration Form**: Update route option selection to show door-to-door options
   - [ ] Display door-to-door availability and pricing clearly
   - [ ] Allow selection between standard and door-to-door service

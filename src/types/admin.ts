@@ -50,7 +50,10 @@ export type IRouteOption = {
   id: ID;
   name: string;
   price_units: number;
-  price_currency: number;
+  price_currency: string;
+  is_door_to_door_offered: boolean;
+  door_to_door_price_per_family_units: number | null;
+  door_to_door_price_per_student_units: number | null;
 };
 
 export type ISchoolRouteOption = {
