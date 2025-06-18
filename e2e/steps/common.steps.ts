@@ -12,12 +12,7 @@ After(async function () {
 });
 
 // Common Given steps
-Given('I am logged in as a parent', async function () {
-  // TODO: Implement parent login
-  console.log('TODO: Login as parent user');
-  // For now, navigate to portal
-  await this.page.goto(`${config.baseUrl}/portal`);
-});
+// Note: 'I am logged in as a parent' is defined in registration-form-navigation.steps.ts
 
 // Common When steps
 When('I click on the {string} link', async function (linkText: string) {
