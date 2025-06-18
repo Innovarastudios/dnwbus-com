@@ -89,5 +89,5 @@ Then('I should see a success message', async function () {
 });
 
 Then('I should receive an email with a link to verify my account', function () {
-  return;
+  return 'manual testing required';
 });

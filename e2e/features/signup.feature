@@ -5,6 +5,7 @@ Feature: Signup
     When I click on the "Sign up" link
     Then I should see the signup page
 
+  @manual
   Scenario: Signup with valid credentials
     Given I am on the signup page
     When I fill in the signup form with valid credentials

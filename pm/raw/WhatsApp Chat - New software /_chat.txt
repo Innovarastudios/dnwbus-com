@@ -1,0 +1,437 @@
+[2024-02-20, 10:20:47 AM] New software : ‎Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
+[2024-02-20, 10:20:47 AM] Yisroel Goldstein: ‎Yisroel Goldstein created this group
+[2024-02-20, 10:20:47 AM] New software : ‎You were added
+[2024-11-05, 8:03:21 PM] Yisroel Goldstein: @16475149863 
+I would like to try to get on track to finish this up over the next couple months. Please advise your availability for an update.
+[2024-11-05, 8:02:26 PM] Elisha (Eric) Gross: ‎Yisroel Goldstein removed Elisha (Eric) Gross
+[2024-11-05, 8:02:41 PM] ~ Ariella: ‎Yisroel Goldstein added ~ Ariella
+[2024-11-06, 1:47:56 PM] Yisroel Goldstein: @16475149863 Folloing up
+[2024-11-06, 1:48:53 PM] Tzvi Melamed: Hi Rabbi. Sounds good. I actually made a lot of progress over the past couple weeks. Let’s set up a time one night at about 9:30pm or on sudnay some time?
+[2024-11-06, 1:49:46 PM] Yisroel Goldstein: Great thank you. 
+@16477191067 which works better for you?
+[2024-11-06, 8:10:51 PM] ~ Ariella: Evening is probably best. Sunday is usually hectic BH
+[2024-11-06, 8:23:29 PM] Yisroel Goldstein: Great
+[2024-11-06, 8:23:57 PM] Yisroel Goldstein: @16475149863 Is Which  evening
+[2024-11-06, 8:24:00 PM] ~ Ariella: In person? Or virtual
+[2024-11-06, 8:25:19 PM] Yisroel Goldstein: I think either can work
+[2024-11-06, 8:26:12 PM] ~ Ariella: I'm flexible
+[2024-11-06, 8:27:37 PM] Tzvi Melamed: Let’s aim for tomorrow evening at about 9:30pm?
+[2024-11-06, 8:33:28 PM] Yisroel Goldstein: That can work for me, @16477191067
+[2024-11-06, 8:58:06 PM] ~ Ariella: Sure, no prob.
+[2024-11-06, 9:37:05 PM] Yisroel Goldstein: Ty. @16477191067 can you please send calendar invite? @16475149863 please provide your email address.
+[2024-11-06, 10:14:41 PM] Tzvi Melamed: tzvi@melamed.biz
+[2024-11-07, 10:26:53 PM] Tzvi Melamed: Let’s see if we can meet again on Mon Nov 18th around the same time and I can present the admin section as well as some findings about benjo pays
+[2024-11-18, 8:58:01 PM] Tzvi Melamed: @16474029961 @16477191067 are we meeting tonight?
+[2024-11-18, 8:58:19 PM] Yisroel Goldstein: Yes. What time?
+[2024-11-18, 8:59:48 PM] ~ Ariella: Sure
+[2024-11-18, 8:59:53 PM] Tzvi Melamed: would 10 work for you?
+[2024-11-18, 9:00:23 PM] Yisroel Goldstein: Yes, but earlier would be better
+[2024-11-18, 9:01:29 PM] Tzvi Melamed: I can do 9:30
+[2024-11-18, 9:01:39 PM] ~ Ariella: Sounds good. I'll send an invite
+[2024-11-18, 9:30:30 PM] Tzvi Melamed: Sorry guys, I thought I would be ready by 9:30, but I need a bit more time. Can we try to meet later this week?
+[2024-11-18, 9:31:06 PM] ~ Ariella: What day were you thinking?
+[2024-11-18, 9:31:16 PM] Yisroel Goldstein: Would 945 tonight work for you?
+[2024-11-18, 9:31:42 PM] Tzvi Melamed: I actually don’t need to meet with you for this next step. I can send you a link later tonight or tomorrow to try to sign up and then change your status to `admin` and send instructions for how to poke around and try the UI for adding schools, etc.
+[2024-11-18, 9:32:13 PM] Tzvi Melamed: Basically, one of the libraries I’m using had a major upgrade and I tried to update the code thinking it would be a quick fix and it’s now a mess
+[2024-11-18, 9:32:26 PM] Tzvi Melamed: I will have it fixed later tonight or tomorrow, but not by 9:45
+[2024-11-18, 9:35:10 PM] Yisroel Goldstein: OK, thank you very much. Please keep us posted. Have a great night.
+[2024-11-20, 7:06:32 PM] ~ Ariella: Just following up if there was something that you wanted me to take a look at with the software
+[2024-11-21, 10:00:43 AM] Yisroel Goldstein: @16475149863 ☝🏻
+[2024-12-05, 2:12:27 PM] ~ Ariella: Hi @16475149863 any updates? I would be available to follow up with a meeting next week in the evening to discuss next steps and view the prototype
+[2024-12-05, 7:26:54 PM] Yisroel Goldstein: @16475149863 ?
+[2024-12-05, 7:48:55 PM] Tzvi Melamed: Hey, sorry for the delay. I will reply tonight
+[2024-12-11, 11:34:43 AM] ~ Ariella: @16475149863 I need to send out a client newsletter by the end of the week, is it possible to get our website looking significantly better?
+[2024-12-11, 4:58:07 PM] Tzvi Melamed: Let me see what I can do and get back to you by tomorrow early in the day
+[2024-12-12, 6:45:05 AM] Tzvi Melamed: I received a pdf depicting a new home page, but there were many details missing and it only showed the home page. I could have that built within a day, but that leaves several pages:
+
+- Registration has closed contact form
+- ⁠make a payment
+- ⁠charter inquiry
+- ⁠policies
+- ⁠contact
+
+I think the contact and charter inquiry pages are no longer necessary / could be combined with the registration has closed page into a single contact form. For make a payment, could we get rid of that form and replace it with instructions to call or email the office?
+[2024-12-12, 6:45:50 AM] Tzvi Melamed: @16474029961 do you think your son in law could send me an updated design for the remaining pages by the end of the work day?
+[2024-12-12, 6:47:12 AM] Tzvi Melamed: I’ll be able to work on this from 5-6pm and then from 8:30pm onwards
+[2024-12-12, 6:48:19 AM] Tzvi Melamed: I’m 90% finished the home page for mobile as of this morning and should be able to get that finished before 1pm today and send a link. Desktop will need many adjustments, but much faster to adjust than to start from scratch
+[2024-12-12, 6:50:23 AM] Tzvi Melamed: Better yet, I could put up a temporary contact us page with no form and just links to call or email the office with a message that the site is under construction. If that’s fine for now, then I’ll send a link by the end of today
+[2024-12-12, 7:10:08 AM] Yisroel Goldstein: Let’s do this
+[2024-12-12, 7:10:24 AM] Yisroel Goldstein: I’m not sure what I’m asking for
+[2024-12-12, 7:10:47 AM] Yisroel Goldstein: Should I solicit help from Yechiel as well?
+[2024-12-12, 7:55:57 AM] Tzvi Melamed: https://dnwbus-com.vercel.app/
+[2024-12-12, 7:56:08 AM] Tzvi Melamed: mobile view should look correct. Desktop hasn’t been touched yet
+[2024-12-12, 7:58:57 AM] Tzvi Melamed: I just tested provisioning with a custom domain. This should work too: http://dnwbus-com.tzvipm.xyz
+[2024-12-12, 7:59:28 AM] Tzvi Melamed: Ah, sorry. Https is taking a while.
+[2024-12-12, 8:29:21 AM] Tzvi Melamed: Working now https://dnwbus-com.tzvipm.xyz
+[2024-12-12, 8:29:39 AM] Tzvi Melamed: We should be able to route dnwbus.com to the same server when we’re ready
+[2024-12-12, 8:29:40 AM] ~ Ariella: Hi! 
+I noticed a small mistake, the address should have the numbers first
+[2024-12-12, 8:30:06 AM] Tzvi Melamed: That’s identical to the design mock, but yes. Please send me any changes you’d like and I’ll apply them later today
+‎[2024-12-12, 8:32:49 AM] Tzvi Melamed: Website Mobile mockup.pdf • ‎1 page ‎<attached: 00000056-Website Mobile mockup.pdf>
+‎[2024-12-12, 8:32:49 AM] Tzvi Melamed: Website Desctop mockup.pdf • ‎1 page ‎<attached: 00000057-Website Desctop mockup.pdf>
+[2024-12-12, 8:37:39 AM] Tzvi Melamed: similar to what he gave me before is fine, just for a page that we can link to saying something like “site is still under construction, in the meantime, contact us” with a link.
+[2024-12-12, 8:38:21 AM] Tzvi Melamed: I don’t see a need to at the moment
+[2024-12-12, 8:58:27 AM] Yisroel Goldstein: Ok
+‎[2024-12-12, 5:17:59 PM] Tzvi Melamed: ‎<attached: 00000061-AUDIO-2024-12-12-17-17-59.opus>
+[2024-12-12, 5:18:54 PM] Yisroel Goldstein: @16478838715 Please provide here
+[2024-12-12, 7:24:35 PM] ~ Frank D’Angelo: WordPress is the web development platform.
+Hosting is with WSG, contact is Avi.
+Domain name is with SquareSpace
+[2024-12-12, 7:24:35 PM] ~ Frank D’Angelo: Here is the cPanel login info.
+URL: http://dnwbus.com:2082/
+user : dnwbus
+pass : yYcKRg+RbpIN
+[2024-12-12, 7:24:37 PM] ~ Frank D’Angelo: I sent it yesterday.
+[2024-12-12, 8:28:00 PM] Tzvi Melamed: If the domain is with squarespace then that’s the login info I would need to adjust the cname records.
+[2024-12-12, 8:29:31 PM] Tzvi Melamed: Do you rely on the server itself for anything on the website? Email is a different naming system, but if I move dnwbus.com to point to my hosting service, you won’t have access to the other site via that domain name
+[2024-12-12, 8:30:39 PM] Tzvi Melamed: I can probably configure a subdomain such as legacy.dnwbus.com to point to the old server, or we can do the opposite and put the new site at beta.dnwbus.com. What would you like @16474029961?
+[2024-12-12, 8:34:35 PM] Yisroel Goldstein: I don’t really understand that language I’ll let Frank weigh in
+[2024-12-12, 10:01:54 PM] Tzvi Melamed: Did you get a design for this type of page?
+‎[2024-12-12, 10:06:52 PM] Tzvi Melamed: ‎<attached: 00000071-PHOTO-2024-12-12-22-06-52.jpg>
+[2024-12-12, 11:48:20 PM] Tzvi Melamed: https://dnwbus-com.tzvipm.xyz/ is ready to look at now
+[2024-12-12, 11:48:49 PM] Tzvi Melamed: @16477191067 can you confirm how you would like the address to look?
+‎[2024-12-12, 11:49:24 PM] Tzvi Melamed: ‎<attached: 00000074-PHOTO-2024-12-12-23-49-24.jpg>
+[2024-12-12, 11:49:42 PM] Tzvi Melamed: This is what I put together for the under construction page
+[2024-12-13, 7:59:05 AM] Tzvi Melamed: If you want this to be ready to be online today, I need answers from you by 9am
+[2024-12-13, 8:02:36 AM] Yisroel Goldstein: The structure looks good, but I would prefer to have book a charter as a button on the front page and register instead of the menu drop down on the top right or left thoughts
+[2024-12-13, 8:27:56 AM] Tzvi Melamed: I won’t be able to alter the design at this point for today, but if you send me an updated design, I can change it early next week
+[2024-12-13, 8:28:30 AM] Tzvi Melamed: There is a button for charters already that says “Learn more”. Could we change the text there to “Book a charter”?
+[2024-12-13, 8:29:29 AM] Tzvi Melamed: For register, I was thinking we could expand the header on mobile devices to include a button for sign in / register. That button will eventually provide access to the parent portal, right?
+‎[2024-12-13, 8:37:53 AM] Tzvi Melamed: ‎<attached: 00000081-PHOTO-2024-12-13-08-37-53.jpg>
+[2024-12-13, 8:38:35 AM] Tzvi Melamed: I won’t have time to work on this again today, except for a few minutes around noon. @16478838715 please follow the instructions above (set the A record) and let me know when it’s done
+[2024-12-13, 8:38:57 AM] Tzvi Melamed: If you are able to get that done in the next hour, the site should be live on dnwbus.com by the end of the day
+‎[2024-12-13, 8:39:22 AM] Tzvi Melamed: ‎<attached: 00000084-PHOTO-2024-12-13-08-39-22.jpg>
+[2024-12-13, 8:39:58 AM] Tzvi Melamed: Alternatively, @16474029961 or @16478838715, if you can get me access to the account where you purchased your domain name (sounds like that is squarespace?), then I can make these changes myself
+[2024-12-13, 8:40:36 AM] Tzvi Melamed: Also, @16474029961 if you let me know about the “Learn more” button text, I can make the change quickly
+[2024-12-13, 8:43:03 AM] Tzvi Melamed: This is a link to a preview with the button text changed: https://dnwbus-com-git-learn-more-text-charter-dnwclouds-projects.vercel.app/
+[2024-12-13, 2:22:36 PM] Tzvi Melamed: Any updates?
+[2024-12-14, 8:02:47 PM] Tzvi Melamed: Hey, shavuah tov. Please let me know when you’re ready for next steps.
+[2024-12-14, 8:48:23 PM] Yisroel Goldstein: Shavua Tov.
+[2024-12-14, 8:48:44 PM] Yisroel Goldstein: This link does not work
+[2024-12-14, 8:50:09 PM] Yisroel Goldstein: @16478838715 can you help out here?
+[2024-12-14, 10:37:20 PM] Tzvi Melamed: Ah, sorry. Restricted access to preview links. I created an account for a “startup” called dnwcloud that allows us to take advantage of the free tiers of some services. Creating additional users to share preview links requires a team account that is perhaps overkill for us. If you want to set up a call next week, we can figure out a way to get you access as well.
+[2024-12-14, 10:38:52 PM] Tzvi Melamed: Does this work? https://dnwbus-com-git-learn-more-text-charter-dnwclouds-projects.vercel.app/?_vercel_share=RtDtqmfLdFNRpSmktAWM4S6le71UVKhx
+[2024-12-14, 11:11:49 PM] Yisroel Goldstein: Yes.
+[2024-12-14, 11:12:06 PM] Yisroel Goldstein: Looks good
+[2024-12-15, 8:22:08 AM] Tzvi Melamed: I merged the changes into https://dnwbus-com.tzvipm.xyz
+[2024-12-15, 8:23:27 AM] Tzvi Melamed: It sounded like you needed this done last week. If frank is not going to be able to get this done in a timely way, perhaps you can contact squarespace directly to have the credentials reset?
+[2024-12-15, 9:11:55 AM] Yisroel Goldstein: I don’t think it’s with squarespace
+[2024-12-15, 9:14:20 AM] Yisroel Goldstein: @16478838715 can you shed some light?
+[2024-12-15, 12:27:19 PM] Tzvi Melamed: I just deployed a preview of the basic flow for login / signup. Can you test it out @16474029961 ?
+
+https://dnwbus-com-git-login-flow-dnwclouds-projects.vercel.app/login?_vercel_share=AMqtWaI84EXwEWbJG4BjMeGbkAcvCgs7
+[2024-12-15, 12:28:12 PM] Tzvi Melamed: Again, I’m not a designer, so please provide as much feedback as you can on any UI changes
+[2024-12-15, 12:30:52 PM] Tzvi Melamed: Actually, since there are no changes to the rest of the site, I deployed the login changes directly to dnwbus-com.tzvipm.xyz
+[2024-12-15, 12:33:06 PM] Tzvi Melamed: if you go to /portal, you’ll see you are redirected to /login. If you click on where it says “Don't have an account? Register”, the page changes to a basic register form with email and password. IF you try logging in with your email and password here, you should be taken to the parent portal page.
+[2024-12-15, 12:35:12 PM] Tzvi Melamed: Sorry, I actually already started the email verification setup. After clicking “Register”, you should not see anything happen on the page. If you check your email, you will receive something from “Supabase Auth” with a link to confirm your email. I am still setting up that flow, so you can’t see the portal yet; just the login page
+[2024-12-15, 12:45:30 PM] Yisroel Goldstein: OK, so I’ll wait
+[2024-12-15, 7:40:47 PM] Tzvi Melamed: I’m also going to need to adjust some email records in order to verify ownership of the domain so we can send programmatic emails from something automated @dnwbus.com
+[2024-12-16, 4:48:23 PM] Tzvi Melamed: @16474029961 any updates?
+[2024-12-16, 5:11:28 PM] Tzvi Melamed: Also, @16474029961 @16477191067 @14166160903 can we set up a time to make sure I have a correct understanding of how the busses and routes and schools are all connected. MY current understanding is as follows:
+
+# Data Model for DNW
+
+School
+- available RouteOptions
+
+Route
+- amLeg - optional
+- pmLeg - optional
+- needs to have at least one leg
+
+RouteLeg
+- AM
+- PM
+- Stop[]
+	- order
+	- estimated time
+
+Stop
+- name
+- location (lat/lon)
+
+RouteOption
+- name
+- price
+- routeLegs
+	- am only
+	- pm only
+	- both
+[2024-12-16, 5:23:23 PM] Yisroel Goldstein: Sure. What time of day works?
+[2024-12-16, 5:23:39 PM] Yisroel Goldstein: Which updates in particular?
+[2024-12-16, 5:40:53 PM] Tzvi Melamed: I need access to the domain name records for dnwbus.com in order to set up the website and automated emails
+[2024-12-16, 5:41:15 PM] Tzvi Melamed: Generally the best time for me is about 9/10pm
+[2024-12-16, 5:55:07 PM] ~ Ariella: I'm ok with this
+[2024-12-16, 6:53:42 PM] Tzvi Melamed: It really doesn’t need to be a long ordeal, I’m just building some infrastructure for representing the core business domain in code and I want to make sure that my understanding matches up. Could be a 5 minute call. Would tonight at 9:30 work?
+[2024-12-16, 9:31:49 PM] Tzvi Melamed: https://meet.google.com/daq-mujn-cyx
+[2024-12-16, 9:32:55 PM] Tzvi Melamed: @16477191067 did you get the link?
+[2024-12-16, 9:35:09 PM] ~ Ariella: Logging in now
+[2024-12-25, 9:25:40 AM] Tzvi Melamed: Just a brief update: I’m off work today and tomorrow for stat days. I almost have a basic flow of the admin dashboard allowing you to configure schools, routes with multiple runs, stops per run, route options with pricing and entitlements for one or more route runs. I should have this completed by the end of today. The next step will be for you to create an account and then tell me your email address so that I can locate your user in the database and grant them admin permissions. You’ll then be able to log into the admin dashboard and poke around. I kept the user interface quite rough around the edges, focussing on the core requirements and getting things working quickly. We can certainly iterate on this and improve things, but this will give you all the controls you need to populate the form. If you’re available tomorrow, we can set up a call for me to walk you through the existing functionality and take notes on the most high-priority improvements
+[2024-12-25, 10:46:53 AM] ~ Frank D’Angelo: Hello Tzvi,
+I'm sorry if I haven't been available lately - it wasn't intentional, just a mix-up.
+let's talk tomorrow.
+[2024-12-25, 11:56:06 AM] Tzvi Melamed: The stop information requires latitude and longitude coordinates. The easiest way to get those for now is to simply type the address into google maps and then take it from the URL. For example: “Esther Cres & N Meadow Cres”
+
+1. Search in Google Maps: “Esther Cres & N Meadow Cres”
+
+2. ⁠Select the correct option from the dropdown
+
+3. ⁠Observe the address bar has coordinates
+
+4. ⁠copy and paste those into the google sheet I will provide (in this case “43.7992618”, “-79.4419348”
+‎[2024-12-25, 11:56:10 AM] Tzvi Melamed: ‎<attached: 00000122-PHOTO-2024-12-25-11-56-10.jpg>
+‎[2024-12-25, 11:56:19 AM] Tzvi Melamed: ‎<attached: 00000123-PHOTO-2024-12-25-11-56-19.jpg>
+‎[2024-12-25, 11:56:27 AM] Tzvi Melamed: ‎<attached: 00000124-PHOTO-2024-12-25-11-56-27.jpg>
+‎[2024-12-25, 11:56:36 AM] Tzvi Melamed: ‎<attached: 00000125-PHOTO-2024-12-25-11-56-36.jpg>
+[2024-12-25, 11:57:07 AM] Tzvi Melamed: Here is the link to the spreadsheet. You will need to request access with your. gmail account and I can grant it: https://docs.google.com/spreadsheets/d/1GNgmIcq3FHdVznybH_ZGPQJZ5xudN4a0TsdeUYBxX8E/edit?usp=sharing
+[2024-12-25, 11:57:26 AM] Tzvi Melamed: feel free to add / remove addresses as needed
+[2024-12-25, 11:57:49 AM] Tzvi Melamed: You can do this 1-by-1 in the admin portal as well, but I think this method is easier for the initial bulk import of existing data
+[2024-12-25, 11:58:12 AM] Tzvi Melamed: Also, I finished earlier than expected, so we can schedule a call whenever you’re available
+[2024-12-25, 11:58:18 AM] Tzvi Melamed: @16474029961 @16477191067
+[2024-12-25, 12:00:24 PM] Tzvi Melamed: For the admin portal:
+‎[2024-12-25, 12:00:39 PM] Tzvi Melamed: ‎<attached: 00000132-PHOTO-2024-12-25-12-00-39.jpg>
+‎[2024-12-25, 12:01:02 PM] Tzvi Melamed: ‎<attached: 00000133-PHOTO-2024-12-25-12-01-02.jpg>
+[2024-12-25, 12:01:12 PM] ~ Ariella: Potentially available around 2:30 for a call. @16474029961 will you be available then?
+‎[2024-12-25, 12:01:25 PM] Tzvi Melamed: ‎<attached: 00000135-PHOTO-2024-12-25-12-01-25.jpg>
+‎[2024-12-25, 12:01:49 PM] Tzvi Melamed: ‎<attached: 00000136-PHOTO-2024-12-25-12-01-49.jpg>
+‎[2024-12-25, 12:01:57 PM] Tzvi Melamed: ‎<attached: 00000137-PHOTO-2024-12-25-12-01-57.jpg>
+‎[2024-12-25, 12:02:13 PM] Tzvi Melamed: ‎<attached: 00000138-PHOTO-2024-12-25-12-02-13.jpg>
+[2024-12-25, 12:02:27 PM] Tzvi Melamed: That will work for me too
+‎[2024-12-25, 12:07:29 PM] Tzvi Melamed: ‎<attached: 00000140-PHOTO-2024-12-25-12-07-29.jpg>
+‎[2024-12-25, 12:07:29 PM] Tzvi Melamed: ‎<attached: 00000141-PHOTO-2024-12-25-12-07-29.jpg>
+‎[2024-12-25, 12:07:30 PM] Tzvi Melamed: ‎<attached: 00000142-PHOTO-2024-12-25-12-07-30.jpg>
+‎[2024-12-25, 12:08:08 PM] Tzvi Melamed: ‎<attached: 00000143-PHOTO-2024-12-25-12-08-08.jpg>
+‎[2024-12-25, 12:08:09 PM] Tzvi Melamed: ‎<attached: 00000144-PHOTO-2024-12-25-12-08-09.jpg>
+‎[2024-12-25, 12:08:09 PM] Tzvi Melamed: ‎<attached: 00000145-PHOTO-2024-12-25-12-08-09.jpg>
+[2024-12-25, 2:25:57 PM] Tzvi Melamed: @16474029961 are we on for 2:30?
+[2024-12-25, 2:36:24 PM] Tzvi Melamed: Freilichen Chanukkah! Let’s touch base when you’re available
+[2024-12-25, 2:37:13 PM] Yisroel Goldstein: Ready
+[2024-12-25, 2:37:15 PM] ~ Ariella: Ready
+[2024-12-25, 2:38:30 PM] ~ Ariella: Do you want to send a Google meet
+[2024-12-25, 2:41:49 PM] ~ Ariella: To join the video meeting, click this link: 
+https://meet.google.com/xez-ebpw-itm 
+ 
+To join by phone instead, dial (CA) +1 647-735-9149 and enter this PIN: 932 023 105# 
+More numbers: https://t.meet/xez-ebpw-itm
+[2024-12-25, 3:01:52 PM] Tzvi Melamed: I just saw this
+[2024-12-25, 3:01:58 PM] Tzvi Melamed: I can be available now if you’re still there
+[2024-12-25, 3:05:03 PM] ~ Ariella: I'm available
+[2024-12-25, 3:05:10 PM] ~ Ariella: @16474029961  are you available?
+[2024-12-25, 3:31:11 PM] Yisroel Goldstein: Sorry
+[2024-12-25, 3:31:14 PM] Yisroel Goldstein: I am ‎<This message was edited>
+[2024-12-25, 3:45:37 PM] Tzvi Melamed: I am now
+[2024-12-25, 3:45:50 PM] Tzvi Melamed: I’m with my kids, so it takes me a few minutes to check my messages
+[2024-12-25, 3:46:11 PM] Tzvi Melamed: Maybe let’s just wait to do this tomorrow at a specific time? I can do any time that works for you
+[2024-12-25, 3:48:07 PM] Yisroel Goldstein: I will be available most of the day tomorrow as I will be driving
+[2024-12-25, 3:48:17 PM] Yisroel Goldstein: For sure by phone, but if there’s a presentation, my wife can drive and I can be on the computer or phone
+[2024-12-25, 3:51:35 PM] ~ Ariella: I'm flexible
+[2024-12-25, 4:05:46 PM] Tzvi Melamed: Let’s do 2:30pm?
+[2024-12-25, 4:10:45 PM] Yisroel Goldstein: Ok
+[2024-12-25, 4:11:01 PM] Yisroel Goldstein: @16477191067 can you send calendar invite?
+[2024-12-25, 4:12:12 PM] ~ Ariella: Sure
+[2024-12-25, 4:16:46 PM] Yisroel Goldstein: Ty
+[2024-12-25, 4:16:51 PM] Tzvi Melamed: Thanks
+[2024-12-26, 9:12:07 AM] Tzvi Melamed: I have a question regarding the parent / personal information section of the registration form. Do you think that, now that the parents will have their own account to log in, the personal information screen still should be part of the registration form? Or do we want to simply store that information once for the parent’s account? In particular, imagine their information updates mid-year or once we hav multiple years of registration.
+[2024-12-26, 9:13:40 AM] Tzvi Melamed: Also, for “grade” for the children form, what are the oldest and youngest grades? Is it grades 1-12? Do you offer busses for kindergarten? If so, do you want to differentiate between JK and SK?
+[2024-12-26, 2:34:51 PM] Tzvi Melamed: I’m in the google meet attached  to the alendar event now
+[2024-12-26, 2:35:30 PM] ~ Ariella: Logging in now
+[2025-01-06, 10:59:37 AM] ~ Ariella: Hi tzvi, @16475149863  
+Just follow up to see how things are going.
+[2025-01-06, 11:15:32 AM] Tzvi Melamed: Thanks for following up. My family was sick for the past week including me, so I haven’t got to work on this yet. I did take a look at Benji pays and my main concern is that the customer portal doesn’t seem to expose the data we would need to include that in our own app. Do you know if the payment arrangements made in Benji pays are all shown in quickbooks? My concern is basically to avoid having 2 portals and find a way to include everything in our portal. Integrating with quickbooks is simple but Benji pays is proving to be more complex.
+[2025-01-06, 8:14:56 PM] ~ Ariella: Oy! Refuah sheleima! 
+If you have time for a quick call tomorrow for me to screen share quickly how Benji pay interacts with QBO and show what the client sees, what's stored etc. It's a bit hard to explain without the visualization
+[2025-01-21, 8:19:14 AM] ~ Ariella: Hi tzvi, 
+Just following up to see if we can book a time to explain benji pay and QuickBooks so we can have a seamless system with the new portal. Let me know what works for you and we'll take it from there @16475149863
+[2025-01-21, 8:24:07 AM] Tzvi Melamed: Thanks for following up. My wife, it turns out, wasn’t sick but has gallstones, so I’ve been a bit busy with the kids while she’s in appointments. I’ll get back to you later this evening with a time to meet
+[2025-01-21, 8:26:42 AM] ~ Ariella: Refuah sheleima! Sounds good!
+[2025-01-30, 2:26:25 PM] ~ Ariella: Hi Tzvi, 
+Just following up, before we know it, we will be putting out registration and I would like everything organized before then. What is your availability next week, so we can plan the next steps? 
+Thank you
+[2025-02-04, 5:32:12 PM] ~ Ariella: Hi @16475149863  following up again.
+[2025-02-07, 12:18:46 PM] ~ Ariella: @16475149863  just following up to see your availability for next week. The goal is to get the portal set up, and glitch free and out to the parents by  April 1rst which is around the corner.
+[2025-02-14, 11:33:41 AM] Yisroel Goldstein: @16475149863 ??
+[2025-02-19, 7:16:45 PM] Tzvi Melamed: I’m sorry I haven’t gotten back to you. I’d like to set up a call later this week. Basically, a few things:
+1. My day job is picking up this month with a major release that it taking a lot of my time
+2. ⁠we initially had excluded a quickbooks integration from the DNW app, but had decided to write the payment integration ourselves. There’s been a lot of switching around and I’d like to get on the same page about how to wrap this up simply and quickly. I think that, due to Benjipays’ lack of API support I won’t be able to include an integration with them in the scope of this project. My suggestion is to either integrate directly with quickbooks and set up a process that allows you to do the payments separately via benjipays or else to do a direct payment integration with stripe or another payment gateway, in which case I will need direct contact with the payment processor for development assistance (or access to a developer portal for creating integrations). I think we can get this wrapped up at least to some level of done where things aren’t in flux.
+[2025-02-19, 7:18:33 PM] Tzvi Melamed: I also still haven’t heard back from you about setting up the domains. I’ll need to be able to set up dns records for transactional emails, some txt records to verify ownership of the domain with 3rd party services, and to set some cname or A records to configure hosting. Basically, I need direct access to make dns changes or a contact that I can reach to make those changes quickly
+[2025-02-19, 7:29:43 PM] Yisroel Goldstein: Thank you so much for responding. Let’s talk about the best route for payment gateways as far as the host. We spoke about it and I gave you the go ahead. What was the setback?
+[2025-02-19, 7:35:51 PM] ~ Ariella: If you can somehow integrate into QuickBooks that invoices get made and we get a notification once that invoice is made, I personally think we can deal with the Benji pay aspect of it on our own. Ideally, if a parent wants installments, the invoices should reflect that. For example, if a parent wants to pay over 10 months, the system should make them 10 invoices one per month. That way I can bypass needing to manually create installment plans through Benji pay. Which is very time consuming to be honest as their prototype does not have the ability to do so easily
+[2025-02-19, 7:36:21 PM] ~ Ariella: That also helps us in regards to HST filings that need to be done quarterly.
+[2025-02-19, 7:37:32 PM] Tzvi Melamed: It’s just about getting something that will work with your process. I understood that it would be much simpler to integrate with Benji pays. There are pros and cons to everything. If we do integrate with quickbooks, they have excellent api documentation. The problem is that there could be a delay with payments. If I send something to quickbooks, what do I tell the parent at that point? What do you do from there? What options do I give them?
+[2025-02-19, 7:38:50 PM] ~ Ariella: Once a parent registers and QuickBooks makes an invoice. It automatically links up to Benji pay. A notification should be sent to the parents saying your invoices/invoice have been created. Please keep an eye out for an email from Benji pay with your invoice and your payment information request. The invoices should not be programmed to send automatically from QuickBooks
+[2025-02-19, 8:46:30 PM] Tzvi Melamed: So let me make sure I understand correctly:
+
+1. Customer chooses their services and gets a price
+2. ⁠we have some options for payment schedule (all at once or installments)
+3. ⁠I will have our system create the corresponding invoices in quickbooks and send them an email letting them know that their registration is processing and to look out for an email from Benji pays.
+4. ⁠benji pays will “notice” the invoice and link it to an account for them automatically.
+5. ⁠you will manually send them a link to the Benji pays portal (?)
+6. ⁠once everything is paid, you will manually mark the registration as completed / paid in the DNW portal (?)
+[2025-02-19, 8:53:23 PM] Tzvi Melamed: Steps 5 and 6 are a bit fuzzy to me
+[2025-02-19, 9:11:06 PM] ~ Ariella: So step 4 would either be -
+Registration portal  sends me/office and email notifying of new registration (invoice is automatically still being created) 
+Step 5  Invoices would be manually sent thru Benji pays - (on their end they are working on automating it) 
+ we can set up thru Benji pay to   auto charge  the card on file gets  on the due date of the invoices that you created (aka for installment plans, it would be 1rst of every month, 10 invoices total,  benjipay will have authorization to charge card when the Invoices are due ex. 1rst of the month) 
+As installment plans are paid off, QB will be automatically updated,  and when they are fully paid off, we can either 
+A. Manually update (not ideal) 
+B. If there is a way for the portal to auto send them registration for the following year. (This wouldn't work if someone pays in full though. So maybe it puts them on a list that they are approved for future registration)
+[2025-03-02, 11:01:17 AM] Tzvi Melamed: @16474029961 any update on the domains?
+[2025-03-02, 12:26:55 PM] ~ Ariella: @16478838715 should be able to direct you :)
+[2025-03-17, 10:42:09 AM] Yisroel Goldstein: @16475149863 can we meet 815 to 9:15 PM tonight?
+[2025-03-17, 11:31:16 AM] Tzvi Melamed: I need to figure out how it will work with my kids’ bedtime, but I’ll get back to you ASAP
+[2025-03-17, 11:31:28 AM] Yisroel Goldstein: Ty
+[2025-03-17, 2:30:51 PM] Tzvi Melamed: I can do 9pm. Would that work?
+[2025-03-17, 6:14:15 PM] Yisroel Goldstein: Yes. Confirmed 9pm
+[2025-03-17, 9:12:19 PM] Tzvi Melamed: @16478838715 and @16474029961 as discussed on the phone, @16478838715 will send me the login information to be able to adjust the settings for the dnwbus.com domain. In particular, I will need to be able to adjust the A records and CNAME records to set up my server to deliver the web pages at dnwbus.com and to adjust the DKIM, SPF, and DMARC records for transactional emails
+[2025-04-01, 4:18:53 PM] Yisroel Goldstein: Any update?
+[2025-04-02, 4:12:32 PM] ~ Ariella: @16475149863 Just following up. I would love The website to be up and running May 1st, as many of our parents are making their last payment for school runs shortly, and are already inquiring about registration for the next school year. 
+Please let me know when you would like me to work on the details with you regarding entering pricing and route details. Much appreciated
+[2025-04-06, 2:54:09 PM] Tzvi Melamed: Sorry guys, I am going to spend 2 hours today and I should be able to clear out 2 hours each week for this project moving forward. I hope to finish making a breakdown of the remaining tasks today and have a detailed estimate for you. May 1st sounds like a tough deadline off the top of my head, but perhaps breaking down the work would also allow for someone else to help complete it
+[2025-04-06, 3:36:45 PM] Yisroel Goldstein: TY
+[2025-06-06, 10:39:46 AM] Yisroel Goldstein: @16475149863 I would like to do a final check in and see if it’s ready to launch next week by Monday Tuesday if not, we’re going to abandon the project and take it from there.
+[2025-06-08, 7:41:54 AM] Tzvi Melamed: @159871701938378 I’m so sorry for the delays here. I can have a version ready by the end of the day tomorrow with registration, admin portal for schools, routes, etc., and a basic quickbooks integration, but I would need a bit of help from your side to set up the website to actually serve from dnwbus.com and work with your quickbooks organization. Does that work for you?
+[2025-06-08, 7:54:51 AM] Yisroel Goldstein: Yes
+[2025-06-08, 9:35:05 PM] Tzvi Melamed: To confirm, for quickbooks, you want to:
+1. Create customer if not already created
+2. ⁠create an invoice for the customer
+3. ⁠send the customer an email to tell them we got their registration form and will send a link to pay the invoice within the next couple days.
+4. send some sort of alert by email to a DNW employee to go manually send out the invoice with benji pays
+[2025-06-09, 11:47:20 AM] Tzvi Melamed: @159871701938378 @255353035989043 ?
+[2025-06-09, 11:52:48 AM] ~ Ariella: #1 -correct 
+#2 correct BUT 
+I would want 10 invoices total 
+First one, 100$ per child registering (due by July 15 ) 
+The remaining 10 are total remaining divided by 10. Due on the first of every month. 
+#3 yes. 
+#4 correct
+[2025-06-09, 11:53:23 AM] Tzvi Melamed: Interesting. For #2, don’t you do that through benji pays directly?
+[2025-06-09, 11:54:01 AM] Tzvi Melamed: I thought the point is to give an itemized invoice for what services they registered for, but then do the billing itself and payemnts through benji pays
+[2025-06-09, 11:54:12 AM] Tzvi Melamed: maybe “invoice” is the wrong thing to create here?
+[2025-06-09, 11:54:41 AM] ~ Ariella: At this point, it is manual for Benji pay and if we could cut it out it would be amazing, to avoid human error and time wasted. 
+
+Also, all invoices should be made dated the 1rst of that month. (Dec 1  - due. Dec 1 ) To avoid issues with HST
+[2025-06-09, 11:54:58 AM] ~ Ariella: Yes in theory. But I can dream no?
+[2025-06-09, 11:55:09 AM] Tzvi Melamed: I’m confused. So you want to cut out benji pays entirely?
+[2025-06-09, 12:03:11 PM] ~ Ariella: No, Benji pay would be the credit card processor. 
+I'm going to write out the overall plan for clarification
+‎[2025-06-09, 2:11:31 PM] Tzvi Melamed: ‎<attached: 00000219-PHOTO-2025-06-09-14-11-31.jpg>
+[2025-06-09, 2:14:53 PM] Tzvi Melamed: Which schools have their own bus routes vs are grouped together @255353035989043 ? For example:
+
+All highschools are the same cost: $1650
+
+Tiferes Bais Yaakov (new) 
+BCH 
+BYHS 
+Bnos 
+One way trips are $1195 and are subject to availability.
+
+Would this mean that there are essentially 8 routes? (TBY am/pm, BCH am/pm, BYHS am/pm, and Bnos am/pm)?
+[2025-06-09, 2:15:33 PM] Tzvi Melamed: And for elementary schools, I have 2 routes right now:
+
+Elementary Schools: 
+BCM north  - $1500 (registration included)  
+One way trips are $1195 and are subject to availability (registration included) 
+BCM south - $1500 (registration included)  
+One way trips are $1195 and are subject to availability (registration included) 
+BYES and Yesodei  Round trip option this year - $1650 (registration included) 
+One way trips are $1195 and are subject to availability(registration included) 
+.  *please note that the Yesodei PM is at the 4:10 dismissal time ONLY
+
+1. BCM
+2. ⁠BYES + Yesodei
+[2025-06-09, 2:17:50 PM] ~ Ariella: The high schools are merged as one. (They will be sorted once applied and probably have one hybrid bus +independent buses based on #s) 
+
+Elementary you have 3 
+
+1. BYES + Yesodei 
+2. BCM North 
+3. BCM south 
+
+
+Minyan you have 2 
+
+1. Darchei +oHr Chaim 
+2. All other south yeshivas as in the document
+[2025-06-09, 2:18:31 PM] Tzvi Melamed: I see; so we want parents to choose BCM North or BCM South? Or just BCM and you’ll sort out north/south after?
+[2025-06-09, 2:19:10 PM] ~ Ariella: I think North Vs South, is better as per Rabbi Vidal their principal
+‎[2025-06-09, 2:33:41 PM] Tzvi Melamed: ‎<attached: 00000225-PHOTO-2025-06-09-14-33-41.jpg>
+‎[2025-06-09, 2:33:47 PM] Tzvi Melamed: ‎<attached: 00000226-PHOTO-2025-06-09-14-33-47.jpg>
+[2025-06-09, 2:33:55 PM] Tzvi Melamed: ^ these are the route options I have
+‎[2025-06-09, 2:35:23 PM] Tzvi Melamed: ‎<attached: 00000228-PHOTO-2025-06-09-14-35-23.jpg>
+[2025-06-09, 2:47:31 PM] ~ Ariella: This is great, only change is 
+BYES/YYH, should say YYH PM is 4:10 only. (Very impt because we don't accommodate the later time )
+‎[2025-06-09, 5:07:38 PM] Tzvi Melamed: ‎<attached: 00000230-VIDEO-2025-06-09-17-07-38.mov>
+[2025-06-09, 5:08:59 PM] ~ Ariella: Looks great 👍🏽
+[2025-06-10, 2:53:45 AM] Tzvi Melamed: I didn’t quite finish, but it’s about 90% done and I think it can be brought the rest of the way today. Whenever you get a chance, please take a look at https://dnwbus-com.tzvipm.xyz. Sign up for an account and let me know your email address so I can make you an administrator
+[2025-06-10, 7:19:11 AM] ~ Ariella: My email is ariella@dnwbus.com. 
+Once I fill the info, the register button isn't working.
+[2025-06-10, 7:20:02 AM] Tzvi Melamed: Hmm. Which info are you referring to? On the sign up form? And what indicates for you that it isn’t working?
+‎[2025-06-10, 7:20:29 AM] ~ Ariella: ‎<attached: 00000235-PHOTO-2025-06-10-07-20-29.jpg>
+[2025-06-10, 7:20:49 AM] ~ Ariella: Button doesn't click. The log in button does for current users
+[2025-06-10, 7:22:11 AM] Tzvi Melamed: I’m just setting my kids up for the day and then I’ll take a look
+[2025-06-10, 7:22:33 AM] ~ Ariella: Np
+[2025-06-10, 8:57:49 AM] Tzvi Melamed: Can you try again please @255353035989043 so i can check our server's logs?
+[2025-06-10, 9:07:03 AM] Tzvi Melamed: Just let me know when done please @255353035989043
+[2025-06-10, 9:07:56 AM] ~ Ariella: It's still not working
+[2025-06-10, 9:49:50 AM] Tzvi Melamed: can you try again please? I’m expecting it still to not work, just trying to probe into why
+[2025-06-10, 9:55:55 AM] ~ Ariella: Sure. Give me a sec
+[2025-06-10, 9:58:38 AM] Tzvi Melamed: I see you visited the page now. Let me try one more thing to capture any errors
+[2025-06-10, 10:02:40 AM] Tzvi Melamed: Try now please
+[2025-06-10, 10:23:16 AM] ~ Ariella: Button bounces, but doesn't go anywhere
+[2025-06-10, 11:09:28 AM] Tzvi Melamed: Please try one more time in about 5 minutes
+[2025-06-10, 11:15:20 AM] Tzvi Melamed: Also, make sure you open a new tab for this and that the password and confirm password fields match
+[2025-06-10, 11:28:18 AM] ~ Ariella: Button isn't working still
+[2025-06-10, 8:44:10 PM] ~ Ariella: Any update? Did you have a chance to figure out the glitch @221002239848556
+[2025-06-10, 8:46:26 PM] Tzvi Melamed: Sorry, had a bit of a health scare, but I’m okay now b”H (as far as I know). Still in the hospital. I will have to touch base with you tomorrow morning and figure out next steps. If needed, I can take the day off work tomorrow to get this over the finish line
+[2025-06-10, 8:57:42 PM] ~ Ariella: Oh wow. Refuah sheleima
+[2025-06-11, 9:37:16 AM] Tzvi Melamed: I did get a chance to look into the issue quickly. My logging mechanisms were showing that you tried on I think an android phone and an iPhone? I tested on my physical iPhone and I see there is a problem with the buttons, not working across the site. I’ll try to fix that on my lunch hour today and update you around 1 PM.
+[2025-06-11, 9:46:30 AM] ~ Ariella: An android, but it didn't work from a desktop yesterday either
+[2025-06-11, 1:22:23 PM] ~ Ariella: Any update?
+[2025-06-11, 3:56:06 PM] Tzvi Melamed: Sorry, was stuck with my job
+[2025-06-11, 7:19:54 PM] ~ Ariella: Hi @221002239848556 , do you think you have a bit of time this evening to work on it? 🙏🏽
+[2025-06-11, 8:30:25 PM] Tzvi Melamed: Definitely
+[2025-06-12, 12:22:07 AM] Tzvi Melamed: I’m sorry for the delay. There were actually a few bugs all working together there, but it should be fixed now.
+[2025-06-12, 7:30:31 AM] ~ Ariella: Thank you, after a couple goes these are a few things I noticed I to be implemented. 
+
+1. Door to door isn't an option 
+on the site yet 
+2. The terms and conditions I want fully visible for the parents to check off, even though it makes the website messier, No one will read it otherwise. 
+3. Regardless, the buttons to read more don't work 
+4. And the go back button on the last page doesn't work before submission If someone needs to make an adjustment. 
+Other than that, everything else seems great! 
+Thank you very much
+[2025-06-12, 7:06:43 PM] Tzvi Melamed: 1. can you confirm if the price for door-to-door varies by route or if it’s fixed for the year? Also, can door-to-door be ordered at a specified address? or just the family’s residential address from the “parent info” section?
+2. ⁠let’s confirm what all the terms are (I.e. how many documents) and then do you want to basically force them to scroll through and click “I agree” for each one?
+3. ⁠correct. I need to figure out what type of content you have for that and if it should be in a dialog / popup or a different page via a link that’s also accessible on the public website (like https://www.dnwbus.com/corporate-and-carrier-policies/)
+4. ⁠good call; thank you
+[2025-06-12, 7:09:37 PM] ~ Ariella: 1.Door to door is $700 for the first child and an additional $75 per additional added child PER BUS . 
+It is per bus stop - so if they have kids on the BCM and BCH bus, they have to pay the 700 twice. 
+
+The one way DTD rate is 420 per family +40$ an additional child. 
+
+This applies to all routes EXCEPT Minyan. 
+This is subject to availability. (We limit the number of DTD per bus, so if we max out, I would manually have to change the invoices )
+[2025-06-12, 7:10:27 PM] ~ Ariella: 2. The terms and conditions I emailed to you in that huge document a few days ago, If it's easier for you, I can copy and paste each section in a new email clearly so you can see each section. I want the parents to force scroll and check off. Let me know if that's helpful for you
+[2025-06-12, 7:10:46 PM] ~ Ariella: 3. If the parents have everything visible and mandatory scroll down, then we don't need the button
+[2025-06-12, 7:11:35 PM] ~ Ariella: Lastly, once it's all finished, I would like to go through it all and test all the buttons out to make sure everything's working and then discuss where the data is being collected and how it will be uploaded to the system efficiently. 
+Let me know if there's anything else I can help you with. I really want to push this out ASAP
+[2025-06-12, 7:15:28 PM] Tzvi Melamed: “$700 for the first child and an additional $75 per additional added child PER BUS” I will store this in our database as $625 per family plus $75 per child. is that okay? or will that confuse you?
+[2025-06-12, 7:17:11 PM] Tzvi Melamed: “420 per family +40$ an additional child.” is that the same logic as above? so then $380 per family plus $40 per child (including the first)?
+[2025-06-12, 7:17:48 PM] ~ Ariella: I think that may confuse the client. I would want it to be base 700 as the base, plus additional 75 per kid
+[2025-06-12, 7:18:50 PM] Tzvi Melamed: for the clients we can show it however makes the most sense for them. question is if it will confuse you then I can adjust the numbers int he admin too
+‎[2025-06-12, 7:18:54 PM] ~ Ariella: ‎<attached: 00000270-AUDIO-2025-06-12-19-18-54.opus>
+[2025-06-12, 7:19:12 PM] ~ Ariella: On the admin end, I don't mind.
+[2025-06-12, 7:20:05 PM] Tzvi Melamed: just to confirm, if they have 2 kids on the same route, they must pay for door-to-door for all or none, right?
+[2025-06-12, 7:21:11 PM] ~ Ariella: Yes
+[2025-06-12, 7:21:26 PM] ~ Ariella: But a parent can choose to pay door to door for BCM kids, but have their high school kid walk to the corner in theory
+[2025-06-13, 12:23:07 PM] ~ Ariella: Keep me posted if you need anything from me to help you over the finish line :)
+[2025-06-13, 12:33:52 PM] Tzvi Melamed: Thanks. I did actually get some of those tasks done last night; I’m sorry for all the delays ‎<This message was edited>
+[2025-06-15, 12:48:26 PM] ~ Ariella: Just following up. 
+Also, I'm wondering if a forgot your password button when you log in is a good idea?
+‎[2025-06-15, 5:04:39 PM] ~ Ariella: ‎<attached: 00000278-PHOTO-2025-06-15-17-04-39.jpg>
+[2025-06-15, 5:05:00 PM] Tzvi Melamed: Yeah, needs work. Not ready to go yet
+[2025-06-15, 5:05:23 PM] Tzvi Melamed: My kids are driving me a bit crazy right now, but I will update tonight if that’s okay
+[2025-06-15, 5:06:10 PM] ~ Ariella: It should be the 650 per route + 75 versus over here where it's 650 per family and $75 per kid. 
+If it's simpler, you can just charge each family and make a disclaimer saying the office will adjust it accordingly. That way I can catch any mistakes etc.
+[2025-06-16, 3:06:52 PM] ~ Ariella: Hi. Just following up regarding progress @221002239848556
+[2025-06-16, 6:59:05 PM] ~ Ariella: Can this be worked on/ finished in the next 24 hours?
