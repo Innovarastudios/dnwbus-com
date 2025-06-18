@@ -5,7 +5,7 @@
 ### Story 1.1: Parent Account Creation
 **As a** parent  
 **I want to** create an account for bus registration  
-**So that I** can register my children for the school bus service  
+**So that I** can register my children for the school bus service
 
 **Acceptance Criteria:**
 - [ ] Registration button on signup form is functional
