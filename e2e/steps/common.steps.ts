@@ -23,6 +23,41 @@ When('I wait for {int} seconds', async function (seconds: number) {
   await this.page.waitForTimeout(seconds * 1000);
 });
 
+When('I fill in {string} with {string}', async function (fieldName: string, value: string) {
+  // Try multiple strategies to find and fill the field
+  const fieldNameLower = fieldName.toLowerCase().replace(/\s+/g, '');
+  
+  // Try by name attribute
+  const nameField = this.page.locator(`input[name="${fieldNameLower}"], textarea[name="${fieldNameLower}"], select[name="${fieldNameLower}"]`);
+  if (await nameField.count() > 0) {
+    await nameField.fill(value);
+    return;
+  }
+  
+  // Try by label
+  const labelField = this.page.locator(`label:has-text("${fieldName}") input, label:has-text("${fieldName}") textarea, label:has-text("${fieldName}") select`);
+  if (await labelField.count() > 0) {
+    await labelField.fill(value);
+    return;
+  }
+  
+  // Try by placeholder
+  const placeholderField = this.page.locator(`input[placeholder="${fieldName}"], textarea[placeholder="${fieldName}"]`);
+  if (await placeholderField.count() > 0) {
+    await placeholderField.fill(value);
+    return;
+  }
+  
+  // Fallback: try by aria-label
+  const ariaField = this.page.locator(`input[aria-label="${fieldName}"], textarea[aria-label="${fieldName}"], select[aria-label="${fieldName}"]`);
+  if (await ariaField.count() > 0) {
+    await ariaField.fill(value);
+    return;
+  }
+  
+  throw new Error(`Could not find field "${fieldName}"`);
+});
+
 // Common Then steps
 Then('I should see {string}', async function (text: string) {
   await expect(this.page.locator(`text="${text}"`)).toBeVisible();
@@ -84,4 +119,37 @@ Then('the {string} field should be disabled', async function (fieldName: string)
 Then('the {string} field should be enabled', async function (fieldName: string) {
   const field = this.page.locator(`input[name="${fieldName}"], textarea[name="${fieldName}"], select[name="${fieldName}"]`);
   await expect(field).toBeEnabled();
+});
+
+Then('the {string} button should be disabled', async function (buttonName: string) {
+  const button = this.page.locator(`button:has-text("${buttonName}")`);
+  await expect(button).toBeDisabled();
+});
+
+When('I select {string} route', async function (routeName: string) {
+  // Generic route selection - can be overridden in specific step files
+  const routeOption = this.page.locator(`label:has-text("${routeName}") input[type="radio"], input[type="radio"][value="${routeName}"]`);
+  await routeOption.click();
+});
+
+Then('the {string} field should contain {string}', async function (fieldName: string, expectedValue: string) {
+  const fieldNameLower = fieldName.toLowerCase().replace(/\s+/g, '');
+  
+  // Try by name attribute
+  const nameField = this.page.locator(`input[name="${fieldNameLower}"], textarea[name="${fieldNameLower}"]`);
+  if (await nameField.count() > 0) {
+    const value = await nameField.inputValue();
+    expect(value).toBe(expectedValue);
+    return;
+  }
+  
+  // Try by label
+  const labelField = this.page.locator(`label:has-text("${fieldName}") input, label:has-text("${fieldName}") textarea`);
+  if (await labelField.count() > 0) {
+    const value = await labelField.inputValue();
+    expect(value).toBe(expectedValue);
+    return;
+  }
+  
+  throw new Error(`Could not find field "${fieldName}"`);
 });

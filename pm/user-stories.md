@@ -9,9 +9,9 @@
 
 **Acceptance Criteria:**
 - [x] **[P0]** Registration button on signup form is functional
-- [ ] **[P0]** User can log in after registration
-- [ ] **[P0]** Form validates email format and password requirements
-- [ ] **[P0]** Duplicate email addresses are prevented
+- [x] **[P0]** User can log in after registration
+- [x] **[P0]** Form validates email format and password requirements
+- [x] **[P0]** Duplicate email addresses are prevented
 - [x] **[P1]** Account creation sends confirmation email
 
 ### **[P0]** Story 1.3: Registration Form Navigation

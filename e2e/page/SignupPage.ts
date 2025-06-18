@@ -45,9 +45,7 @@ export class SignupPage {
   }
 
   async fillPassword(password: string) {
-    await this.page
-      .getByRole('textbox', { name: 'Password', exact: true })
-      .fill(password);
+    await this.page.getByLabel('Password', { exact: true }).fill(password);
   }
 
   async fillConfirmPassword(confirmPassword: string) {

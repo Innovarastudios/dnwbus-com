@@ -24,16 +24,6 @@ Given('the acknowledgment checkbox is unchecked', async function () {
   }
 });
 
-Then('the {string} button should be disabled', async function (buttonName: string) {
-  const registrationPage = new RegistrationFormPage(this.page, config.baseUrl);
-  if (buttonName === 'Submit Registration') {
-    const isEnabled = await registrationPage.isSubmitButtonEnabled();
-    expect(isEnabled).toBe(false);
-  } else {
-    const button = this.page.locator(`button:has-text("${buttonName}")`);
-    await expect(button).toBeDisabled();
-  }
-});
 
 When('I try to click the {string} button', async function (buttonName: string) {
   try {
@@ -43,9 +33,6 @@ When('I try to click the {string} button', async function (buttonName: string) {
   }
 });
 
-Then('I should see {string}', async function (text: string) {
-  await expect(this.page.locator(`text="${text}"`)).toBeVisible();
-});
 
 Then('I should remain on the review step', async function () {
   // Check that we're still on the review step

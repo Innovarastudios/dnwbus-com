@@ -7,7 +7,7 @@ export class LoginPage {
   ) {}
 
   get url() {
-    return `${this.baseUrl}/portal/login`;
+    return `${this.baseUrl}/login`;
   }
 
   async goto() {

@@ -21,19 +21,19 @@ export function After<
 
 export function Given<
   TData extends Record<string, unknown> = Record<string, unknown>,
->(step: string, fn: (this: MyWorld<TData>, step: string) => void) {
+>(step: string, fn: (this: MyWorld<TData>, ...args: any[]) => void | Promise<void>) {
   return GivenBase(step, fn);
 }
 
 export function When<
   TData extends Record<string, unknown> = Record<string, unknown>,
->(step: string, fn: (this: MyWorld<TData>, step: string) => void) {
+>(step: string, fn: (this: MyWorld<TData>, ...args: any[]) => void | Promise<void>) {
   return WhenBase(step, fn);
 }
 
 export function Then<
   TData extends Record<string, unknown> = Record<string, unknown>,
->(step: string, fn: (this: MyWorld<TData>, step: string) => void) {
+>(step: string, fn: (this: MyWorld<TData>, ...args: any[]) => void | Promise<void>) {
   return ThenBase(step, fn);
 }
 

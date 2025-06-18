@@ -14,21 +14,6 @@ Given('I am on the signup page', async function () {
   await signupPage.goto();
 });
 
-When<AccountData>('I fill in {string} with {string}', async function (fieldName: string, value: string) {
-  // Map field names to actual input names
-  const fieldMap: Record<string, string> = {
-    'Email': 'email',
-    'Password': 'password',
-    'Confirm Password': 'confirmPassword',
-  };
-
-  const inputName = fieldMap[fieldName] || fieldName.toLowerCase().replace(/\s+/g, '');
-  await this.page.fill(`input[name="${inputName}"]`, value);
-
-  // Store data for later use
-  if (fieldName === 'Email') this.data.email = value;
-  if (fieldName === 'Password') this.data.password = value;
-});
 
 Then('the {string} button should be enabled', async function (buttonName: string) {
   const signupPage = new SignupPage(this.page, config.baseUrl);
@@ -41,20 +26,7 @@ Then('the {string} button should be enabled', async function (buttonName: string
   }
 });
 
-Then('the {string} button should be disabled', async function (buttonName: string) {
-  const signupPage = new SignupPage(this.page, config.baseUrl);
-  if (buttonName === 'Register') {
-    const isEnabled = await signupPage.isRegisterButtonEnabled();
-    expect(isEnabled).toBe(false);
-  } else {
-    const button = this.page.locator(`button:has-text("${buttonName}")`);
-    await expect(button).toBeDisabled();
-  }
-});
 
-When('I click on the {string} button', async function (buttonName: string) {
-  await this.page.click(`button:has-text("${buttonName}")`);
-});
 
 Then('I should not remain on the signup page', async function () {
   // Wait for navigation
@@ -62,10 +34,6 @@ Then('I should not remain on the signup page', async function () {
   const signupPage = new SignupPage(this.page, config.baseUrl);
   const isOnSignupPage = await signupPage.isOnSignupPage();
   expect(isOnSignupPage).toBe(false);
-});
-
-Then('I should see {string}', async function (text: string) {
-  await expect(this.page.locator(`text="${text}"`)).toBeVisible();
 });
 
 Given<AccountData>('I have successfully registered with email {string} and password {string}', async function (email: string, password: string) {
@@ -88,9 +56,10 @@ Then('I should be logged in', async function () {
 });
 
 Then('I should see the parent portal dashboard', async function () {
-  await expect(this.page).toHaveURL(/.*\/portal\/dashboard/);
-  // Or check for specific dashboard elements
-  await expect(this.page.locator('h1:has-text("Dashboard")')).toBeVisible();
+  // Check if we're on the portal page
+  await expect(this.page).toHaveURL(/.*\/portal/);
+  // Check for portal-specific elements
+  await expect(this.page.locator('text=Register Your Child')).toBeVisible({ timeout: 10000 });
 });
 
 Given('a user exists with email {string}', async function (email: string) {

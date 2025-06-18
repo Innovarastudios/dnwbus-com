@@ -93,18 +93,6 @@ Then('I should not see the {string} field', async function (fieldName: string) {
   }
 });
 
-When<DoorToDoorData>('I fill in {string} with {string}', async function (fieldName: string, value: string) {
-  const registrationPage = new RegistrationFormPage(this.page, config.baseUrl);
-  if (fieldName === 'Home Address') {
-    await registrationPage.fillHomeAddress(value);
-    this.data.doorToDoorAddress = value;
-  } else if (fieldName === 'Special Instructions') {
-    await registrationPage.fillSpecialInstructions(value);
-    this.data.specialInstructions = value;
-  } else {
-    await this.page.fill(`input[name="${fieldName}"], textarea[name="${fieldName}"]`, value);
-  }
-});
 
 When('I proceed to the next step', async function () {
   const registrationPage = new RegistrationFormPage(this.page, config.baseUrl);

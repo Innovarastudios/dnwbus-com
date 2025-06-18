@@ -51,32 +51,6 @@ When('I proceed to the {string} step', async function (stepName: string) {
   // TODO: Add validation that we're on the correct step
 });
 
-When<RegistrationData>('I fill in {string} with {string}', async function (fieldName: string, value: string) {
-  const registrationPage = new RegistrationFormPage(this.page, config.baseUrl);
-  
-  // Initialize form data storage
-  if (!this.data.formData) {
-    this.data.formData = {};
-  }
-  
-  // Map field names to methods
-  switch (fieldName) {
-    case 'First Name':
-      await registrationPage.fillStudentFirstName(value);
-      break;
-    case 'Last Name':
-      await registrationPage.fillStudentLastName(value);
-      break;
-    case 'Date of Birth':
-      await registrationPage.fillDateOfBirth(value);
-      break;
-    default:
-      // Try generic field fill
-      await this.page.fill(`input[name="${fieldName}"]`, value);
-  }
-  
-  this.data.formData[fieldName] = value;
-});
 
 Then<RegistrationData>('the {string} field should contain {string}', async function (fieldName: string, expectedValue: string) {
   const registrationPage = new RegistrationFormPage(this.page, config.baseUrl);

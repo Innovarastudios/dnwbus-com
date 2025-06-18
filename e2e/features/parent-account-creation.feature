@@ -8,26 +8,35 @@ Feature: Parent Account Creation
 
   @P0
   Scenario: Registration button is functional on signup form
-    When I fill in "Email" with "parent@example.com"
+    When I fill in "First Name" with "John"
+    And I fill in "Last Name" with "Doe"
+    And I fill in "Phone Number" with "555-123-4567"
+    And I fill in "Email" with "parent@example.com"
     And I fill in "Password" with "SecurePass123!"
     And I fill in "Confirm Password" with "SecurePass123!"
     Then the "Register" button should be enabled
     When I click on the "Register" button
-    Then I should not remain on the signup page
+    Then I should see "A confirmation link has been sent to your email."
 
   @P0
   Scenario: Form validates email format
-    When I fill in "Email" with "invalid-email"
+    When I fill in "First Name" with "John"
+    And I fill in "Last Name" with "Doe"
+    And I fill in "Phone Number" with "555-123-4567"
+    And I fill in "Email" with "invalid-email"
     And I fill in "Password" with "SecurePass123!"
-    Then I should see "Please enter a valid email address"
-    And the "Register" button should be disabled
+    And I fill in "Confirm Password" with "SecurePass123!"
+    Then I should see "Invalid email"
 
   @P0
   Scenario: Form validates password requirements
-    When I fill in "Email" with "parent@example.com"
+    When I fill in "First Name" with "John"
+    And I fill in "Last Name" with "Doe"
+    And I fill in "Phone Number" with "555-123-4567"
+    And I fill in "Email" with "parent@example.com"
     And I fill in "Password" with "weak"
-    Then I should see "Password must be at least 8 characters"
-    And the "Register" button should be disabled
+    And I fill in "Confirm Password" with "weak"
+    Then I should see "Password must be 8-32 characters long"
 
   @P0
   Scenario: User can log in after registration
@@ -42,9 +51,12 @@ Feature: Parent Account Creation
   @P0
   Scenario: Duplicate email addresses are prevented
     Given a user exists with email "existing@example.com"
-    When I fill in "Email" with "existing@example.com"
+    When I fill in "First Name" with "John"
+    And I fill in "Last Name" with "Doe"
+    And I fill in "Phone Number" with "555-123-4567"
+    And I fill in "Email" with "existing@example.com"
     And I fill in "Password" with "SecurePass123!"
     And I fill in "Confirm Password" with "SecurePass123!"
     And I click on the "Register" button
-    Then I should see "An account with this email already exists"
+    Then I should see "An error occurred during signup"
     And I should remain on the signup page

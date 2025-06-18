@@ -4,7 +4,9 @@
       "e2e/features/**/*.feature"
     ],
     "import": [
-      "e2e/**/*.ts"
+      "e2e/setup.ts",
+      "e2e/steps/**/*.ts",
+      "e2e/support/**/*.ts"
     ]
   }
 }
