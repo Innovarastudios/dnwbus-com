@@ -1,0 +1,11 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "e2e": {
+      "with": ["fe#dev"],
+      "cache": false,
+      "env": ["NODE_ENV"],
+      "inputs": ["$TURBO_DEFAULT$", "features/**", "page/**", "steps/**", "support/**", "../cucumber.json"]
+    }
+  }
+}

@@ -23,9 +23,7 @@ DNWbus.com is a Next.js 15 application for bus registration and management with 
 
 ```bash
 # Development
-pnpm dev                    # Start dev server on http://localhost:3000
-pnpm build                  # Build for production
-pnpm start                  # Start production server
+pnpm -F fe dev                    # Start dev server on http://localhost:3000
 
 # Code Quality (ALWAYS run before completing tasks)
 pnpm lint                   # Run ESLint + Stylelint
@@ -35,7 +33,7 @@ pnpm prettier:check         # Check code formatting
 
 # Testing
 pnpm storybook              # Component development
-pnpm e2e                    # Run Cucumber E2E tests
+pnpm -F e2e test            # Run Cucumber E2E tests
 
 # Database
 pnpm supabase:codegen       # Generate TypeScript types from database schema

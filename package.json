@@ -2,5 +2,20 @@
   "name": "dnwbus-monorepo",
   "private": true,
   "version": "0.0.0",
-  "packageManager": "pnpm@10.10.0"
+  "packageManager": "pnpm@10.10.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "storybook": "turbo run storybook",
+    "prettier:check": "turbo run prettier:check",
+    "fix": "turbo run fix",
+    "supabase:codegen": "turbo run supabase:codegen",
+    "e2e": "turbo run e2e --filter=e2e"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4"
+  }
 }

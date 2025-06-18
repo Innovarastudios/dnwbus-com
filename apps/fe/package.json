@@ -20,8 +20,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "chromatic": "chromatic --exit-zero-on-changes --exit-once-uploaded",
-    "supabase:codegen": "cp node_modules/emails/dist/*.tsx supabase/functions/send-email/_templates/",
-    "e2e": "NODE_OPTIONS=\"--import tsx\" cucumber-js"
+    "supabase:codegen": "cp node_modules/emails/dist/*.tsx supabase/functions/send-email/_templates/"
   },
   "keywords": [],
   "author": "",
