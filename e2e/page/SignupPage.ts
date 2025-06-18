@@ -83,4 +83,44 @@ export class SignupPage {
     await this.fillPassword(password);
     await this.fillConfirmPassword(confirmPassword);
   }
+
+  async isRegisterButtonEnabled(): Promise<boolean> {
+    return this.page.getByRole('button', { name: 'Register' }).isEnabled();
+  }
+
+  async getErrorMessage(): Promise<string> {
+    return await this.page.locator('.error-message').first().textContent() || '';
+  }
+
+  async hasErrorMessage(message: string): Promise<boolean> {
+    return this.page.locator(`.error-message:has-text("${message}")`).isVisible();
+  }
+
+  async waitForSuccessMessage() {
+    await this.page.waitForSelector('.success-message', { timeout: 5000 });
+  }
+
+  async getSuccessMessage(): Promise<string> {
+    return await this.page.locator('.success-message').textContent() || '';
+  }
+
+  async isOnSignupPage(): Promise<boolean> {
+    const url = this.page.url();
+    return url.includes('/signup');
+  }
+
+  async fillSignupForm(email: string, password: string) {
+    await this.fillEmail(email);
+    await this.fillPassword(password);
+    await this.fillConfirmPassword(password);
+  }
+
+  async signup(email: string, password: string) {
+    await this.fillSignupForm(email, password);
+    await this.clickRegister();
+  }
+
+  async clickRegisterButton() {
+    await this.clickRegister();
+  }
 }
