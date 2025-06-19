@@ -1,6 +1,5 @@
-import { ReactNode, useState, useEffect } from 'react';
-import Link from 'next/link';
-import { TbCircleCheck, TbInfoCircle, TbPhoneCall } from 'react-icons/tb';
+import { ReactNode, useEffect, useState } from 'react';
+import { TbCircleCheck, TbInfoCircle } from 'react-icons/tb';
 import {
   Alert,
   Button,
