@@ -1,11 +1,9 @@
 @use '@/styles' as *;
 
 .buttonRoot[data-variant="filled"] {
-  background-color: $primary;
   color: $on-primary;
 
   &:hover {
-    background-color: $primary-button--hover;
     color: $on-primary;
   }
 }
