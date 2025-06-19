@@ -8,8 +8,12 @@ const productionSchema = z.object({
 });
 
 const isChromatic = process.env.CHROMATIC === 'true';
+const isStorybook = process.env.STORYBOOK === 'true';
+const isDev = process.env.NODE_ENV !== 'production';
 
-export const envSchema = isChromatic
+const shouldAllowMissing = isChromatic || isStorybook || isDev;
+
+export const envSchema = shouldAllowMissing
   ? productionSchema.partial()
   : productionSchema;
 
@@ -22,3 +26,11 @@ export const env = envSchema.parse({
   NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID:
     process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID,
 });
+
+if (shouldAllowMissing) {
+  for (const [key, value] of Object.entries(env)) {
+    if (typeof value === 'undefined') {
+      console.warn(`Environment variable ${key} is undefined`);
+    }
+  }
+}
