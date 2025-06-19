@@ -27,6 +27,7 @@ export interface LoginFormProps {
 
 export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
   const [message, setMessage] = useState(initialMessage);
+  const [submitted, setSubmitted] = useState(false);
   const router = useRouter();
 
   const form = useForm({
@@ -41,6 +42,7 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
           ? 'Password must be 8-32 characters long'
           : null,
     },
+    validateInputOnBlur: true,
   });
 
   return (
@@ -66,17 +68,21 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
           </Alert>
         )}
         <form
-          onSubmit={form.onSubmit(async (values) => {
-            const authClient = await getAuthClient();
-            try {
-              await authClient.signIn(values.email, values.password);
-              const isAdmin = await authClient.isAdmin();
-              router.push(isAdmin ? '/portal/admin' : '/portal');
-            } catch (error) {
-              console.error(error);
-              setMessage('Invalid email or password');
-            }
-          })}
+          onSubmit={form.onSubmit(
+            async (values) => {
+              setSubmitted(true);
+              const authClient = await getAuthClient();
+              try {
+                await authClient.signIn(values.email, values.password);
+                const isAdmin = await authClient.isAdmin();
+                router.push(isAdmin ? '/portal/admin' : '/portal');
+              } catch (error) {
+                console.error(error);
+                setMessage('Invalid email or password');
+              }
+            },
+            () => setSubmitted(true),
+          )}
         >
           <Stack>
             <TextInput
@@ -87,12 +93,13 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
               classNames={{
                 input: clsx({
                   [classes.inputError]:
-                    form.isTouched('email') && form.errors.email,
+                    (form.isTouched('email') || submitted) &&
+                    form.errors.email,
                 }),
                 error: classes.errorText,
                 required: classes.required,
               }}
-              error={form.isTouched('email') && form.errors.email}
+              error={(form.isTouched('email') || submitted) && form.errors.email}
               radius="md"
             />
 

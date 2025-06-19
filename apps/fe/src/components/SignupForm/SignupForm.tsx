@@ -28,6 +28,7 @@ export interface SignupFormProps {
 
 export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
   const [message, setMessage] = useState(initialMessage);
+  const [submitted, setSubmitted] = useState(false);
 
   const form = useForm({
     initialValues: {
@@ -54,6 +55,7 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
       confirmPassword: (value, values) =>
         value !== values.password ? 'Passwords do not match' : null,
     },
+    validateInputOnBlur: true,
   });
 
   return (
@@ -79,21 +81,25 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
           </Alert>
         )}
         <form
-          onSubmit={form.onSubmit(async (values) => {
-            const authClient = await getAuthClient();
-            try {
-              await authClient.signUp(values.email, values.password, {
-                first_name: values.firstName,
-                last_name: values.lastName,
-                prefix: values.prefix || undefined,
-                phone_number: values.phoneNumber,
-              });
-              setMessage('A confirmation link has been sent to your email.');
-            } catch (error) {
-              console.error(error);
-              setMessage('An error occurred during signup. Please try again.');
-            }
-          })}
+          onSubmit={form.onSubmit(
+            async (values) => {
+              setSubmitted(true);
+              const authClient = await getAuthClient();
+              try {
+                await authClient.signUp(values.email, values.password, {
+                  first_name: values.firstName,
+                  last_name: values.lastName,
+                  prefix: values.prefix || undefined,
+                  phone_number: values.phoneNumber,
+                });
+                setMessage('A confirmation link has been sent to your email.');
+              } catch (error) {
+                console.error(error);
+                setMessage('An error occurred during signup. Please try again.');
+              }
+            },
+            () => setSubmitted(true),
+          )}
         >
           <Stack>
             <Grid>
@@ -176,12 +182,13 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
               classNames={{
                 input: clsx({
                   [classes.inputError]:
-                    form.isTouched('email') && form.errors.email,
+                    (form.isTouched('email') || submitted) &&
+                    form.errors.email,
                 }),
                 error: classes.errorText,
                 required: classes.required,
               }}
-              error={form.isTouched('email') && form.errors.email}
+              error={(form.isTouched('email') || submitted) && form.errors.email}
               radius="md"
             />
 

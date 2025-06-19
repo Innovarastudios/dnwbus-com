@@ -17,6 +17,7 @@
     "build-storybook": "pnpm --filter fe run build-storybook"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
     "turbo": "^2.5.4"
   }
 }
