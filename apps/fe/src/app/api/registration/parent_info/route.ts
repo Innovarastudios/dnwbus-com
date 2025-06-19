@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getAuthServiceFactory } from '@/lib/auth/server';
+import { syncParentProfile } from '@/lib/quickbooks';
 import { clientFromServerContext } from '@/lib/supabase/server';
 import { withAppRouterHighlight } from '@/lib/utils/highlight';
 
@@ -101,6 +102,22 @@ export const POST = withAppRouterHighlight(async (request: Request) => {
         headers: response?.headers,
       });
     }
+
+    await syncParentProfile(supabase, {
+      userId: user!.id,
+      email: parsed.email,
+      firstName: parsed.first_name,
+      lastName: parsed.last_name,
+      phoneNumber: parsed.phone_number,
+      address: {
+        line1: parsed.address_components.addressLine1,
+        line2: parsed.address_components.addressLine2,
+        city: parsed.address_components.city,
+        state: parsed.address_components.state,
+        postalCode: parsed.address_components.zip,
+        country: parsed.address_components.country,
+      },
+    });
 
     return new NextResponse('OK', { headers: response?.headers });
   } catch (error) {

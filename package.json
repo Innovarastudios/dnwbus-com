@@ -14,10 +14,14 @@
     "fix": "turbo run fix",
     "supabase:codegen": "turbo run supabase:codegen",
     "e2e": "turbo run e2e --filter=e2e",
-    "build-storybook": "pnpm --filter fe run build-storybook"
+    "build-storybook": "pnpm --filter fe run build-storybook",
+    "qb:test": "pnpm --filter fe exec tsx tests/quickbooks.test.ts"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
     "turbo": "^2.5.4"
+  },
+  "dependencies": {
+    "node-quickbooks": "^2.0.46"
   }
 }
