@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { StudentDto, StudentGrade } from '@/lib/registration/interfaces';
-import type { RouteOption, SchoolOption } from './steps/StudentInfoStep';
 import { RegistrationForm } from './RegistrationForm';
+import type { RouteOption, SchoolOption } from './steps/StudentInfoStep';
 
 const meta = {
   component: RegistrationForm,
