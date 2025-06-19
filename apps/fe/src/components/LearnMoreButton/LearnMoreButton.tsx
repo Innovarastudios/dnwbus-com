@@ -7,6 +7,7 @@ export const LearnMoreButton = () => {
     <Button
       component={Link}
       href="/under-construction"
+      color="stopSignRed"
       classNames={{
         root: classes.button,
       }}
