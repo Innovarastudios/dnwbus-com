@@ -221,6 +221,7 @@ export function RegistrationForm({
                   onChange={setChildrenInfo}
                   schools={schools}
                   routeOptionsBySchool={formattedRouteOptionsBySchool}
+                  parentAddress={parentInfo.address}
                 />
               </Stepper.Step>
               <Stepper.Step label="Review">

@@ -11,9 +11,29 @@ type DoorToDoorData = {
 
 Given('I am on the route selection step', async function () {
   const registrationPage = new RegistrationFormPage(this.page, config.baseUrl);
-  await registrationPage.goto();
-  // TODO: Navigate to route selection step
-  console.log('TODO: Navigate to route selection step');
+  
+  // First make sure we're on the registration form
+  const currentUrl = this.page.url();
+  if (!currentUrl.includes('/portal/registration')) {
+    await registrationPage.goto();
+  }
+  
+  // We need to fill in student info to see route selection
+  // Since routes are part of the Student Information step
+  const currentStep = await registrationPage.getCurrentStep();
+  if (!currentStep.includes('Student Information')) {
+    // Navigate to Student Information step if not already there
+    if (currentStep.includes('Parent Information')) {
+      await registrationPage.clickNextButton();
+      await this.page.waitForTimeout(500);
+    }
+  }
+  
+  // Fill basic student info to enable route selection
+  const nameField = await this.page.locator('label:has-text("Name")').locator('..').locator('input').first();
+  if (await nameField.inputValue() === '') {
+    await nameField.fill('Test Student');
+  }
 });
 
 When<DoorToDoorData>('I select {string} route', async function (routeName: string) {

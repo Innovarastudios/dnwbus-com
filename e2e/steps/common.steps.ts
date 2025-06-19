@@ -35,7 +35,7 @@ When('I fill in {string} with {string}', async function (fieldName: string, valu
   }
   
   // Try by label
-  const labelField = this.page.locator(`label:has-text("${fieldName}") input, label:has-text("${fieldName}") textarea, label:has-text("${fieldName}") select`);
+  const labelField = this.page.locator(`label:has-text("${fieldName}")`).locator('..').locator('input, textarea, select');
   if (await labelField.count() > 0) {
     await labelField.fill(value);
     return;
@@ -56,6 +56,28 @@ When('I fill in {string} with {string}', async function (fieldName: string, valu
   }
   
   throw new Error(`Could not find field "${fieldName}"`);
+});
+
+When('I select {string} from {string}', async function (value: string, fieldName: string) {
+  // Try by label first
+  const labelField = this.page.locator(`label:has-text("${fieldName}")`).locator('..').locator('select');
+  if (await labelField.count() > 0) {
+    await labelField.selectOption({ label: value });
+    return;
+  }
+  
+  // Try by name attribute
+  const nameField = this.page.locator(`select[name="${fieldName.toLowerCase().replace(/\s+/g, '')}"]`);
+  if (await nameField.count() > 0) {
+    await nameField.selectOption({ label: value });
+    return;
+  }
+  
+  throw new Error(`Could not find select field "${fieldName}"`);
+});
+
+When('I proceed to the next step', async function () {
+  await this.page.click('button:has-text("Save and continue"), button:has-text("Next")');
 });
 
 // Common Then steps

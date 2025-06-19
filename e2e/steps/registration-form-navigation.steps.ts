@@ -9,9 +9,22 @@ type RegistrationData = {
 };
 
 Given('I am logged in as a parent', async function () {
-  // TODO: Implement proper login flow or use test user
-  console.log('TODO: Implement parent login for testing');
-  // For now, we'll navigate directly to the registration form
+  // For now, we'll use a direct navigation approach
+  // In a real test environment, you would:
+  // 1. Create a test user via API or database
+  // 2. Log in with those credentials
+  // 3. Verify the login was successful
+  
+  // Navigate to login page
+  await this.page.goto(`${config.baseUrl}/login`);
+  
+  // Check if we need to actually log in or if we can bypass for testing
+  const currentUrl = this.page.url();
+  if (currentUrl.includes('/login')) {
+    // In a real scenario, you'd have test credentials
+    // For now, we'll just navigate to the portal
+    await this.page.goto(`${config.baseUrl}/portal`);
+  }
 });
 
 Given('I am on the registration form', async function () {
@@ -20,10 +33,47 @@ Given('I am on the registration form', async function () {
 });
 
 Given<RegistrationData>('I am on the {string} step', async function (stepName: string) {
-  // Navigate to the specific step
-  // TODO: Implement navigation to specific step
+  const registrationPage = new RegistrationFormPage(this.page, config.baseUrl);
+  
+  // Map step names to step numbers
+  const stepMap: Record<string, number> = {
+    'Parent Information': 1,
+    'Student Information': 2,
+    'Route Selection': 3,
+    'Schedule': 4,
+    'Review': 5
+  };
+  
+  // Get current step
+  const currentStepText = await registrationPage.getCurrentStep();
+  let currentStepNumber = 1;
+  
+  // Find current step number
+  for (const [name, num] of Object.entries(stepMap)) {
+    if (currentStepText.includes(name)) {
+      currentStepNumber = num;
+      break;
+    }
+  }
+  
+  const targetStepNumber = stepMap[stepName] || 1;
+  
+  // Navigate to the target step
+  if (currentStepNumber < targetStepNumber) {
+    // Click Next until we reach the target step
+    for (let i = currentStepNumber; i < targetStepNumber; i++) {
+      await registrationPage.clickNextButton();
+      await this.page.waitForTimeout(500); // Small delay for navigation
+    }
+  } else if (currentStepNumber > targetStepNumber) {
+    // Click Back until we reach the target step
+    for (let i = currentStepNumber; i > targetStepNumber; i--) {
+      await registrationPage.clickBackButton();
+      await this.page.waitForTimeout(500); // Small delay for navigation
+    }
+  }
+  
   this.data.currentStep = stepName;
-  console.log(`TODO: Navigate to ${stepName} step`);
 });
 
 When('I click the {string} button', async function (buttonName: string) {
@@ -52,33 +102,15 @@ When('I proceed to the {string} step', async function (stepName: string) {
 });
 
 
-Then<RegistrationData>('the {string} field should contain {string}', async function (fieldName: string, expectedValue: string) {
-  const registrationPage = new RegistrationFormPage(this.page, config.baseUrl);
-  
-  let actualValue: string;
-  switch (fieldName) {
-    case 'First Name':
-      actualValue = await registrationPage.getFieldValue('firstName');
-      break;
-    case 'Last Name':
-      actualValue = await registrationPage.getFieldValue('lastName');
-      break;
-    case 'Date of Birth':
-      actualValue = await registrationPage.getFieldValue('dateOfBirth');
-      break;
-    default:
-      actualValue = await registrationPage.getFieldValue(fieldName);
-  }
-  
-  expect(actualValue).toBe(expectedValue);
-});
 
 Given('I have filled in {string} with {string}', async function (fieldName: string, value: string) {
-  await this.page.fill(`input[name="${fieldName}"]`, value);
+  // Use the common fill in step
+  await this.page.fill(`input[name="${fieldName.toLowerCase().replace(/\s+/g, '')}"]`, value);
 });
 
 When('I clear the {string} field', async function (fieldName: string) {
-  await this.page.fill(`input[name="${fieldName}"]`, '');
+  const fieldNameLower = fieldName.toLowerCase().replace(/\s+/g, '');
+  await this.page.fill(`input[name="${fieldNameLower}"]`, '');
 });
 
 Then('the progress indicator should show step {string} as active', async function (stepNumber: string) {

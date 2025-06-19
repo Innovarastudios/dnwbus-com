@@ -12,39 +12,34 @@ Feature: Registration Form Navigation
     Given I am on the "Student Information" step
     When I click the "Back" button
     Then I should be on the "Parent Information" step
-    When I proceed to the "Route Selection" step
+    When I proceed to the "Student Information" step
+    And I proceed to the "Review" step
     And I click the "Back" button
     Then I should be on the "Student Information" step
-    When I proceed to the "Schedule" step
-    And I click the "Back" button
-    Then I should be on the "Route Selection" step
-    When I proceed to the "Review" step
-    And I click the "Back" button
-    Then I should be on the "Schedule" step
 
   @P0
   Scenario: Form data persists when navigating back
     Given I am on the "Student Information" step
-    When I fill in "First Name" with "John"
-    And I fill in "Last Name" with "Doe"
-    And I fill in "Date of Birth" with "01/01/2010"
-    And I proceed to the "Route Selection" step
+    When I fill in "Name" with "John Doe"
+    And I fill in "Age" with "14"
+    And I select "Grade 8" from "Grade"
+    And I proceed to the next step
     And I click the "Back" button
-    Then the "First Name" field should contain "John"
-    And the "Last Name" field should contain "Doe"
-    And the "Date of Birth" field should contain "01/01/2010"
+    Then the "Name" field should contain "John Doe"
+    And the "Age" field should contain "14"
+    And the "Grade" field should contain "Grade 8"
 
   @P0
   Scenario: Changes can be made and saved after navigating back
     Given I am on the "Student Information" step
-    And I have filled in "First Name" with "John"
-    When I proceed to the "Route Selection" step
+    And I have filled in "Name" with "John Doe"
+    When I proceed to the next step
     And I click the "Back" button
-    And I clear the "First Name" field
-    And I fill in "First Name" with "Jane"
-    And I proceed to the "Route Selection" step
+    And I clear the "Name" field
+    And I fill in "Name" with "Jane Doe"
+    And I proceed to the next step
     And I click the "Back" button
-    Then the "First Name" field should contain "Jane"
+    Then the "Name" field should contain "Jane Doe"
 
   @P0
   Scenario: Progress indicator shows current step

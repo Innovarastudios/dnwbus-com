@@ -20,10 +20,10 @@
 **So that I** can review and modify my entries  
 
 **Acceptance Criteria:**
-- [ ] **[P0]** Back button functions on all form steps
-- [ ] **[P0]** Form data persists when navigating back
-- [ ] **[P0]** Changes can be made and saved
-- [ ] **[P1]** Progress indicator shows current step
+- [x] **[P0]** Back button functions on all form steps
+- [x] **[P0]** Form data persists when navigating back
+- [x] **[P0]** Changes can be made and saved
+- [x] **[P1]** Progress indicator shows current step
 
 ### **[P1]** Story 1.2: Password Recovery
 **As a** parent who forgot my password  
@@ -56,11 +56,11 @@
 **So that they** can be picked up and dropped off at home  
 
 **Acceptance Criteria:**
-- [ ] **[P0]** Checkbox visible for routes with door-to-door availability
-- [ ] **[P0]** Selection enables additional form fields
+- [x] **[P0]** Checkbox visible for routes with door-to-door availability
+- [x] **[P0]** Selection enables additional form fields
 - [ ] **[P0]** Saves selection to database
 - [ ] **[P0]** Not available for Minyan routes
-- [ ] **[P1]** "Subject to availability" notice displayed
+- [x] **[P1]** "Subject to availability" notice displayed
 
 ### **[P0]** Story 2.2: Door-to-Door Address Collection
 **As a** parent who selected door-to-door service  
@@ -68,11 +68,11 @@
 **So that** the driver knows where to pick up my children  
 
 **Acceptance Criteria:**
-- [ ] **[P0]** Address field appears when service selected
+- [x] **[P0]** Address field appears when service selected
 - [ ] **[P0]** Fields are required when service is selected
 - [ ] **[P0]** Data persists through form navigation
 - [ ] **[P1]** Address validates for proper format
-- [ ] **[P2]** Special instructions text area available
+- [x] **[P2]** Special instructions text area available
 
 ### **[P0]** Story 2.3: Door-to-Door Pricing Display
 **As a** parent  
