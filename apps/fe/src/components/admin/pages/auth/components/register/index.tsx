@@ -58,6 +58,7 @@ export const RegisterPage: React.FC<RegisterProps> = ({
 }) => {
   const { onSubmit: onSubmitProp, ...useFormProps } = formProps || {};
   const translate = useTranslate();
+  const [submitted, setSubmitted] = useState(false);
   const routerType = useRouterType();
   const Link = useLink();
   const { Link: LegacyLink } = useRouterContext();
@@ -79,6 +80,7 @@ export const RegisterPage: React.FC<RegisterProps> = ({
             ),
       password: (value: any) => value === '',
     },
+    validateInputOnBlur: true,
     ...useFormProps,
   });
   const { onSubmit, getInputProps } = form;
@@ -141,18 +143,23 @@ export const RegisterPage: React.FC<RegisterProps> = ({
       {renderProviders()}
       {!hideForm && (
         <form
-          onSubmit={onSubmit((values: any) => {
-            if (onSubmitProp) {
-              return onSubmitProp(values);
-            }
-            return register({ ...mutationVariables, ...values });
-          })}
+          onSubmit={onSubmit(
+            (values: any) => {
+              setSubmitted(true);
+              if (onSubmitProp) {
+                return onSubmitProp(values);
+              }
+              return register({ ...mutationVariables, ...values });
+            },
+            () => setSubmitted(true),
+          )}
         >
           <TextInput
             name="email"
             label={translate('pages.register.fields.email', 'Email')}
             placeholder={translate('pages.register.fields.email', 'Email')}
             {...getInputProps('email')}
+            error={(submitted || form.isTouched('email')) && form.errors.email}
           />
           <PasswordInput
             mt="md"

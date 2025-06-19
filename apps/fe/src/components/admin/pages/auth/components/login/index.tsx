@@ -60,6 +60,7 @@ export const LoginPage: React.FC<LoginProps> = ({
   mutationVariables,
 }) => {
   const { onSubmit: onSubmitProp, ...useFormProps } = formProps || {};
+  const [submitted, setSubmitted] = useState(false);
   const translate = useTranslate();
   const routerType = useRouterType();
   const Link = useLink();
@@ -80,6 +81,7 @@ export const LoginPage: React.FC<LoginProps> = ({
           : translate('pages.login.errors.validEmail', 'Invalid email address'),
       password: (value: any) => value === '',
     },
+    validateInputOnBlur: true,
     ...useFormProps,
   });
   const { onSubmit, getInputProps } = form;
@@ -139,18 +141,23 @@ export const LoginPage: React.FC<LoginProps> = ({
       {renderProviders()}
       {!hideForm && (
         <form
-          onSubmit={onSubmit((values: any) => {
-            if (onSubmitProp) {
-              return onSubmitProp(values);
-            }
-            return login({ ...mutationVariables, ...values });
-          })}
+          onSubmit={onSubmit(
+            (values: any) => {
+              setSubmitted(true);
+              if (onSubmitProp) {
+                return onSubmitProp(values);
+              }
+              return login({ ...mutationVariables, ...values });
+            },
+            () => setSubmitted(true),
+          )}
         >
           <TextInput
             name="email"
             label={translate('pages.login.fields.email', 'Email')}
             placeholder={translate('pages.login.fields.email', 'Email')}
             {...getInputProps('email')}
+            error={(submitted || form.isTouched('email')) && form.errors.email}
           />
           <PasswordInput
             name="password"

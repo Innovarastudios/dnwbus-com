@@ -58,6 +58,7 @@ export const ForgotPasswordPage: React.FC<ResetPassworProps> = ({
 
   const ActiveLink = routerType === 'legacy' ? LegacyLink : Link;
 
+  const [submitted, setSubmitted] = useState(false);
   const form = useForm({
     initialValues: {
       email: '',
@@ -71,6 +72,7 @@ export const ForgotPasswordPage: React.FC<ResetPassworProps> = ({
               'Invalid email address',
             ),
     },
+    validateInputOnBlur: true,
     ...useFormProps,
   });
   const { getInputProps, onSubmit } = form;
@@ -88,18 +90,23 @@ export const ForgotPasswordPage: React.FC<ResetPassworProps> = ({
       </Title>
       <Space h="lg" />
       <form
-        onSubmit={onSubmit((values: any) => {
-          if (onSubmitProp) {
-            return onSubmitProp(values);
-          }
-          return forgotPassword({ ...mutationVariables, ...values });
-        })}
+        onSubmit={onSubmit(
+          (values: any) => {
+            setSubmitted(true);
+            if (onSubmitProp) {
+              return onSubmitProp(values);
+            }
+            return forgotPassword({ ...mutationVariables, ...values });
+          },
+          () => setSubmitted(true),
+        )}
       >
         <TextInput
           name="email"
           label={translate('pages.forgotPassword.fields.email', 'Email')}
           placeholder={translate('pages.forgotPassword.fields.email', 'Email')}
           {...getInputProps('email')}
+          error={(submitted || form.isTouched('email')) && form.errors.email}
         />
 
         {loginLink ?? (
