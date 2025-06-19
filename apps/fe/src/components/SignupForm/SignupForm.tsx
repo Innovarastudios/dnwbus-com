@@ -95,7 +95,9 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                 setMessage('A confirmation link has been sent to your email.');
               } catch (error) {
                 console.error(error);
-                setMessage('An error occurred during signup. Please try again.');
+                setMessage(
+                  'An error occurred during signup. Please try again.',
+                );
               }
             },
             () => setSubmitted(true),
@@ -182,13 +184,14 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
               classNames={{
                 input: clsx({
                   [classes.inputError]:
-                    (form.isTouched('email') || submitted) &&
-                    form.errors.email,
+                    (form.isTouched('email') || submitted) && form.errors.email,
                 }),
                 error: classes.errorText,
                 required: classes.required,
               }}
-              error={(form.isTouched('email') || submitted) && form.errors.email}
+              error={
+                (form.isTouched('email') || submitted) && form.errors.email
+              }
               radius="md"
             />
 

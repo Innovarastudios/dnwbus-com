@@ -93,13 +93,14 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
               classNames={{
                 input: clsx({
                   [classes.inputError]:
-                    (form.isTouched('email') || submitted) &&
-                    form.errors.email,
+                    (form.isTouched('email') || submitted) && form.errors.email,
                 }),
                 error: classes.errorText,
                 required: classes.required,
               }}
-              error={(form.isTouched('email') || submitted) && form.errors.email}
+              error={
+                (form.isTouched('email') || submitted) && form.errors.email
+              }
               radius="md"
             />
 
