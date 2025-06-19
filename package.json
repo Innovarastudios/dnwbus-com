@@ -13,7 +13,8 @@
     "prettier:check": "turbo run prettier:check",
     "fix": "turbo run fix",
     "supabase:codegen": "turbo run supabase:codegen",
-    "e2e": "turbo run e2e --filter=e2e"
+    "e2e": "turbo run e2e --filter=e2e",
+    "build-storybook": "pnpm --filter fe run build-storybook"
   },
   "devDependencies": {
     "turbo": "^2.5.4"
