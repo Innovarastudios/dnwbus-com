@@ -4,27 +4,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
-import {
-  Button,
-  Container,
-  Grid,
-  Group,
-  Paper,
-  Stack,
-  Stepper,
-  Title,
-} from '@mantine/core';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import { StudentDto } from '@/lib/registration/interfaces';
-import { FinalReview } from './steps/FinalReview';
-import { ParentInfoStep } from './steps/ParentInfoStep';
-import { ReviewStep } from './steps/ReviewStep';
-import {
-  ChildInfo,
-  SchoolOption,
-  StudentInfoStep,
-} from './steps/StudentInfoStep';
-import { TermsConsent } from './TermsConsent';
+import { ParentInfoPage } from './pages/ParentInfoPage';
+import { ReviewPage } from './pages/ReviewPage';
+import { StudentInfoPage } from './pages/StudentInfoPage';
+import { ChildInfo, SchoolOption } from './steps/StudentInfoStep';
 
 export interface RegistrationFormProps {
   initialData?: {
@@ -182,8 +167,8 @@ export function RegistrationForm({
 
   const formattedRouteOptionsBySchool = mapValues(
     routeOptionsBySchool,
-    (opts) => {
-      return opts.map((opt) => ({
+    (opts) =>
+      opts.map((opt) => ({
         id: opt.id,
         name: opt.name,
         price: new Money(opt.price_units, opt.price_currency),
@@ -192,105 +177,54 @@ export function RegistrationForm({
           opt.door_to_door_price_per_family_units,
         door_to_door_price_per_student_units:
           opt.door_to_door_price_per_student_units,
-      }));
-    },
+      })),
   );
 
+  if (active === 0) {
+    return (
+      <ParentInfoPage
+        value={parentInfo}
+        onChange={setParentInfo}
+        onNext={nextStep}
+        isLoading={isLoading}
+      />
+    );
+  }
+
+  if (active === 1) {
+    return (
+      <StudentInfoPage
+        value={childrenInfo}
+        onChange={setChildrenInfo}
+        schools={schools}
+        routeOptionsBySchool={formattedRouteOptionsBySchool}
+        onNext={nextStep}
+        onBack={prevStep}
+        isLoading={isLoading}
+      />
+    );
+  }
+
   return (
-    <Container size={active < 2 ? 'md' : 'xl'}>
-      <Grid gutter="xl">
-        <Grid.Col
-          span={{ base: 12, md: active >= 2 ? 8 : 12 }}
-          style={
-            active < 2 ? { display: 'flex', justifyContent: 'center' } : {}
-          }
-        >
-          <Stack style={active < 2 ? { width: '100%' } : {}} mih="100%">
-            <Title order={1}>Registration</Title>
-            <Stepper
-              active={finalReviewMode ? 2 : active}
-              onStepClick={setActive}
-              allowNextStepsSelect={false}
-            >
-              <Stepper.Step label="Parent Information">
-                <ParentInfoStep value={parentInfo} onChange={setParentInfo} />
-              </Stepper.Step>
-              <Stepper.Step label="Student Information">
-                <StudentInfoStep
-                  value={childrenInfo}
-                  onChange={setChildrenInfo}
-                  schools={schools}
-                  routeOptionsBySchool={formattedRouteOptionsBySchool}
-                />
-              </Stepper.Step>
-              <Stepper.Step label="Review">
-                {finalReviewMode ? (
-                  <FinalReview
-                    parentInfo={parentInfo}
-                    childrenInfo={childrenInfo}
-                    routeOptionsBySchool={formattedRouteOptionsBySchool}
-                    billingAddress={billingAddress}
-                    billingAddressComponents={billingAddressComponents}
-                    useParentAddress={useParentAddress}
-                    setUseParentAddress={setUseParentAddress}
-                    setBillingAddress={setBillingAddress}
-                    setBillingAddressComponents={setBillingAddressComponents}
-                  />
-                ) : (
-                  <TermsConsent
-                    acknowledged={acknowledged}
-                    onAcknowledge={(key, val) =>
-                      setAcknowledged((prev) => ({ ...prev, [key]: val }))
-                    }
-                  />
-                )}
-              </Stepper.Step>
-            </Stepper>
-            <Group mt="md">
-              <Button
-                variant="default"
-                onClick={prevStep}
-                disabled={active === 0}
-              >
-                Back
-              </Button>
-              <Button
-                onClick={nextStep}
-                disabled={
-                  active === 2 && !isAllAcknowledged && !finalReviewMode
-                }
-                variant={
-                  active === 2 && !isAllAcknowledged && !finalReviewMode
-                    ? 'default'
-                    : 'filled'
-                }
-                loading={isLoading}
-              >
-                {active === 2
-                  ? finalReviewMode
-                    ? 'Submit'
-                    : 'Proceed to Payment'
-                  : 'Save and continue'}
-              </Button>
-            </Group>
-          </Stack>
-        </Grid.Col>
-        {active >= 2 && (
-          <Grid.Col
-            span={{ base: 12, md: 4, lg: 3 }}
-            style={{ alignSelf: 'flex-start' }}
-          >
-            <Paper p="md" shadow="xs" radius="md" withBorder>
-              <ReviewStep
-                childrenInfo={childrenInfo}
-                schools={schools}
-                routeOptionsBySchool={formattedRouteOptionsBySchool}
-                hideTitle
-              />
-            </Paper>
-          </Grid.Col>
-        )}
-      </Grid>
-    </Container>
+    <ReviewPage
+      parentInfo={parentInfo}
+      childrenInfo={childrenInfo}
+      acknowledged={acknowledged}
+      onAcknowledge={(key, val) =>
+        setAcknowledged((prev) => ({ ...prev, [key]: val }))
+      }
+      finalReviewMode={finalReviewMode}
+      billingAddress={billingAddress}
+      billingAddressComponents={billingAddressComponents}
+      useParentAddress={useParentAddress}
+      setBillingAddress={setBillingAddress}
+      setBillingAddressComponents={setBillingAddressComponents}
+      setUseParentAddress={setUseParentAddress}
+      schools={schools}
+      routeOptionsBySchool={formattedRouteOptionsBySchool}
+      onNext={nextStep}
+      onBack={prevStep}
+      isLoading={isLoading}
+    />
   );
 }
