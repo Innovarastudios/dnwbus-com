@@ -1,6 +1,5 @@
-import { ReactNode, useState, useEffect } from 'react';
-import Link from 'next/link';
-import { TbCircleCheck, TbInfoCircle, TbPhoneCall } from 'react-icons/tb';
+import { ReactNode, useEffect, useState } from 'react';
+import { TbCircleCheck, TbInfoCircle } from 'react-icons/tb';
 import {
   Alert,
   Button,
@@ -50,12 +49,17 @@ const SECTION_CONTENT: Record<
             </Text>
           </Stack>
         </Group>
-        <Text>Payments are accepted <strong>only over 10 months</strong> via:</Text>
+        <Text>
+          Payments are accepted <strong>only over 10 months</strong> via:
+        </Text>
         <List>
           <List.Item>eTransfer</List.Item>
-          <List.Item>Post-dated checks dated to the 1st of each month</List.Item>
           <List.Item>
-            Credit card (Visa / MasterCard / Amex) — there a 2.4% surcharge using credit cards
+            Post-dated checks dated to the 1st of each month
+          </List.Item>
+          <List.Item>
+            Credit card (Visa / MasterCard / Amex) — there a 2.4% surcharge
+            using credit cards
           </List.Item>
         </List>
       </Stack>
@@ -138,13 +142,14 @@ export function TermsConsent({
             </Title>
             <div
               className="terms-conditions-scroll-container"
-              style={{ maxHeight: 300, overflowY: 'auto', marginBottom: '1rem' }}
+              style={{
+                maxHeight: 300,
+                overflowY: 'auto',
+                marginBottom: '1rem',
+              }}
               onScroll={(e) => {
                 const el = e.currentTarget;
-                if (
-                  el.scrollTop + el.clientHeight >=
-                  el.scrollHeight - 10
-                ) {
+                if (el.scrollTop + el.clientHeight >= el.scrollHeight - 10) {
                   setScrolled(true);
                 }
               }}
