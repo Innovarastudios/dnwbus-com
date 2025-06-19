@@ -13,8 +13,12 @@ const productionSchema = z.object({
 });
 
 const isChromatic = process.env.CHROMATIC === 'true';
+const isStorybook = process.env.STORYBOOK === 'true';
+const isDev = process.env.NODE_ENV !== 'production';
 
-export const envSchema = isChromatic
+const shouldAllowMissing = isChromatic || isStorybook || isDev;
+
+export const envSchema = shouldAllowMissing
   ? productionSchema.partial()
   : productionSchema;
 
@@ -32,3 +36,11 @@ export const env = envSchema.parse({
   QB_REDIRECT_URI: process.env.QB_REDIRECT_URI,
   QB_COMPANY_ID: process.env.QB_COMPANY_ID,
 });
+
+if (shouldAllowMissing) {
+  for (const [key, value] of Object.entries(env)) {
+    if (typeof value === 'undefined') {
+      console.warn(`Environment variable ${key} is undefined`);
+    }
+  }
+}
