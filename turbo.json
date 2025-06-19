@@ -1,6 +1,7 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
+  "globalEnv": ["!NEW_RELIC_LICENSE_KEY", "!NEW_RELIC_APP_NAME"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
