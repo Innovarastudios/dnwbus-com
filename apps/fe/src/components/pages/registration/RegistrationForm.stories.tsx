@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Money } from 'ts-money';
 import { StudentDto, StudentGrade } from '@/lib/registration/interfaces';
 import { RegistrationForm } from './RegistrationForm';
-import type { RouteOption, SchoolOption } from './steps/StudentInfoStep';
+import type { RegistrationFormProps } from './RegistrationForm';
+import type { SchoolOption } from './steps/StudentInfoStep';
 
 const meta = {
   component: RegistrationForm,
@@ -27,12 +27,13 @@ const mockSchools: SchoolOption[] = [
   { id: 2, name: 'Hebrew Academy', code: 'HA', type: 'High School' },
 ];
 
-const mockRouteOptionsBySchool: Record<number, RouteOption[]> = {
+const mockRouteOptionsBySchool: RegistrationFormProps['routeOptionsBySchool'] = {
   1: [
     {
       id: 1,
       name: 'Route A',
-      price: new Money(10000, 'CAD'),
+      price_units: 10000,
+      price_currency: 'CAD',
       is_door_to_door_offered: false,
       door_to_door_price_per_family_units: null,
       door_to_door_price_per_student_units: null,
@@ -42,7 +43,8 @@ const mockRouteOptionsBySchool: Record<number, RouteOption[]> = {
     {
       id: 2,
       name: 'Route B',
-      price: new Money(15000, 'CAD'),
+      price_units: 15000,
+      price_currency: 'CAD',
       is_door_to_door_offered: true,
       door_to_door_price_per_family_units: 5000,
       door_to_door_price_per_student_units: 2000,
