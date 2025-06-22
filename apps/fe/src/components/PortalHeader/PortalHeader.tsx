@@ -8,7 +8,6 @@ import { Button } from '../Button';
 import { useAuthClient } from '@/hooks/useAuthClient';
 
 const links: NavLink[] = [
-  { link: '/portal', label: 'Portal Home' },
   { link: '/portal/register', label: 'Register' },
   { link: '/', label: 'Back to site' },
 ];

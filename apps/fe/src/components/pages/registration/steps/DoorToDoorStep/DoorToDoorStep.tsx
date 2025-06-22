@@ -1,5 +1,5 @@
 import React from 'react';
-import { TbBus, TbUser, TbHome } from 'react-icons/tb';
+import { TbBus, TbUser, TbHome, TbInfoCircle } from 'react-icons/tb';
 import {
   Stack,
   Paper,
@@ -9,7 +9,8 @@ import {
   Switch,
   Badge,
   Box,
-  Divider
+  Divider,
+  Alert
 } from '@mantine/core';
 import { ChildInfo, RouteOption, SchoolOption } from '../StudentInfoStep/StudentInfoStep';
 import { Money } from 'ts-money';
@@ -42,7 +43,7 @@ export function DoorToDoorStep({
   const routeGroups: RouteGroup[] = React.useMemo(() => {
     const groups: { [key: number]: RouteGroup } = {};
 
-    students.forEach(child => {
+    (students || []).forEach(child => {
       if (child.route_option_id) {
         let routeOption: RouteOption | undefined;
         for (const route of routeOptions) {
@@ -110,15 +111,24 @@ export function DoorToDoorStep({
   };
 
   const getTotalDoorToDoorCost = () => {
-    return routeGroups
-      .filter(group => group.routeOption.is_door_to_door_offered && value[group.routeOption.id])
+    return availableRoutes
+      .filter(group => value[group.routeOption.id])
       .reduce((total, group) => total + calculateDoorToDoorCost(group), 0);
   };
 
-  // Filter only routes that offer door-to-door service
-  const doorToDoorRoutes = routeGroups.filter(group => group.routeOption.is_door_to_door_offered);
+  // Check if a route serves Minyan schools
+  const isMinyanRoute = (group: RouteGroup) => {
+    return group.students.some(student => {
+      const school = schools.find(s => s.id === student.school_id);
+      return school?.type === 'Minyan';
+    });
+  };
 
-  if (doorToDoorRoutes.length === 0) {
+  // Separate routes by door-to-door availability
+  const availableRoutes = routeGroups.filter(group => group.routeOption.is_door_to_door_offered);
+  const unavailableRoutes = routeGroups.filter(group => !group.routeOption.is_door_to_door_offered);
+
+  if (routeGroups.length === 0) {
     return (
       <Paper shadow="sm" p="xl" radius="md">
         <Stack gap="md" align="center">
@@ -126,7 +136,7 @@ export function DoorToDoorStep({
             <TbHome size={32} />
           </Avatar>
           <Text size="lg" fw={500} ta="center" c="dimmed">
-            No door-to-door service available for your selected routes
+            No routes selected
           </Text>
         </Stack>
       </Paper>
@@ -136,9 +146,9 @@ export function DoorToDoorStep({
   return (
     <Stack gap="lg">
       {/* Header */}
-      <Paper shadow="sm" p="md" radius="md" bg="blue.0">
+      <Paper shadow="sm" p="md" radius="md" bg="schoolBusYellow.0">
         <Group gap="md">
-          <Avatar size="lg" color="blue" variant="light">
+          <Avatar size="lg" color="schoolBusYellow" variant="light">
             <TbHome size={24} />
           </Avatar>
           <Box>
@@ -152,8 +162,8 @@ export function DoorToDoorStep({
         </Group>
       </Paper>
 
-      {/* Route Options */}
-      {doorToDoorRoutes.map((group) => (
+      {/* Available Routes */}
+      {availableRoutes.map((group) => (
         <Paper key={group.routeOption.id} shadow="sm" p="md" radius="md">
           <Stack gap="md">
             {/* Route Header with Toggle */}
@@ -169,14 +179,14 @@ export function DoorToDoorStep({
                   <Text size="sm" c="dimmed" mb="xs">
                     Door-to-door service for this route
                   </Text>
-                  <Badge size="sm" color="green" variant="light">
+                  <Badge size="sm" color="schoolBusYellow" variant="light">
                     Available
                   </Badge>
                 </Box>
               </Group>
               <Switch
                 size="lg"
-                color="green"
+                color="schoolBusYellow"
                 checked={!!value[group.routeOption.id]}
                 onChange={(event) =>
                   handleDoorToDoorToggle(group.routeOption.id, event.currentTarget.checked)
@@ -193,7 +203,7 @@ export function DoorToDoorStep({
               </Text>
               <Group gap="xs">
                 {group.students.map((child, idx) => (
-                  <Badge key={idx} size="md" variant="outline" color="blue">
+                  <Badge key={idx} size="md" variant="outline" color="schoolBusYellow">
                     {child.name || 'Unnamed Child'}
                   </Badge>
                 ))}
@@ -220,7 +230,7 @@ export function DoorToDoorStep({
               </Paper>
 
               {group.students.length > 1 && (
-                <Paper bg="green.0" p="sm" radius="md">
+                <Paper bg="schoolBusYellow.0" p="sm" radius="md">
                   <Group justify="space-between">
                     <Text size="sm">
                       Additional {group.students.length - 1} child{group.students.length > 2 ? 'ren' : ''} (70% discount)
@@ -232,7 +242,7 @@ export function DoorToDoorStep({
                 </Paper>
               )}
 
-              <Paper bg="blue.1" p="sm" radius="md">
+              <Paper bg="schoolBusYellow.1" p="sm" radius="md">
                 <Group justify="space-between">
                   <Text size="sm" fw={700}>
                     Total for this route:
@@ -247,9 +257,66 @@ export function DoorToDoorStep({
         </Paper>
       ))}
 
+      {/* Unavailable Routes */}
+      {unavailableRoutes.map((group) => {
+        const showMinyanDisclaimer = isMinyanRoute(group);
+
+        return (
+          <Paper key={group.routeOption.id} shadow="sm" p="md" radius="md" bg="gray.0">
+            <Stack gap="md">
+              {/* Route Header - No Toggle */}
+              <Group justify="space-between" align="flex-start">
+                <Group gap="md" align="flex-start">
+                  <Avatar size="lg" color="schoolBusYellow" variant="light">
+                    <TbBus size={24} />
+                  </Avatar>
+                  <Box>
+                    <Text size="lg" fw={600} c="dark">
+                      {group.routeOption.name}
+                    </Text>
+                    <Text size="sm" c="dimmed" mb="xs">
+                      Door-to-door service not available for this route
+                    </Text>
+                    <Badge size="sm" color="stopSignRed" variant="light">
+                      Unavailable
+                    </Badge>
+                  </Box>
+                </Group>
+              </Group>
+
+              {/* Children on this route */}
+              <Box>
+                <Text size="sm" fw={500} c="dark" mb="xs">
+                  Children on this route ({group.students.length}):
+                </Text>
+                <Group gap="xs">
+                  {group.students.map((child, idx) => (
+                    <Badge key={idx} size="md" variant="outline" color="gray">
+                      {child.name || 'Unnamed Child'}
+                    </Badge>
+                  ))}
+                </Group>
+              </Box>
+
+              {/* Minyan Disclaimer */}
+              {showMinyanDisclaimer && (
+                <Alert
+                  icon={<TbInfoCircle size={16} />}
+                  title="Minyan Route Notice"
+                  color="stopSignRed"
+                  variant="light"
+                >
+                  DNW does not currently offer door-to-door service for Minyan routes.
+                </Alert>
+              )}
+            </Stack>
+          </Paper>
+        );
+      })}
+
       {/* Total Summary */}
       {getTotalDoorToDoorCost() > 0 && (
-        <Paper shadow="md" p="md" radius="md" bg="green.1">
+        <Paper shadow="md" p="md" radius="md" bg="schoolBusYellow.1">
           <Group justify="space-between" align="center">
             <Box>
               <Text size="lg" fw={700} c="dark">
@@ -259,7 +326,7 @@ export function DoorToDoorStep({
                 Monthly additional cost
               </Text>
             </Box>
-            <Text size="xl" fw={700} c="green.8">
+            <Text size="xl" fw={700} c="schoolBusYellow.8">
               ${getTotalDoorToDoorCost().toFixed(0)}
             </Text>
           </Group>

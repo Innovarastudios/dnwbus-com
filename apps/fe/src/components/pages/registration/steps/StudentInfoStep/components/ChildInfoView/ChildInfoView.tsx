@@ -1,4 +1,4 @@
-import { Group, Stack, Radio, Center } from '@mantine/core';
+import { Group, Stack, Center, Box, Text } from '@mantine/core';
 import { StudentGrade } from '@/lib/registration/interfaces';
 import { ChildInfo, SchoolOption, RouteOption } from '../../StudentInfoStep';
 import { groupBy } from 'lodash-es';
@@ -78,49 +78,49 @@ export function ChildInfoView(props: ChildInfoViewProps) {
         route_option_id: initialRouteOptionId,
       });
     }} data={data} />
-    <Radio.Group
-      value={filter}
-      onChange={setFilter}
-      label="School Type"
-      description="Selecting a school type will filter the available schools."
-    >
-      <Stack pt="md" gap="xs">
-        {FILTERS.map(filter => (
-          <Radio.Card
-            key={filter}
-            value={filter}
-            radius="xl"
-            classNames={{
-              card: classes.radioCard,
+    <Stack gap="xs">
+      <Box>
+        <Text size="sm" fw={500} mb={4}>School Type</Text>
+        <Text size="xs" c="dimmed">Selecting a school type will filter the available schools. Click again to show all schools.</Text>
+      </Box>
+      <Stack pt="xs" gap="xs">
+        {FILTERS.map(filterOption => (
+          <Box
+            key={filterOption}
+            onClick={() => {
+              // If clicking the already selected filter, deselect it
+              if (filter === filterOption) {
+                setFilter(null);
+              } else {
+                setFilter(filterOption);
+              }
             }}
+            className={`${classes.radioCard} ${filter === filterOption ? classes.selected : ''}`}
             style={{
-              backgroundColor: filter === filter ? '#f3f0e7' : '#f3f0e7',
-              border: '1px solid #e5e2d9',
-              padding: '1rem',
-              borderRadius: '0.75rem',
+              backgroundColor: '#f3f0e7',
+              border: filter === filterOption ? '3px solid #edb12a' : '2px solid transparent',
+              padding: filter === filterOption ? 'calc(1rem - 1px)' : '1rem',
+              borderRadius: '8px',
               height: '3.5rem',
               display: 'flex',
               alignItems: 'center',
+              justifyContent: 'center',
               transition: 'all 0.2s ease',
               cursor: 'pointer',
               color: '#1b170e',
               fontSize: '1rem',
               fontWeight: 400,
               lineHeight: 1.5,
+              userSelect: 'none',
             }}
-            styles={{
-              card: {
-                alignItems: 'center',
-                justifyContent: 'center',
-                height: '100%',
-                width: '100%',
-              }
-            }}
+            role="radio"
+            aria-checked={filter === filterOption}
+            data-checked={filter === filterOption}
           >
-            <Center>{filter}</Center>
-          </Radio.Card>
+            <Center>{filterOption}</Center>
+          </Box>
         ))}
       </Stack>
-    </Radio.Group>
+    </Stack>
   </Stack>;
 }

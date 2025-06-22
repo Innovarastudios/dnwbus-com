@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from 'storybook/test';
+import { fn, userEvent, within, expect } from '@storybook/test';
 import { Money } from 'ts-money';
 import { ChildInfoView } from './ChildInfoView';
 import { ChildInfo, SchoolOption, RouteOption } from '../../StudentInfoStep';
@@ -196,5 +196,66 @@ export const DoorToDoorStudentFeeOnly: Story = {
       route_option_id: 3,
       door_to_door_selected: true,
     },
+  },
+};
+
+export const SchoolTypeFilterInteraction: Story = {
+  args: {
+    ...Default.args,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    
+    // Find the school select dropdown
+    const schoolSelect = canvas.getByLabelText('School');
+    
+    // Initially, the dropdown should show all schools in groups
+    expect(schoolSelect).toBeInTheDocument();
+    
+    // Find and click the Elementary filter
+    const elementaryFilter = canvas.getByText('Elementary');
+    await userEvent.click(elementaryFilter);
+    
+    // Wait a bit for state to update
+    await new Promise(resolve => setTimeout(resolve, 100));
+    
+    // The Elementary filter should be selected (has schoolBusYellow border)
+    const elementaryCard = elementaryFilter.closest('[role="radio"]');
+    expect(elementaryCard).toHaveAttribute('data-checked', 'true');
+    expect(elementaryCard).toHaveStyle('border: 3px solid #edb12a');
+    
+    // Click the Elementary filter again to deselect
+    await userEvent.click(elementaryFilter);
+    
+    // Wait a bit for state to update
+    await new Promise(resolve => setTimeout(resolve, 100));
+    
+    // The Elementary filter should now be deselected
+    expect(elementaryCard).toHaveAttribute('data-checked', 'false');
+    expect(elementaryCard).toHaveStyle('border: 2px solid transparent');
+    
+    // Test selecting High School filter
+    const highSchoolFilter = canvas.getByText('High School');
+    await userEvent.click(highSchoolFilter);
+    
+    // Wait a bit for state to update
+    await new Promise(resolve => setTimeout(resolve, 100));
+    
+    // The High School filter should be selected
+    const highSchoolCard = highSchoolFilter.closest('[role="radio"]');
+    expect(highSchoolCard).toHaveAttribute('data-checked', 'true');
+    
+    // Elementary should not be selected
+    expect(elementaryCard).toHaveAttribute('data-checked', 'false');
+    
+    // Click High School again to deselect
+    await userEvent.click(highSchoolFilter);
+    
+    // Wait a bit for state to update
+    await new Promise(resolve => setTimeout(resolve, 100));
+    
+    // Both filters should now be deselected
+    expect(elementaryCard).toHaveAttribute('data-checked', 'false');
+    expect(highSchoolCard).toHaveAttribute('data-checked', 'false');
   },
 }; 

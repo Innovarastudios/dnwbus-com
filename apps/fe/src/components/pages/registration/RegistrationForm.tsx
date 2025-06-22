@@ -202,7 +202,7 @@ export function RegistrationForm({
         />;
       case RegFormStep.DoorToDoor:
         return <DoorToDoorStep
-          children={childrenInfo}
+          students={childrenInfo}
           schools={schools}
           routeOptions={Object.values(formattedRouteOptionsBySchool).flatMap(opts => opts)}
           value={doorToDoorSettings}

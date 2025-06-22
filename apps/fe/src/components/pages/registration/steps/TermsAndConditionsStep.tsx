@@ -34,7 +34,7 @@ export function TermsAndConditionsStep({ onAgree, isLoading }: TermsAndCondition
   };
 
   return (
-    <Stack h="100%" spacing={0}>
+    <Stack h="100%" gap={0}>
       <Box mb="md">
         <DnwTitle order={2} mb="xs">Terms and Conditions</DnwTitle>
         <Text size="sm" c="dimmed">

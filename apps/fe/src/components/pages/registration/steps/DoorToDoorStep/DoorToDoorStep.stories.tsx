@@ -35,6 +35,12 @@ const mockSchools: SchoolOption[] = [
     code: 'WHS',
     type: 'high',
   },
+  {
+    id: 4,
+    name: 'Darchei Noam Minyan',
+    code: 'DNM',
+    type: 'Minyan',
+  },
 ];
 
 const mockRouteOptions: RouteOption[] = [
@@ -258,6 +264,55 @@ export const UnnamedChildren: Story = {
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     value: {},
+    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+  },
+};
+
+export const FourStudentsMixedRoutes: Story = {
+  args: {
+    students: [
+      // 2 students in the same route (123) with door-to-door available
+      {
+        name: 'Emma Wilson',
+        grade: StudentGrade.Grade3,
+        age: 8,
+        school_id: 1,
+        route_option_id: 123,
+        door_to_door_selected: false,
+      },
+      {
+        name: 'Liam Wilson',
+        grade: StudentGrade.Grade1,
+        age: 6,
+        school_id: 1,
+        route_option_id: 123,
+        door_to_door_selected: false,
+      },
+      // 1 student in a different route (456) with door-to-door available
+      {
+        name: 'Sophia Chen',
+        grade: StudentGrade.Grade6,
+        age: 11,
+        school_id: 2,
+        route_option_id: 456,
+        door_to_door_selected: false,
+      },
+      // 1 student in a route (789) with NO door-to-door available (Minyan route)
+      {
+        name: 'Marcus Johnson',
+        grade: StudentGrade.Grade9,
+        age: 14,
+        school_id: 4, // Minyan school
+        route_option_id: 789,
+        door_to_door_selected: false,
+      },
+    ],
+    schools: mockSchools,
+    routeOptions: mockRouteOptions,
+    value: {
+      123: true,  // Enable door-to-door for route 123 (2 children)
+      456: false, // Disabled for route 456 (1 child)
+    },
     onChange: (settings) => console.log('Door-to-door settings changed:', settings),
   },
 };
