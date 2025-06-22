@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button as MantineButton, type ButtonProps as MantineButtonProps, createPolymorphicComponent } from '@mantine/core';
-import classes from './Button.module.scss';
+import classes from './Button.module.css';
 import { clsx } from 'clsx';
 
 interface _ButtonProps extends Omit<MantineButtonProps, 'variant'> {

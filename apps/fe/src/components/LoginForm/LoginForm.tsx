@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import classes from './LoginForm.module.scss';
+import classes from './LoginForm.module.css';
 import { clsx } from 'clsx';
 import { TbInfoCircle } from 'react-icons/tb';
 import {

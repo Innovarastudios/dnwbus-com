@@ -75,7 +75,7 @@ export function ReviewPage({
               <Stepper.Step label="Review">
                 {finalReviewMode ? (
                   <FinalReview
-                    parentInfo={parentInfo}
+                    parentInfo={parentInfo as unknown as Record<string, unknown>}
                     childrenInfo={childrenInfo}
                     routeOptionsBySchool={routeOptionsBySchool}
                     billingAddress={billingAddress}

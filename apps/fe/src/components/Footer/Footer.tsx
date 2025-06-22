@@ -1,4 +1,4 @@
-import classes from './Footer.module.scss';
+import classes from './Footer.module.css';
 import { Container, Text } from '@mantine/core';
 
 export const Footer = () => {

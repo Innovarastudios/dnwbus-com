@@ -3,7 +3,7 @@
 import { useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import classes from './PortalHeader.module.scss';
+import classes from './PortalHeader.module.css';
 import {
   Burger,
   Button,

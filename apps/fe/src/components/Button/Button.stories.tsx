@@ -15,7 +15,7 @@ const meta = {
     },
     color: {
       control: 'select',
-      options: ['primary', 'stopSignRed', 'gray'],
+      options: ['schoolBusYellow', 'stopSignRed', 'gray'],
     },
     size: {
       control: 'select',
@@ -31,7 +31,7 @@ export const Primary: Story = {
   args: {
     children: 'Sign up',
     variant: 'filled',
-    color: 'primary',
+    color: 'schoolBusYellow',
   },
 };
 

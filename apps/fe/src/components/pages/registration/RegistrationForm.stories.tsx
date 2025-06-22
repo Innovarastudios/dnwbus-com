@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { StudentDto, StudentGrade } from '@/lib/registration/interfaces';
-import { RegistrationForm } from './RegistrationForm';
-import type { RegistrationFormProps } from './RegistrationForm';
 import type { SchoolOption } from './steps/StudentInfoStep';
+import { RegistrationForm } from './RegistrationForm';
 
 const meta = {
   component: RegistrationForm,
@@ -27,7 +26,7 @@ const mockSchools: SchoolOption[] = [
   { id: 2, name: 'Hebrew Academy', code: 'HA', type: 'High School' },
 ];
 
-const mockRouteOptionsBySchool: RegistrationFormProps['routeOptionsBySchool'] = {
+const mockRouteOptionsBySchool = {
   1: [
     {
       id: 1,

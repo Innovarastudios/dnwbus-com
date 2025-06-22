@@ -1,4 +1,4 @@
-import classes from './Hero.module.scss';
+import classes from './Hero.module.css';
 import { Container, Overlay, Text, Title } from '@mantine/core';
 
 export const Hero = () => {

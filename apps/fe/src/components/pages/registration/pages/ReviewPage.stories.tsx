@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import { Money } from 'ts-money';
+import { StudentGrade } from '@/lib/registration/interfaces';
 import { ReviewPage } from './ReviewPage';
 
 const meta = {
@@ -24,7 +25,7 @@ const routeOptionsBySchool = {
       door_to_door_price_per_student_units: 2000,
     },
   ],
-} as Record<number, unknown>;
+};
 
 const parentInfo = {
   prefix: 'Mr.',
@@ -40,7 +41,7 @@ const childrenInfo = [
   {
     name: 'Jimmy',
     age: 7,
-    grade: '1',
+    grade: StudentGrade.Grade1,
     school_id: 1,
     route_option_id: 1,
     door_to_door_selected: true,

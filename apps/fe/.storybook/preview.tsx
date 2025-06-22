@@ -1,9 +1,10 @@
 import '@mantine/core/styles.css';
+import './styles.css';
 
 import { MantineProvider } from '@mantine/core';
-import { abolition, roboto, theme } from '@/theme';
+import { abolition, roboto, theme } from '@/theme.storybook';
 
-import '@/styles/global.scss';
+import '@/styles/global.css';
 
 import { allModes } from './modes';
 
@@ -32,9 +33,6 @@ export const parameters = {
   },
   chromatic: {
     modes: allModes,
-  },
-  nextjs: {
-    appDirectory: true,
   },
 };
 

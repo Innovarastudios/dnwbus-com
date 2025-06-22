@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Hamburger from 'hamburger-react';
 import { push as Menu } from 'react-burger-menu';
-import classes from './SiteHeader.module.scss';
+import classes from './SiteHeader.module.css';
 import { LoadingOverlay } from '@mantine/core';
 import { useAuthClient } from '@/hooks/useAuthClient';
 import { DnwLogo } from '../DnwLogo';

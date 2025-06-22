@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import { AddressInput } from './AddressInput';
 
 const meta = {

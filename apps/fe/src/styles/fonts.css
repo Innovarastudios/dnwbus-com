@@ -1,0 +1,9 @@
+:root {
+  /* Font families - these are set by Next.js font system */
+  --font-abolition: var(--font-abolition);
+  --font-roboto: var(--font-roboto);
+  
+  /* Theme fonts */
+  --font-header: var(--font-abolition);
+  --font-base: var(--font-roboto);
+}

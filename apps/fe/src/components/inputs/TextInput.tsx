@@ -1,35 +1,37 @@
 import React from 'react';
-import { TextInput as MantineTextInput, TextInputProps as MantineTextInputProps } from '@mantine/core';
-import classes from './inputs.module.scss';
+import { TextInput as MantineTextInput, type TextInputProps as MantineTextInputProps } from '@mantine/core';
+import classes from './inputs.module.css';
 import { clsx } from 'clsx';
 
-export interface TextInputProps extends MantineTextInputProps {
+export interface TextInputProps extends Omit<MantineTextInputProps, 'variant'> {
   variant?: 'primary' | 'default';
 }
 
 export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
   ({ variant = 'primary', classNames, ...props }, ref) => {
+    const classNamesRecord = typeof classNames === 'function' ? {} : classNames || {};
+    
     return (
       <MantineTextInput
         ref={ref}
         {...props}
         classNames={{
-          ...classNames,
+          ...classNamesRecord,
           input: clsx(
             variant === 'primary' && classes.primaryInput,
-            classNames?.input
+            classNamesRecord.input
           ),
           label: clsx(
             variant === 'primary' && classes.primaryLabel,
-            classNames?.label
+            classNamesRecord.label
           ),
           error: clsx(
             variant === 'primary' && classes.primaryError,
-            classNames?.error
+            classNamesRecord.error
           ),
           required: clsx(
             variant === 'primary' && classes.primaryRequired,
-            classNames?.required
+            classNamesRecord.required
           ),
         }}
       />

@@ -1,0 +1,35 @@
+:root {
+  /* Base colors */
+  --color-dark-gray: #444342;
+  --color-medium-gray: #4c4a4b;
+  --color-white: #fff;
+
+  /* Accent colors */
+  --color-school-bus-yellow: #edb12b;
+  --color-school-bus-yellow-dimmed: #d29609;
+  --color-bright-yellow: #fedb01;
+  --color-stop-sign-red: #c62730;
+
+  /* Theme colors */
+  --color-header-bg: var(--color-medium-gray);
+  --color-header-fg: var(--color-white);
+  --color-primary: var(--color-school-bus-yellow);
+  --color-on-primary: var(--color-dark-gray);
+  --color-primary-button: var(--color-primary);
+  --color-primary-button-hover: var(--color-school-bus-yellow-dimmed);
+  --color-hero-title-fg: var(--color-header-fg);
+  --color-hero-subtitle-fg: var(--color-bright-yellow);
+  --color-error-on-light: var(--color-stop-sign-red);
+  --color-error-on-dark: #f14a53; /* Lightened stop-sign-red */
+}
+
+/* Utility classes for header colors */
+.colors-header {
+  background-color: var(--color-header-bg);
+  color: var(--color-header-fg);
+}
+
+.colors-header-inverse {
+  background-color: var(--color-header-fg);
+  color: var(--color-header-bg);
+}

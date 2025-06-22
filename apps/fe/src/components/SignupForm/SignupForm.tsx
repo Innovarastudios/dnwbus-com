@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import classes from './SignupForm.module.scss';
+import classes from './SignupForm.module.css';
 import { clsx } from 'clsx';
 import { TbInfoCircle } from 'react-icons/tb';
 import {

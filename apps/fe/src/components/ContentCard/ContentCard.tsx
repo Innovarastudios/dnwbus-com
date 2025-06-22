@@ -1,5 +1,5 @@
 import { PropsWithChildren, ReactNode } from 'react';
-import classes from './ContentCard.module.scss';
+import classes from './ContentCard.module.css';
 import { Card, Text } from '@mantine/core';
 
 export type ContentCardProps = PropsWithChildren<{

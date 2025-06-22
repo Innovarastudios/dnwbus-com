@@ -1,6 +1,6 @@
-// React Burger Menu Global Styles
+/* // React Burger Menu Global Styles */
 .bm-burger-button {
-  display: none; // We're using our own hamburger button
+  display: none; /* // We're using our own hamburger button */
 }
 
 .bm-menu-wrap {
@@ -28,7 +28,7 @@
   z-index: 1000;
 }
 
-// Push menu specific styles
+/* // Push menu specific styles */
 .bm-item-list {
   height: 100%;
   display: flex;

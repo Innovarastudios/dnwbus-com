@@ -1,12 +1,10 @@
-@use '@/styles' as *;
-
 .footer {
   display: flex;
   justify-content: center;
   padding-block: 2rem;
   padding-inline: 2.5rem;
-  background-color: $header-bg;
-  color: $header-fg;
+  background-color: var(--color-header-bg);
+  color: var(--color-header-fg);
 }
 
 .innerFooter {
@@ -15,7 +13,7 @@
   margin: 0;
   inline-size: 100%;
   
-  @media(min-width: $mantine-breakpoint-sm) {
+  @media(min-width: 48em) {
     justify-content: flex-end;
   }
 }

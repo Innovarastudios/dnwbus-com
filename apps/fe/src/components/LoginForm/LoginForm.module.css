@@ -1,13 +1,11 @@
-@use '@/styles' as *;
-
 .pageContainer {
   min-block-size: 100vh;
   display: flex;
   flex-direction: column;
   background-color: #f8f9fa;
 
-  @media (min-width: $mantine-breakpoint-sm) {
-    background-color: $primary;
+  @media (min-width: 48em) {
+    background-color: var(--color-primary);
   }
 }
 
@@ -20,40 +18,40 @@
   align-items: center;
   justify-content: center;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     padding-block: 2rem;
   }
 }
 
 .loginForm {
-  background-color: $white;
-  color: $dark-gray;
+  background-color: var(--color-white);
+  color: var(--color-dark-gray);
   border-radius: 0;
   min-block-size: 100%;
   inline-size: 100%;
   padding: 2rem;
   box-shadow: none;
 
-  @media (min-width: $mantine-breakpoint-sm) {
-    background-color: $medium-gray;
-    color: $white;
+  @media (min-width: 48em) {
+    background-color: var(--color-medium-gray);
+    color: var(--color-white);
     block-size: auto;
     min-block-size: auto;
     inline-size: 80%;
     border-radius: 0.5rem;
     margin-inline: auto;
-    max-inline-size: $mantine-breakpoint-sm;
+    max-inline-size: 48em;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   }
 }
 
 .messageRoot {
-  color: $on-primary;
+  color: var(--color-on-primary);
   margin-block-end: 1rem;
 }
 
 .messageBody {
-  color: $on-primary;
+  color: var(--color-on-primary);
 }
 
 .title {
@@ -69,38 +67,38 @@
 }
 
 .inputError {
-  &, &::placeholder {
-    color: $error-on-light;
+  &, ::placeholder {
+    color: var(--color-error-on-light);
   }
 }
 
 .errorText {
-  color: $error-on-light;
+  color: var(--color-error-on-light);
 
-  @media (min-width: $mantine-breakpoint-sm) {
-    color: $error-on-dark;
+  @media (min-width: 48em) {
+    color: var(--color-error-on-dark);
   }
 }
 
 .required {
-  color: $error-on-light;
+  color: var(--color-error-on-light);
 
-  @media (min-width: $mantine-breakpoint-sm) {
-    color: $error-on-dark;
+  @media (min-width: 48em) {
+    color: var(--color-error-on-dark);
   }
 }
 
 .toggle {
-  color: $primary;
+  color: var(--color-primary);
   font-weight: bold;
 
-  @media (min-width: $mantine-breakpoint-sm) {
-    color: $primary;
+  @media (min-width: 48em) {
+    color: var(--color-primary);
   }
 }
 
 .primaryButton {
-  &, &:hover {
-    color: $on-primary;
+  .logoutButton, .logoutButton:hover {
+    color: var(--color-on-primary);
   }
 }

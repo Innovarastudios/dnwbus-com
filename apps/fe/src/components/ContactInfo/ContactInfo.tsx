@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import classes from './ContactInfo.module.scss';
+import classes from './ContactInfo.module.css';
 import { Flex, Text, Group } from '@mantine/core';
 import { FiPhone, FiMail, FiMapPin } from 'react-icons/fi';
 

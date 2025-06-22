@@ -1,10 +1,10 @@
 'use client';
 
-import classes from './TermsAndConditionsPage.module.scss';
 import { Container, Flex, Stack, Title } from '@mantine/core';
 import { Footer } from '@/components/Footer/Footer';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 import { TermsContent } from './terms';
+import classes from './TermsAndConditionsPage.module.css';
 
 export function TermsAndConditionsPage() {
   return (

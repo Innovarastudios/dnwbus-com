@@ -1,24 +1,20 @@
-import path from 'node:path';
-import type { StorybookConfig } from '@storybook/nextjs';
+import type { StorybookConfig } from '@storybook/nextjs-vite';
+import { mergeConfig } from 'vite';
+import tsconfigPaths from 'vite-tsconfig-paths';
 
 const config: StorybookConfig = {
-  framework: '@storybook/nextjs',
-  stories: ['../src/**/*.(stories|story).@(js|jsx|ts|tsx)'],
-  addons: ['@storybook/addon-essentials'],
-  staticDirs: [
-    {
-      from: '../src/assets',
-      to: 'src/assets',
-    },
+  framework: '@storybook/nextjs-vite',
+  stories: ['../src/**/*.stories.@(js|jsx|ts|tsx|mdx)', '../src/**/*.story.@(js|jsx|ts|tsx|mdx)'],
+  addons: [
+    '@storybook/addon-docs',
   ],
-  webpackFinal: async (config) => {
-    if (config.resolve) {
-      config.resolve.alias = {
-        ...config.resolve.alias,
-        '@': path.resolve(__dirname, '../src'),
-      };
-    }
-    return config;
+  staticDirs: [
+    '../src/assets/fonts'
+  ],
+  viteFinal: async (config) => {
+    return mergeConfig(config, {
+      plugins: [tsconfigPaths()]
+    });
   },
 };
 export default config;

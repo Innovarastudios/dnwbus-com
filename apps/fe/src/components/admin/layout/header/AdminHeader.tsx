@@ -3,7 +3,7 @@
 import { ReactNode, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import classes from './AdminHeader.module.scss';
+import classes from './AdminHeader.module.css';
 import {
   Burger,
   Button,

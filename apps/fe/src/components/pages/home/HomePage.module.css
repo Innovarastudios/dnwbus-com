@@ -1,7 +1,5 @@
-@use '@/styles' as *;
-
 .cardContainer {
-  background-color: $medium-gray;
+  background-color: var(--color-medium-gray);
   position: relative;
 }
 
@@ -9,14 +7,14 @@
   margin-block: -2.5rem;
   margin-inline: 2.5rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     margin-inline: auto;
     margin-block-end: 5rem;
   }
 }
 
 .cardTitle {
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     br {
       display: none;
     }
@@ -26,7 +24,7 @@
 .charterSection {
   display: flex;
   flex-direction: column;
-  color: $dark-gray;
+  color: var(--color-dark-gray);
   box-sizing: border-box;
   padding-inline: 2.5rem;
   padding-block-start: 5rem;
@@ -36,7 +34,7 @@
   max-inline-size: 75rem;
   margin-inline: auto;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     padding-block: 3rem;
     flex-direction: row;
   }
@@ -51,7 +49,7 @@
   margin: -20%;
   margin-block-start: -35%;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     order: -1;
     inline-size: 80%;
     block-size: auto;
@@ -67,19 +65,19 @@
 .charterText {
   margin-block-end: 1rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     font-weight: 400;
   }
 }
 
 .contactSection {
-  background-color: $school-bus-yellow;
-  color: $dark-gray;
+  background-color: var(--color-school-bus-yellow);
+  color: var(--color-dark-gray);
   padding-block-start: 10rem;
   padding-block-end: 5rem;
   padding-inline: 2.5rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     padding-block: 5rem;
   }
 }
@@ -91,7 +89,7 @@
   gap: 2rem;
   font-size: 4rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     flex-direction: row;
     align-items: flex-start;
     justify-content: space-around;
@@ -104,17 +102,17 @@
   font-weight: normal;
   margin-block-end: 5rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     font-size: 5rem;
     margin-block-end: 2rem;
   }
 }
 
 .divider {
-  border: solid 2px $dark-gray;
+  border: solid 2px var(--color-dark-gray);
   margin-block: 2rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     border-width: 3px;;
   }
 }
@@ -123,7 +121,7 @@
   font-weight: 900;
   font-size: 1.25rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     font-size: 1.5rem;
   }
 }
@@ -132,7 +130,7 @@
   font-size: 1.25rem;
   line-height: 1.75rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     font-size: 1.5rem;
   }
 }

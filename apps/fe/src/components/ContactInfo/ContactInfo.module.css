@@ -1,5 +1,3 @@
-@use '@/styles' as *;
-
 .contactInfo {
   display: flex;
   flex-direction: column;
@@ -8,7 +6,7 @@
   font-size: 4rem;
   inline-size: 100%;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     flex-direction: row;
     align-items: flex-start;
     justify-content: space-around;
@@ -21,17 +19,17 @@
   font-weight: normal;
   margin-block-end: 5rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     font-size: 5rem;
     margin-block-end: 2rem;
   }
 }
 
 .divider {
-  border: solid 2px $dark-gray;
+  border: solid 2px var(--color-dark-gray);
   margin-block: 2rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     border-width: 3px;;
   }
 }
@@ -40,7 +38,7 @@
   font-weight: 900;
   font-size: 1.25rem;
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     font-size: 1.5rem;
   }
 }
@@ -55,12 +53,12 @@
     transition: color 0.2s ease, text-decoration 0.2s ease;
     
     &:hover {
-      color: $primary;
+      color: var(--color-primary);
       text-decoration: underline;
     }
   }
 
-  @media (min-width: $mantine-breakpoint-sm) {
+  @media (min-width: 48em) {
     font-size: 1.5rem;
   }
 }

@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import { Money } from 'ts-money';
 import { StudentInfoPage } from './StudentInfoPage';
+import { StudentGrade } from '@/lib/registration/interfaces';
 
 const meta = {
   component: StudentInfoPage,
@@ -37,7 +38,7 @@ const routeOptionsBySchool = {
       door_to_door_price_per_student_units: 2000,
     },
   ],
-} as Record<number, unknown>;
+};
 
 export const Default: Story = {
   args: {
@@ -45,7 +46,7 @@ export const Default: Story = {
       {
         name: 'Jimmy',
         age: 7,
-        grade: '1',
+        grade: StudentGrade.Grade1,
         school_id: 1,
         route_option_id: 1,
       },

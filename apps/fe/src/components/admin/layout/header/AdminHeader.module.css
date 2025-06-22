@@ -1,0 +1,60 @@
+.header {
+  height: 56px;
+  background-color: var(--color-header-bg);
+}
+
+.inner {
+  height: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.link {
+  display: block;
+  line-height: 1;
+  padding: 8px 12px;
+  border-radius: var(--mantine-radius-sm);
+  text-decoration: none;
+  color: #fff;
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+
+
+  [data-mantine-color-scheme] &[data-active] {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}
+
+.logoutButton {
+  .logoutButton, .logoutButton:hover {
+    color: var(--color-on-primary);
+  }
+}
+
+.drawer {
+  .Header {
+    background-color: var(--color-header-bg); color: var(--color-header-fg);
+  }
+
+  .Body {
+    background-color: var(--color-header-bg); color: var(--color-header-fg);
+  }
+
+  .Close {
+    background-color: var(--color-header-bg); color: var(--color-header-fg);
+
+    &:hover {
+      background-color: var(--color-header-fg); color: var(--color-header-bg);
+    }
+  }
+
+  .Content {
+    background-color: var(--color-header-bg); color: var(--color-header-fg);
+  }
+
+  .Title {
+    font-family: var(--font-header);
+  }
+}

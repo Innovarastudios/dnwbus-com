@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import classes from './HomePage.module.scss';
+import classes from './HomePage.module.css';
 import { Container, Divider, Flex, Text, Title } from '@mantine/core';
 import { ContactInfo } from '@/components/ContactInfo/ContactInfo';
 import { ContentCard } from '@/components/ContentCard/ContentCard';

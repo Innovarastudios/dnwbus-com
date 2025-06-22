@@ -1,0 +1,19 @@
+.AdminSider {
+  background-color: var(--color-dark-gray);
+  color: white;
+}
+
+.NavLink {
+  .NavLinkBody, .NavLinkLabel {
+    color: white;
+  }
+
+  &:hover {
+    background-color: var(--color-school-bus-yellow);
+    color: var(--color-dark-gray);
+
+    .NavLinkBody, .NavLinkLabel {
+      color: var(--color-dark-gray);
+    }
+  }
+}

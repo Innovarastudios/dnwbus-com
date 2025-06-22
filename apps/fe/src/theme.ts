@@ -1,10 +1,10 @@
 import { Roboto } from 'next/font/google';
 import localFont from 'next/font/local';
-import classes from './theme.module.scss';
+import classes from './theme.module.css';
 import { createTheme, MantineColorsTuple } from '@mantine/core';
 
 export const abolition = localFont({
-  src: './assets/fonts/abolition-normal.woff2',
+  src: '../public/assets/fonts/abolition-normal.woff2',
   display: 'swap',
   variable: '--font-abolition',
 });

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import classes from './UnderConstructionPage.module.scss';
+import classes from './UnderConstructionPage.module.css';
 import { LuConstruction } from 'react-icons/lu';
 import { Button, Container, Divider, Flex, Text, Title } from '@mantine/core';
 import { ContactInfo } from '@/components/ContactInfo/ContactInfo';

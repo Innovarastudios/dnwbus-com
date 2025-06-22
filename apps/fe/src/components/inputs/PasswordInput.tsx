@@ -1,6 +1,6 @@
 import React from 'react';
-import { PasswordInput as MantinePasswordInput, PasswordInputProps as MantinePasswordInputProps } from '@mantine/core';
-import classes from './inputs.module.scss';
+import { PasswordInput as MantinePasswordInput, type PasswordInputProps as MantinePasswordInputProps } from '@mantine/core';
+import classes from './inputs.module.css';
 import { clsx } from 'clsx';
 
 export interface PasswordInputProps extends MantinePasswordInputProps {
@@ -9,6 +9,7 @@ export interface PasswordInputProps extends MantinePasswordInputProps {
 
 export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
   ({ variant = 'primary', classNames, ...props }, ref) => {
+    const classNamesRecord = typeof classNames === 'function' ? {} : classNames || {};
     return (
       <MantinePasswordInput
         ref={ref}
@@ -17,23 +18,23 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
           ...classNames,
           input: clsx(
             variant === 'primary' && classes.primaryInput,
-            classNames?.input
+            classNamesRecord.input
           ),
           innerInput: clsx(
             variant === 'primary' && classes.primaryInput,
-            classNames?.innerInput
+            classNamesRecord.innerInput
           ),
           label: clsx(
             variant === 'primary' && classes.primaryLabel,
-            classNames?.label
+            classNamesRecord.label
           ),
           error: clsx(
             variant === 'primary' && classes.primaryError,
-            classNames?.error
+            classNamesRecord.error
           ),
           required: clsx(
             variant === 'primary' && classes.primaryRequired,
-            classNames?.required
+            classNamesRecord.required
           ),
         }}
       />

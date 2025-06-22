@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { type CSSProperties } from 'react';
 import Link from 'next/link';
-import classes from './AdminSider.module.scss';
+import classes from './AdminSider.module.css';
 import { CanAccess, useMenu, type ITreeMenu } from '@refinedev/core';
 import { TbList } from 'react-icons/tb';
 import { AppShell, NavLink, Tooltip, TooltipProps } from '@mantine/core';
