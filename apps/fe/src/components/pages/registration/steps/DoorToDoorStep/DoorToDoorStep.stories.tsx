@@ -1,0 +1,273 @@
+import type { Meta, StoryObj } from '@storybook/react';
+import { Money } from 'ts-money';
+import { DoorToDoorStep } from './DoorToDoorStep';
+import { StudentGrade } from '@/lib/registration/interfaces';
+
+const meta: Meta<typeof DoorToDoorStep> = {
+  title: 'Registration/Steps/DoorToDoorStep',
+  component: DoorToDoorStep,
+  parameters: {
+    layout: 'padded',
+  },
+  tags: ['autodocs'],
+};
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+// Mock data
+const mockSchools: SchoolOption[] = [
+  {
+    id: 1,
+    name: 'Riverside Elementary',
+    code: 'RES',
+    type: 'elementary',
+  },
+  {
+    id: 2,
+    name: 'Central Middle School',
+    code: 'CMS',
+    type: 'middle',
+  },
+  {
+    id: 3,
+    name: 'Westfield High School',
+    code: 'WHS',
+    type: 'high',
+  },
+];
+
+const mockRouteOptions: RouteOption[] = [
+  {
+    id: 123,
+    name: 'Morning Route - Route 123',
+    price: new Money(500, 'USD'),
+    is_door_to_door_offered: true,
+    door_to_door_price_per_family_units: null,
+    door_to_door_price_per_student_units: 50,
+  },
+  {
+    id: 456,
+    name: 'Afternoon Route - Route 456',
+    price: new Money(480, 'USD'),
+    is_door_to_door_offered: true,
+    door_to_door_price_per_family_units: null,
+    door_to_door_price_per_student_units: 45,
+  },
+  {
+    id: 789,
+    name: 'Express Route - Route 789',
+    price: new Money(600, 'USD'),
+    is_door_to_door_offered: false,
+    door_to_door_price_per_family_units: null,
+    door_to_door_price_per_student_units: null,
+  },
+];
+
+const mockChildren: ChildInfo[] = [
+  {
+    name: 'Olivia Anderson',
+    grade: StudentGrade.Grade3,
+    age: 8,
+    school_id: 1,
+    route_option_id: 123,
+    door_to_door_selected: false,
+  },
+  {
+    name: 'Ethan Miller',
+    grade: StudentGrade.Grade1,
+    age: 6,
+    school_id: 1,
+    route_option_id: 123,
+    door_to_door_selected: false,
+  },
+  {
+    name: 'Sophia Davis',
+    grade: StudentGrade.Grade5,
+    age: 10,
+    school_id: 2,
+    route_option_id: 456,
+    door_to_door_selected: false,
+  },
+  {
+    name: 'Mason Johnson',
+    grade: StudentGrade.Grade9,
+    age: 14,
+    school_id: 3,
+    route_option_id: 789,
+    door_to_door_selected: false,
+  },
+];
+
+export const Default: Story = {
+  args: {
+    children: mockChildren,
+    schools: mockSchools,
+    routeOptions: mockRouteOptions,
+    value: {},
+    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+  },
+};
+
+export const WithDoorToDoorEnabled: Story = {
+  args: {
+    children: mockChildren,
+    schools: mockSchools,
+    routeOptions: mockRouteOptions,
+    value: {
+      123: true,
+      456: false,
+    },
+    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+  },
+};
+
+export const SingleRoute: Story = {
+  args: {
+    children: [
+      {
+        name: 'Emma Wilson',
+        grade: StudentGrade.Grade4,
+        age: 9,
+        school_id: 1,
+        route_option_id: 123,
+        door_to_door_selected: false,
+      },
+    ],
+    schools: mockSchools,
+    routeOptions: mockRouteOptions,
+    value: {},
+    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+  },
+};
+
+export const MultipleChildrenSameRoute: Story = {
+  args: {
+    children: [
+      {
+        name: 'Alex Thompson',
+        grade: StudentGrade.Grade2,
+        age: 7,
+        school_id: 1,
+        route_option_id: 123,
+        door_to_door_selected: false,
+      },
+      {
+        name: 'Maya Thompson',
+        grade: StudentGrade.Grade4,
+        age: 9,
+        school_id: 1,
+        route_option_id: 123,
+        door_to_door_selected: false,
+      },
+      {
+        name: 'Lucas Thompson',
+        grade: StudentGrade.Grade6,
+        age: 11,
+        school_id: 2,
+        route_option_id: 123,
+        door_to_door_selected: false,
+      },
+    ],
+    schools: mockSchools,
+    routeOptions: mockRouteOptions,
+    value: {
+      123: true,
+    },
+    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+  },
+};
+
+export const NoDoorToDoorAvailable: Story = {
+  args: {
+    children: [
+      {
+        name: 'Riley Brooks',
+        grade: StudentGrade.Grade10,
+        age: 15,
+        school_id: 3,
+        route_option_id: 789,
+        door_to_door_selected: false,
+      },
+    ],
+    schools: mockSchools,
+    routeOptions: mockRouteOptions,
+    value: {},
+    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+  },
+};
+
+export const MixedRoutes: Story = {
+  args: {
+    children: [
+      {
+        name: 'Zoe Martinez',
+        grade: StudentGrade.Grade3,
+        age: 8,
+        school_id: 1,
+        route_option_id: 123,
+        door_to_door_selected: false,
+      },
+      {
+        name: 'Noah Garcia',
+        grade: StudentGrade.Grade7,
+        age: 12,
+        school_id: 2,
+        route_option_id: 456,
+        door_to_door_selected: false,
+      },
+      {
+        name: 'Isabella Rodriguez',
+        grade: StudentGrade.Grade11,
+        age: 16,
+        school_id: 3,
+        route_option_id: 789,
+        door_to_door_selected: false,
+      },
+    ],
+    schools: mockSchools,
+    routeOptions: mockRouteOptions,
+    value: {
+      123: false,
+      456: true,
+    },
+    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+  },
+};
+
+export const UnnamedChildren: Story = {
+  args: {
+    children: [
+      {
+        name: '',
+        grade: StudentGrade.Kindergarten,
+        age: 5,
+        school_id: 1,
+        route_option_id: 123,
+        door_to_door_selected: false,
+      },
+      {
+        name: 'Complete Child',
+        grade: StudentGrade.Grade2,
+        age: 7,
+        school_id: 1,
+        route_option_id: 123,
+        door_to_door_selected: false,
+      },
+    ],
+    schools: mockSchools,
+    routeOptions: mockRouteOptions,
+    value: {},
+    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+  },
+};
+
+export const Empty: Story = {
+  args: {
+    children: [],
+    schools: mockSchools,
+    routeOptions: mockRouteOptions,
+    value: {},
+    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+  },
+}; 

@@ -5,8 +5,9 @@ import { Button, Stack, } from '@mantine/core';
 import { Carousel } from '@mantine/carousel';
 import type { EmblaCarouselType } from 'embla-carousel';
 import { StudentGrade } from '@/lib/registration/interfaces';
-import { ChildInfoNew } from './ChildInfoNew';
-import { StudentInfoCard } from './StudentInfoCard';
+
+import { ChildInfoView } from './components/ChildInfoView';
+import { StudentInfoCard } from './components/StudentInfoCard';
 
 import { DnwTitle } from '@/components/DnwTitle';
 export interface ChildInfo {
@@ -49,19 +50,19 @@ function formatSchool(school: SchoolOption) {
   return `${school.name} (${school.code})`;
 }
 
-interface StudentInfoStepNewProps {
+interface StudentInfoStepProps {
   value: ChildInfo[];
   onChange: Dispatch<SetStateAction<ChildInfo[]>>;
   schools: SchoolOption[];
   routeOptionsBySchool: Record<number, RouteOption[]>;
 }
 
-export function StudentInfoStepNew({
+export function StudentInfoStep({
   value,
   onChange,
   schools,
   routeOptionsBySchool,
-}: StudentInfoStepNewProps) {
+}: StudentInfoStepProps) {
 
   const [activeChild, setActiveChild] = useState<number | null>(0);
   const [embla, setEmbla] = useState<EmblaCarouselType | null>(null);
@@ -117,7 +118,7 @@ export function StudentInfoStepNew({
 
   return (
     <Stack gap="md">
-      <ChildInfoNew
+      <ChildInfoView
         length={value.length}
         school={school}
         routeOption={routeOption}

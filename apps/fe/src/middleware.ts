@@ -2,8 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { checkAuthInMiddleware } from '@/lib/auth/middleware';
 
 export async function middleware(request: NextRequest) {
-  const response = NextResponse.next({
-    request,
+  // Create a response object that we'll modify
+  let response = NextResponse.next({
+    request: {
+      headers: request.headers,
+    },
   });
 
   const isUserAuthenticated = await checkAuthInMiddleware(request, response);

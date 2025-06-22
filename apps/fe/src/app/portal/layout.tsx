@@ -7,9 +7,9 @@ export default async function PortalLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated } = await checkAuth();
+  const { user } = await checkAuth();
 
-  if (!isAuthenticated) {
+  if (!user) {
     return redirect('/login');
   }
 

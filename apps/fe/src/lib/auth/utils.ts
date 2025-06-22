@@ -19,3 +19,12 @@ export async function checkAuthAndRedirect(redirectTo: string = '/login') {
   
   return { user };
 }
+
+export async function checkAdmin() {
+  const authServiceFactory = await getAuthServiceFactory();
+  const authService = await authServiceFactory.fromServerContext();
+  
+  const isAdmin = await authService.isAdmin();
+  
+  return isAdmin;
+}

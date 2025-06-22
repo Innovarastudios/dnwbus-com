@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { fn } from 'storybook/test';
 import { Money } from 'ts-money';
-import { StudentInfoStepNew } from './StudentInfoStepNew';
+import { StudentInfoStep } from './StudentInfoStep';
 
 const meta = {
-  component: StudentInfoStepNew,
-} satisfies Meta<typeof StudentInfoStepNew>;
+  component: StudentInfoStep,
+} satisfies Meta<typeof StudentInfoStep>;
 
 export default meta;
 

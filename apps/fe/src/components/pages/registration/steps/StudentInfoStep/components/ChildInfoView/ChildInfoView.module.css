@@ -1,0 +1,12 @@
+.radioCard {
+  &:hover {
+    border: 1px solid #dad6cc !important;
+    background-color: #f3f0e7 !important;
+  }
+  
+  &[data-checked] {
+    border: 1px solid #d4d0c4 !important;
+    box-shadow: 0 0 0 2px rgba(237, 177, 43, 0.1) !important;
+    background-color: #f3f0e7 !important;
+  }
+}

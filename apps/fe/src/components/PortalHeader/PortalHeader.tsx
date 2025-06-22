@@ -81,7 +81,7 @@ export const PortalHeader = ({ isAdmin }: PortalHeaderProps) => {
       links={links}
       logoHref="/portal"
       logoText="Parent Portal"
-      variant="portal"
+      variant="site"
       authButtons={authButtons}
       mobileAuthButtons={mobileAuthButtons}
     />

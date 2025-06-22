@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { fn } from 'storybook/test';
 import { Money } from 'ts-money';
-import { ChildInfoNew } from './ChildInfoNew';
-import { ChildInfo, SchoolOption, RouteOption } from './StudentInfoStepNew';
-import { StudentGrade } from '@/lib/registration/interfaces';
+import { ChildInfoView } from './ChildInfoView';
+import { ChildInfo, SchoolOption, RouteOption } from '../../StudentInfoStep';
+import { StudentGrade } from '@/types/registration';
+
 
 
 const meta = {
-  component: ChildInfoNew,
+  component: ChildInfoView,
   parameters: {
     layout: 'padded',
   },
@@ -15,7 +16,7 @@ const meta = {
     handleChildChange: { action: 'child changed' },
     handleRemoveChild: { action: 'child removed' },
   },
-} satisfies Meta<typeof ChildInfoNew>;
+} satisfies Meta<typeof ChildInfoView>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

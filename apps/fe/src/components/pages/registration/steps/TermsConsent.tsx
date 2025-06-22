@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { TbCircleCheck, TbInfoCircle } from 'react-icons/tb';
-import { Alert, Button, Checkbox, Grid, Group, List, Paper, Stack, Text, ThemeIcon,  } from '@mantine/core';
-import { TermsContent } from '../terms-and-conditions/terms';
+import { Alert, Button, Checkbox, Grid, Group, List, Paper, Stack, Text, ThemeIcon, } from '@mantine/core';
+import { TermsContent } from '../../terms-and-conditions/terms';
 
 import { DnwTitle } from '@/components/DnwTitle';
 const SECTION_CONTENT: Record<

@@ -1,15 +1,55 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useState } from 'react';
 import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
+import { Stack } from '@mantine/core';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import { StudentDto } from '@/lib/registration/interfaces';
-import { ParentInfoPage } from './pages/ParentInfoPage';
-import { ReviewPage } from './pages/ReviewPage';
-import { StudentInfoPage } from './pages/StudentInfoPage';
-import { ChildInfo, SchoolOption } from './steps/StudentInfoStep';
+import { DnwStepper, FormControls, FormHeader, StepData } from '@/components/DnwStepper';
+import { ParentInfoStep } from './steps/ParentInfoStep/ParentInfoStep';
+import { ChildInfo, SchoolOption, StudentInfoStep } from './steps/StudentInfoStep/StudentInfoStep';
+
+enum RegFormStep {
+  ParentInfo = 0,
+  StudentInfo = 1,
+  DoorToDoor = 2,
+  TermsAndConditions = 3,
+  PaymentPolicy = 4,
+  OrderSummary = 5,
+  ConfirmationAndReceipt = 6,
+}
+
+const STEP_DATA: StepData[] = [
+  {
+    label: 'Parent Info',
+    description: 'Enter your parent information',
+  },
+  {
+    label: 'Student Info',
+    description: 'Enter your student information',
+  },
+  {
+    label: 'Door to Door',
+    description: 'Enter your door to door information',
+  },
+  {
+    label: 'Terms and Conditions',
+    description: 'Review the terms and conditions',
+  },
+  {
+    label: 'Payment Policy',
+    description: 'Review the payment policy',
+  },
+  {
+    label: 'Order Summary',
+    description: 'Review the order summary',
+  },
+  {
+    label: 'Confirmation and Receipt',
+    description: 'Review the confirmation and receipt',
+  },
+];
 
 export interface RegistrationFormProps {
   initialData?: {
@@ -43,9 +83,7 @@ export function RegistrationForm({
   schools,
   routeOptionsBySchool,
 }: RegistrationFormProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const initialStep = Number(searchParams.get('step')) || 0;
+  const initialStep = RegFormStep.ParentInfo;
   const [active, setActive] = useState(initialStep);
 
   // State for parent info form
@@ -87,83 +125,83 @@ export function RegistrationForm({
   const [finalReviewMode, setFinalReviewMode] = useState(false);
   const isAllAcknowledged = Object.values(acknowledged).every(Boolean);
 
-  // Sync step from URL on mount
-  useEffect(() => {
-    const stepFromUrl = Number(searchParams.get('step'));
-    if (!isNaN(stepFromUrl) && stepFromUrl !== active) {
-      setActive(stepFromUrl);
-    }
-    const finalReviewModeFromUrl = searchParams.get('finalReviewMode');
-    if (finalReviewModeFromUrl) {
-      setFinalReviewMode(finalReviewModeFromUrl === 'true');
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  // // Sync step from URL on mount
+  // useEffect(() => {
+  //   const stepFromUrl = Number(searchParams.get('step'));
+  //   if (!isNaN(stepFromUrl) && stepFromUrl !== active) {
+  //     setActive(stepFromUrl);
+  //   }
+  //   const finalReviewModeFromUrl = searchParams.get('finalReviewMode');
+  //   if (finalReviewModeFromUrl) {
+  //     setFinalReviewMode(finalReviewModeFromUrl === 'true');
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [searchParams]);
 
-  // Update URL when step changes
-  useEffect(() => {
-    const params = new URLSearchParams(Array.from(searchParams.entries()));
-    params.set('step', String(active));
-    params.set('finalReviewMode', String(finalReviewMode));
-    router.replace(`?${params.toString()}`);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, finalReviewMode]);
+  // // Update URL when step changes
+  // useEffect(() => {
+  //   const params = new URLSearchParams(Array.from(searchParams.entries()));
+  //   params.set('step', String(active));
+  //   params.set('finalReviewMode', String(finalReviewMode));
+  //   router.replace(`?${params.toString()}`);
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [active, finalReviewMode]);
 
-  const nextStep = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      if (active === 0) {
-        const response = await fetch('/api/registration/parent_info', {
-          method: 'POST',
-          body: JSON.stringify(parentInfo),
-        });
-        if (!response.ok) {
-          throw new Error('Failed to save parent info');
-        }
-      } else if (active === 1) {
-        const response = await fetch('/api/registration/student_info', {
-          method: 'POST',
-          body: JSON.stringify({ id: initialData?.id, students: childrenInfo }),
-        });
-        if (!response.ok) {
-          throw new Error('Failed to save student info');
-        }
-      } else if (active === 2 && isAllAcknowledged && !finalReviewMode) {
-        setFinalReviewMode(true);
-        return;
-      } else if (active === 2 && finalReviewMode) {
-        const response = await fetch('/api/registration/submit', {
-          method: 'POST',
-          body: JSON.stringify({
-            id: initialData?.id,
-            billing_address: billingAddress,
-            billing_address_components: billingAddressComponents,
-            use_parent_address: useParentAddress,
-          }),
-        });
-        if (!response.ok) {
-          throw new Error('Failed to save parent info');
-        }
-        router.push('/portal');
-      }
-      setActive((current) => (current < 2 ? current + 1 : current));
-    } finally {
-      setIsLoading(false);
-    }
-  }, [
-    active,
-    parentInfo,
-    childrenInfo,
-    initialData?.id,
-    isAllAcknowledged,
-    billingAddress,
-    billingAddressComponents,
-    finalReviewMode,
-    router,
-    useParentAddress,
-  ]);
-  const prevStep = () =>
-    setActive((current) => (current > 0 ? current - 1 : current));
+  // const nextStep = useCallback(async () => {
+  //   setIsLoading(true);
+  //   try {
+  //     if (active === 0) {
+  //       const response = await fetch('/api/registration/parent_info', {
+  //         method: 'POST',
+  //         body: JSON.stringify(parentInfo),
+  //       });
+  //       if (!response.ok) {
+  //         throw new Error('Failed to save parent info');
+  //       }
+  //     } else if (active === 1) {
+  //       const response = await fetch('/api/registration/student_info', {
+  //         method: 'POST',
+  //         body: JSON.stringify({ id: initialData?.id, students: childrenInfo }),
+  //       });
+  //       if (!response.ok) {
+  //         throw new Error('Failed to save student info');
+  //       }
+  //     } else if (active === 2 && isAllAcknowledged && !finalReviewMode) {
+  //       setFinalReviewMode(true);
+  //       return;
+  //     } else if (active === 2 && finalReviewMode) {
+  //       const response = await fetch('/api/registration/submit', {
+  //         method: 'POST',
+  //         body: JSON.stringify({
+  //           id: initialData?.id,
+  //           billing_address: billingAddress,
+  //           billing_address_components: billingAddressComponents,
+  //           use_parent_address: useParentAddress,
+  //         }),
+  //       });
+  //       if (!response.ok) {
+  //         throw new Error('Failed to save parent info');
+  //       }
+  //       router.push('/portal');
+  //     }
+  //     setActive((current) => (current < 2 ? current + 1 : current));
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // }, [
+  //   active,
+  //   parentInfo,
+  //   childrenInfo,
+  //   initialData?.id,
+  //   isAllAcknowledged,
+  //   billingAddress,
+  //   billingAddressComponents,
+  //   finalReviewMode,
+  //   router,
+  //   useParentAddress,
+  // ]);
+  // const prevStep = () =>
+  //   setActive((current) => (current > 0 ? current - 1 : current));
 
   const formattedRouteOptionsBySchool = mapValues(
     routeOptionsBySchool,
@@ -179,52 +217,53 @@ export function RegistrationForm({
           opt.door_to_door_price_per_student_units,
       })),
   );
+  const header = <Stack>
+    <FormHeader
+      title="School Bus Registration"
+      subtitle="Follow the steps to complete your registration."
+    />
+    <DnwStepper
+      steps={STEP_DATA}
+      currentStep={active}
+      onNext={() => setActive(active + 1)}
+      onPrevious={() => setActive(active - 1)}
+    />
+  </Stack>;
 
-  if (active === 0) {
-    return (
-      <ParentInfoPage
-        value={parentInfo}
-        onChange={setParentInfo}
-        onNext={nextStep}
-        isLoading={isLoading}
-      />
-    );
-  }
+  const body = (() => {
+    switch (active) {
+      case RegFormStep.ParentInfo:
+        return <ParentInfoStep value={parentInfo} onChange={setParentInfo} />
+      case RegFormStep.StudentInfo:
+        return <StudentInfoStep
+          value={childrenInfo}
+          onChange={setChildrenInfo}
+          schools={schools}
+          routeOptionsBySchool={formattedRouteOptionsBySchool}
+        />;
+      case RegFormStep.DoorToDoor:
+        return <p>Door to door</p>
+      case RegFormStep.TermsAndConditions:
+        return <p>Terms and conditions</p>
+      case RegFormStep.PaymentPolicy:
+        return <p>Payment policy</p>
+      case RegFormStep.OrderSummary:
+        return <p>Order summary</p>
+    }
+  })();
 
-  if (active === 1) {
-    return (
-      <StudentInfoPage
-        value={childrenInfo}
-        onChange={setChildrenInfo}
-        schools={schools}
-        routeOptionsBySchool={formattedRouteOptionsBySchool}
-        onNext={nextStep}
-        onBack={prevStep}
-        isLoading={isLoading}
-      />
-    );
-  }
+  const footer = <FormControls
+    steps={STEP_DATA}
+    currentStep={active}
+    onNext={() => setActive(active + 1)}
+    onPrevious={() => setActive(active - 1)}
+  />;
 
   return (
-    <ReviewPage
-      parentInfo={parentInfo}
-      childrenInfo={childrenInfo}
-      acknowledged={acknowledged}
-      onAcknowledge={(key, val) =>
-        setAcknowledged((prev) => ({ ...prev, [key]: val }))
-      }
-      finalReviewMode={finalReviewMode}
-      billingAddress={billingAddress}
-      billingAddressComponents={billingAddressComponents}
-      useParentAddress={useParentAddress}
-      setBillingAddress={setBillingAddress}
-      setBillingAddressComponents={setBillingAddressComponents}
-      setUseParentAddress={setUseParentAddress}
-      schools={schools}
-      routeOptionsBySchool={formattedRouteOptionsBySchool}
-      onNext={nextStep}
-      onBack={prevStep}
-      isLoading={isLoading}
-    />
+    <Stack p="md" h="100%" align='space-between'>
+      {header}
+      {body}
+      {footer}
+    </Stack>
   );
 }

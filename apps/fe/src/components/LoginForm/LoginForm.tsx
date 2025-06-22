@@ -69,8 +69,8 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
               const authClient = await getAuthClient();
               try {
                 await authClient.signIn(values.email, values.password);
-                const isAdmin = await authClient.isAdmin();
-                router.push(isAdmin ? '/portal/admin' : '/portal');
+                // Always redirect to /portal first to test
+                router.push('/portal');
               } catch {
                 // Don't log error to avoid serialization issues in RSC
                 setMessage('Invalid email or password');

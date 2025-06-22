@@ -23,6 +23,17 @@ export async function checkAuthInMiddleware(
     },
   );
 
-  const { data: { user } } = await supabase.auth.getUser();
-  return !!user;
+  try {
+    const { data: { user }, error } = await supabase.auth.getUser();
+    
+    if (error) {
+      console.error('Auth check error:', error.message);
+      return false;
+    }
+    
+    return !!user;
+  } catch (error) {
+    console.error('Unexpected auth check error:', error);
+    return false;
+  }
 }
