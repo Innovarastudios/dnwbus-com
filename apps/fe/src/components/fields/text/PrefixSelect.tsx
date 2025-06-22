@@ -1,5 +1,5 @@
 import React from 'react';
-import { Select, SelectProps } from '@mantine/core';
+import { Select, SelectProps } from '@/components/inputs';
 
 export const PREFIX_OPTIONS = [
   { value: '', label: '' },
@@ -10,9 +10,11 @@ export const PREFIX_OPTIONS = [
   { value: 'Rabbi', label: 'Rabbi' },
 ];
 
-export interface PrefixSelectProps extends Omit<SelectProps, 'data'> {
+export interface PrefixSelectProps
+  extends Omit<SelectProps, 'data' | 'variant'> {
   value: string | null;
   onChange: (value: string | null) => void;
+  variant?: 'primary' | 'default';
 }
 
 export function PrefixSelect({ value, onChange, ...props }: PrefixSelectProps) {

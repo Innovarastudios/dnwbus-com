@@ -28,37 +28,57 @@
   box-sizing: border-box;
   padding-inline: 2.5rem;
   padding-block-start: 5rem;
-  overflow-x: hidden;
-  overflow-y: visible;
+  padding-block-end: 10rem; /* Space for bus graphic */
+  overflow: visible; /* No scrolling */
   inline-size: 100%;
   max-inline-size: 75rem;
   margin-inline: auto;
+  position: relative;
+  z-index: 10;
+
+  @media (min-width: 37.5em) { /* 600px */
+    padding-block-end: 12rem; /* More space for bus at medium screens */
+  }
 
   @media (min-width: 48em) {
     padding-block: 3rem;
+    padding-block-end: 15rem; /* Space for bus graphic */
     flex-direction: row;
+    justify-content: flex-end; /* Push content to the right */
+    overflow: visible; /* No scrolling */
   }
 }
 
 .busGraphic {
-  inline-size: 100%;
+  inline-size: 70%;
   block-size: auto;
-  position: relative;
-  inset-inline-end: -45%;
-  inset-block-end: -5rem;
-  margin: -20%;
-  margin-block-start: -35%;
+  position: absolute;
+  right: -5%;
+  bottom: -4rem;
+  z-index: 100;
+
+  @media (min-width: 37.5em) { /* 600px */
+    inline-size: 60%;
+    bottom: -3rem;
+  }
 
   @media (min-width: 48em) {
     order: -1;
-    inline-size: 80%;
+    inline-size: 50%;
     block-size: auto;
-    position: relative;
-    inset-inline-start: -5%;
-    inset-block-end: -5rem;
-    margin: -20%;
-    margin-inline: -12%;
-    margin-block-start: -32%;
+    position: absolute;
+    left: 0;
+    right: auto;
+    bottom: -2rem;
+    z-index: 100;
+  }
+}
+
+.charterContent {
+  @media (min-width: 48em) {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding-left: 2rem;
   }
 }
 
@@ -73,12 +93,17 @@
 .contactSection {
   background-color: var(--color-school-bus-yellow);
   color: var(--color-dark-gray);
-  padding-block-start: 10rem;
+  padding-block-start: 7rem;
   padding-block-end: 5rem;
   padding-inline: 2.5rem;
+  position: relative;
+  z-index: 1;
+  margin-top: -6rem; /* Pull up to allow bus overlap */
 
   @media (min-width: 48em) {
     padding-block: 5rem;
+    padding-block-start: 7rem;
+    margin-top: -10rem; /* Pull up to allow bus overlap */
   }
 }
 

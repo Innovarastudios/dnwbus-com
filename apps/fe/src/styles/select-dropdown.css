@@ -1,0 +1,22 @@
+/* Global styles for Select dropdown */
+.mantine-Select-dropdown {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e2d9 !important;
+}
+
+.mantine-Select-item {
+  color: #1b170e !important;
+}
+
+.mantine-Select-item[data-hovered] {
+  background-color: #f3f0e7 !important;
+}
+
+.mantine-Select-item[data-selected] {
+  background-color: #f3f0e7 !important;
+  color: #1b170e !important;
+}
+
+.mantine-Select-item[data-selected][data-hovered] {
+  background-color: #e5e2d9 !important;
+}

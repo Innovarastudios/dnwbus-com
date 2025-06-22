@@ -3,10 +3,6 @@
   display: flex;
   flex-direction: column;
   background-color: #f8f9fa;
-
-  @media (min-width: 48em) {
-    background-color: var(--color-primary);
-  }
 }
 
 .wrapper {
@@ -33,8 +29,8 @@
   box-shadow: none;
 
   @media (min-width: 48em) {
-    background-color: var(--color-medium-gray);
-    color: var(--color-white);
+    background-color: var(--color-white);
+    color: var(--color-dark-gray);
     block-size: auto;
     min-block-size: auto;
     inline-size: 80%;
@@ -74,18 +70,10 @@
 
 .errorText {
   color: var(--color-error-on-light);
-
-  @media (min-width: 48em) {
-    color: var(--color-error-on-dark);
-  }
 }
 
 .required {
   color: var(--color-error-on-light);
-
-  @media (min-width: 48em) {
-    color: var(--color-error-on-dark);
-  }
 }
 
 .toggle {

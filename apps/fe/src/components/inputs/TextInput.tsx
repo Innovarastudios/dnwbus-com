@@ -17,6 +17,10 @@ export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
         {...props}
         classNames={{
           ...classNamesRecord,
+          wrapper: clsx(
+            variant === 'primary' && classes.primaryWrapper,
+            classNamesRecord.wrapper
+          ),
           input: clsx(
             variant === 'primary' && classes.primaryInput,
             classNamesRecord.input

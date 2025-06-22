@@ -1,29 +1,43 @@
+.pageContainer {
+  min-block-size: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+}
+
 .wrapper {
   inline-size: 100%;
-  min-block-size: 100%;
+  flex: 1;
   padding: 0;
   margin: 0;
-  background-color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   @media (min-width: 48em) {
-    padding-block-start: 5rem;
+    padding-block: 2rem;
   }
 }
 
 .signupForm {
-  background-color: var(--color-medium-gray);
-  color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-dark-gray);
   border-radius: 0;
   min-block-size: 100%;
   inline-size: 100%;
   padding: 2rem;
+  box-shadow: none;
 
   @media (min-width: 48em) {
+    background-color: var(--color-white);
+    color: var(--color-dark-gray);
     block-size: auto;
+    min-block-size: auto;
     inline-size: 80%;
     border-radius: 0.5rem;
     margin-inline: auto;
     max-inline-size: 48em;
+    box-shadow: 0 4px 6px rgb(0, 0, 0, 0.1);
   }
 }
 
@@ -55,11 +69,11 @@
 }
 
 .errorText {
-  color: var(--color-error-on-dark);
+  color: var(--color-error-on-light);
 }
 
 .required {
-  color: var(--color-error-on-dark);
+  color: var(--color-error-on-light);
 }
 
 .toggle {

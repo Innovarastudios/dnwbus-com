@@ -1,0 +1,187 @@
+.container {
+  width: 100%;
+  max-width: 28rem; /* max-w-md */
+  padding: 1.5rem;
+  background-color: white;
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 25%); /* shadow-lg */
+  margin: 0 auto;
+}
+
+.title {
+  color: var(--color-medium-gray);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.stepperContainer {
+  position: relative;
+  margin-bottom: 2.5rem;
+  padding-top: 2.5rem;
+  width: 100%;
+}
+
+.progressBarContainer {
+  position: relative;
+  height: 120px; /* Increased to accommodate larger dots and bus */
+  margin-bottom: 0.5rem;
+}
+
+.progressBar {
+  position: absolute;
+  top: 56px; /* Center vertically in the container */
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+}
+
+.progressBarFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: var(--color-school-bus-yellow);
+  border-radius: 4px;
+  transition: width 0.5s ease-in-out;
+}
+
+.dotsContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+}
+
+.stepDot {
+  position: absolute;
+  top: 50%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out, width 0.3s ease-in-out, height 0.3s ease-in-out;
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+/* Current dot - largest (center of exponential scale) */
+.stepDot.current {
+  background-color: var(--color-school-bus-yellow);
+  width: 30px;
+  height: 30px;
+}
+
+/* Adjacent dots (±1) - exponentially smaller */
+.stepDot.adjacent {
+  width: 18px;
+  height: 18px;
+}
+
+/* Two away (±2) - exponentially smaller */
+.stepDot.twoAway {
+  width: 12px;
+  height: 12px;
+}
+
+/* Three+ away (±3+) - smallest in exponential scale */
+.stepDot.distant {
+  width: 9px;
+  height: 9px;
+}
+
+/* First and last dots - special larger size */
+.stepDot.firstLast {
+  width: 14px;
+  height: 14px;
+}
+
+/* Completed dots */
+.stepDot.completed {
+  background-color: var(--color-school-bus-yellow);
+}
+
+/* Future dots */
+.stepDot.future {
+  background-color: #bdbdbd;
+}
+
+.busIcon {
+  position: absolute;
+  top: -20px; /* Position so bottom aligns with progress line center (60px - 96px = -36px) */
+  transition: left 0.5s ease-in-out;
+  color: var(--color-medium-gray);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.stepInfo {
+  text-align: center;
+  color: var(--color-school-bus-yellow);
+  margin-top: -2rem;
+  transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+}
+
+.stepInfo.fading {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.stepInfo.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stepLabels {
+  width: 100%;
+  margin-bottom: 2.5rem;
+  transition: opacity 0.25s ease-in-out 0.05s, transform 0.25s ease-in-out 0.05s;
+}
+
+.stepLabels.fading {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.stepLabels.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stepLabel {
+  text-align: left;
+}
+
+.stepLabelText {
+  transition: opacity 0.25s ease-in-out 0.1s, transform 0.25s ease-in-out 0.1s;
+}
+
+.stepLabelText.fading {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+.stepLabelText.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.stepLabelNext {
+  text-align: right;
+}
+
+.stepLabelNext .stepLabelText.fading {
+  transform: translateX(12px);
+}
+
+.navigationButtons {
+  width: 100%;
+  margin-top: 2.5rem;
+} 

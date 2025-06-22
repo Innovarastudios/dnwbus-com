@@ -1,5 +1,6 @@
 @import url('./burger-menu.css');
 @import url('./index.css');
+@import url('./select-dropdown.css');
 
 * {
   box-sizing: border-box;

@@ -16,6 +16,10 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
         {...props}
         classNames={{
           ...classNames,
+          wrapper: clsx(
+            variant === 'primary' && classes.primaryWrapper,
+            classNamesRecord.wrapper
+          ),
           input: clsx(
             variant === 'primary' && classes.primaryInput,
             classNamesRecord.input

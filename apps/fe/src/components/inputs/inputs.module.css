@@ -1,56 +1,106 @@
-/* Design-based colors - beige/cream with brown text */
-:root {
-  --input-bg: #f5f0e8;
-  --input-text: #3d3d3d;
-  --input-placeholder: #9b8b6f;
-  --input-border: #e8e2d5;
-  --input-focus-border: #d4c8b5;
-  --label-color: #1a1a1a;
+/* Mantine wrapper styles */
+.primaryWrapper {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
+/* Password input specific fixes */
+:global(.mantine-PasswordInput-wrapper).primaryWrapper :global(.mantine-PasswordInput-input) {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Remove any styling from the password input container */
+:global(.mantine-PasswordInput-input).primaryInput {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Mantine TextInput override with higher specificity */
 .primaryInput {
-  background-color: var(--input-bg);
-  color: var(--input-text);
-  border: 1px solid var(--input-border);
-  padding: 1rem 1.25rem;
-  font-size: 1.125rem;
-  line-height: 1.5;
-  border-radius: 0.5rem;
+  background-color: #f3f0e7 !important;
+  color: #1b170e !important;
+  border: 1px solid #e5e2d9 !important;
+  padding: 1rem !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  border-radius: 0.75rem !important;
   transition: all 0.2s ease;
+  width: 100%;
+  height: 3.5rem !important;
+  resize: none;
+  overflow: hidden;
 }
 
-.primaryInput::placeholder {
-  color: var(--input-placeholder);
-  font-weight: 400;
+/* Also target with global selector for extra specificity */
+:global(.mantine-TextInput-input).primaryInput {
+  background-color: #f3f0e7 !important;
+  color: #1b170e !important;
+  border: 1px solid #e5e2d9 !important;
 }
 
-.primaryInput:focus {
-  border-color: var(--input-focus-border);
-  outline: none;
-  box-shadow: 0 0 0 3px rgb(212, 200, 181, 0.2);
+/* For password input, only style the innerInput */
+:global(.mantine-PasswordInput-innerInput).primaryInput {
+  background-color: #f3f0e7 !important;
+  color: #1b170e !important;
+  border: 1px solid #e5e2d9 !important;
 }
 
-.primaryInput:hover:not(:focus) {
-  border-color: var(--input-focus-border);
+/* Select input styling */
+:global(.mantine-Select-input).primaryInput {
+  background-color: #f3f0e7 !important;
+  color: #1b170e !important;
+  border: 1px solid #e5e2d9 !important;
+}
+
+
+:global(.mantine-TextInput-input).primaryInput::placeholder,
+:global(.mantine-PasswordInput-input).primaryInput::placeholder,
+:global(.mantine-PasswordInput-innerInput).primaryInput::placeholder,
+:global(.mantine-Select-input).primaryInput::placeholder {
+  color: #97844e !important;
+  font-weight: 400 !important;
+}
+
+:global(.mantine-TextInput-input).primaryInput:focus,
+:global(.mantine-PasswordInput-input).primaryInput:focus,
+:global(.mantine-PasswordInput-innerInput).primaryInput:focus,
+:global(.mantine-Select-input).primaryInput:focus {
+  outline: none !important;
+  border: 1px solid #d4d0c4 !important;
+  box-shadow: 0 0 0 2px rgba(237, 177, 43, 0.1) !important;
+  background-color: #f3f0e7 !important;
+}
+
+:global(.mantine-TextInput-input).primaryInput:hover:not(:focus),
+:global(.mantine-PasswordInput-input).primaryInput:hover:not(:focus),
+:global(.mantine-PasswordInput-innerInput).primaryInput:hover:not(:focus),
+:global(.mantine-Select-input).primaryInput:hover:not(:focus) {
+  border: 1px solid #dad6cc !important;
+  background-color: #f3f0e7 !important;
 }
 
 /* Error state */
 .primaryInput[data-invalid] {
-  border-color: var(--color-error-on-light);
   background-color: #fde7e9; /* Lightened error color */
+  box-shadow: 0 0 0 2px var(--color-error-on-light);
 }
 
 .primaryInput[data-invalid]:focus {
-  border-color: var(--color-error-on-light);
-  box-shadow: 0 0 0 3px rgb(198, 39, 48, 0.1);
+  box-shadow: 0 0 0 2px var(--color-error-on-light);
 }
 
 .primaryLabel {
   color: var(--label-color);
-  font-weight: 600;
-  font-size: 1.125rem;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.5;
   margin-bottom: 0.5rem;
-  letter-spacing: -0.01em;
+  display: block;
 }
 
 .primaryError {

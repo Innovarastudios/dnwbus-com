@@ -1,0 +1,253 @@
+/* Desktop Header Styles */
+.header {
+  background-color: var(--color-header-bg);
+  color: var(--color-header-fg);
+  position: relative;
+  z-index: 100;
+}
+
+/* Variant-specific styles */
+.header--site {
+  /* Site header uses default colors */
+}
+
+.header--portal {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.header--admin {
+  background-color: var(--color-dark-gray);
+  color: var(--color-white);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  @media (min-width: 48em) {
+    padding: 0 2rem;
+    height: 4.5rem;
+    gap: 2rem;
+  }
+
+  @media (min-width: 62em) {
+    height: 5rem;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+  height: 2.5rem;
+
+  @media (min-width: 48em) {
+    height: 3rem;
+  }
+
+  @media (min-width: 62em) {
+    height: 2.5rem;
+  }
+}
+
+.logoImage {
+  height: 100%;
+  width: auto;
+  display: flex;
+  align-items: center;
+  
+  img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+}
+
+.logoText {
+  font-family: var(--font-abolition);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  height: 100%;
+  display: flex;
+  align-items: center;
+
+  @media (min-width: 400px) {
+    font-size: 2.5rem;
+  }
+
+  @media (min-width: 48em) {
+    font-size: 3rem;
+  }
+
+  @media (min-width: 62em) {
+    font-size: 2.5rem;
+  }
+}
+
+/* Desktop Navigation */
+.desktopNav {
+  display: none;
+  
+  @media (min-width: 62em) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+.navLink {
+  color: var(--color-header-fg);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgb(255, 255, 255, 0.1);
+  }
+}
+
+/* Portal/Admin nav link overrides */
+.header--portal .navLink,
+.header--admin .navLink {
+  color: var(--color-white);
+}
+
+.desktopAuth {
+  display: none;
+  
+  @media (min-width: 62em) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+.authButton {
+  white-space: nowrap;
+}
+
+/* Mobile Menu Button */
+.mobileMenuButton {
+  display: flex;
+  align-items: center;
+  margin-right: -0.5rem; /* Compensate for hamburger internal padding */
+  
+  @media (min-width: 62em) {
+    display: none;
+  }
+}
+
+/* Mobile Menu Content */
+.mobileMenuContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem;
+}
+
+.mobileMenuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem 1rem;
+  border-bottom: 2px solid #eee;
+  margin: -1rem -1rem 2rem; /* Negative margins to extend to edges */
+  background-color: #fafafa;
+  min-height: 5rem;
+}
+
+.mobileLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--color-dark-gray);
+  height: 3rem;
+  flex: 1;
+  
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.mobileLogoImage {
+  height: 100%;
+  width: auto;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  
+  img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+}
+
+.mobileLogoText {
+  font-family: var(--font-abolition);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.mobileCloseButton {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: -0.5rem; /* Align with edge */
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.mobileNavLink {
+  color: var(--color-dark-gray);
+  text-decoration: none;
+  padding: 1rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgb(0, 0, 0, 0.05);
+  }
+}
+
+.mobileAuth {
+  padding-top: 2rem;
+  border-top: 1px solid #eee;
+  margin-top: auto;
+}
+
+/* Burger menu styles */
+.burgerMenu {
+  /* These styles will be applied to the react-burger-menu component */
+}

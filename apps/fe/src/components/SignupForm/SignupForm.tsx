@@ -20,6 +20,7 @@ import { PrefixSelect } from '@/components/fields/text/PrefixSelect';
 import { getAuthClient } from '@/lib/auth/client';
 import { Button } from '@/components/Button';
 import { TextInput, PasswordInput } from '@/components/inputs';
+import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 
 export interface SignupFormProps {
   message?: string;
@@ -58,8 +59,10 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
   });
 
   return (
-    <div className={classes.wrapper}>
-      <Paper className={classes.signupForm}>
+    <div className={classes.pageContainer}>
+      <SiteHeader />
+      <div className={classes.wrapper}>
+        <Paper className={classes.signupForm}>
         <Title size="xl" className={classes.title}>
           Register
         </Title>
@@ -111,7 +114,7 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                   value={form.values.prefix || null}
                   onChange={(v) => form.setFieldValue('prefix', v || '')}
                   error={form.isTouched('prefix') && form.errors.prefix}
-                  radius="md"
+                  variant="primary"
                   classNames={{
                     input: clsx({
                       [classes.inputError]:
@@ -136,7 +139,7 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                     required: classes.required,
                   }}
                   error={form.isTouched('firstName') && form.errors.firstName}
-                  radius="md"
+                  variant="primary"
                 />
               </Grid.Col>
             </Grid>
@@ -155,7 +158,7 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                 required: classes.required,
               }}
               error={form.isTouched('lastName') && form.errors.lastName}
-              radius="md"
+              variant="primary"
             />
 
             <TextInput
@@ -172,7 +175,7 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                 required: classes.required,
               }}
               error={form.isTouched('phoneNumber') && form.errors.phoneNumber}
-              radius="md"
+              variant="primary"
             />
 
             <TextInput
@@ -191,7 +194,7 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
               error={
                 (form.isTouched('email') || submitted) && form.errors.email
               }
-              radius="md"
+              variant="primary"
             />
 
             <PasswordInput
@@ -212,7 +215,7 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                 required: classes.required,
               }}
               error={form.isTouched('password') && form.errors.password}
-              radius="md"
+              variant="primary"
             />
             <PasswordInput
               required
@@ -236,7 +239,7 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
               error={
                 form.isTouched('confirmPassword') && form.errors.confirmPassword
               }
-              radius="md"
+              variant="primary"
             />
           </Stack>
 
@@ -247,12 +250,13 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                 Login
               </Anchor>
             </Text>
-            <Button type="submit" radius="lg" className={classes.primaryButton}>
+            <Button type="submit" variant="filled" className={classes.primaryButton}>
               Register
             </Button>
           </Group>
         </form>
       </Paper>
+    </div>
     </div>
   );
 };

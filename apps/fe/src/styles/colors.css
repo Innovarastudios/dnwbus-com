@@ -21,6 +21,14 @@
   --color-hero-subtitle-fg: var(--color-bright-yellow);
   --color-error-on-light: var(--color-stop-sign-red);
   --color-error-on-dark: #f14a53; /* Lightened stop-sign-red */
+  
+  /* Input colors - cream background with no borders */
+  --input-bg: #f3f0e7;
+  --input-text: #1b170e;
+  --input-placeholder: #97844e;
+  --input-border: transparent;
+  --input-focus-border: transparent;
+  --label-color: #1b170e;
 }
 
 /* Utility classes for header colors */

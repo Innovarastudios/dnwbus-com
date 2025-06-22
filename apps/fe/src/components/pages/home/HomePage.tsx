@@ -39,7 +39,7 @@ export const HomePage = () => {
         </Container>
       </div>
       <div className={classes.charterSection}>
-        <div>
+        <div className={classes.charterContent}>
           <Text size="lg" className={classes.charterText}>
             We welcome the opportunity to provide you with the information you
             need to plan your bus charter and assist you in making your outing
