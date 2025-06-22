@@ -8,7 +8,6 @@ import {
   Student,
 } from '@/lib/registration/registration';
 import { clientFromServerContext } from '@/lib/supabase/server';
-import { withAppRouterHighlight } from '@/lib/utils/highlight';
 
 const studentSchema = z.object({
   name: z.string(),
@@ -24,10 +23,10 @@ const schema = z.object({
   students: z.array(studentSchema),
 });
 
-export const POST = withAppRouterHighlight(async (request: Request) => {
+export const POST = async (request: Request) => {
   const body = await request.json();
   const parsed = schema.parse(body);
-  console.log('🚀 ~ POST ~ parsed:', parsed);
+  // console.log('🚀 ~ POST ~ parsed:', parsed);
 
   let response!: NextResponse | undefined;
 
@@ -78,4 +77,4 @@ export const POST = withAppRouterHighlight(async (request: Request) => {
   await registrationForm.save();
 
   return new NextResponse('OK', { headers: response?.headers });
-});
+};

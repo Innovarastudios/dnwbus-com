@@ -10,15 +10,7 @@ import {
 } from '@refinedev/core';
 import { RefinePageHeaderClassNames } from '@refinedev/ui-types';
 import { TbArrowLeft } from 'react-icons/tb';
-import {
-  ActionIcon,
-  Box,
-  Card,
-  Group,
-  LoadingOverlay,
-  Stack,
-  Title,
-} from '@mantine/core';
+import { ActionIcon, Box, Card, Group, LoadingOverlay, Stack,  } from '@mantine/core';
 import {
   Breadcrumb,
   SaveButton,
@@ -26,6 +18,7 @@ import {
 } from '@/components/admin';
 import type { CreateProps } from '../types';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export const Create: React.FC<CreateProps> = (props) => {
   const {
     children,
@@ -115,7 +108,7 @@ export const Create: React.FC<CreateProps> = (props) => {
           <Group gap="xs">
             {buttonBack}
             {title ?? (
-              <Title
+              <DnwTitle
                 order={3}
                 tt="capitalize"
                 className={RefinePageHeaderClassNames.Title}
@@ -130,7 +123,7 @@ export const Create: React.FC<CreateProps> = (props) => {
                     'singular',
                   )}`,
                 )}
-              </Title>
+              </DnwTitle>
             )}
           </Group>
         </Stack>

@@ -53,54 +53,50 @@ class SupabaseAuthService implements AuthService {
   constructor(private supabase: SupabaseClient) {}
 
   async isUserAuthenticated(): Promise<boolean> {
-    const { data, error } = await this.supabase.auth.getUser();
-    if (error) {
-      throw error;
-    }
-    return !!data.user;
+    const response = await this.supabase.auth.getUser();
+    return !response.error && !!response.data?.user;
   }
 
   async isAdmin(): Promise<boolean> {
-    const { data: userData, error } = await this.supabase.auth.getUser();
-    if (error || !userData.user) {
+    const userResponse = await this.supabase.auth.getUser();
+    if (userResponse.error || !userResponse.data?.user) {
       return false;
     }
 
-    const {
-      data: { session },
-    } = await this.supabase.auth.getSession();
-
-    if (!session) {
+    const sessionResponse = await this.supabase.auth.getSession();
+    if (sessionResponse.error || !sessionResponse.data?.session) {
       return false;
     }
 
-    const jwt: JwtPayload & {
-      user_role?: 'admin';
-    } = jwtDecode(session.access_token);
+    try {
+      const jwt: JwtPayload & {
+        user_role?: 'admin';
+      } = jwtDecode(sessionResponse.data.session.access_token);
 
-    return jwt.user_role === 'admin';
+      return jwt.user_role === 'admin';
+    } catch {
+      return false;
+    }
   }
 
   async getUser(): Promise<User | undefined> {
-    const { data, error } = await this.supabase.auth.getUser();
-    if (error) {
-      throw error;
-    }
-
-    if (!data.user) {
+    const response = await this.supabase.auth.getUser();
+    
+    // Check if there's an error or no user data
+    if (!response.data?.user) {
       return undefined;
     }
 
     return {
-      email: data.user.email,
-      id: data.user.id,
+      email: response.data.user.email,
+      id: response.data.user.id,
     };
   }
 
   async signOut(): Promise<void> {
     const { error } = await this.supabase.auth.signOut();
     if (error) {
-      throw error;
+      throw new Error(error.message);
     }
   }
 
@@ -113,7 +109,7 @@ class SupabaseAuthService implements AuthService {
       },
     });
     if (error) {
-      throw error;
+      throw new Error(error.message);
     }
   }
 
@@ -123,7 +119,7 @@ class SupabaseAuthService implements AuthService {
       password,
     });
     if (error) {
-      throw error;
+      throw new Error(error.message);
     }
   }
 }

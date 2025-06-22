@@ -2,11 +2,12 @@ import { useMemo } from 'react';
 import { useGo } from '@refinedev/core';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
-import { Box, Card, Group, Pagination, Table, Title } from '@mantine/core';
+import { Box, Card, Group, Pagination, Table } from '@mantine/core';
 import { ID, IRouteRun } from '@/types/admin';
 import { DeleteButton, ShowButton } from '../buttons';
 import { CreateRouteRunModal } from './CreateRouteRunModal';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export interface RouteRunsListProps {
   routeId: ID;
 }
@@ -76,7 +77,7 @@ export const RouteRunsList = ({ routeId }: RouteRunsListProps) => {
   return (
     <Card>
       <Group gap="xs">
-        <Title order={2}>Runs</Title>
+        <DnwTitle order={2}>Runs</DnwTitle>
         <CreateRouteRunModal routeId={routeId} />
       </Group>
       <Box>

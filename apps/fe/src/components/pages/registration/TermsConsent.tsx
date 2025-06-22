@@ -1,20 +1,9 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { TbCircleCheck, TbInfoCircle } from 'react-icons/tb';
-import {
-  Alert,
-  Button,
-  Checkbox,
-  Grid,
-  Group,
-  List,
-  Paper,
-  Stack,
-  Text,
-  ThemeIcon,
-  Title,
-} from '@mantine/core';
+import { Alert, Button, Checkbox, Grid, Group, List, Paper, Stack, Text, ThemeIcon,  } from '@mantine/core';
 import { TermsContent } from '../terms-and-conditions/terms';
 
+import { DnwTitle } from '@/components/DnwTitle';
 const SECTION_CONTENT: Record<
   string,
   { title: ReactNode; content: ReactNode; link: string }
@@ -137,9 +126,9 @@ export function TermsConsent({
         </Grid.Col>
         <Grid.Col span={{ base: 12, md: 9 }}>
           <Paper p="xl" shadow="xs" radius="md" withBorder>
-            <Title order={2} mb="md">
+            <DnwTitle order={2} mb="md">
               {section.title}
-            </Title>
+            </DnwTitle>
             <div
               className="terms-conditions-scroll-container"
               style={{

@@ -1,5 +1,6 @@
-import { Stack, Text, Title } from '@mantine/core';
+import { Stack, Text } from '@mantine/core';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export interface TermsSection {
   title: string;
   paragraphs: string[];
@@ -99,9 +100,9 @@ export function TermsContent() {
     <Stack gap="sm" className="terms-conditions-content">
       {termsSections.map((section) => (
         <div key={section.title}>
-          <Title order={3} mt="sm" mb="xs">
+          <DnwTitle order={3} mt="sm" mb="xs">
             {section.title}
-          </Title>
+          </DnwTitle>
           {section.paragraphs.map((p, i) => (
             <Text key={i}>{p}</Text>
           ))}

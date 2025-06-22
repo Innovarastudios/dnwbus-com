@@ -1,13 +1,6 @@
 import { Dispatch, SetStateAction } from 'react';
-import {
-  Button,
-  Container,
-  Grid,
-  Group,
-  Stack,
-  Stepper,
-  Title,
-} from '@mantine/core';
+import { Button, Container, Grid, Group, Stack, Stepper,  } from '@mantine/core';
+import { DnwTitle } from '@/components/DnwTitle';
 import {
   ChildInfo,
   RouteOption,
@@ -39,7 +32,7 @@ export function StudentInfoPage({
       <Grid gutter="xl">
         <Grid.Col span={{ base: 12 }}>
           <Stack>
-            <Title order={1}>Registration</Title>
+            <DnwTitle order={1}>Registration</DnwTitle>
             <Stepper
               active={1}
               allowNextStepsSelect={false}

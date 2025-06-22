@@ -1,11 +1,12 @@
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { TbMinus } from 'react-icons/tb';
-import { Box, Card, Group, Pagination, Table, Title } from '@mantine/core';
+import { Box, Card, Group, Pagination, Table } from '@mantine/core';
 import { ID, IRouteRunStop, IStop } from '@/types/admin';
 import { DeleteButton, ShowButton } from '../buttons';
 import { AddRunStopModal } from './AddRunStopModal';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export interface RunStopsListProps {
   runId: ID;
 }
@@ -83,7 +84,7 @@ export const RunStopsList = ({ runId }: RunStopsListProps) => {
   return (
     <Card>
       <Group gap="xs">
-        <Title order={2}>Stops</Title>
+        <DnwTitle order={2}>Stops</DnwTitle>
         <AddRunStopModal runId={runId} nextPosition={getRowCount() + 1} />
       </Group>
       <Box>

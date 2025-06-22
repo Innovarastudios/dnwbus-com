@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Text, Button, Group } from '@mantine/core';
+import { Box, Text, Button, Group, Stack } from '@mantine/core';
 import { clsx } from 'clsx';
 import classes from './DnwStepper.module.css';
 import { StepData } from './DnwStepper';
@@ -42,19 +42,19 @@ export const FormControls: React.FC<FormControlsProps> = ({
   const totalSteps = steps.length;
 
   return (
-    <>
+    <Stack gap="xs">
       {/* Step Navigation Labels */}
       {showStepLabels && (displayStepData.previous || displayStepData.next) && (
-        <Group 
-          justify="space-between" 
+        <Group
+          justify="space-between"
           className={classes.stepLabels}
         >
           <Box className={classes.stepLabel}>
             {displayStepData.previous && (
               <>
                 <Text size="xs" c="dimmed">Previous</Text>
-                <Text 
-                  size="sm" 
+                <Text
+                  size="sm"
                   fw={500}
                   className={clsx(classes.stepLabelText, {
                     [classes.fading]: isTransitioning,
@@ -70,8 +70,8 @@ export const FormControls: React.FC<FormControlsProps> = ({
             {displayStepData.next && (
               <>
                 <Text size="xs" c="dimmed">Next</Text>
-                <Text 
-                  size="sm" 
+                <Text
+                  size="sm"
                   fw={500}
                   className={clsx(classes.stepLabelText, {
                     [classes.fading]: isTransitioning,
@@ -107,6 +107,6 @@ export const FormControls: React.FC<FormControlsProps> = ({
           </Button>
         </Group>
       )}
-    </>
+    </Stack>
   );
 }; 

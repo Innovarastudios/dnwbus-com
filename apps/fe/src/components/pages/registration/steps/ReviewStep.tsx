@@ -1,8 +1,9 @@
 import React from 'react';
 import { Money } from 'ts-money';
-import { Box, Divider, Group, Stack, Text, Title } from '@mantine/core';
+import { Box, Divider, Group, Stack, Text } from '@mantine/core';
 import { ChildInfo, RouteOption, SchoolOption } from './StudentInfoStep';
 
+import { DnwTitle } from '@/components/DnwTitle';
 interface ReviewStepProps {
   childrenInfo: ChildInfo[];
   schools: SchoolOption[];
@@ -25,7 +26,7 @@ export function ReviewStep({
 
   return (
     <Stack>
-      {!hideTitle && <Title order={2}>Review</Title>}
+      {!hideTitle && <DnwTitle order={2}>Review</DnwTitle>}
       {childrenInfo.map((child, idx) => {
         const school = schools.find((s) => s.id === child.school_id);
         const routeOptions = child.school_id
@@ -81,7 +82,7 @@ export function ReviewStep({
             style={{ border: '1px solid #eee', borderRadius: 8 }}
           >
             <Group justify="space-between" mb="xs">
-              <Title order={3}>{child.name || `Child ${idx + 1}`}</Title>
+              <DnwTitle order={3}>{child.name || `Child ${idx + 1}`}</DnwTitle>
               <Stack gap={2} align="flex-end">
                 {routeOption && (
                   <>
@@ -163,7 +164,7 @@ export function ReviewStep({
         )}
         <Divider my="xs" />
         <Group justify="space-between">
-          <Title order={3}>Total</Title>
+          <DnwTitle order={3}>Total</DnwTitle>
           <Text fw={600}>
             {
               baseTotal

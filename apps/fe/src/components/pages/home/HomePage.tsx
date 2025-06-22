@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import classes from './HomePage.module.css';
-import { Container, Divider, Flex, Text, Title } from '@mantine/core';
+import { Container, Divider, Flex, Text } from '@mantine/core';
 import { ContactInfo } from '@/components/ContactInfo/ContactInfo';
 import { ContentCard } from '@/components/ContentCard/ContentCard';
 import { Footer } from '@/components/Footer/Footer';
@@ -11,6 +11,7 @@ import { LearnMoreButton } from '@/components/LearnMoreButton/LearnMoreButton';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 import cartoonBus from './cartoon-bus.png';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export const HomePage = () => {
   return (
     <Flex direction="column" justify="flex-start">
@@ -51,7 +52,7 @@ export const HomePage = () => {
       </div>
       <div className={classes.contactSection}>
         <Container>
-          <Title className={classes.contactTitle}>How to contact us</Title>
+          <DnwTitle className={classes.contactTitle}>How to contact us</DnwTitle>
           <Divider
             classNames={{
               root: classes.divider,

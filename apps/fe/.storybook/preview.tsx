@@ -1,4 +1,6 @@
 import '@mantine/core/styles.css';
+import '@mantine/notifications/styles.css';
+import '@mantine/carousel/styles.css';
 import './styles.css';
 
 import { MantineProvider } from '@mantine/core';
@@ -34,6 +36,11 @@ export const parameters = {
   chromatic: {
     modes: allModes,
   },
+  parameters: {
+    nextjs: {
+      appDirectory: true,
+    }
+  }
 };
 
 const BODY_CLASSES = [abolition.variable, roboto.variable];

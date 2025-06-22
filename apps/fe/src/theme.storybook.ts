@@ -1,5 +1,5 @@
-import classes from './theme.module.css';
 import { createTheme, MantineColorsTuple } from '@mantine/core';
+import classes from './theme.module.css';
 
 // Mock font objects for Storybook
 export const abolition = {
@@ -66,31 +66,41 @@ export const theme = createTheme({
     fontFamily: abolition.style.fontFamily,
   },
   fontSizes: {
-    xs: '0.875rem',  // 14px
-    sm: '1rem',      // 16px
-    md: '1.125rem',  // 18px (increased from default 16px)
-    lg: '1.25rem',   // 20px
-    xl: '1.5rem',    // 24px
+    xs: '0.875rem', // 14px
+    sm: '1rem', // 16px
+    md: '1.125rem', // 18px (increased from default 16px)
+    lg: '1.25rem', // 20px
+    xl: '1.5rem', // 24px
   },
   components: {
     Button: {
       defaultProps: {
         variant: 'filled',
       },
-      styles: (theme, params) => ({
+      styles: (theme: any, params: any) => ({
         root: {
-          ...(params.variant === 'filled' && params.color === 'schoolBusYellow' && {
-            backgroundColor: 'var(--color-primary)',
-            color: 'var(--color-on-primary)',
-            border: 'none',
-            '&:hover': {
-              backgroundColor: 'var(--color-primary-button-hover)',
+          ...(params.variant === 'filled' &&
+            params.color === 'schoolBusYellow' && {
+              backgroundColor: 'var(--color-primary)',
               color: 'var(--color-on-primary)',
-            },
-            '&:disabled': {
-              backgroundColor: 'var(--mantine-color-gray-3)',
-              color: 'var(--mantine-color-gray-6)',
-            },
+              border: 'none',
+              '&:hover': {
+                backgroundColor: 'var(--color-primary-button-hover)',
+                color: 'var(--color-on-primary)',
+              },
+              '&:disabled': {
+                backgroundColor: 'var(--mantine-color-gray-3)',
+                color: 'var(--mantine-color-gray-6)',
+              },
+            }),
+        },
+      }),
+    },
+    Title: {
+      styles: (theme: any, params: any) => ({
+        root: {
+          ...(params.order === 3 && {
+            fontFamily: roboto.style.fontFamily,
           }),
         },
       }),

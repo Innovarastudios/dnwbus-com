@@ -9,21 +9,10 @@ import {
   type ForgotPasswordFormTypes,
   type ForgotPasswordPageProps,
 } from '@refinedev/core';
-import {
-  Anchor,
-  Box,
-  Button,
-  Card,
-  Group,
-  Space,
-  Text,
-  TextInput,
-  Title,
-  type BoxProps,
-  type CardProps,
-} from '@mantine/core';
+import { Anchor, Box, Button, Card, Group, Space, Text, TextInput, type BoxProps, type CardProps,  } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import type { FormPropsType } from '../..';
+import { DnwTitle } from '@/components/DnwTitle';
 import {
   cardStyles,
   layoutStyles,
@@ -85,9 +74,9 @@ export const ForgotPasswordPage: React.FC<ResetPassworProps> = ({
 
   const CardContent = (
     <Card style={cardStyles} {...(contentProps ?? {})}>
-      <Title style={titleStyles} c="brand.8">
+      <DnwTitle style={titleStyles} c="brand.8">
         {translate('pages.forgotPassword.title', 'Forgot your password?')}
-      </Title>
+      </DnwTitle>
       <Space h="lg" />
       <form
         onSubmit={onSubmit(

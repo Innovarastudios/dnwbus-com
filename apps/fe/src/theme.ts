@@ -1,7 +1,7 @@
 import { Roboto } from 'next/font/google';
 import localFont from 'next/font/local';
-import classes from './theme.module.css';
 import { createTheme, MantineColorsTuple } from '@mantine/core';
+import classes from './theme.module.css';
 
 export const abolition = localFont({
   src: '../public/assets/fonts/abolition-normal.woff2',
@@ -63,17 +63,21 @@ export const theme = createTheme({
     fontFamily: abolition.style.fontFamily,
   },
   fontSizes: {
-    xs: '0.875rem',  // 14px
-    sm: '1rem',      // 16px
-    md: '1.125rem',  // 18px (increased from default 16px)
-    lg: '1.25rem',   // 20px
-    xl: '1.5rem',    // 24px
+    xs: '0.875rem', // 14px
+    sm: '1rem', // 16px
+    md: '1.125rem', // 18px (increased from default 16px)
+    lg: '1.25rem', // 20px
+    xl: '1.5rem', // 24px
   },
   components: {
     Button: {
       defaultProps: {
         variant: 'filled',
       },
+    },
+    Title: {
+      // Note: Dynamic styles based on params are not supported in RSC
+      // This would need to be handled differently if h3 titles need different font
     },
     Pagination: {
       classNames: {

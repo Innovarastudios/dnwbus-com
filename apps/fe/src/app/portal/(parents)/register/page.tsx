@@ -1,5 +1,5 @@
 import { RegistrationForm } from '@/components/pages/registration/RegistrationForm';
-import { getAuthServiceFactory } from '@/lib/auth/server';
+import { checkAuth } from '@/lib/auth/utils';
 import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
 import { RegistrationFormRepository } from '@/lib/registration/registration';
 import { clientFromServerContext } from '@/lib/supabase/server';
@@ -8,10 +8,13 @@ const currentYear = new Date().getFullYear();
 
 export default async function RegisterPage() {
   const supabase = await clientFromServerContext();
+  const { user } = await checkAuth();
 
-  const authServiceFactory = await getAuthServiceFactory();
-  const authService = await authServiceFactory.fromServerContext();
-  const user = await authService.getUser();
+  if (!user) {
+    // This should not happen as the parent layout checks authentication
+    // but we need to handle it to avoid runtime errors
+    return null;
+  }
 
   const registrationFormPersistenceService =
     new SupabaseRegistrationFormPersistenceService(supabase);
@@ -20,7 +23,7 @@ export default async function RegisterPage() {
   );
 
   const registrationForms =
-    await registrationFormRepository.getRegistrationFormsByUserId(user!.id);
+    await registrationFormRepository.getRegistrationFormsByUserId(user.id);
   let currentRegistrationForm = registrationForms.find(
     (form) => form.schoolYear === currentYear,
   );
@@ -28,7 +31,7 @@ export default async function RegisterPage() {
   if (!currentRegistrationForm) {
     currentRegistrationForm =
       await registrationFormRepository.createRegistrationForm(
-        user!.id,
+        user.id,
         currentYear,
       );
   }
@@ -65,7 +68,7 @@ export default async function RegisterPage() {
       latitude: addressesData?.latitude,
       longitude: addressesData?.longitude,
     },
-    email: user!.email,
+    email: user.email,
     id: currentRegistrationForm.id,
     students: students.map((student) => student.toDto()),
   };

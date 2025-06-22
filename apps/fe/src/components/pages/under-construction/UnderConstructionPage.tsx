@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import classes from './UnderConstructionPage.module.css';
 import { LuConstruction } from 'react-icons/lu';
-import { Button, Container, Divider, Flex, Text, Title } from '@mantine/core';
+import { Button, Container, Divider, Flex, Text } from '@mantine/core';
 import { ContactInfo } from '@/components/ContactInfo/ContactInfo';
 import { Footer } from '@/components/Footer/Footer';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export const UnderConstructionPage = () => {
   return (
     <Flex direction="column" justify="flex-start">
@@ -15,9 +16,9 @@ export const UnderConstructionPage = () => {
       <div className={classes.underConstructionSection}>
         <Container className={classes.underConstructionInner}>
           <LuConstruction className={classes.constructionIcon} />
-          <Title className={classes.underConstructionTitle}>
+          <DnwTitle className={classes.underConstructionTitle}>
             Under Construction
-          </Title>
+          </DnwTitle>
           <Text className={classes.underConstructionText}>
             We&apos;re working hard to bring you an amazing experience. This
             page will be available soon! In the meantine:

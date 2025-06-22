@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Box, Button, Stack, Text, Title } from '@mantine/core';
+import { Box, Button, Stack, Text } from '@mantine/core';
 import { layoutStyles } from '@/components/admin/pages/auth/components/styles';
 import noData from './images/no-data.svg';
 import inProgress from './images/progress.svg';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export enum IllustrationType {
   NoData = 'NoData',
   InProgress = 'InProgress',
@@ -43,9 +44,9 @@ export const EmptyState = ({
           width={200}
           height={200}
         />
-        <Title order={2} ta="center">
+        <DnwTitle order={2} ta="center">
           {title}
-        </Title>
+        </DnwTitle>
         <Text c="dimmed" ta="center" maw={360}>
           {description}
         </Text>

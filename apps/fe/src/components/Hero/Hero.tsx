@@ -1,6 +1,7 @@
 import classes from './Hero.module.css';
-import { Container, Overlay, Text, Title } from '@mantine/core';
+import { Container, Overlay, Text } from '@mantine/core';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export const Hero = () => {
   return (
     <div className={classes.hero}>
@@ -10,9 +11,9 @@ export const Hero = () => {
         zIndex={0}
       />
       <Container className={classes.container}>
-        <Title className={classes.title}>
+        <DnwTitle className={classes.title}>
           Darchei Noam Ways<span className={classes.ltd}>&nbsp;Ltd.</span>
-        </Title>
+        </DnwTitle>
         <Text className={classes.description} size="xl" mt="sm">
           Your Partner In Safe,&nbsp;
           <br />

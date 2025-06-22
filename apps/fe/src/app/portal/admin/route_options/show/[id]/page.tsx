@@ -1,19 +1,12 @@
 'use client';
 
 import { useShow } from '@refinedev/core';
-import {
-  Badge,
-  Card,
-  Group,
-  ScrollArea,
-  Stack,
-  Text,
-  Title,
-} from '@mantine/core';
+import { Badge, Card, Group, ScrollArea, Stack, Text,  } from '@mantine/core';
 import { Show } from '@/components/admin';
 import { RouteOptionEntitlementsList } from '@/components/admin/route_options/RouteOptionEntitlementsList';
 import { IRouteOption } from '@/types/admin';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export default function RouteOptionShow() {
   // `routeOptions` resource and the `id` will be inferred from the route.
   // Because we've defined `/routeOptions/show/:id` as the `show` action of the `routeOptions` resource.
@@ -29,7 +22,7 @@ export default function RouteOptionShow() {
         <Stack>
           <Card withBorder padding="lg">
             <Stack>
-              <Title order={2}>{routeOptionData?.name}</Title>
+              <DnwTitle order={2}>{routeOptionData?.name}</DnwTitle>
 
               <Group>
                 <Text fw={600}>Base Price:</Text>

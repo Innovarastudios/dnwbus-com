@@ -1,14 +1,5 @@
 import { Dispatch, SetStateAction } from 'react';
-import {
-  Button,
-  Container,
-  Grid,
-  Group,
-  Paper,
-  Stack,
-  Stepper,
-  Title,
-} from '@mantine/core';
+import { Button, Container, Grid, Group, Paper, Stack, Stepper,  } from '@mantine/core';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import { FinalReview } from '../steps/FinalReview';
 import { ParentInfo } from '../steps/ParentInfoStep';
@@ -16,6 +7,7 @@ import { ReviewStep } from '../steps/ReviewStep';
 import { ChildInfo, RouteOption, SchoolOption } from '../steps/StudentInfoStep';
 import { TermsConsent } from '../TermsConsent';
 
+import { DnwTitle } from '@/components/DnwTitle';
 interface ReviewPageProps {
   parentInfo: ParentInfo;
   childrenInfo: ChildInfo[];
@@ -64,7 +56,7 @@ export function ReviewPage({
       <Grid gutter="xl">
         <Grid.Col span={{ base: 12, md: 8 }}>
           <Stack>
-            <Title order={1}>Registration</Title>
+            <DnwTitle order={1}>Registration</DnwTitle>
             <Stepper
               active={2}
               allowNextStepsSelect={false}
@@ -75,7 +67,7 @@ export function ReviewPage({
               <Stepper.Step label="Review">
                 {finalReviewMode ? (
                   <FinalReview
-                    parentInfo={parentInfo as unknown as Record<string, unknown>}
+                    parentInfo={parentInfo}
                     childrenInfo={childrenInfo}
                     routeOptionsBySchool={routeOptionsBySchool}
                     billingAddress={billingAddress}

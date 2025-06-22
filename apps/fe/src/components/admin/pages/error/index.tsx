@@ -8,17 +8,9 @@ import {
 } from '@refinedev/core';
 import type { RefineErrorPageProps } from '@refinedev/ui-types';
 import { TbInfoCircle } from 'react-icons/tb';
-import {
-  ActionIcon,
-  Button,
-  Flex,
-  Group,
-  Space,
-  Text,
-  Title,
-  Tooltip,
-} from '@mantine/core';
+import { ActionIcon, Button, Flex, Group, Space, Text, Tooltip,  } from '@mantine/core';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export const ErrorComponent: React.FC<RefineErrorPageProps> = () => {
   const [errorMessage, setErrorMessage] = useState<string>();
   const translate = useTranslate();
@@ -54,7 +46,7 @@ export const ErrorComponent: React.FC<RefineErrorPageProps> = () => {
         minHeight: 'calc(100vh - 150px)',
       }}
     >
-      <Title
+      <DnwTitle
         fz={{ base: 220, sm: 120 }}
         style={(theme) => ({
           textAlign: 'center',
@@ -64,7 +56,7 @@ export const ErrorComponent: React.FC<RefineErrorPageProps> = () => {
         })}
       >
         404
-      </Title>
+      </DnwTitle>
       <Group gap={4} align="center" justify="center">
         <Text c="dimmed" size="lg" ta="center" style={{ maxWidth: 500 }}>
           {translate(

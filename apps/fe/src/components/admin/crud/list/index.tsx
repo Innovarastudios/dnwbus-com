@@ -7,7 +7,7 @@ import {
   useUserFriendlyName,
 } from '@refinedev/core';
 import { RefinePageHeaderClassNames } from '@refinedev/ui-types';
-import { Box, Card, Group, Stack, Title } from '@mantine/core';
+import { Box, Card, Group, Stack } from '@mantine/core';
 import {
   Breadcrumb,
   CreateButton,
@@ -15,6 +15,7 @@ import {
 } from '@/components/admin';
 import type { ListProps } from '../types';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export const List: React.FC<ListProps> = (props) => {
   const {
     canCreate,
@@ -72,7 +73,7 @@ export const List: React.FC<ListProps> = (props) => {
         <Stack gap="xs">
           {breadcrumbComponent}
           {title ?? (
-            <Title
+            <DnwTitle
               order={3}
               tt="capitalize"
               className={RefinePageHeaderClassNames.Title}
@@ -87,7 +88,7 @@ export const List: React.FC<ListProps> = (props) => {
                   'plural',
                 ),
               )}
-            </Title>
+            </DnwTitle>
           )}
         </Stack>
         <Group gap="xs" {...headerButtonProps}>

@@ -13,15 +13,7 @@ import {
 } from '@refinedev/core';
 import { RefinePageHeaderClassNames } from '@refinedev/ui-types';
 import { TbArrowLeft } from 'react-icons/tb';
-import {
-  ActionIcon,
-  Box,
-  Card,
-  Group,
-  LoadingOverlay,
-  Stack,
-  Title,
-} from '@mantine/core';
+import { ActionIcon, Box, Card, Group, LoadingOverlay, Stack,  } from '@mantine/core';
 import {
   AutoSaveIndicator,
   Breadcrumb,
@@ -36,6 +28,7 @@ import {
 } from '@/components/admin';
 import type { EditProps } from '../types';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export const Edit: React.FC<EditProps> = (props) => {
   const {
     children,
@@ -202,7 +195,7 @@ export const Edit: React.FC<EditProps> = (props) => {
           <Group gap="xs">
             {buttonBack}
             {title ?? (
-              <Title
+              <DnwTitle
                 order={3}
                 tt="capitalize"
                 className={RefinePageHeaderClassNames.Title}
@@ -217,7 +210,7 @@ export const Edit: React.FC<EditProps> = (props) => {
                     'singular',
                   )}`,
                 )}
-              </Title>
+              </DnwTitle>
             )}
           </Group>
         </Stack>

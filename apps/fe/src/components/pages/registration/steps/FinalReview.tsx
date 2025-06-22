@@ -1,19 +1,12 @@
 import React from 'react';
 import { Money } from 'ts-money';
-import {
-  Box,
-  Checkbox,
-  Divider,
-  Group,
-  Stack,
-  Text,
-  Title,
-} from '@mantine/core';
+import { Box, Checkbox, Divider, Group, Stack, Text,  } from '@mantine/core';
 import { AddressInput } from '@/components/fields/text/AddressInput/AddressInput';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import type { ParentInfo } from './ParentInfoStep';
 import { ChildInfo, RouteOption } from './StudentInfoStep';
 
+import { DnwTitle } from '@/components/DnwTitle';
 interface FinalReviewProps {
   parentInfo: ParentInfo;
   childrenInfo: ChildInfo[];
@@ -113,7 +106,7 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
 
   return (
     <Stack>
-      <Title order={2}>Final Review</Title>
+      <DnwTitle order={2}>Final Review</DnwTitle>
       <Box>
         <Stack gap={4}>
           <Group justify="space-between">
@@ -213,7 +206,7 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
       </Box>
       <Divider my="md" />
       <Box>
-        <Title order={2}>Billing Address</Title>
+        <DnwTitle order={2}>Billing Address</DnwTitle>
         <Text my="md">
           Please enter your billing address. This is where we will send any
           invoices, receipts, and tax documents.

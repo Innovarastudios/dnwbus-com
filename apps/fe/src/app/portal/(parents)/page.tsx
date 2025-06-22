@@ -4,7 +4,7 @@ import {
   EmptyState,
   IllustrationType,
 } from '@/components/EmptyState/EmptyState';
-import { getAuthServiceFactory } from '@/lib/auth/server';
+import { checkAuth } from '@/lib/auth/utils';
 import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
 import { RegistrationFormRepository } from '@/lib/registration/registration';
 import { clientFromServerContext } from '@/lib/supabase/server';
@@ -18,12 +18,22 @@ export default async function Page() {
   const registrationFormRepository = new RegistrationFormRepository(
     registrationFormPersistenceService,
   );
-  const authServiceFactory = await getAuthServiceFactory();
-  const authService = await authServiceFactory.fromServerContext();
-  const user = await authService.getUser();
+  const { user } = await checkAuth();
+
+  if (!user) {
+    return (
+      <EmptyState
+        title="Authentication Required"
+        description="Please log in to view your registrations."
+        buttonText="Log In"
+        buttonHref="/login"
+        illustrationType={IllustrationType.NoData}
+      />
+    );
+  }
 
   const registrationForms =
-    await registrationFormRepository.getRegistrationFormsByUserId(user!.id);
+    await registrationFormRepository.getRegistrationFormsByUserId(user.id);
 
   const currentRegistrationForm = registrationForms.find(
     (form) => form.schoolYear === currentYear,

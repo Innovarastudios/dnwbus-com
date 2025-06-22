@@ -1,15 +1,8 @@
 import { Dispatch, SetStateAction } from 'react';
-import {
-  Button,
-  Container,
-  Grid,
-  Group,
-  Stack,
-  Stepper,
-  Title,
-} from '@mantine/core';
+import { Button, Container, Grid, Group, Stack, Stepper,  } from '@mantine/core';
 import { ParentInfo, ParentInfoStep } from '../steps/ParentInfoStep';
 
+import { DnwTitle } from '@/components/DnwTitle';
 interface ParentInfoPageProps {
   value: ParentInfo;
   onChange: Dispatch<SetStateAction<ParentInfo>>;
@@ -28,7 +21,7 @@ export function ParentInfoPage({
       <Grid gutter="xl">
         <Grid.Col span={{ base: 12 }}>
           <Stack>
-            <Title order={1}>Registration</Title>
+            <DnwTitle order={1}>Registration</DnwTitle>
             <Stepper
               active={0}
               allowNextStepsSelect={false}

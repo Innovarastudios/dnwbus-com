@@ -1,4 +1,3 @@
-import { H } from '@highlight-run/next/client';
 import { JwtPayload, User as SupabaseUser } from '@supabase/supabase-js';
 import { jwtDecode } from 'jwt-decode';
 import { AuthClient, User } from '@/lib/auth/client/interface';
@@ -9,9 +8,12 @@ export class SupabaseAuthClient implements AuthClient {
   private supabase = getOrCreateClient();
 
   isUserAuthenticated = async () => {
-    const { data } = await this.supabase.auth.getSession();
-    const { session } = data;
-    return !!session;
+    const { data, error } = await this.supabase.auth.getUser();
+    if (error) {
+      // Don't log error to avoid serialization issues
+      return false;
+    }
+    return !!data.user;
   };
 
   isAdmin = async () => {
@@ -32,7 +34,8 @@ export class SupabaseAuthClient implements AuthClient {
   async getUser(): Promise<(SupabaseUser & User) | undefined> {
     const { data, error } = await this.supabase.auth.getUser();
     if (error) {
-      throw error;
+      // Don't log error to avoid serialization issues
+      return undefined;
     }
     if (data.user) {
       return {
@@ -58,7 +61,6 @@ export class SupabaseAuthClient implements AuthClient {
     if (error) {
       throw error;
     }
-    H.identify(email);
   };
 
   signUp = async (email: string, password: string, data: SignUpData) => {
@@ -73,7 +75,6 @@ export class SupabaseAuthClient implements AuthClient {
     if (error) {
       throw error;
     }
-    H.identify(email);
   };
 
   forgotPassword = async (email: string) => {

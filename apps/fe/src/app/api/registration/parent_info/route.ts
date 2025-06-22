@@ -3,7 +3,6 @@ import { z } from 'zod';
 import { getAuthServiceFactory } from '@/lib/auth/server';
 import { syncParentProfile } from '@/lib/quickbooks';
 import { clientFromServerContext } from '@/lib/supabase/server';
-import { withAppRouterHighlight } from '@/lib/utils/highlight';
 
 const schema = z.object({
   id: z.string().optional(),
@@ -25,10 +24,10 @@ const schema = z.object({
   }),
 });
 
-export const POST = withAppRouterHighlight(async (request: Request) => {
+export const POST = async (request: Request) => {
   const body = await request.json();
   const parsed = schema.parse(body);
-  console.log('🚀 ~ POST ~ parsed:', parsed);
+  // console.log('🚀 ~ POST ~ parsed:', parsed);
 
   let response!: NextResponse | undefined;
 
@@ -41,7 +40,7 @@ export const POST = withAppRouterHighlight(async (request: Request) => {
     },
   );
   const user = await authService.getUser();
-  console.log('🚀 ~ POST ~ user:', user);
+  // console.log('🚀 ~ POST ~ user:', user);
 
   if (parsed.id && parsed.id !== user!.id) {
     return new NextResponse('Unauthorized', {
@@ -66,7 +65,7 @@ export const POST = withAppRouterHighlight(async (request: Request) => {
     });
 
     if (error) {
-      console.log('🚀 ~ POST ~ error:', error);
+      // console.log('🚀 ~ POST ~ error:', error);
       return new NextResponse(error.message, {
         status: 500,
         headers: response?.headers,
@@ -96,7 +95,7 @@ export const POST = withAppRouterHighlight(async (request: Request) => {
       );
 
     if (addressError) {
-      console.log('🚀 ~ POST ~ addressError:', addressError);
+      // console.log('🚀 ~ POST ~ addressError:', addressError);
       return new NextResponse(addressError.message, {
         status: 500,
         headers: response?.headers,
@@ -120,11 +119,11 @@ export const POST = withAppRouterHighlight(async (request: Request) => {
     });
 
     return new NextResponse('OK', { headers: response?.headers });
-  } catch (error) {
-    console.log('🚀 ~ POST ~ error:', error);
+  } catch {
+    // console.log('🚀 ~ POST ~ error:', error);
     return new NextResponse('Internal Server Error', {
       status: 500,
       headers: response?.headers,
     });
   }
-});
+};

@@ -10,25 +10,10 @@ import {
   type LoginFormTypes,
   type LoginPageProps,
 } from '@refinedev/core';
-import {
-  Anchor,
-  Box,
-  Button,
-  Card,
-  Checkbox,
-  Divider,
-  Flex,
-  PasswordInput,
-  Space,
-  Stack,
-  Text,
-  TextInput,
-  Title,
-  type BoxProps,
-  type CardProps,
-} from '@mantine/core';
+import { Anchor, Box, Button, Card, Checkbox, Divider, Flex, PasswordInput, Space, Stack, Text, TextInput, type BoxProps, type CardProps,  } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import type { FormPropsType } from '../..';
+import { DnwTitle } from '@/components/DnwTitle';
 import {
   cardStyles,
   layoutStyles,
@@ -133,9 +118,9 @@ export const LoginPage: React.FC<LoginProps> = ({
 
   const CardContent = (
     <Card style={cardStyles} {...(contentProps ?? {})}>
-      <Title style={titleStyles} c="brand.8">
+      <DnwTitle style={titleStyles} c="brand.8">
         {translate('pages.login.title', 'Sign in to your account')}
-      </Title>
+      </DnwTitle>
       <Space h="sm" />
       <Space h="lg" />
       {renderProviders()}

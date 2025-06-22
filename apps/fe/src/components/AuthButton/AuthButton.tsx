@@ -1,13 +1,9 @@
-'use server';
-
 import Link from 'next/link';
-import { getAuthServiceFactory } from '@/lib/auth/server';
+import { checkAuth } from '@/lib/auth/utils';
 import { LogoutButton } from './LogoutButton';
 
 export default async function AuthButton() {
-  const authServiceFactory = await getAuthServiceFactory();
-  const authService = await authServiceFactory.fromServerContext();
-  const user = await authService.getUser();
+  const { user } = await checkAuth();
 
   return user ? (
     <div className="flex items-center gap-4">

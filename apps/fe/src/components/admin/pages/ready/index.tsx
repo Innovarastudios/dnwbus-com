@@ -1,17 +1,9 @@
 import * as React from 'react';
 import Image from 'next/image';
 import type { RefineReadyPageProps } from '@refinedev/ui-types';
-import {
-  Anchor,
-  BackgroundImage,
-  Button,
-  Code,
-  Group,
-  Space,
-  Text,
-  Title,
-} from '@mantine/core';
+import { Anchor, BackgroundImage, Button, Code, Group, Space, Text,  } from '@mantine/core';
 
+import { DnwTitle } from '@/components/DnwTitle';
 /**
  * @deprecated `ReadyPage` is deprecated and will be removed in the next major release.
  */
@@ -35,9 +27,9 @@ export const ReadyPage: React.FC<RefineReadyPageProps> = () => {
         alt="Refine Logo"
       />
       <Space h={24} />
-      <Title ta="center" style={{ color: 'white', fontSize: '3rem' }}>
+      <DnwTitle ta="center" style={{ color: 'white', fontSize: '3rem' }}>
         Welcome on board
-      </Title>
+      </DnwTitle>
       <Text size="xl" c="white" mt="md" ta="center">
         Your configuration is completed.
       </Text>

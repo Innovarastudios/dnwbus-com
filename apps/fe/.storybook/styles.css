@@ -2,9 +2,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
 
 /* Import CSS variables */
-@import '../src/styles/colors.css';
-@import '../src/styles/breakpoints.css';
-@import '../src/styles/fonts.css';
+@import url('../src/styles/colors.css');
+@import url('../src/styles/breakpoints.css');
+@import url('../src/styles/fonts.css');
 
 /* Storybook Font Definitions */
 

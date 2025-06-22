@@ -1,10 +1,11 @@
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
-import { Box, Card, Group, Pagination, Table, Title } from '@mantine/core';
+import { Box, Card, Group, Pagination, Table } from '@mantine/core';
 import { ID, IRouteOption, ISchoolRouteOption } from '@/types/admin';
 import { DeleteButton, ShowButton } from '../buttons';
 import { AddSchoolRouteOptionModal } from './AddSchoolRouteOptionModal';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export interface RouteOptionsListProps {
   schoolId: ID;
 }
@@ -83,7 +84,7 @@ export const RouteOptionsList = ({ schoolId }: RouteOptionsListProps) => {
   return (
     <Card>
       <Group gap="xs">
-        <Title order={2}>Route Options</Title>
+        <DnwTitle order={2}>Route Options</DnwTitle>
         <AddSchoolRouteOptionModal schoolId={schoolId} />
       </Group>
       <Box>

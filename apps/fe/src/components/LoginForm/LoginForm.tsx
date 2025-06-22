@@ -6,21 +6,14 @@ import { useRouter } from 'next/navigation';
 import classes from './LoginForm.module.css';
 import { clsx } from 'clsx';
 import { TbInfoCircle } from 'react-icons/tb';
-import {
-  Alert,
-  Anchor,
-  Group,
-  Paper,
-  Stack,
-  Text,
-  Title,
-} from '@mantine/core';
+import { Alert, Anchor, Group, Paper, Stack, Text,  } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { getAuthClient } from '@/lib/auth/client';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 import { TextInput, PasswordInput } from '@/components/inputs';
 import { Button } from '@/components/Button';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export interface LoginFormProps {
   message?: string;
 }
@@ -50,9 +43,9 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
       <SiteHeader />
       <div className={classes.wrapper}>
         <Paper className={classes.loginForm}>
-        <Title size="xl" className={classes.title}>
+        <DnwTitle size="xl" className={classes.title}>
           Login
-        </Title>
+        </DnwTitle>
         <Text size="lg" className={classes.description}>
           Welcome to Darchei Noam Ways
         </Text>
@@ -78,8 +71,8 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
                 await authClient.signIn(values.email, values.password);
                 const isAdmin = await authClient.isAdmin();
                 router.push(isAdmin ? '/portal/admin' : '/portal');
-              } catch (error) {
-                console.error(error);
+              } catch {
+                // Don't log error to avoid serialization issues in RSC
                 setMessage('Invalid email or password');
               }
             },

@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getAuthServiceFactory } from '@/lib/auth/server';
+import { checkAdmin } from '@/lib/auth/utils';
 import { AdminWrapper } from './wrapper';
 
 export default async function AdminLayout({
@@ -7,9 +7,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const authServiceFactory = await getAuthServiceFactory();
-  const authService = await authServiceFactory.fromServerContext();
-  const isAdmin = await authService.isAdmin();
+  const isAdmin = await checkAdmin();
 
   if (!isAdmin) {
     return notFound();

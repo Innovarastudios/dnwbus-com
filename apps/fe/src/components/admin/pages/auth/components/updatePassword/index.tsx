@@ -7,18 +7,10 @@ import {
   type UpdatePasswordFormTypes,
   type UpdatePasswordPageProps,
 } from '@refinedev/core';
-import {
-  Box,
-  Button,
-  Card,
-  Space,
-  TextInput,
-  Title,
-  type BoxProps,
-  type CardProps,
-} from '@mantine/core';
+import { Box, Button, Card, Space, TextInput, type BoxProps, type CardProps,  } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import type { FormPropsType } from '../..';
+import { DnwTitle } from '@/components/DnwTitle';
 import {
   cardStyles,
   layoutStyles,
@@ -77,9 +69,9 @@ export const UpdatePasswordPage: React.FC<UpdatePassworProps> = ({
 
   const CardContent = (
     <Card style={cardStyles} {...(contentProps ?? {})}>
-      <Title style={titleStyles} c="brand.8">
+      <DnwTitle style={titleStyles} c="brand.8">
         {translate('pages.updatePassword.title', 'Set New Password')}
-      </Title>
+      </DnwTitle>
       <Space h="lg" />
       <form
         onSubmit={onSubmit((values: any) => {

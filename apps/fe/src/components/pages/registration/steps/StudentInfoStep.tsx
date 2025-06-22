@@ -2,22 +2,10 @@ import React, { Dispatch, SetStateAction } from 'react';
 import { groupBy } from 'lodash-es';
 import { TbInfoCircle } from 'react-icons/tb';
 import { Money } from 'ts-money';
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Checkbox,
-  Group,
-  NumberInput,
-  Select,
-  Stack,
-  Text,
-  TextInput,
-  Title,
-} from '@mantine/core';
+import { Alert, Badge, Box, Button, Checkbox, Group, NumberInput, Select, Stack, Text, TextInput,  } from '@mantine/core';
 import { StudentGrade } from '@/lib/registration/interfaces';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export interface ChildInfo {
   name: string;
   grade?: StudentGrade;
@@ -105,7 +93,7 @@ export function StudentInfoStep({
             style={{ border: '1px solid #eee', borderRadius: 8 }}
           >
             <Group justify="space-between" mb="xs">
-              <Title order={3}>Child {idx + 1}</Title>
+              <DnwTitle order={3}>Child {idx + 1}</DnwTitle>
               {value.length > 1 && (
                 <Button
                   color="red"

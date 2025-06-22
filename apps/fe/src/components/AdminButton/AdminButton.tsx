@@ -1,12 +1,8 @@
-'use server';
-
 import Link from 'next/link';
-import { getAuthServiceFactory } from '@/lib/auth/server';
+import { checkAdmin } from '@/lib/auth/utils';
 
 export default async function AdminButton() {
-  const authServiceFactory = await getAuthServiceFactory();
-  const authService = await authServiceFactory.fromServerContext();
-  const isAdmin = await authService.isAdmin();
+  const isAdmin = await checkAdmin();
 
   return isAdmin ? (
     <Link

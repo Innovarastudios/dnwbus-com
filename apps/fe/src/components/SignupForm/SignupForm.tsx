@@ -5,16 +5,7 @@ import Link from 'next/link';
 import classes from './SignupForm.module.css';
 import { clsx } from 'clsx';
 import { TbInfoCircle } from 'react-icons/tb';
-import {
-  Alert,
-  Anchor,
-  Grid,
-  Group,
-  Paper,
-  Stack,
-  Text,
-  Title,
-} from '@mantine/core';
+import { Alert, Anchor, Grid, Group, Paper, Stack, Text,  } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { PrefixSelect } from '@/components/fields/text/PrefixSelect';
 import { getAuthClient } from '@/lib/auth/client';
@@ -22,6 +13,7 @@ import { Button } from '@/components/Button';
 import { TextInput, PasswordInput } from '@/components/inputs';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 
+import { DnwTitle } from '@/components/DnwTitle';
 export interface SignupFormProps {
   message?: string;
 }
@@ -63,9 +55,9 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
       <SiteHeader />
       <div className={classes.wrapper}>
         <Paper className={classes.signupForm}>
-        <Title size="xl" className={classes.title}>
+        <DnwTitle size="xl" className={classes.title}>
           Register
-        </Title>
+        </DnwTitle>
         <Text size="lg" className={classes.description}>
           Welcome to Darchei Noam Ways
         </Text>

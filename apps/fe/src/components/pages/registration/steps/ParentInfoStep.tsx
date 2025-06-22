@@ -1,8 +1,9 @@
 import React, { Dispatch, SetStateAction } from 'react';
-import { Group, Stack, TextInput } from '@mantine/core';
+import { Group, Stack } from '@mantine/core';
 import { AddressInput } from '@/components/fields/text/AddressInput/AddressInput';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import { PrefixSelect } from '@/components/fields/text/PrefixSelect';
+import { TextInput } from '@/components/inputs';
 
 export interface ParentInfo {
   prefix: string;
@@ -22,11 +23,12 @@ interface ParentInfoStepProps {
 export function ParentInfoStep({ value, onChange }: ParentInfoStepProps) {
   return (
     <Stack>
-      <Group grow>
+      <Group>
         <PrefixSelect
           label="Prefix"
-          placeholder="Select prefix"
+          placeholder=""
           value={value.prefix || null}
+          flex={3}
           onChange={(prefix) => onChange({ ...value, prefix: prefix || '' })}
         />
         <TextInput
@@ -34,14 +36,15 @@ export function ParentInfoStep({ value, onChange }: ParentInfoStepProps) {
           placeholder="Enter first name"
           value={value.first_name}
           onChange={(e) => onChange({ ...value, first_name: e.target.value })}
-        />
-        <TextInput
-          label="Last Name"
-          placeholder="Enter last name"
-          value={value.last_name}
-          onChange={(e) => onChange({ ...value, last_name: e.target.value })}
+          flex={5}
         />
       </Group>
+      <TextInput
+        label="Last Name"
+        placeholder="Enter last name"
+        value={value.last_name}
+        onChange={(e) => onChange({ ...value, last_name: e.target.value })}
+      />
       <TextInput
         label="Email Address"
         placeholder="Enter email address"
