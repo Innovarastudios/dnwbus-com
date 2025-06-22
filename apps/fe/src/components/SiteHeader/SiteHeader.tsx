@@ -9,10 +9,5 @@ const links = [
 ];
 
 export function SiteHeader() {
-  return (
-    <AppHeader
-      links={links}
-      variant="site"
-    />
-  );
+  return <AppHeader links={links} variant="site" />;
 }

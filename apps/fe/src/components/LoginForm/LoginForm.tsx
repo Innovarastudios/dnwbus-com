@@ -3,17 +3,17 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import classes from './LoginForm.module.css';
 import { clsx } from 'clsx';
 import { TbInfoCircle } from 'react-icons/tb';
-import { Alert, Anchor, Group, Paper, Stack, Text,  } from '@mantine/core';
+import { Alert, Anchor, Group, Paper, Stack, Text } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { getAuthClient } from '@/lib/auth/client';
-import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
-import { TextInput, PasswordInput } from '@/components/inputs';
 import { Button } from '@/components/Button';
-
 import { DnwTitle } from '@/components/DnwTitle';
+import { PasswordInput, TextInput } from '@/components/inputs';
+import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
+import { getAuthClient } from '@/lib/auth/client';
+import classes from './LoginForm.module.css';
+
 export interface LoginFormProps {
   message?: string;
 }
@@ -43,101 +43,108 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
       <SiteHeader />
       <div className={classes.wrapper}>
         <Paper className={classes.loginForm}>
-        <DnwTitle size="xl" className={classes.title}>
-          Login
-        </DnwTitle>
-        <Text size="lg" className={classes.description}>
-          Welcome to Darchei Noam Ways
-        </Text>
-        {message && (
-          <Alert
-            variant="filled"
-            color="schoolBusYellow"
-            classNames={{
-              root: classes.messageRoot,
-              message: classes.messageBody,
-            }}
-            icon={<TbInfoCircle />}
-          >
-            {message}
-          </Alert>
-        )}
-        <form
-          onSubmit={form.onSubmit(
-            async (values) => {
-              setSubmitted(true);
-              const authClient = await getAuthClient();
-              try {
-                await authClient.signIn(values.email, values.password);
-                // Always redirect to /portal first to test
-                router.push('/portal');
-              } catch {
-                // Don't log error to avoid serialization issues in RSC
-                setMessage('Invalid email or password');
-              }
-            },
-            () => setSubmitted(true),
+          <DnwTitle size="xl" className={classes.title}>
+            Login
+          </DnwTitle>
+          <Text size="lg" className={classes.description}>
+            Welcome to Darchei Noam Ways
+          </Text>
+          {message && (
+            <Alert
+              variant="filled"
+              color="schoolBusYellow"
+              classNames={{
+                root: classes.messageRoot,
+                message: classes.messageBody,
+              }}
+              icon={<TbInfoCircle />}
+            >
+              {message}
+            </Alert>
           )}
-        >
-          <Stack>
-            <TextInput
-              required
-              label="Email"
-              placeholder="Enter email"
-              {...form.getInputProps('email')}
-              variant="primary"
-              type="email"
-              classNames={{
-                input: clsx({
-                  [classes.inputError]:
-                    (form.isTouched('email') || submitted) && form.errors.email,
-                }),
-                error: classes.errorText,
-                required: classes.required,
-              }}
-              error={(form.isTouched('email') || submitted) && form.errors.email}
-            />
+          <form
+            onSubmit={form.onSubmit(
+              async (values) => {
+                setSubmitted(true);
+                const authClient = await getAuthClient();
+                try {
+                  await authClient.signIn(values.email, values.password);
+                  // Always redirect to /portal first to test
+                  router.push('/portal');
+                } catch {
+                  // Don't log error to avoid serialization issues in RSC
+                  setMessage('Invalid email or password');
+                }
+              },
+              () => setSubmitted(true),
+            )}
+          >
+            <Stack>
+              <TextInput
+                required
+                label="Email"
+                placeholder="Enter email"
+                {...form.getInputProps('email')}
+                variant="primary"
+                type="email"
+                classNames={{
+                  input: clsx({
+                    [classes.inputError]:
+                      (form.isTouched('email') || submitted) &&
+                      form.errors.email,
+                  }),
+                  error: classes.errorText,
+                  required: classes.required,
+                }}
+                error={
+                  (form.isTouched('email') || submitted) && form.errors.email
+                }
+              />
 
-            <PasswordInput
-              required
-              label="Password"
-              placeholder="Enter password"
-              {...form.getInputProps('password')}
-              variant="primary"
-              classNames={{
-                input: clsx({
-                  [classes.inputError]:
-                    form.isTouched('password') && form.errors.password,
-                }),
-                innerInput: clsx({
-                  [classes.inputError]:
-                    form.isTouched('password') && form.errors.password,
-                }),
-                error: classes.errorText,
-                required: classes.required,
-              }}
-              error={form.isTouched('password') && form.errors.password}
-            />
-          </Stack>
+              <PasswordInput
+                required
+                label="Password"
+                placeholder="Enter password"
+                {...form.getInputProps('password')}
+                variant="primary"
+                classNames={{
+                  input: clsx({
+                    [classes.inputError]:
+                      form.isTouched('password') && form.errors.password,
+                  }),
+                  innerInput: clsx({
+                    [classes.inputError]:
+                      form.isTouched('password') && form.errors.password,
+                  }),
+                  error: classes.errorText,
+                  required: classes.required,
+                }}
+                error={form.isTouched('password') && form.errors.password}
+              />
+            </Stack>
 
-          <Group justify="space-between" mt="xl">
-            <Text size="sm">
-              Don&apos;t have an account? &nbsp;
-              <Anchor
-                component={Link}
-                href="/signup"
-                className={classes.toggle}
+            <Group justify="space-between" mt="xl">
+              <Text size="sm">
+                Don&apos;t have an account? &nbsp;
+                <Anchor
+                  component={Link}
+                  href="/signup"
+                  className={classes.toggle}
+                >
+                  Register
+                </Anchor>
+              </Text>
+              <Button
+                type="submit"
+                variant="filled"
+                className={classes.primaryButton}
               >
-                Register
-              </Anchor>
-            </Text>
-            <Button type="submit" variant="filled" className={classes.primaryButton}>
-              Login
-            </Button>
-          </Group>
-        </form>
-      </Paper>
-    </div>
+                Login
+              </Button>
+            </Group>
+          </form>
+        </Paper>
+      </div>
     </div>
   );
 };

@@ -12,7 +12,14 @@ import {
 } from '@refinedev/core';
 import { RefinePageHeaderClassNames } from '@refinedev/ui-types';
 import { TbArrowLeft } from 'react-icons/tb';
-import { ActionIcon, Box, Card, Group, LoadingOverlay, Stack,  } from '@mantine/core';
+import {
+  ActionIcon,
+  Box,
+  Card,
+  Group,
+  LoadingOverlay,
+  Stack,
+} from '@mantine/core';
 import {
   Breadcrumb,
   DeleteButton,
@@ -24,9 +31,9 @@ import {
   type ListButtonProps,
   type RefreshButtonProps,
 } from '@/components/admin';
+import { DnwTitle } from '@/components/DnwTitle';
 import type { ShowProps } from '../types';
 
-import { DnwTitle } from '@/components/DnwTitle';
 export const Show: React.FC<ShowProps> = (props) => {
   const {
     children,

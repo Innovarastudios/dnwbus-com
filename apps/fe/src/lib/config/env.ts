@@ -4,7 +4,7 @@ import { z } from 'zod';
 // 1. .env
 // 2. .env.development / .env.production (based on NODE_ENV)
 // 3. .env.local
-// 
+//
 // If environment variables are not being loaded, ensure:
 // - The .env files are in the root of the monorepo (not in apps/fe)
 // - The variables are prefixed with NEXT_PUBLIC_ for client-side access
@@ -50,7 +50,7 @@ if (shouldAllowMissing) {
   const missingVars = Object.entries(envVars)
     .filter(([key, value]) => !value && !key.startsWith('QB_'))
     .map(([key]) => key);
-  
+
   if (missingVars.length > 0) {
     // Commenting out console.warn to avoid serialization issues in RSC
     // console.warn('⚠️  Missing required environment variables:', missingVars);

@@ -3,14 +3,14 @@ import { checkAuthInMiddleware } from '@/lib/auth/middleware';
 
 export async function middleware(request: NextRequest) {
   // Create a response object that we'll modify
-  let response = NextResponse.next({
+  const response = NextResponse.next({
     request: {
       headers: request.headers,
     },
   });
 
   const isUserAuthenticated = await checkAuthInMiddleware(request, response);
-  
+
   if (!isUserAuthenticated && request.nextUrl.pathname.startsWith('/portal')) {
     // no user, potentially respond by redirecting the user to the login page
     const url = request.nextUrl.clone();

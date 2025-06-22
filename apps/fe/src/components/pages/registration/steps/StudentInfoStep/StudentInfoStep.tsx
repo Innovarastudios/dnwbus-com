@@ -1,15 +1,13 @@
-import { Dispatch, SetStateAction, useState, useEffect, useRef } from 'react';
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
+import type { EmblaCarouselType } from 'embla-carousel';
 import { TbCirclePlus } from 'react-icons/tb';
 import { Money } from 'ts-money';
-import { Button, Stack, } from '@mantine/core';
 import { Carousel } from '@mantine/carousel';
-import type { EmblaCarouselType } from 'embla-carousel';
+import { Button, Stack } from '@mantine/core';
+import { DnwTitle } from '@/components/DnwTitle';
 import { StudentGrade } from '@/lib/registration/interfaces';
-
 import { ChildInfoView } from './components/ChildInfoView';
 import { StudentInfoCard } from './components/StudentInfoCard';
-
-import { DnwTitle } from '@/components/DnwTitle';
 import classes from './StudentInfoStep.module.css';
 
 export interface ChildInfo {
@@ -40,18 +38,6 @@ export interface RouteOption {
   door_to_door_price_per_student_units: number | null;
 }
 
-function formatRouteOption(routeOption: RouteOption) {
-  const basePrice = `${routeOption.price.getCurrencyInfo().symbol_native}${routeOption.price.toString()}`;
-  const doorToDoorIndicator = routeOption.is_door_to_door_offered
-    ? ' [Door-to-Door Available]'
-    : '';
-  return `${routeOption.name} (${basePrice}${doorToDoorIndicator})`;
-}
-
-function formatSchool(school: SchoolOption) {
-  return `${school.name} (${school.code})`;
-}
-
 interface StudentInfoStepProps {
   value: ChildInfo[];
   onChange: Dispatch<SetStateAction<ChildInfo[]>>;
@@ -65,7 +51,6 @@ export function StudentInfoStep({
   schools,
   routeOptionsBySchool,
 }: StudentInfoStepProps) {
-
   const [activeChild, setActiveChild] = useState<number | null>(0);
   const [embla, setEmbla] = useState<EmblaCarouselType | null>(null);
   const prevLengthRef = useRef(value.length);

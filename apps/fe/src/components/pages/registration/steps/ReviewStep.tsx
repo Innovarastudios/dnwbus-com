@@ -1,9 +1,9 @@
 import React from 'react';
 import { Money } from 'ts-money';
 import { Box, Divider, Group, Stack, Text } from '@mantine/core';
+import { DnwTitle } from '@/components/DnwTitle';
 import { ChildInfo, RouteOption, SchoolOption } from './StudentInfoStep';
 
-import { DnwTitle } from '@/components/DnwTitle';
 interface ReviewStepProps {
   childrenInfo: ChildInfo[];
   schools: SchoolOption[];

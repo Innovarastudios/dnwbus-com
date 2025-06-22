@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Money } from 'ts-money';
-import { DoorToDoorStep } from './DoorToDoorStep';
 import { StudentGrade } from '@/lib/registration/interfaces';
-import { RouteOption, ChildInfo, SchoolOption } from '../StudentInfoStep';
+import { ChildInfo, RouteOption, SchoolOption } from '../StudentInfoStep';
+import { DoorToDoorStep } from './DoorToDoorStep';
 
 const meta: Meta<typeof DoorToDoorStep> = {
   component: DoorToDoorStep,
@@ -111,7 +111,8 @@ export const Default: Story = {
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     value: {},
-    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+    onChange: (settings) =>
+      console.log('Door-to-door settings changed:', settings),
   },
 };
 
@@ -124,7 +125,8 @@ export const WithDoorToDoorEnabled: Story = {
       123: true,
       456: false,
     },
-    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+    onChange: (settings) =>
+      console.log('Door-to-door settings changed:', settings),
   },
 };
 
@@ -143,7 +145,8 @@ export const SingleRoute: Story = {
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     value: {},
-    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+    onChange: (settings) =>
+      console.log('Door-to-door settings changed:', settings),
   },
 };
 
@@ -180,7 +183,8 @@ export const MultipleChildrenSameRoute: Story = {
     value: {
       123: true,
     },
-    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+    onChange: (settings) =>
+      console.log('Door-to-door settings changed:', settings),
   },
 };
 
@@ -199,7 +203,8 @@ export const NoDoorToDoorAvailable: Story = {
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     value: {},
-    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+    onChange: (settings) =>
+      console.log('Door-to-door settings changed:', settings),
   },
 };
 
@@ -237,7 +242,8 @@ export const MixedRoutes: Story = {
       123: false,
       456: true,
     },
-    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+    onChange: (settings) =>
+      console.log('Door-to-door settings changed:', settings),
   },
 };
 
@@ -264,7 +270,8 @@ export const UnnamedChildren: Story = {
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     value: {},
-    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+    onChange: (settings) =>
+      console.log('Door-to-door settings changed:', settings),
   },
 };
 
@@ -310,10 +317,11 @@ export const FourStudentsMixedRoutes: Story = {
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     value: {
-      123: true,  // Enable door-to-door for route 123 (2 children)
+      123: true, // Enable door-to-door for route 123 (2 children)
       456: false, // Disabled for route 456 (1 child)
     },
-    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+    onChange: (settings) =>
+      console.log('Door-to-door settings changed:', settings),
   },
 };
 
@@ -323,6 +331,7 @@ export const Empty: Story = {
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     value: {},
-    onChange: (settings) => console.log('Door-to-door settings changed:', settings),
+    onChange: (settings) =>
+      console.log('Door-to-door settings changed:', settings),
   },
-}; 
+};

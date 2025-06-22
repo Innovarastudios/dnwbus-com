@@ -146,8 +146,14 @@ export const USLocale: Story = {
 export const InlineUsage: Story = {
   render: () => (
     <div>
-      The total price is <MoneyView value={new Money(priceInCents, 'CAD')} span /> 
-      {' '}(or <MoneyView value={new Money(priceInCents, 'CAD')} span showCurrency={false} /> without currency symbol).
+      The total price is{' '}
+      <MoneyView value={new Money(priceInCents, 'CAD')} span /> (or{' '}
+      <MoneyView
+        value={new Money(priceInCents, 'CAD')}
+        span
+        showCurrency={false}
+      />{' '}
+      without currency symbol).
     </div>
   ),
 };
@@ -157,19 +163,23 @@ export const FormattingComparison: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <div>
-        <strong>Large positive amount:</strong> <MoneyView value={new Money(1234567, 'CAD')} />
+        <strong>Large positive amount:</strong>{' '}
+        <MoneyView value={new Money(1234567, 'CAD')} />
       </div>
       <div>
-        <strong>Large negative amount:</strong> <MoneyView value={new Money(-1234567, 'CAD')} />
+        <strong>Large negative amount:</strong>{' '}
+        <MoneyView value={new Money(-1234567, 'CAD')} />
       </div>
       <div>
-        <strong>Small amount:</strong> <MoneyView value={new Money(99, 'CAD')} />
+        <strong>Small amount:</strong>{' '}
+        <MoneyView value={new Money(99, 'CAD')} />
       </div>
       <div>
         <strong>Zero:</strong> <MoneyView value={new Money(0, 'CAD')} />
       </div>
       <div>
-        <strong>French formatting:</strong> <MoneyView value={new Money(1234567, 'CAD')} locale="fr-CA" />
+        <strong>French formatting:</strong>{' '}
+        <MoneyView value={new Money(1234567, 'CAD')} locale="fr-CA" />
       </div>
     </div>
   ),

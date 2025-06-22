@@ -1,19 +1,31 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
 import { Stack } from '@mantine/core';
+import {
+  DnwStepper,
+  FormControls,
+  FormHeader,
+  StepData,
+} from '@/components/DnwStepper';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import { StudentDto } from '@/lib/registration/interfaces';
-import { DnwStepper, FormControls, FormHeader, StepData } from '@/components/DnwStepper';
-import { ParentInfoStep } from './steps/ParentInfoStep/ParentInfoStep';
-import { ChildInfo, SchoolOption, RouteOption, StudentInfoStep } from './steps/StudentInfoStep/StudentInfoStep';
-import { useRouter } from 'next/navigation';
-import { DoorToDoorSettings, DoorToDoorStep } from './steps/DoorToDoorStep/DoorToDoorStep';
-import { TermsAndConditionsStep } from './steps/TermsAndConditionsStep';
-import { PaymentPolicyStep } from './steps/PaymentPolicyStep';
+import {
+  DoorToDoorSettings,
+  DoorToDoorStep,
+} from './steps/DoorToDoorStep/DoorToDoorStep';
 import { OrderSummaryStep } from './steps/OrderSummaryStep';
+import { ParentInfoStep } from './steps/ParentInfoStep/ParentInfoStep';
+import { PaymentPolicyStep } from './steps/PaymentPolicyStep';
+import {
+  ChildInfo,
+  SchoolOption,
+  StudentInfoStep,
+} from './steps/StudentInfoStep/StudentInfoStep';
+import { TermsAndConditionsStep } from './steps/TermsAndConditionsStep';
 
 enum RegFormStep {
   ParentInfo = 0,
@@ -144,29 +156,20 @@ export function RegistrationForm({
     ],
   );
 
-  const [doorToDoorSettings, setDoorToDoorSettings] = useState<DoorToDoorSettings>(
-    initialData?.students?.reduce((acc, student) => {
-      if (student.routeOptionId) {
-        acc[student.routeOptionId] = true;
-      }
-      return acc;
-    }, {} as DoorToDoorSettings) || {});
+  const [doorToDoorSettings, setDoorToDoorSettings] =
+    useState<DoorToDoorSettings>(
+      initialData?.students?.reduce((acc, student) => {
+        if (student.routeOptionId) {
+          acc[student.routeOptionId] = true;
+        }
+        return acc;
+      }, {} as DoorToDoorSettings) || {},
+    );
 
-  const [billingAddress, setBillingAddress] = useState('');
-  const [billingAddressComponents, setBillingAddressComponents] =
-    useState<GeocodedAddress | null>(null);
-  const [useParentAddress, setUseParentAddress] = useState(true);
-
-  const [isLoading, setIsLoading] = useState(false);
-  const [acknowledged, setAcknowledged] = useState({
-    terms: false,
-    policies: false,
-    payment: false,
-  });
-  const [finalReviewMode, setFinalReviewMode] = useState(false);
+  const [isLoading] = useState(false);
   const [hasAgreedToTerms, setHasAgreedToTerms] = useState(false);
-  const [hasAcknowledgedPaymentPolicy, setHasAcknowledgedPaymentPolicy] = useState(false);
-  const isAllAcknowledged = Object.values(acknowledged).every(Boolean);
+  const [hasAcknowledgedPaymentPolicy, setHasAcknowledgedPaymentPolicy] =
+    useState(false);
 
   // Navigation functions
   const navigateToStep = (stepNumber: number) => {
@@ -206,74 +209,91 @@ export function RegistrationForm({
           opt.door_to_door_price_per_student_units,
       })),
   );
-  const header = <Stack>
-    <FormHeader
-      title="School Bus Registration"
-      subtitle="Follow the steps to complete your registration."
-    />
-    <DnwStepper
-      steps={STEP_DATA}
-      currentStep={active}
-      onNext={handleNext}
-      onPrevious={handlePrevious}
-    />
-  </Stack>;
+  const header = (
+    <Stack>
+      <FormHeader
+        title="School Bus Registration"
+        subtitle="Follow the steps to complete your registration."
+      />
+      <DnwStepper
+        steps={STEP_DATA}
+        currentStep={active}
+        onNext={handleNext}
+        onPrevious={handlePrevious}
+      />
+    </Stack>
+  );
 
   const body = (() => {
     switch (active) {
       case RegFormStep.ParentInfo:
-        return <ParentInfoStep value={parentInfo} onChange={setParentInfo} />
+        return <ParentInfoStep value={parentInfo} onChange={setParentInfo} />;
       case RegFormStep.StudentInfo:
-        return <StudentInfoStep
-          value={childrenInfo}
-          onChange={setChildrenInfo}
-          schools={schools}
-          routeOptionsBySchool={formattedRouteOptionsBySchool}
-        />;
+        return (
+          <StudentInfoStep
+            value={childrenInfo}
+            onChange={setChildrenInfo}
+            schools={schools}
+            routeOptionsBySchool={formattedRouteOptionsBySchool}
+          />
+        );
       case RegFormStep.DoorToDoor:
-        return <DoorToDoorStep
-          students={childrenInfo}
-          schools={schools}
-          routeOptions={Object.values(formattedRouteOptionsBySchool).flatMap(opts => opts)}
-          value={doorToDoorSettings}
-          onChange={setDoorToDoorSettings}
-        />;
+        return (
+          <DoorToDoorStep
+            students={childrenInfo}
+            schools={schools}
+            routeOptions={Object.values(formattedRouteOptionsBySchool).flatMap(
+              (opts) => opts,
+            )}
+            value={doorToDoorSettings}
+            onChange={setDoorToDoorSettings}
+          />
+        );
       case RegFormStep.TermsAndConditions:
-        return <TermsAndConditionsStep
-          onAgree={handleTermsAgreement}
-          isLoading={isLoading}
-          termsContent={termsContent}
-        />
+        return (
+          <TermsAndConditionsStep
+            onAgree={handleTermsAgreement}
+            isLoading={isLoading}
+            termsContent={termsContent}
+          />
+        );
       case RegFormStep.PaymentPolicy:
-        return <PaymentPolicyStep
-          acknowledged={hasAcknowledgedPaymentPolicy}
-          onAcknowledgeChange={setHasAcknowledgedPaymentPolicy}
-        />
+        return (
+          <PaymentPolicyStep
+            acknowledged={hasAcknowledgedPaymentPolicy}
+            onAcknowledgeChange={setHasAcknowledgedPaymentPolicy}
+          />
+        );
       case RegFormStep.OrderSummary:
-        return <OrderSummaryStep
-          parentInfo={parentInfo}
-          students={childrenInfo}
-          schools={schools}
-          routeOptions={Object.values(formattedRouteOptionsBySchool).flatMap(opts => opts)}
-          doorToDoorSettings={doorToDoorSettings}
-          paymentMethod={{ type: 'credit_card', last4: '1234', brand: 'visa' }} // TODO: Add actual payment method state
-        />
+        return (
+          <OrderSummaryStep
+            parentInfo={parentInfo}
+            students={childrenInfo}
+            schools={schools}
+            routeOptions={Object.values(formattedRouteOptionsBySchool).flatMap(
+              (opts) => opts,
+            )}
+            doorToDoorSettings={doorToDoorSettings}
+          />
+        );
     }
   })();
 
-  const footer = <FormControls
-    steps={STEP_DATA}
-    currentStep={active}
-    onNext={handleNext}
-    onPrevious={handlePrevious}
-    isNextDisabled={
-      (active === RegFormStep.TermsAndConditions && !hasAgreedToTerms) ||
-      (active === RegFormStep.PaymentPolicy && !hasAcknowledgedPaymentPolicy)
-    }
-  />;
+  const footer = (
+    <FormControls
+      steps={STEP_DATA}
+      currentStep={active}
+      onNext={handleNext}
+      onPrevious={handlePrevious}
+      isNextDisabled={
+        (active === RegFormStep.TermsAndConditions && !hasAgreedToTerms) ||
+        (active === RegFormStep.PaymentPolicy && !hasAcknowledgedPaymentPolicy)
+      }
+    />
+  );
 
   return (
-    <Stack p="md" h="100%" align='space-between'>
+    <Stack p="md" h="100%" align="space-between">
       {header}
       {body}
       {footer}

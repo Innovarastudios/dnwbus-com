@@ -1,16 +1,16 @@
+import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { RegistrationForm } from '@/components/pages/registration/RegistrationForm';
 import { checkAuth } from '@/lib/auth/utils';
 import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
 import { RegistrationFormRepository } from '@/lib/registration/registration';
 import { clientFromServerContext } from '@/lib/supabase/server';
 import { getTermsAndConditionsContent } from '@/lib/terms/server';
-import { redirect } from 'next/navigation';
-import type { Metadata } from 'next';
 
 const currentYear = new Date().getFullYear();
 
 interface PageProps {
-  params: { step: string };
+  params: Promise<{ step: string }>;
 }
 
 // Define valid steps
@@ -21,7 +21,7 @@ const VALID_STEPS = [
   'terms-and-conditions',
   'payment-policy',
   'order-summary',
-  'confirmation'
+  'confirmation',
 ];
 
 // Map step names to step numbers for backwards compatibility
@@ -32,32 +32,37 @@ const STEP_NAME_TO_NUMBER: Record<string, number> = {
   'terms-and-conditions': 3,
   'payment-policy': 4,
   'order-summary': 5,
-  'confirmation': 6,
+  confirmation: 6,
 };
 
 // Step descriptions for metadata
 const STEP_DESCRIPTIONS: Record<string, string> = {
-  'parent-info': 'Enter your parent contact information for school bus registration.',
+  'parent-info':
+    'Enter your parent contact information for school bus registration.',
   'student-info': 'Provide student details and select schools and routes.',
   'door-to-door': 'Configure door-to-door service options for your students.',
   'terms-and-conditions': 'Review and accept our terms and conditions.',
   'payment-policy': 'Review the payment policy and billing information.',
   'order-summary': 'Review your registration details and pricing.',
-  'confirmation': 'View your registration confirmation and receipt.',
+  confirmation: 'View your registration confirmation and receipt.',
 };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const stepName = params.step;
-  const stepDescription = STEP_DESCRIPTIONS[stepName] || 'School bus registration';
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { step: stepName } = await params;
+  const stepDescription =
+    STEP_DESCRIPTIONS[stepName] || 'School bus registration';
 
   return {
-    title: `Registration: ${stepName.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())} | DNW Bus`,
+    title: `Registration: ${stepName.replace('-', ' ').replace(/\b\w/g, (l) => l.toUpperCase())} | DNW Bus`,
     description: stepDescription,
     robots: 'noindex, nofollow', // Private registration pages shouldn't be indexed
   };
 }
 
 export default async function RegisterStepPage({ params }: PageProps) {
+  const { step } = await params;
   const supabase = await clientFromServerContext();
   const { user } = await checkAuth();
 
@@ -68,7 +73,7 @@ export default async function RegisterStepPage({ params }: PageProps) {
   }
 
   // Validate step parameter
-  if (!VALID_STEPS.includes(params.step)) {
+  if (!VALID_STEPS.includes(step)) {
     // Redirect to first step if invalid step
     redirect('/portal/register/parent-info');
   }
@@ -190,7 +195,7 @@ export default async function RegisterStepPage({ params }: PageProps) {
 
   // Pre-load terms content for SSR if we're on the terms step
   let termsContent: string | undefined;
-  if (params.step === 'terms-and-conditions') {
+  if (step === 'terms-and-conditions') {
     termsContent = await getTermsAndConditionsContent();
   }
 
@@ -207,8 +212,8 @@ export default async function RegisterStepPage({ params }: PageProps) {
         }[]
       }
       routeOptionsBySchool={routeOptionsBySchool}
-      currentStep={STEP_NAME_TO_NUMBER[params.step]}
+      currentStep={STEP_NAME_TO_NUMBER[step]}
       termsContent={termsContent}
     />
   );
-} 
+}

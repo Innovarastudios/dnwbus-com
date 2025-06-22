@@ -1,38 +1,38 @@
 import React from 'react';
-import { Text, TextProps } from '@mantine/core';
 import { Money } from 'ts-money';
+import { Text, TextProps } from '@mantine/core';
 
 export interface MoneyViewProps extends Omit<TextProps, 'children'> {
   /**
    * The Money object to display
    */
   value: Money | number | null | undefined;
-  
+
   /**
    * Whether to show the currency symbol (default: true)
    */
   showCurrency?: boolean;
-  
+
   /**
    * Number of decimal places to show (default: 2)
    */
   decimals?: number;
-  
+
   /**
    * Whether to show a negative sign for negative values (default: true)
    */
   showNegative?: boolean;
-  
+
   /**
    * Custom format function for the displayed value
    */
   format?: (value: string, currency?: string) => string;
-  
+
   /**
    * Currency code to use when value is a number (default: 'CAD')
    */
   defaultCurrency?: string;
-  
+
   /**
    * Locale for number formatting (default: 'en-CA')
    */
@@ -54,7 +54,7 @@ export function MoneyView({
   }
 
   let money: Money;
-  
+
   // Convert number to Money object if needed
   if (typeof value === 'number') {
     // Assume the number is in cents
@@ -64,12 +64,13 @@ export function MoneyView({
   }
 
   // Get the amount in the major currency unit (e.g., dollars instead of cents)
-  const amount = money.getAmount() / Math.pow(10, money.getCurrencyInfo().decimal_digits);
-  
+  const amount =
+    money.getAmount() / Math.pow(10, money.getCurrencyInfo().decimal_digits);
+
   // Handle negative values
   const isNegative = money.isNegative();
   const absoluteAmount = Math.abs(amount);
-  
+
   // Use Intl.NumberFormat for proper localization
   const formatter = new Intl.NumberFormat(locale, {
     style: showCurrency ? 'currency' : 'decimal',
@@ -77,9 +78,9 @@ export function MoneyView({
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
-  
+
   let displayString: string;
-  
+
   if (showCurrency) {
     // Format with currency
     if (isNegative && showNegative) {
@@ -92,17 +93,13 @@ export function MoneyView({
     // Format without currency
     displayString = formatter.format(showNegative ? amount : absoluteAmount);
   }
-  
+
   // Apply custom formatting if provided
   if (format) {
     displayString = format(displayString, money.currency);
   }
-  
-  return (
-    <Text {...textProps}>
-      {displayString}
-    </Text>
-  );
+
+  return <Text {...textProps}>{displayString}</Text>;
 }
 
 // Convenience component for inline money display

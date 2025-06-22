@@ -1,9 +1,20 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { TbCircleCheck, TbInfoCircle } from 'react-icons/tb';
-import { Alert, Button, Checkbox, Grid, Group, List, Paper, Stack, Text, ThemeIcon, } from '@mantine/core';
+import {
+  Alert,
+  Button,
+  Checkbox,
+  Grid,
+  Group,
+  List,
+  Paper,
+  Stack,
+  Text,
+  ThemeIcon,
+} from '@mantine/core';
+import { DnwTitle } from '@/components/DnwTitle';
 import { TermsContent } from '../../terms-and-conditions/terms';
 
-import { DnwTitle } from '@/components/DnwTitle';
 const SECTION_CONTENT: Record<
   string,
   { title: ReactNode; content: ReactNode; link: string }
@@ -133,7 +144,7 @@ export function TermsConsent({
             style={{
               display: 'flex',
               flexDirection: 'column',
-              minHeight: '500px'
+              minHeight: '500px',
             }}
           >
             <DnwTitle order={2} mb="md">
@@ -167,7 +178,9 @@ export function TermsConsent({
                 View Detailed {section.title}
               </Button>
               <Checkbox
-                checked={acknowledged[activeSection as keyof typeof acknowledged]}
+                checked={
+                  acknowledged[activeSection as keyof typeof acknowledged]
+                }
                 onChange={(e) =>
                   onAcknowledge(activeSection, e.currentTarget.checked)
                 }

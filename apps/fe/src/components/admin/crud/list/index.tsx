@@ -13,9 +13,9 @@ import {
   CreateButton,
   type CreateButtonProps,
 } from '@/components/admin';
+import { DnwTitle } from '@/components/DnwTitle';
 import type { ListProps } from '../types';
 
-import { DnwTitle } from '@/components/DnwTitle';
 export const List: React.FC<ListProps> = (props) => {
   const {
     canCreate,

@@ -1,7 +1,11 @@
 import React from 'react';
-import { Button as MantineButton, type ButtonProps as MantineButtonProps, createPolymorphicComponent } from '@mantine/core';
-import classes from './Button.module.css';
 import { clsx } from 'clsx';
+import {
+  createPolymorphicComponent,
+  Button as MantineButton,
+  type ButtonProps as MantineButtonProps,
+} from '@mantine/core';
+import classes from './Button.module.css';
 
 interface _ButtonProps extends Omit<MantineButtonProps, 'variant'> {
   variant?: 'filled' | 'outline' | 'default';
@@ -20,9 +24,11 @@ const _Button = React.forwardRef<HTMLButtonElement, _ButtonProps>(
         {...props}
       />
     );
-  }
+  },
 );
 
 _Button.displayName = 'Button';
 
-export const Button = createPolymorphicComponent<'button', _ButtonProps>(_Button);
+export const Button = createPolymorphicComponent<'button', _ButtonProps>(
+  _Button,
+);

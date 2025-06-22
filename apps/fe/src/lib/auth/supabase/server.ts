@@ -81,7 +81,7 @@ class SupabaseAuthService implements AuthService {
 
   async getUser(): Promise<User | undefined> {
     const response = await this.supabase.auth.getUser();
-    
+
     // Check if there's an error or no user data
     if (!response.data?.user) {
       return undefined;

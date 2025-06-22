@@ -1,11 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn, userEvent, within, expect } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { Money } from 'ts-money';
-import { ChildInfoView } from './ChildInfoView';
-import { ChildInfo, SchoolOption, RouteOption } from '../../StudentInfoStep';
 import { StudentGrade } from '@/lib/registration/interfaces';
-
-
+import { ChildInfo, RouteOption, SchoolOption } from '../../StudentInfoStep';
+import { ChildInfoView } from './ChildInfoView';
 
 const meta = {
   component: ChildInfoView,
@@ -28,7 +26,8 @@ const mockSchools: SchoolOption[] = [
     name: 'Bais Yaakov Elementary',
     code: 'BYE',
     type: 'Elementary',
-    disclaimer: 'Please ensure all students arrive 10 minutes early for proper supervision.',
+    disclaimer:
+      'Please ensure all students arrive 10 minutes early for proper supervision.',
   },
   {
     id: 2,
@@ -203,7 +202,7 @@ export const RouteOptionSelectionInteraction: Story = {
   args: {
     ...Default.args,
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
     // Initially, should show the empty state
@@ -219,10 +218,12 @@ export const RouteOptionSelectionInteraction: Story = {
     await userEvent.click(schoolOption);
 
     // Wait for state update
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise((resolve) => setTimeout(resolve, 100));
 
     // Empty state should be gone, route options should appear
-    expect(canvas.queryByText('No route options available yet')).not.toBeInTheDocument();
+    expect(
+      canvas.queryByText('No route options available yet'),
+    ).not.toBeInTheDocument();
 
     // Find route options
     const routeA = canvas.getByText('Route A - North End');
@@ -233,7 +234,7 @@ export const RouteOptionSelectionInteraction: Story = {
     await userEvent.click(routeACard);
 
     // Wait for state update
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise((resolve) => setTimeout(resolve, 100));
 
     // Route A should be selected
     expect(routeACard).toHaveAttribute('data-checked', 'true');
@@ -244,10 +245,10 @@ export const RouteOptionSelectionInteraction: Story = {
     await userEvent.click(routeBCard);
 
     // Wait for state update
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise((resolve) => setTimeout(resolve, 100));
 
     // Route B should be selected, Route A should not
     expect(routeBCard).toHaveAttribute('data-checked', 'true');
     expect(routeACard).toHaveAttribute('data-checked', 'false');
   },
-}; 
+};

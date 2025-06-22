@@ -72,7 +72,7 @@
 :global(.mantine-Select-input).primaryInput:focus {
   outline: none !important;
   border: 1px solid #d4d0c4 !important;
-  box-shadow: 0 0 0 2px rgba(237, 177, 43, 0.1) !important;
+  box-shadow: 0 0 0 2px rgb(237 177 43 / 0.1) !important;
   background-color: #f3f0e7 !important;
 }
 

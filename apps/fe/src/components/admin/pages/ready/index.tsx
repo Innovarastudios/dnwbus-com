@@ -1,9 +1,17 @@
 import * as React from 'react';
 import Image from 'next/image';
 import type { RefineReadyPageProps } from '@refinedev/ui-types';
-import { Anchor, BackgroundImage, Button, Code, Group, Space, Text,  } from '@mantine/core';
-
+import {
+  Anchor,
+  BackgroundImage,
+  Button,
+  Code,
+  Group,
+  Space,
+  Text,
+} from '@mantine/core';
 import { DnwTitle } from '@/components/DnwTitle';
+
 /**
  * @deprecated `ReadyPage` is deprecated and will be removed in the next major release.
  */

@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import classes from './LearnMoreButton.module.css';
 import { Button } from '../Button';
+import classes from './LearnMoreButton.module.css';
 
 export const LearnMoreButton = () => {
   return (

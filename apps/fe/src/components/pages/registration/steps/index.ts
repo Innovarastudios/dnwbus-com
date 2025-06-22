@@ -1,11 +1,8 @@
 export { ParentInfoStep } from './ParentInfoStep';
 export { StudentInfoStep } from './StudentInfoStep';
-export { RouteSelectionStep } from './RouteSelectionStep';
-export { ScheduleStep } from './ScheduleStep';
 export { ReviewStep } from './ReviewStep';
 export { FinalReview } from './FinalReview';
 export { TermsAndConditionsStep } from './TermsAndConditionsStep';
-export { StudentInfoStepNew } from './StudentInfoStepNew';
-export { ChildInfoNew } from './ChildInfoNew';
 export { PaymentPolicyStep } from './PaymentPolicyStep';
 export { OrderSummaryStep } from './OrderSummaryStep';
+export { DoorToDoorStep } from './DoorToDoorStep';

@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Box, Text, Button, Group, Stack } from '@mantine/core';
-import { MdDirectionsBus } from 'react-icons/md';
-import { IoCheckmark } from 'react-icons/io5';
-import classes from './DnwStepper.module.css';
+import React, { useEffect, useState } from 'react';
 import { clsx } from 'clsx';
+import { IoCheckmark } from 'react-icons/io5';
+import { MdDirectionsBus } from 'react-icons/md';
+import { Box, Text } from '@mantine/core';
+import classes from './DnwStepper.module.css';
 
 export interface StepData {
   label: string;
@@ -29,17 +29,6 @@ export interface DnwStepperProps {
 export const DnwStepper: React.FC<DnwStepperProps> = ({
   steps,
   currentStep,
-  title = "School Bus Registration",
-  subtitle = "Follow the steps to complete your registration.",
-  onNext,
-  onPrevious,
-  nextLabel = "Next",
-  previousLabel = "Back",
-  isNextDisabled = false,
-  isPreviousDisabled = false,
-  showNavigation = true,
-  showStepLabels = true,
-  className,
 }) => {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [displayStepData, setDisplayStepData] = useState({
@@ -49,7 +38,8 @@ export const DnwStepper: React.FC<DnwStepperProps> = ({
   });
 
   const totalSteps = steps.length;
-  const progressPercentage = totalSteps > 0 ? ((currentStep) / (totalSteps - 1)) * 100 : 0;
+  const progressPercentage =
+    totalSteps > 0 ? (currentStep / (totalSteps - 1)) * 100 : 0;
 
   // Handle step transition animations
   useEffect(() => {
@@ -70,6 +60,7 @@ export const DnwStepper: React.FC<DnwStepperProps> = ({
 
       return () => clearTimeout(timer);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentStep, steps, displayStepData.current?.label]);
 
   return (
@@ -81,7 +72,9 @@ export const DnwStepper: React.FC<DnwStepperProps> = ({
           {/* Progress Fill */}
           <Box
             className={classes.progressBarFill}
-            style={{ width: `${Math.max(0, Math.min(100, progressPercentage))}%` }}
+            style={{
+              width: `${Math.max(0, Math.min(100, progressPercentage))}%`,
+            }}
           />
         </Box>
 
@@ -94,7 +87,8 @@ export const DnwStepper: React.FC<DnwStepperProps> = ({
             const isAdjacent = distance === 1;
             const isTwoAway = distance === 2;
             const isDistant = distance >= 3;
-            const leftPosition = totalSteps > 1 ? (index / (totalSteps - 1)) * 100 : 50;
+            const leftPosition =
+              totalSteps > 1 ? (index / (totalSteps - 1)) * 100 : 50;
 
             // Calculate checkmark size based on exponential scale
             const getCheckmarkSize = () => {
@@ -123,10 +117,7 @@ export const DnwStepper: React.FC<DnwStepperProps> = ({
                 }}
               >
                 {index < currentStep && (
-                  <IoCheckmark
-                    size={getCheckmarkSize()}
-                    color="white"
-                  />
+                  <IoCheckmark size={getCheckmarkSize()} color="white" />
                 )}
               </Box>
             );
@@ -154,4 +145,4 @@ export const DnwStepper: React.FC<DnwStepperProps> = ({
       </Text>
     </Box>
   );
-}; 
+};

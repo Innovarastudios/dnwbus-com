@@ -1,7 +1,10 @@
 import React from 'react';
-import { TextInput as MantineTextInput, type TextInputProps as MantineTextInputProps } from '@mantine/core';
-import classes from './inputs.module.css';
 import { clsx } from 'clsx';
+import {
+  TextInput as MantineTextInput,
+  type TextInputProps as MantineTextInputProps,
+} from '@mantine/core';
+import classes from './inputs.module.css';
 
 export interface TextInputProps extends Omit<MantineTextInputProps, 'variant'> {
   variant?: 'primary' | 'default';
@@ -9,8 +12,9 @@ export interface TextInputProps extends Omit<MantineTextInputProps, 'variant'> {
 
 export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
   ({ variant = 'primary', classNames, ...props }, ref) => {
-    const classNamesRecord = typeof classNames === 'function' ? {} : classNames || {};
-    
+    const classNamesRecord =
+      typeof classNames === 'function' ? {} : classNames || {};
+
     return (
       <MantineTextInput
         ref={ref}
@@ -19,28 +23,28 @@ export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
           ...classNamesRecord,
           wrapper: clsx(
             variant === 'primary' && classes.primaryWrapper,
-            classNamesRecord.wrapper
+            classNamesRecord.wrapper,
           ),
           input: clsx(
             variant === 'primary' && classes.primaryInput,
-            classNamesRecord.input
+            classNamesRecord.input,
           ),
           label: clsx(
             variant === 'primary' && classes.primaryLabel,
-            classNamesRecord.label
+            classNamesRecord.label,
           ),
           error: clsx(
             variant === 'primary' && classes.primaryError,
-            classNamesRecord.error
+            classNamesRecord.error,
           ),
           required: clsx(
             variant === 'primary' && classes.primaryRequired,
-            classNamesRecord.required
+            classNamesRecord.required,
           ),
         }}
       />
     );
-  }
+  },
 );
 
 TextInput.displayName = 'TextInput';

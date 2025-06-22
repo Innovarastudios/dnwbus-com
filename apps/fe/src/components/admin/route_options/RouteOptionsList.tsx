@@ -1,11 +1,11 @@
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { Box, Card, Group, Pagination, Table } from '@mantine/core';
+import { DnwTitle } from '@/components/DnwTitle';
 import { ID, IRouteOption, ISchoolRouteOption } from '@/types/admin';
 import { DeleteButton, ShowButton } from '../buttons';
 import { AddSchoolRouteOptionModal } from './AddSchoolRouteOptionModal';
 
-import { DnwTitle } from '@/components/DnwTitle';
 export interface RouteOptionsListProps {
   schoolId: ID;
 }

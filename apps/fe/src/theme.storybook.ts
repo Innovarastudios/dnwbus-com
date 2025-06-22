@@ -77,7 +77,10 @@ export const theme = createTheme({
       defaultProps: {
         variant: 'filled',
       },
-      styles: (theme: any, params: any) => ({
+      styles: (
+        _theme: unknown,
+        params: { variant?: string; color?: string },
+      ) => ({
         root: {
           ...(params.variant === 'filled' &&
             params.color === 'schoolBusYellow' && {
@@ -97,7 +100,7 @@ export const theme = createTheme({
       }),
     },
     Title: {
-      styles: (theme: any, params: any) => ({
+      styles: (_theme: unknown, params: { order?: number }) => ({
         root: {
           ...(params.order === 3 && {
             fontFamily: roboto.style.fontFamily,

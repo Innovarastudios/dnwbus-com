@@ -1,12 +1,12 @@
 'use client';
 
 import { Container, Flex, Stack } from '@mantine/core';
+import { DnwTitle } from '@/components/DnwTitle';
 import { Footer } from '@/components/Footer/Footer';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 import { TermsContent } from './terms';
 import classes from './TermsAndConditionsPage.module.css';
 
-import { DnwTitle } from '@/components/DnwTitle';
 export function TermsAndConditionsPage() {
   return (
     <Flex direction="column" justify="flex-start" className={classes.wrapper}>

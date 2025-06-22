@@ -1,6 +1,6 @@
 import { Stack, Text } from '@mantine/core';
-
 import { DnwTitle } from '@/components/DnwTitle';
+
 export interface TermsSection {
   title: string;
   paragraphs: string[];

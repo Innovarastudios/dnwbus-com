@@ -1,12 +1,10 @@
 'use client';
 
 import { useCallback } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AppHeader, type NavLink } from '@/components/AppHeader';
 import { Button } from '@/components/Button';
 import { useAuthClient } from '@/hooks/useAuthClient';
-import type { ReactNode } from 'react';
 
 const links: NavLink[] = [
   { link: '/portal/admin', label: 'Admin Home' },
@@ -14,11 +12,7 @@ const links: NavLink[] = [
   { link: '/', label: 'Back to site' },
 ];
 
-export interface AdminHeaderProps {
-  leftSection?: ReactNode;
-}
-
-export const AdminHeader = ({}: AdminHeaderProps) => {
+export const AdminHeader = () => {
   const router = useRouter();
   const authClient = useAuthClient();
 

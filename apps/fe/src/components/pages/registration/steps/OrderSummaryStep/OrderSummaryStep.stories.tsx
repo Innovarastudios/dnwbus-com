@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { OrderSummaryStep } from './OrderSummaryStep';
 import { Money } from 'ts-money';
+import { OrderSummaryStep } from './OrderSummaryStep';
 
 const meta: Meta<typeof OrderSummaryStep> = {
   title: 'Registration/Steps/OrderSummaryStep',
@@ -30,13 +30,13 @@ const mockSchools = [
     id: 1,
     name: 'Riverside Elementary School',
     code: 'RES',
-    type: 'Elementary'
+    type: 'Elementary',
   },
   {
     id: 2,
     name: 'Oakwood Middle School',
     code: 'OMS',
-    type: 'Middle School'
+    type: 'Middle School',
   },
 ];
 
@@ -128,7 +128,8 @@ export const MultiChildDiscountScenario: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'This scenario shows the multi-child discount where Sophia pays the full $700 for door-to-door service, and Mason receives a 70% discount, paying only $210 (30% of $700). The discount saves the family $490.',
+        story:
+          'This scenario shows the multi-child discount where Sophia pays the full $700 for door-to-door service, and Mason receives a 70% discount, paying only $210 (30% of $700). The discount saves the family $490.',
       },
     },
   },
@@ -175,7 +176,8 @@ export const ThreeChildrenSameRoute: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Three children on the same route: Olivia pays full price ($700), while Noah and Ava each get 70% discount (paying $210 each). Total savings: $980.',
+        story:
+          'Three children on the same route: Olivia pays full price ($700), while Noah and Ava each get 70% discount (paying $210 each). Total savings: $980.',
       },
     },
   },
@@ -215,7 +217,7 @@ export const MixedRoutesAndServices: Story = {
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     doorToDoorSettings: {
-      1: true,  // Route 1 has door-to-door
+      1: true, // Route 1 has door-to-door
       2: false, // Route 2 no door-to-door
     },
     taxRate: 0.13,
@@ -225,7 +227,8 @@ export const MixedRoutesAndServices: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Mixed scenario: Isabella and Diego share Route 1 with door-to-door (Diego gets 70% discount), while Sofia takes Route 2 with no door-to-door service.',
+        story:
+          'Mixed scenario: Isabella and Diego share Route 1 with door-to-door (Diego gets 70% discount), while Sofia takes Route 2 with no door-to-door service.',
       },
     },
   },
@@ -253,7 +256,8 @@ export const NoDiscounts: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Single child scenario with no discounts applied. Shows the basic pricing structure.',
+        story:
+          'Single child scenario with no discounts applied. Shows the basic pricing structure.',
       },
     },
   },
@@ -272,7 +276,8 @@ export const WithoutEditButtons: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Order summary without edit buttons - useful for final confirmation screens where editing is not allowed.',
+        story:
+          'Order summary without edit buttons - useful for final confirmation screens where editing is not allowed.',
       },
     },
   },

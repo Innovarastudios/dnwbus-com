@@ -5,8 +5,23 @@ const meta = {
   component: TermsAndConditionsStep,
   decorators: [
     (Story) => (
-      <div style={{ height: '100dvh', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', padding: '1rem' }}>
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+      <div
+        style={{
+          height: '100dvh',
+          display: 'flex',
+          flexDirection: 'column',
+          boxSizing: 'border-box',
+          padding: '1rem',
+        }}
+      >
+        <div
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            minHeight: 0,
+          }}
+        >
           <Story />
         </div>
       </div>
@@ -43,7 +58,9 @@ export const ScrolledToBottom: Story = {
     // Wait for the component to render then scroll to bottom
     setTimeout(() => {
       // Find the scroll area viewport
-      const viewport = canvasElement.querySelector('.mantine-ScrollArea-viewport');
+      const viewport = canvasElement.querySelector(
+        '.mantine-ScrollArea-viewport',
+      );
       if (viewport) {
         // Scroll to bottom
         viewport.scrollTop = viewport.scrollHeight;

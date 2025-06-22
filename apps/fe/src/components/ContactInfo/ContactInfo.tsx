@@ -1,7 +1,7 @@
 import Link from 'next/link';
+import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { Flex, Group, Text } from '@mantine/core';
 import classes from './ContactInfo.module.css';
-import { Flex, Text, Group } from '@mantine/core';
-import { FiPhone, FiMail, FiMapPin } from 'react-icons/fi';
 
 export function ContactInfo() {
   return (

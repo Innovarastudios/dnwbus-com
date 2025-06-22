@@ -39,8 +39,8 @@ export const parameters = {
   parameters: {
     nextjs: {
       appDirectory: true,
-    }
-  }
+    },
+  },
 };
 
 const BODY_CLASSES = [abolition.variable, roboto.variable];

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { StudentInfoCard } from './StudentInfoCard';
 import { StudentGrade } from '@/lib/registration/interfaces';
+import { StudentInfoCard } from './StudentInfoCard';
 
 const meta = {
   component: StudentInfoCard,
@@ -92,4 +92,4 @@ export const ShortNames: Story = {
     grade: StudentGrade.Grade4,
     schoolName: 'Yeshiva',
   },
-}; 
+};

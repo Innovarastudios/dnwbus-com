@@ -2,11 +2,11 @@ import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { TbMinus } from 'react-icons/tb';
 import { Box, Card, Group, Pagination, Table } from '@mantine/core';
+import { DnwTitle } from '@/components/DnwTitle';
 import { ID, IRouteRunStop, IStop } from '@/types/admin';
 import { DeleteButton, ShowButton } from '../buttons';
 import { AddRunStopModal } from './AddRunStopModal';
 
-import { DnwTitle } from '@/components/DnwTitle';
 export interface RunStopsListProps {
   runId: ID;
 }

@@ -13,7 +13,14 @@ import {
 } from '@refinedev/core';
 import { RefinePageHeaderClassNames } from '@refinedev/ui-types';
 import { TbArrowLeft } from 'react-icons/tb';
-import { ActionIcon, Box, Card, Group, LoadingOverlay, Stack,  } from '@mantine/core';
+import {
+  ActionIcon,
+  Box,
+  Card,
+  Group,
+  LoadingOverlay,
+  Stack,
+} from '@mantine/core';
 import {
   AutoSaveIndicator,
   Breadcrumb,
@@ -26,9 +33,9 @@ import {
   type RefreshButtonProps,
   type SaveButtonProps,
 } from '@/components/admin';
+import { DnwTitle } from '@/components/DnwTitle';
 import type { EditProps } from '../types';
 
-import { DnwTitle } from '@/components/DnwTitle';
 export const Edit: React.FC<EditProps> = (props) => {
   const {
     children,

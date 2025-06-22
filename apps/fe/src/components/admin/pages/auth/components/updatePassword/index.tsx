@@ -7,10 +7,18 @@ import {
   type UpdatePasswordFormTypes,
   type UpdatePasswordPageProps,
 } from '@refinedev/core';
-import { Box, Button, Card, Space, TextInput, type BoxProps, type CardProps,  } from '@mantine/core';
+import {
+  Box,
+  Button,
+  Card,
+  Space,
+  TextInput,
+  type BoxProps,
+  type CardProps,
+} from '@mantine/core';
 import { useForm } from '@mantine/form';
-import type { FormPropsType } from '../..';
 import { DnwTitle } from '@/components/DnwTitle';
+import type { FormPropsType } from '../..';
 import {
   cardStyles,
   layoutStyles,

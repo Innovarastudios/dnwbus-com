@@ -1,7 +1,7 @@
-import classes from './Hero.module.css';
 import { Container, Overlay, Text } from '@mantine/core';
-
 import { DnwTitle } from '@/components/DnwTitle';
+import classes from './Hero.module.css';
+
 export const Hero = () => {
   return (
     <div className={classes.hero}>

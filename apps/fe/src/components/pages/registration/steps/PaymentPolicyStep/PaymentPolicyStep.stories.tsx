@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import { PaymentPolicyStep } from './PaymentPolicyStep';
+import type { Meta, StoryObj } from '@storybook/react';
 import { fn } from 'storybook/test';
+import { PaymentPolicyStep } from './PaymentPolicyStep';
 
 const meta = {
   component: PaymentPolicyStep,
@@ -36,24 +36,33 @@ export const Acknowledged: Story = {
   },
 };
 
+const InteractivePaymentPolicy = () => {
+  const [acknowledged, setAcknowledged] = useState(false);
+
+  return (
+    <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+      <PaymentPolicyStep
+        acknowledged={acknowledged}
+        onAcknowledgeChange={setAcknowledged}
+      />
+      <div
+        style={{
+          marginTop: '2rem',
+          padding: '1rem',
+          background: '#f0f0f0',
+          borderRadius: '8px',
+        }}
+      >
+        <p>Next button would be {acknowledged ? 'enabled' : 'disabled'}</p>
+      </div>
+    </div>
+  );
+};
+
 export const Interactive: Story = {
   args: {
     acknowledged: false,
-    onAcknowledgeChange: () => { },
+    onAcknowledgeChange: () => {},
   },
-  render: () => {
-    const [acknowledged, setAcknowledged] = useState(false);
-
-    return (
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <PaymentPolicyStep
-          acknowledged={acknowledged}
-          onAcknowledgeChange={setAcknowledged}
-        />
-        <div style={{ marginTop: '2rem', padding: '1rem', background: '#f0f0f0', borderRadius: '8px' }}>
-          <p>Next button would be {acknowledged ? 'enabled' : 'disabled'}</p>
-        </div>
-      </div>
-    );
-  },
+  render: () => <InteractivePaymentPolicy />,
 };

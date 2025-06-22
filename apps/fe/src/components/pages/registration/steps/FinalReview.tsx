@@ -1,12 +1,12 @@
 import React from 'react';
 import { Money } from 'ts-money';
-import { Box, Checkbox, Divider, Group, Stack, Text, } from '@mantine/core';
+import { Box, Checkbox, Divider, Group, Stack, Text } from '@mantine/core';
+import { DnwTitle } from '@/components/DnwTitle';
 import { AddressInput } from '@/components/fields/text/AddressInput/AddressInput';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
 import type { ParentInfo } from './ParentInfoStep/ParentInfoStep';
 import { ChildInfo, RouteOption } from './StudentInfoStep';
 
-import { DnwTitle } from '@/components/DnwTitle';
 interface FinalReviewProps {
   parentInfo: ParentInfo;
   childrenInfo: ChildInfo[];

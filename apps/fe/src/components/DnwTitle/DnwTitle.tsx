@@ -1,9 +1,7 @@
 import { Title, TitleProps } from '@mantine/core';
 import classes from './DnwTitle.module.css';
 
-export interface DnwTitleProps extends TitleProps {
-  // Additional props if needed
-}
+export type DnwTitleProps = TitleProps;
 
 export function DnwTitle({ order = 1, className, ...props }: DnwTitleProps) {
   // Apply Roboto font for h3 titles
@@ -12,11 +10,5 @@ export function DnwTitle({ order = 1, className, ...props }: DnwTitleProps) {
     ? `${classes.h3Title} ${className || ''}`
     : className;
 
-  return (
-    <Title
-      order={order}
-      className={combinedClassName}
-      {...props}
-    />
-  );
+  return <Title order={order} className={combinedClassName} {...props} />;
 }

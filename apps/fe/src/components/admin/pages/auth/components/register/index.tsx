@@ -10,10 +10,24 @@ import {
   type RegisterFormTypes,
   type RegisterPageProps,
 } from '@refinedev/core';
-import { Anchor, Box, Button, Card, Divider, Group, PasswordInput, Space, Stack, Text, TextInput, type BoxProps, type CardProps,  } from '@mantine/core';
+import {
+  Anchor,
+  Box,
+  Button,
+  Card,
+  Divider,
+  Group,
+  PasswordInput,
+  Space,
+  Stack,
+  Text,
+  TextInput,
+  type BoxProps,
+  type CardProps,
+} from '@mantine/core';
 import { useForm } from '@mantine/form';
-import type { FormPropsType } from '../..';
 import { DnwTitle } from '@/components/DnwTitle';
+import type { FormPropsType } from '../..';
 import {
   cardStyles,
   layoutStyles,

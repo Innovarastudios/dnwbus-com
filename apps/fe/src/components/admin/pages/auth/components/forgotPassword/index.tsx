@@ -9,10 +9,21 @@ import {
   type ForgotPasswordFormTypes,
   type ForgotPasswordPageProps,
 } from '@refinedev/core';
-import { Anchor, Box, Button, Card, Group, Space, Text, TextInput, type BoxProps, type CardProps,  } from '@mantine/core';
+import {
+  Anchor,
+  Box,
+  Button,
+  Card,
+  Group,
+  Space,
+  Text,
+  TextInput,
+  type BoxProps,
+  type CardProps,
+} from '@mantine/core';
 import { useForm } from '@mantine/form';
-import type { FormPropsType } from '../..';
 import { DnwTitle } from '@/components/DnwTitle';
+import type { FormPropsType } from '../..';
 import {
   cardStyles,
   layoutStyles,

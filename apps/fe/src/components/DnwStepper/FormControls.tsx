@@ -1,8 +1,8 @@
 import React from 'react';
-import { Box, Text, Button, Group, Stack } from '@mantine/core';
 import { clsx } from 'clsx';
-import classes from './DnwStepper.module.css';
+import { Box, Button, Group, Stack, Text } from '@mantine/core';
 import { StepData } from './DnwStepper';
+import classes from './DnwStepper.module.css';
 
 export interface FormControlsProps {
   steps: StepData[];
@@ -27,8 +27,8 @@ export const FormControls: React.FC<FormControlsProps> = ({
   currentStep,
   onNext,
   onPrevious,
-  nextLabel = "Next",
-  previousLabel = "Back",
+  nextLabel = 'Next',
+  previousLabel = 'Back',
   isNextDisabled = false,
   isPreviousDisabled = false,
   showNavigation = true,
@@ -45,14 +45,13 @@ export const FormControls: React.FC<FormControlsProps> = ({
     <Stack gap="xs">
       {/* Step Navigation Labels */}
       {showStepLabels && (displayStepData.previous || displayStepData.next) && (
-        <Group
-          justify="space-between"
-          className={classes.stepLabels}
-        >
+        <Group justify="space-between" className={classes.stepLabels}>
           <Box className={classes.stepLabel}>
             {displayStepData.previous && (
               <>
-                <Text size="xs" c="dimmed">Previous</Text>
+                <Text size="xs" c="dimmed">
+                  Previous
+                </Text>
                 <Text
                   size="sm"
                   fw={500}
@@ -69,7 +68,9 @@ export const FormControls: React.FC<FormControlsProps> = ({
           <Box className={clsx(classes.stepLabel, classes.stepLabelNext)}>
             {displayStepData.next && (
               <>
-                <Text size="xs" c="dimmed">Next</Text>
+                <Text size="xs" c="dimmed">
+                  Next
+                </Text>
                 <Text
                   size="sm"
                   fw={500}
@@ -109,4 +110,4 @@ export const FormControls: React.FC<FormControlsProps> = ({
       )}
     </Stack>
   );
-}; 
+};

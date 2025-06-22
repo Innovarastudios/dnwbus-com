@@ -3,9 +3,9 @@
 import { useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useAuthClient } from '@/hooks/useAuthClient';
 import { AppHeader, type NavLink } from '../AppHeader';
 import { Button } from '../Button';
-import { useAuthClient } from '@/hooks/useAuthClient';
 
 const links: NavLink[] = [
   { link: '/portal/register', label: 'Register' },
@@ -62,12 +62,7 @@ export const PortalHeader = ({ isAdmin }: PortalHeaderProps) => {
             Admin Portal
           </Button>
         )}
-        <Button
-          onClick={onLogout}
-          variant="default"
-          fullWidth
-          size="lg"
-        >
+        <Button onClick={onLogout} variant="default" fullWidth size="lg">
           Log out
         </Button>
       </>

@@ -2,18 +2,18 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import classes from './SignupForm.module.css';
 import { clsx } from 'clsx';
 import { TbInfoCircle } from 'react-icons/tb';
-import { Alert, Anchor, Grid, Group, Paper, Stack, Text,  } from '@mantine/core';
+import { Alert, Anchor, Grid, Group, Paper, Stack, Text } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { PrefixSelect } from '@/components/fields/text/PrefixSelect';
-import { getAuthClient } from '@/lib/auth/client';
 import { Button } from '@/components/Button';
-import { TextInput, PasswordInput } from '@/components/inputs';
-import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
-
 import { DnwTitle } from '@/components/DnwTitle';
+import { PrefixSelect } from '@/components/fields/text/PrefixSelect';
+import { PasswordInput, TextInput } from '@/components/inputs';
+import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
+import { getAuthClient } from '@/lib/auth/client';
+import classes from './SignupForm.module.css';
+
 export interface SignupFormProps {
   message?: string;
 }
@@ -55,200 +55,212 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
       <SiteHeader />
       <div className={classes.wrapper}>
         <Paper className={classes.signupForm}>
-        <DnwTitle size="xl" className={classes.title}>
-          Register
-        </DnwTitle>
-        <Text size="lg" className={classes.description}>
-          Welcome to Darchei Noam Ways
-        </Text>
-        {message && (
-          <Alert
-            variant="filled"
-            color="schoolBusYellow"
-            classNames={{
-              root: classes.messageRoot,
-              message: classes.messageBody,
-            }}
-            icon={<TbInfoCircle />}
-          >
-            {message}
-          </Alert>
-        )}
-        <form
-          onSubmit={form.onSubmit(
-            async (values) => {
-              setSubmitted(true);
-              const authClient = await getAuthClient();
-              try {
-                await authClient.signUp(values.email, values.password, {
-                  first_name: values.firstName,
-                  last_name: values.lastName,
-                  prefix: values.prefix || undefined,
-                  phone_number: values.phoneNumber,
-                });
-                setMessage('A confirmation link has been sent to your email.');
-              } catch (error) {
-                console.error(error);
-                setMessage(
-                  'An error occurred during signup. Please try again.',
-                );
-              }
-            },
-            () => setSubmitted(true),
+          <DnwTitle size="xl" className={classes.title}>
+            Register
+          </DnwTitle>
+          <Text size="lg" className={classes.description}>
+            Welcome to Darchei Noam Ways
+          </Text>
+          {message && (
+            <Alert
+              variant="filled"
+              color="schoolBusYellow"
+              classNames={{
+                root: classes.messageRoot,
+                message: classes.messageBody,
+              }}
+              icon={<TbInfoCircle />}
+            >
+              {message}
+            </Alert>
           )}
-        >
-          <Stack>
-            <Grid>
-              <Grid.Col span={{ base: 12, sm: 3 }}>
-                <PrefixSelect
-                  label="Prefix"
-                  placeholder="Select prefix (optional)"
-                  value={form.values.prefix || null}
-                  onChange={(v) => form.setFieldValue('prefix', v || '')}
-                  error={form.isTouched('prefix') && form.errors.prefix}
-                  variant="primary"
-                  classNames={{
-                    input: clsx({
-                      [classes.inputError]:
-                        form.isTouched('prefix') && form.errors.prefix,
-                    }),
-                    error: classes.errorText,
-                  }}
-                />
-              </Grid.Col>
-              <Grid.Col span={{ base: 12, sm: 9 }}>
-                <TextInput
-                  required
-                  label="First Name"
-                  placeholder="Jane"
-                  {...form.getInputProps('firstName')}
-                  classNames={{
-                    input: clsx({
-                      [classes.inputError]:
-                        form.isTouched('firstName') && form.errors.firstName,
-                    }),
-                    error: classes.errorText,
-                    required: classes.required,
-                  }}
-                  error={form.isTouched('firstName') && form.errors.firstName}
-                  variant="primary"
-                />
-              </Grid.Col>
-            </Grid>
+          <form
+            onSubmit={form.onSubmit(
+              async (values) => {
+                setSubmitted(true);
+                const authClient = await getAuthClient();
+                try {
+                  await authClient.signUp(values.email, values.password, {
+                    first_name: values.firstName,
+                    last_name: values.lastName,
+                    prefix: values.prefix || undefined,
+                    phone_number: values.phoneNumber,
+                  });
+                  setMessage(
+                    'A confirmation link has been sent to your email.',
+                  );
+                } catch (error) {
+                  console.error(error);
+                  setMessage(
+                    'An error occurred during signup. Please try again.',
+                  );
+                }
+              },
+              () => setSubmitted(true),
+            )}
+          >
+            <Stack>
+              <Grid>
+                <Grid.Col span={{ base: 12, sm: 3 }}>
+                  <PrefixSelect
+                    label="Prefix"
+                    placeholder="Select prefix (optional)"
+                    value={form.values.prefix || null}
+                    onChange={(v) => form.setFieldValue('prefix', v || '')}
+                    error={form.isTouched('prefix') && form.errors.prefix}
+                    variant="primary"
+                    classNames={{
+                      input: clsx({
+                        [classes.inputError]:
+                          form.isTouched('prefix') && form.errors.prefix,
+                      }),
+                      error: classes.errorText,
+                    }}
+                  />
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, sm: 9 }}>
+                  <TextInput
+                    required
+                    label="First Name"
+                    placeholder="Jane"
+                    {...form.getInputProps('firstName')}
+                    classNames={{
+                      input: clsx({
+                        [classes.inputError]:
+                          form.isTouched('firstName') && form.errors.firstName,
+                      }),
+                      error: classes.errorText,
+                      required: classes.required,
+                    }}
+                    error={form.isTouched('firstName') && form.errors.firstName}
+                    variant="primary"
+                  />
+                </Grid.Col>
+              </Grid>
 
-            <TextInput
-              required
-              label="Last Name"
-              placeholder="Almoni"
-              {...form.getInputProps('lastName')}
-              classNames={{
-                input: clsx({
-                  [classes.inputError]:
-                    form.isTouched('lastName') && form.errors.lastName,
-                }),
-                error: classes.errorText,
-                required: classes.required,
-              }}
-              error={form.isTouched('lastName') && form.errors.lastName}
-              variant="primary"
-            />
+              <TextInput
+                required
+                label="Last Name"
+                placeholder="Almoni"
+                {...form.getInputProps('lastName')}
+                classNames={{
+                  input: clsx({
+                    [classes.inputError]:
+                      form.isTouched('lastName') && form.errors.lastName,
+                  }),
+                  error: classes.errorText,
+                  required: classes.required,
+                }}
+                error={form.isTouched('lastName') && form.errors.lastName}
+                variant="primary"
+              />
 
-            <TextInput
-              required
-              label="Phone Number"
-              placeholder="555-123-4567"
-              {...form.getInputProps('phoneNumber')}
-              classNames={{
-                input: clsx({
-                  [classes.inputError]:
-                    form.isTouched('phoneNumber') && form.errors.phoneNumber,
-                }),
-                error: classes.errorText,
-                required: classes.required,
-              }}
-              error={form.isTouched('phoneNumber') && form.errors.phoneNumber}
-              variant="primary"
-            />
+              <TextInput
+                required
+                label="Phone Number"
+                placeholder="555-123-4567"
+                {...form.getInputProps('phoneNumber')}
+                classNames={{
+                  input: clsx({
+                    [classes.inputError]:
+                      form.isTouched('phoneNumber') && form.errors.phoneNumber,
+                  }),
+                  error: classes.errorText,
+                  required: classes.required,
+                }}
+                error={form.isTouched('phoneNumber') && form.errors.phoneNumber}
+                variant="primary"
+              />
 
-            <TextInput
-              required
-              label="Email"
-              placeholder="ploni.almoni@gmail.com"
-              {...form.getInputProps('email')}
-              classNames={{
-                input: clsx({
-                  [classes.inputError]:
-                    (form.isTouched('email') || submitted) && form.errors.email,
-                }),
-                error: classes.errorText,
-                required: classes.required,
-              }}
-              error={
-                (form.isTouched('email') || submitted) && form.errors.email
-              }
-              variant="primary"
-            />
+              <TextInput
+                required
+                label="Email"
+                placeholder="ploni.almoni@gmail.com"
+                {...form.getInputProps('email')}
+                classNames={{
+                  input: clsx({
+                    [classes.inputError]:
+                      (form.isTouched('email') || submitted) &&
+                      form.errors.email,
+                  }),
+                  error: classes.errorText,
+                  required: classes.required,
+                }}
+                error={
+                  (form.isTouched('email') || submitted) && form.errors.email
+                }
+                variant="primary"
+              />
 
-            <PasswordInput
-              required
-              label="Password"
-              placeholder="Your password"
-              {...form.getInputProps('password')}
-              classNames={{
-                input: clsx({
-                  [classes.inputError]:
-                    form.isTouched('password') && form.errors.password,
-                }),
-                innerInput: clsx({
-                  [classes.inputError]:
-                    form.isTouched('password') && form.errors.password,
-                }),
-                error: classes.errorText,
-                required: classes.required,
-              }}
-              error={form.isTouched('password') && form.errors.password}
-              variant="primary"
-            />
-            <PasswordInput
-              required
-              label="Confirm Password"
-              placeholder="Confirm your password"
-              {...form.getInputProps('confirmPassword')}
-              classNames={{
-                input: clsx({
-                  [classes.inputError]:
-                    form.isTouched('confirmPassword') &&
-                    form.errors.confirmPassword,
-                }),
-                innerInput: clsx({
-                  [classes.inputError]:
-                    form.isTouched('confirmPassword') &&
-                    form.errors.confirmPassword,
-                }),
-                error: classes.errorText,
-                required: classes.required,
-              }}
-              error={
-                form.isTouched('confirmPassword') && form.errors.confirmPassword
-              }
-              variant="primary"
-            />
-          </Stack>
+              <PasswordInput
+                required
+                label="Password"
+                placeholder="Your password"
+                {...form.getInputProps('password')}
+                classNames={{
+                  input: clsx({
+                    [classes.inputError]:
+                      form.isTouched('password') && form.errors.password,
+                  }),
+                  innerInput: clsx({
+                    [classes.inputError]:
+                      form.isTouched('password') && form.errors.password,
+                  }),
+                  error: classes.errorText,
+                  required: classes.required,
+                }}
+                error={form.isTouched('password') && form.errors.password}
+                variant="primary"
+              />
+              <PasswordInput
+                required
+                label="Confirm Password"
+                placeholder="Confirm your password"
+                {...form.getInputProps('confirmPassword')}
+                classNames={{
+                  input: clsx({
+                    [classes.inputError]:
+                      form.isTouched('confirmPassword') &&
+                      form.errors.confirmPassword,
+                  }),
+                  innerInput: clsx({
+                    [classes.inputError]:
+                      form.isTouched('confirmPassword') &&
+                      form.errors.confirmPassword,
+                  }),
+                  error: classes.errorText,
+                  required: classes.required,
+                }}
+                error={
+                  form.isTouched('confirmPassword') &&
+                  form.errors.confirmPassword
+                }
+                variant="primary"
+              />
+            </Stack>
 
-          <Group justify="space-between" mt="xl">
-            <Text size="sm">
-              Already have an account? &nbsp;
-              <Anchor component={Link} href="/login" className={classes.toggle}>
-                Login
-              </Anchor>
-            </Text>
-            <Button type="submit" variant="filled" className={classes.primaryButton}>
-              Register
-            </Button>
-          </Group>
-        </form>
-      </Paper>
-    </div>
+            <Group justify="space-between" mt="xl">
+              <Text size="sm">
+                Already have an account? &nbsp;
+                <Anchor
+                  component={Link}
+                  href="/login"
+                  className={classes.toggle}
+                >
+                  Login
+                </Anchor>
+              </Text>
+              <Button
+                type="submit"
+                variant="filled"
+                className={classes.primaryButton}
+              >
+                Register
+              </Button>
+            </Group>
+          </form>
+        </Paper>
+      </div>
     </div>
   );
 };

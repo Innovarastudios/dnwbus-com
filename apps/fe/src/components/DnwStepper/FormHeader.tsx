@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, Stack } from '@mantine/core';
+import { Stack, Text } from '@mantine/core';
 import classes from './DnwStepper.module.css';
 
 export interface FormHeaderProps {
@@ -8,8 +8,8 @@ export interface FormHeaderProps {
 }
 
 export const FormHeader: React.FC<FormHeaderProps> = ({
-  title = "School Bus Registration",
-  subtitle = "Follow the steps to complete your registration.",
+  title = 'School Bus Registration',
+  subtitle = 'Follow the steps to complete your registration.',
 }) => {
   return (
     <Stack gap={4} align="center">
@@ -21,4 +21,4 @@ export const FormHeader: React.FC<FormHeaderProps> = ({
       </Text>
     </Stack>
   );
-}; 
+};

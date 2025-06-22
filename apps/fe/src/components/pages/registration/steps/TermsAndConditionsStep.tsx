@@ -1,11 +1,11 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Box, Button, Paper, ScrollArea, Text } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { DnwTitle } from '@/components/DnwTitle';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import classes from './TermsAndConditionsStep.module.css';
 
 interface TermsAndConditionsStepProps {
@@ -14,10 +14,16 @@ interface TermsAndConditionsStepProps {
   termsContent?: string; // Pre-loaded terms content for SSR
 }
 
-export function TermsAndConditionsStep({ onAgree, isLoading, termsContent }: TermsAndConditionsStepProps) {
+export function TermsAndConditionsStep({
+  onAgree,
+  isLoading,
+  termsContent,
+}: TermsAndConditionsStepProps) {
   const [hasScrolledToBottom, setHasScrolledToBottom] = useState(false);
   const [isAgreed, setIsAgreed] = useState(false);
-  const [markdownContent, setMarkdownContent] = useState<string>(termsContent || '');
+  const [markdownContent, setMarkdownContent] = useState<string>(
+    termsContent || '',
+  );
   const [isLoadingContent, setIsLoadingContent] = useState(!termsContent);
   const [isMounted, setIsMounted] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -45,11 +51,15 @@ export function TermsAndConditionsStep({ onAgree, isLoading, termsContent }: Ter
         } else {
           console.error('Failed to load terms and conditions');
           // Fallback content
-          setMarkdownContent('# Terms and Conditions\n\nUnable to load terms and conditions. Please contact support.');
+          setMarkdownContent(
+            '# Terms and Conditions\n\nUnable to load terms and conditions. Please contact support.',
+          );
         }
       } catch (error) {
         console.error('Error loading terms and conditions:', error);
-        setMarkdownContent('# Terms and Conditions\n\nUnable to load terms and conditions. Please contact support.');
+        setMarkdownContent(
+          '# Terms and Conditions\n\nUnable to load terms and conditions. Please contact support.',
+        );
       } finally {
         setIsLoadingContent(false);
       }
@@ -94,16 +104,20 @@ export function TermsAndConditionsStep({ onAgree, isLoading, termsContent }: Ter
   };
 
   return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      height: '100%',
-      minHeight: 0,
-      maxHeight: '100%',
-      overflow: 'hidden'
-    }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        minHeight: 0,
+        maxHeight: '100%',
+        overflow: 'hidden',
+      }}
+    >
       <Box mb="md" flex={0}>
-        <DnwTitle order={2} mb="xs">Terms and Conditions</DnwTitle>
+        <DnwTitle order={2} mb="xs">
+          Terms and Conditions
+        </DnwTitle>
         <Text size="sm" c="dimmed">
           Please read and agree to the terms and conditions before proceeding.
         </Text>
@@ -126,7 +140,9 @@ export function TermsAndConditionsStep({ onAgree, isLoading, termsContent }: Ter
         <ScrollArea
           ref={scrollAreaRef}
           viewportRef={viewportRef}
-          onScrollPositionChange={isMounted && isMobile ? handleScroll : undefined}
+          onScrollPositionChange={
+            isMounted && isMobile ? handleScroll : undefined
+          }
           className={classes.scrollArea}
           style={{
             flex: 1,
@@ -141,13 +157,37 @@ export function TermsAndConditionsStep({ onAgree, isLoading, termsContent }: Ter
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
-                  h1: ({ children }) => <DnwTitle order={3} mb="md">{children}</DnwTitle>,
-                  h2: ({ children }) => <DnwTitle order={3} size="h4" mt="lg" mb="sm">{children}</DnwTitle>,
-                  h3: ({ children }) => <DnwTitle order={3} size="h5" mt="md" mb="sm">{children}</DnwTitle>,
+                  h1: ({ children }) => (
+                    <DnwTitle order={3} mb="md">
+                      {children}
+                    </DnwTitle>
+                  ),
+                  h2: ({ children }) => (
+                    <DnwTitle order={3} size="h4" mt="lg" mb="sm">
+                      {children}
+                    </DnwTitle>
+                  ),
+                  h3: ({ children }) => (
+                    <DnwTitle order={3} size="h5" mt="md" mb="sm">
+                      {children}
+                    </DnwTitle>
+                  ),
                   p: ({ children }) => <Text mb="md">{children}</Text>,
-                  ul: ({ children }) => <Box component="ul" ml="xl" mb="md">{children}</Box>,
-                  li: ({ children }) => <Text component="li" mb="xs">{children}</Text>,
-                  strong: ({ children }) => <Text component="strong" fw={700}>{children}</Text>,
+                  ul: ({ children }) => (
+                    <Box component="ul" ml="xl" mb="md">
+                      {children}
+                    </Box>
+                  ),
+                  li: ({ children }) => (
+                    <Text component="li" mb="xs">
+                      {children}
+                    </Text>
+                  ),
+                  strong: ({ children }) => (
+                    <Text component="strong" fw={700}>
+                      {children}
+                    </Text>
+                  ),
                 }}
               >
                 {markdownContent}
@@ -165,7 +205,8 @@ export function TermsAndConditionsStep({ onAgree, isLoading, termsContent }: Ter
               left: 0,
               right: 0,
               height: '80px',
-              background: 'linear-gradient(transparent 0%, rgba(97, 76, 46, 0.5) 40%, rgba(97, 76, 46, 0.95) 100%)',
+              background:
+                'linear-gradient(transparent 0%, rgba(97, 76, 46, 0.5) 40%, rgba(97, 76, 46, 0.95) 100%)',
               display: 'flex',
               alignItems: 'flex-end',
               justifyContent: 'center',
@@ -213,7 +254,11 @@ export function TermsAndConditionsStep({ onAgree, isLoading, termsContent }: Ter
           onClick={handleAgree}
           loading={isLoading}
           color="schoolBusYellow"
-          className={!hasScrolledToBottom || isAgreed || isLoading ? classes.disabledButton : ''}
+          className={
+            !hasScrolledToBottom || isAgreed || isLoading
+              ? classes.disabledButton
+              : ''
+          }
         >
           {isAgreed ? 'Agreed' : 'I Agree'}
         </Button>

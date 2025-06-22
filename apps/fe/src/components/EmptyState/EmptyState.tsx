@@ -2,10 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Box, Button, Stack, Text } from '@mantine/core';
 import { layoutStyles } from '@/components/admin/pages/auth/components/styles';
+import { DnwTitle } from '@/components/DnwTitle';
 import noData from './images/no-data.svg';
 import inProgress from './images/progress.svg';
 
-import { DnwTitle } from '@/components/DnwTitle';
 export enum IllustrationType {
   NoData = 'NoData',
   InProgress = 'InProgress',

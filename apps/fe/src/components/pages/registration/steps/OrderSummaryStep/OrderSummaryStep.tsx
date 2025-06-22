@@ -2,40 +2,38 @@
 
 import React from 'react';
 import {
-  Stack,
-  Paper,
-  Text,
-  Group,
-  Box,
-  Divider,
-  Avatar,
-  Badge,
-  Grid,
-  Button,
-  Alert,
-  Card,
-} from '@mantine/core';
-import {
-  TbUser,
+  TbDiscount,
+  TbEdit,
+  TbHome,
+  TbInfoCircle,
   TbMail,
   TbPhone,
   TbSchool,
-  TbHome,
-  TbReceipt,
-  TbEdit,
-  TbDiscount,
-  TbInfoCircle,
+  TbUser,
 } from 'react-icons/tb';
 import {
-  FaCcVisa,
-  FaCcMastercard,
-  FaCcAmex,
-} from 'react-icons/fa';
+  Alert,
+  Avatar,
+  Badge,
+  Box,
+  Button,
+  Card,
+  Divider,
+  Grid,
+  Group,
+  Paper,
+  Stack,
+  Text,
+} from '@mantine/core';
 import { DnwTitle } from '@/components/DnwTitle';
-import { MoneyView } from '@/components/MoneyView';
-import { ChildInfo, SchoolOption, RouteOption } from '../StudentInfoStep/StudentInfoStep';
-import { DoorToDoorSettings } from '../DoorToDoorStep/DoorToDoorStep';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
+import { MoneyView } from '@/components/MoneyView';
+import { DoorToDoorSettings } from '../DoorToDoorStep/DoorToDoorStep';
+import {
+  ChildInfo,
+  RouteOption,
+  SchoolOption,
+} from '../StudentInfoStep/StudentInfoStep';
 
 interface OrderSummaryStepProps {
   parentInfo: {
@@ -68,21 +66,27 @@ export function OrderSummaryStep({
 }: OrderSummaryStepProps) {
   // Helper functions to get school and route info
   const getSchool = (schoolId?: number) => {
-    return schools.find(s => s.id === schoolId);
+    return schools.find((s) => s.id === schoolId);
   };
 
   const getRoute = (routeId?: number) => {
-    return routeOptions.find(r => r.id === routeId);
+    return routeOptions.find((r) => r.id === routeId);
   };
 
   // Calculate door-to-door discounts by route
   const calculateDoorToDoorDiscounts = () => {
-    const discounts: Record<number, { students: ChildInfo[], discount: number, savings: number }> = {};
+    const discounts: Record<
+      number,
+      { students: ChildInfo[]; discount: number; savings: number }
+    > = {};
 
     // Group students by route
     const studentsByRoute: Record<number, ChildInfo[]> = {};
-    students.forEach(student => {
-      if (student.route_option_id && doorToDoorSettings[student.route_option_id]) {
+    students.forEach((student) => {
+      if (
+        student.route_option_id &&
+        doorToDoorSettings[student.route_option_id]
+      ) {
         if (!studentsByRoute[student.route_option_id]) {
           studentsByRoute[student.route_option_id] = [];
         }
@@ -93,15 +97,20 @@ export function OrderSummaryStep({
     // Calculate discounts for each route with multiple students
     Object.entries(studentsByRoute).forEach(([routeId, routeStudents]) => {
       const route = getRoute(Number(routeId));
-      if (route && routeStudents.length > 1 && route.door_to_door_price_per_student_units) {
+      if (
+        route &&
+        routeStudents.length > 1 &&
+        route.door_to_door_price_per_student_units
+      ) {
         const fullPrice = route.door_to_door_price_per_student_units;
         const discountedPrice = fullPrice * 0.3; // 70% discount = pay 30%
-        const savings = (fullPrice - discountedPrice) * (routeStudents.length - 1);
+        const savings =
+          (fullPrice - discountedPrice) * (routeStudents.length - 1);
 
         discounts[Number(routeId)] = {
           students: routeStudents,
           discount: 0.7, // 70% discount
-          savings: savings
+          savings: savings,
         };
       }
     });
@@ -117,7 +126,11 @@ export function OrderSummaryStep({
 
   const doorToDoorFees = students.reduce((sum, student) => {
     const route = getRoute(student.route_option_id);
-    if (route && doorToDoorSettings[route.id] && route.door_to_door_price_per_student_units) {
+    if (
+      route &&
+      doorToDoorSettings[route.id] &&
+      route.door_to_door_price_per_student_units
+    ) {
       return sum + route.door_to_door_price_per_student_units;
     }
     return sum;
@@ -125,10 +138,12 @@ export function OrderSummaryStep({
 
   const doorToDoorDiscounts = calculateDoorToDoorDiscounts();
   const totalDoorToDoorSavings = Object.values(doorToDoorDiscounts).reduce(
-    (sum, discount) => sum + discount.savings, 0
+    (sum, discount) => sum + discount.savings,
+    0,
   );
 
-  const subtotalAfterDiscounts = subtotal + doorToDoorFees - totalDoorToDoorSavings;
+  const subtotalAfterDiscounts =
+    subtotal + doorToDoorFees - totalDoorToDoorSavings;
   const taxes = subtotalAfterDiscounts * taxRate;
   const grandTotal = subtotalAfterDiscounts + taxes;
 
@@ -136,19 +151,26 @@ export function OrderSummaryStep({
     <Stack gap="lg">
       {/* Header */}
       <Box>
-        <DnwTitle order={2} mb="xs">Final Summary & Submission</DnwTitle>
+        <DnwTitle order={2} mb="xs">
+          Final Summary & Submission
+        </DnwTitle>
         <Text size="sm" c="dimmed">
-          Review your registration details before submitting. You can edit any section by clicking the edit buttons.
+          Review your registration details before submitting. You can edit any
+          section by clicking the edit buttons.
         </Text>
       </Box>
 
       {/* Multi-child discount info */}
       {totalDoorToDoorSavings > 0 && (
         <Alert icon={<TbDiscount />} color="green" variant="light">
-          <Text fw={600} mb="xs">Multi-Child Door-to-Door Discount Applied!</Text>
+          <Text fw={600} mb="xs">
+            Multi-Child Door-to-Door Discount Applied!
+          </Text>
           <Text size="sm">
-            Additional children on the same route receive a 70% discount on door-to-door service.
-            You're saving <MoneyView value={totalDoorToDoorSavings} span fw={600} c="green" /> with this discount.
+            Additional children on the same route receive a 70% discount on
+            door-to-door service. You&apos;re saving{' '}
+            <MoneyView value={totalDoorToDoorSavings} span fw={600} c="green" />{' '}
+            with this discount.
           </Text>
         </Alert>
       )}
@@ -156,7 +178,9 @@ export function OrderSummaryStep({
       {/* Parent Information */}
       <Card shadow="sm" padding="md" radius="md">
         <Group justify="space-between" mb="sm">
-          <Text fw={600} size="lg">Parent Information</Text>
+          <Text fw={600} size="lg">
+            Parent Information
+          </Text>
           {onEditParentInfo && (
             <Button
               variant="light"
@@ -174,15 +198,21 @@ export function OrderSummaryStep({
           </Text>
           <Group gap="xs">
             <TbMail size={16} />
-            <Text size="sm" c="dimmed">{parentInfo.email}</Text>
+            <Text size="sm" c="dimmed">
+              {parentInfo.email}
+            </Text>
           </Group>
           <Group gap="xs">
             <TbPhone size={16} />
-            <Text size="sm" c="dimmed">{parentInfo.phone_number}</Text>
+            <Text size="sm" c="dimmed">
+              {parentInfo.phone_number}
+            </Text>
           </Group>
           <Group gap="xs">
             <TbHome size={16} />
-            <Text size="sm" c="dimmed">{parentInfo.address}</Text>
+            <Text size="sm" c="dimmed">
+              {parentInfo.address}
+            </Text>
           </Group>
         </Stack>
       </Card>
@@ -190,7 +220,9 @@ export function OrderSummaryStep({
       {/* Student Details */}
       <Card shadow="sm" padding="md" radius="md">
         <Group justify="space-between" mb="sm">
-          <Text fw={600} size="lg">Student Details</Text>
+          <Text fw={600} size="lg">
+            Student Details
+          </Text>
           {onEditStudents && (
             <Button
               variant="light"
@@ -208,7 +240,8 @@ export function OrderSummaryStep({
             const route = getRoute(student.route_option_id);
             const hasDoorToDoor = route && doorToDoorSettings[route.id];
             const routeDiscount = route ? doorToDoorDiscounts[route.id] : null;
-            const isFirstChildOnRoute = routeDiscount && routeDiscount.students[0] === student;
+            const isFirstChildOnRoute =
+              routeDiscount && routeDiscount.students[0] === student;
             const hasDiscount = routeDiscount && !isFirstChildOnRoute;
 
             return (
@@ -221,15 +254,22 @@ export function OrderSummaryStep({
                     </Avatar>
                     <Box flex={1}>
                       <Group gap="xs">
-                        <Text fw={500}>{student.name || `Student ${index + 1}`}</Text>
+                        <Text fw={500}>
+                          {student.name || `Student ${index + 1}`}
+                        </Text>
                         {hasDiscount && (
-                          <Badge color="green" size="sm" leftSection={<TbDiscount size={12} />}>
+                          <Badge
+                            color="green"
+                            size="sm"
+                            leftSection={<TbDiscount size={12} />}
+                          >
                             70% Off Door-to-Door
                           </Badge>
                         )}
                       </Group>
                       <Text size="sm" c="dimmed">
-                        Age: {student.age || 'Not specified'}, Grade {student.grade || 'Not specified'}
+                        Age: {student.age || 'Not specified'}, Grade{' '}
+                        {student.grade || 'Not specified'}
                       </Text>
                     </Box>
                   </Group>
@@ -239,23 +279,35 @@ export function OrderSummaryStep({
                     <Grid.Col span={12}>
                       <Group gap="xs" mb="xs">
                         <TbSchool size={16} />
-                        <Text size="sm" fw={500}>{school?.name || 'School not selected'}</Text>
+                        <Text size="sm" fw={500}>
+                          {school?.name || 'School not selected'}
+                        </Text>
                       </Group>
                     </Grid.Col>
 
                     <Grid.Col span={8}>
-                      <Text size="sm" c="dimmed">Bus Route:</Text>
-                    </Grid.Col>
-                    <Grid.Col span={4}>
-                      <Text size="sm" ta="right">{route?.name || 'Not selected'}</Text>
-                    </Grid.Col>
-
-                    <Grid.Col span={8}>
-                      <Text size="sm" c="dimmed">Route Price:</Text>
+                      <Text size="sm" c="dimmed">
+                        Bus Route:
+                      </Text>
                     </Grid.Col>
                     <Grid.Col span={4}>
                       <Text size="sm" ta="right">
-                        {route ? <MoneyView value={route.price.getAmount()} span /> : '$0.00'}
+                        {route?.name || 'Not selected'}
+                      </Text>
+                    </Grid.Col>
+
+                    <Grid.Col span={8}>
+                      <Text size="sm" c="dimmed">
+                        Route Price:
+                      </Text>
+                    </Grid.Col>
+                    <Grid.Col span={4}>
+                      <Text size="sm" ta="right">
+                        {route ? (
+                          <MoneyView value={route.price.getAmount()} span />
+                        ) : (
+                          '$0.00'
+                        )}
                       </Text>
                     </Grid.Col>
 
@@ -263,24 +315,51 @@ export function OrderSummaryStep({
                       <>
                         <Grid.Col span={8}>
                           <Group gap={4}>
-                            <Text size="sm" c="dimmed">Door-to-Door Service:</Text>
-                            {hasDiscount && <TbInfoCircle size={12} color="green" />}
+                            <Text size="sm" c="dimmed">
+                              Door-to-Door Service:
+                            </Text>
+                            {hasDiscount && (
+                              <TbInfoCircle size={12} color="green" />
+                            )}
                           </Group>
                         </Grid.Col>
                         <Grid.Col span={4}>
                           <Stack gap={0} align="flex-end">
                             {hasDiscount ? (
                               <>
-                                <Text size="xs" c="dimmed" td="line-through" ta="right">
-                                  <MoneyView value={route.door_to_door_price_per_student_units || 0} span />
+                                <Text
+                                  size="xs"
+                                  c="dimmed"
+                                  td="line-through"
+                                  ta="right"
+                                >
+                                  <MoneyView
+                                    value={
+                                      route.door_to_door_price_per_student_units ||
+                                      0
+                                    }
+                                    span
+                                  />
                                 </Text>
                                 <Text size="sm" c="green" fw={500} ta="right">
-                                  <MoneyView value={(route.door_to_door_price_per_student_units || 0) * 0.3} span />
+                                  <MoneyView
+                                    value={
+                                      (route.door_to_door_price_per_student_units ||
+                                        0) * 0.3
+                                    }
+                                    span
+                                  />
                                 </Text>
                               </>
                             ) : (
                               <Text size="sm" ta="right">
-                                <MoneyView value={route.door_to_door_price_per_student_units || 0} span />
+                                <MoneyView
+                                  value={
+                                    route.door_to_door_price_per_student_units ||
+                                    0
+                                  }
+                                  span
+                                />
                               </Text>
                             )}
                           </Stack>
@@ -293,19 +372,22 @@ export function OrderSummaryStep({
                     </Grid.Col>
 
                     <Grid.Col span={8}>
-                      <Text size="sm" fw={500}>Student Total:</Text>
+                      <Text size="sm" fw={500}>
+                        Student Total:
+                      </Text>
                     </Grid.Col>
                     <Grid.Col span={4}>
                       <Text size="sm" ta="right" fw={500}>
                         <MoneyView
                           value={
                             (route?.price.getAmount() || 0) +
-                            (hasDoorToDoor ?
-                              (hasDiscount ?
-                                (route.door_to_door_price_per_student_units || 0) * 0.3 :
-                                (route.door_to_door_price_per_student_units || 0)
-                              ) : 0
-                            )
+                            (hasDoorToDoor
+                              ? hasDiscount
+                                ? (route.door_to_door_price_per_student_units ||
+                                    0) * 0.3
+                                : route.door_to_door_price_per_student_units ||
+                                  0
+                              : 0)
                           }
                           span
                         />
@@ -322,45 +404,66 @@ export function OrderSummaryStep({
       {/* Payment Summary */}
       <Card shadow="sm" padding="md" radius="md">
         <Group justify="space-between" mb="sm">
-          <Text fw={600} size="lg">Payment Summary</Text>
+          <Text fw={600} size="lg">
+            Payment Summary
+          </Text>
         </Group>
         <Stack gap="sm">
           <Group justify="space-between">
-            <Text size="sm" c="dimmed">Route Fees Subtotal</Text>
+            <Text size="sm" c="dimmed">
+              Route Fees Subtotal
+            </Text>
             <MoneyView value={subtotal} size="sm" />
           </Group>
 
           <Group justify="space-between">
-            <Text size="sm" c="dimmed">Door-to-Door Fees</Text>
+            <Text size="sm" c="dimmed">
+              Door-to-Door Fees
+            </Text>
             <MoneyView value={doorToDoorFees} size="sm" />
           </Group>
 
           {totalDoorToDoorSavings > 0 && (
             <Group justify="space-between">
               <Group gap="xs">
-                <Text size="sm" c="green" fw={500}>Multi-Child Discount</Text>
-                <Badge color="green" size="xs">70% OFF</Badge>
+                <Text size="sm" c="green" fw={500}>
+                  Multi-Child Discount
+                </Text>
+                <Badge color="green" size="xs">
+                  70% OFF
+                </Badge>
               </Group>
-              <MoneyView value={-totalDoorToDoorSavings} size="sm" c="green" showNegative />
+              <MoneyView
+                value={-totalDoorToDoorSavings}
+                size="sm"
+                c="green"
+                showNegative
+              />
             </Group>
           )}
 
           <Divider my="xs" />
 
           <Group justify="space-between">
-            <Text size="sm" fw={500}>Subtotal After Discounts</Text>
+            <Text size="sm" fw={500}>
+              Subtotal After Discounts
+            </Text>
             <MoneyView value={subtotalAfterDiscounts} size="sm" fw={500} />
           </Group>
 
           <Group justify="space-between">
-            <Text size="sm" c="dimmed">HST ({(taxRate * 100).toFixed(0)}%)</Text>
+            <Text size="sm" c="dimmed">
+              HST ({(taxRate * 100).toFixed(0)}%)
+            </Text>
             <MoneyView value={taxes} size="sm" />
           </Group>
 
           <Divider my="sm" />
 
           <Group justify="space-between" pt="xs">
-            <Text size="xl" fw={700}>Grand Total</Text>
+            <Text size="xl" fw={700}>
+              Grand Total
+            </Text>
             <Text size="xl" fw={700} c="schoolBusYellow.8">
               <MoneyView value={grandTotal} />
             </Text>

@@ -4,13 +4,19 @@ import { config } from '../config';
 
 export async function clientFromServerContext() {
   const cookieStore = await cookies();
-  
+
   // Create a minimal cookie handler to avoid serialization issues
   const cookieHandler = {
     getAll() {
       return cookieStore.getAll();
     },
-    setAll(cookiesToSet: any[]) {
+    setAll(
+      cookiesToSet: Array<{
+        name: string;
+        value: string;
+        options?: Record<string, unknown>;
+      }>,
+    ) {
       try {
         cookiesToSet.forEach(({ name, value, options }) =>
           cookieStore.set(name, value, options),
@@ -22,7 +28,7 @@ export async function clientFromServerContext() {
       }
     },
   };
-  
+
   return createServerClient(config.supabase.url, config.supabase.anonKey, {
     cookies: cookieHandler,
   });

@@ -1,19 +1,23 @@
 import React from 'react';
-import { TbBus, TbUser, TbHome, TbInfoCircle } from 'react-icons/tb';
+import { TbBus, TbHome, TbInfoCircle } from 'react-icons/tb';
 import {
-  Stack,
-  Paper,
-  Group,
-  Text,
+  Alert,
   Avatar,
-  Switch,
   Badge,
   Box,
   Divider,
-  Alert
+  Group,
+  Paper,
+  Stack,
+  Switch,
+  Text,
 } from '@mantine/core';
-import { ChildInfo, RouteOption, SchoolOption } from '../StudentInfoStep/StudentInfoStep';
 import { MoneyView } from '@/components/MoneyView';
+import {
+  ChildInfo,
+  RouteOption,
+  SchoolOption,
+} from '../StudentInfoStep/StudentInfoStep';
 
 export interface DoorToDoorSettings {
   [routeId: number]: boolean;
@@ -37,13 +41,13 @@ export function DoorToDoorStep({
   schools,
   routeOptions,
   value,
-  onChange
+  onChange,
 }: DoorToDoorStepProps) {
   // Group children by route - only include routes that have students assigned
   const routeGroups: RouteGroup[] = React.useMemo(() => {
     const groups: { [key: number]: RouteGroup } = {};
 
-    (students || []).forEach(child => {
+    (students || []).forEach((child) => {
       if (child.route_option_id) {
         let routeOption: RouteOption | undefined;
         for (const route of routeOptions) {
@@ -57,7 +61,7 @@ export function DoorToDoorStep({
           if (!groups[routeOption.id]) {
             groups[routeOption.id] = {
               routeOption,
-              students: []
+              students: [],
             };
           }
 
@@ -84,7 +88,7 @@ export function DoorToDoorStep({
   const handleDoorToDoorToggle = (routeId: number, checked: boolean) => {
     onChange({
       ...value,
-      [routeId]: checked
+      [routeId]: checked,
     });
   };
 
@@ -100,26 +104,30 @@ export function DoorToDoorStep({
     const additionalChildren = Math.max(0, group.students.length - 1);
     const discountedPrice = basePrice * 0.3; // 70% discount for additional children
 
-    return basePrice + (additionalChildren * discountedPrice);
+    return basePrice + additionalChildren * discountedPrice;
   };
 
   const getTotalDoorToDoorCost = () => {
     return availableRoutes
-      .filter(group => value[group.routeOption.id])
+      .filter((group) => value[group.routeOption.id])
       .reduce((total, group) => total + calculateDoorToDoorCost(group), 0);
   };
 
   // Check if a route serves Minyan schools
   const isMinyanRoute = (group: RouteGroup) => {
-    return group.students.some(student => {
-      const school = schools.find(s => s.id === student.school_id);
+    return group.students.some((student) => {
+      const school = schools.find((s) => s.id === student.school_id);
       return school?.type === 'Minyan';
     });
   };
 
   // Separate routes by door-to-door availability
-  const availableRoutes = routeGroups.filter(group => group.routeOption.is_door_to_door_offered);
-  const unavailableRoutes = routeGroups.filter(group => !group.routeOption.is_door_to_door_offered);
+  const availableRoutes = routeGroups.filter(
+    (group) => group.routeOption.is_door_to_door_offered,
+  );
+  const unavailableRoutes = routeGroups.filter(
+    (group) => !group.routeOption.is_door_to_door_offered,
+  );
 
   if (routeGroups.length === 0) {
     return (
@@ -182,7 +190,10 @@ export function DoorToDoorStep({
                 color="schoolBusYellow"
                 checked={!!value[group.routeOption.id]}
                 onChange={(event) =>
-                  handleDoorToDoorToggle(group.routeOption.id, event.currentTarget.checked)
+                  handleDoorToDoorToggle(
+                    group.routeOption.id,
+                    event.currentTarget.checked,
+                  )
                 }
                 label="Enable"
                 labelPosition="left"
@@ -196,7 +207,12 @@ export function DoorToDoorStep({
               </Text>
               <Group gap="xs">
                 {group.students.map((child, idx) => (
-                  <Badge key={idx} size="md" variant="outline" color="schoolBusYellow">
+                  <Badge
+                    key={idx}
+                    size="md"
+                    variant="outline"
+                    color="schoolBusYellow"
+                  >
                     {child.name || 'Unnamed Child'}
                   </Badge>
                 ))}
@@ -228,12 +244,17 @@ export function DoorToDoorStep({
                 <Paper bg="schoolBusYellow.0" p="sm" radius="md">
                   <Group justify="space-between">
                     <Text size="sm">
-                      Additional {group.students.length - 1} child{group.students.length > 2 ? 'ren' : ''} (70% discount)
+                      Additional {group.students.length - 1} child
+                      {group.students.length > 2 ? 'ren' : ''} (70% discount)
                     </Text>
                     <MoneyView
                       size="sm"
                       fw={600}
-                      value={getDoorToDoorPrice(group.routeOption) * 0.3 * (group.students.length - 1)}
+                      value={
+                        getDoorToDoorPrice(group.routeOption) *
+                        0.3 *
+                        (group.students.length - 1)
+                      }
                     />
                   </Group>
                 </Paper>
@@ -261,7 +282,13 @@ export function DoorToDoorStep({
         const showMinyanDisclaimer = isMinyanRoute(group);
 
         return (
-          <Paper key={group.routeOption.id} shadow="sm" p="md" radius="md" bg="gray.0">
+          <Paper
+            key={group.routeOption.id}
+            shadow="sm"
+            p="md"
+            radius="md"
+            bg="gray.0"
+          >
             <Stack gap="md">
               {/* Route Header - No Toggle */}
               <Group justify="space-between" align="flex-start">
@@ -305,7 +332,8 @@ export function DoorToDoorStep({
                   color="stopSignRed"
                   variant="light"
                 >
-                  DNW does not currently offer door-to-door service for Minyan routes.
+                  DNW does not currently offer door-to-door service for Minyan
+                  routes.
                 </Alert>
               )}
             </Stack>
@@ -337,4 +365,4 @@ export function DoorToDoorStep({
       )}
     </Stack>
   );
-} 
+}

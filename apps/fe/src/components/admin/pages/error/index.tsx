@@ -8,9 +8,17 @@ import {
 } from '@refinedev/core';
 import type { RefineErrorPageProps } from '@refinedev/ui-types';
 import { TbInfoCircle } from 'react-icons/tb';
-import { ActionIcon, Button, Flex, Group, Space, Text, Tooltip,  } from '@mantine/core';
-
+import {
+  ActionIcon,
+  Button,
+  Flex,
+  Group,
+  Space,
+  Text,
+  Tooltip,
+} from '@mantine/core';
 import { DnwTitle } from '@/components/DnwTitle';
+
 export const ErrorComponent: React.FC<RefineErrorPageProps> = () => {
   const [errorMessage, setErrorMessage] = useState<string>();
   const translate = useTranslate();

@@ -1,10 +1,10 @@
 import React from 'react';
-import { Box, Text } from '@mantine/core';
-import { MdDirectionsBus } from 'react-icons/md';
-import { IoCheckmark } from 'react-icons/io5';
-import classes from './DnwStepper.module.css';
 import { clsx } from 'clsx';
+import { IoCheckmark } from 'react-icons/io5';
+import { MdDirectionsBus } from 'react-icons/md';
+import { Box, Text } from '@mantine/core';
 import { StepData } from './DnwStepper';
+import classes from './DnwStepper.module.css';
 
 export interface DnwProgressProps {
   steps: StepData[];
@@ -22,7 +22,8 @@ export const DnwProgress: React.FC<DnwProgressProps> = ({
   displayStepData,
 }) => {
   const totalSteps = steps.length;
-  const progressPercentage = totalSteps > 0 ? ((currentStep) / (totalSteps - 1)) * 100 : 0;
+  const progressPercentage =
+    totalSteps > 0 ? (currentStep / (totalSteps - 1)) * 100 : 0;
   const currentStepData = displayStepData || steps[currentStep];
 
   return (
@@ -32,12 +33,14 @@ export const DnwProgress: React.FC<DnwProgressProps> = ({
         {/* Progress Line Background */}
         <Box className={classes.progressBar}>
           {/* Progress Fill */}
-          <Box 
-            className={classes.progressBarFill} 
-            style={{ width: `${Math.max(0, Math.min(100, progressPercentage))}%` }}
+          <Box
+            className={classes.progressBarFill}
+            style={{
+              width: `${Math.max(0, Math.min(100, progressPercentage))}%`,
+            }}
           />
         </Box>
-        
+
         {/* Step Dots */}
         <Box className={classes.dotsContainer}>
           {steps.map((_, index) => {
@@ -47,8 +50,9 @@ export const DnwProgress: React.FC<DnwProgressProps> = ({
             const isAdjacent = distance === 1;
             const isTwoAway = distance === 2;
             const isDistant = distance >= 3;
-            const leftPosition = totalSteps > 1 ? (index / (totalSteps - 1)) * 100 : 50;
-            
+            const leftPosition =
+              totalSteps > 1 ? (index / (totalSteps - 1)) * 100 : 50;
+
             // Calculate checkmark size based on exponential scale
             const getCheckmarkSize = () => {
               if (isCurrent) return 15;
@@ -57,7 +61,7 @@ export const DnwProgress: React.FC<DnwProgressProps> = ({
               if (isFirstOrLast) return 8;
               return 6;
             };
-            
+
             return (
               <Box
                 key={index}
@@ -76,10 +80,7 @@ export const DnwProgress: React.FC<DnwProgressProps> = ({
                 }}
               >
                 {index < currentStep && (
-                  <IoCheckmark 
-                    size={getCheckmarkSize()} 
-                    color="white" 
-                  />
+                  <IoCheckmark size={getCheckmarkSize()} color="white" />
                 )}
               </Box>
             );
@@ -87,7 +88,7 @@ export const DnwProgress: React.FC<DnwProgressProps> = ({
         </Box>
 
         {/* Bus Icon */}
-        <MdDirectionsBus 
+        <MdDirectionsBus
           className={classes.busIcon}
           style={{ left: `${Math.max(0, Math.min(100, progressPercentage))}%` }}
           size={96}
@@ -95,16 +96,16 @@ export const DnwProgress: React.FC<DnwProgressProps> = ({
       </Box>
 
       {/* Current Step Info */}
-      <Text 
+      <Text
         className={clsx(classes.stepInfo, {
           [classes.fading]: isTransitioning,
           [classes.visible]: !isTransitioning,
-        })} 
-        size="xs" 
+        })}
+        size="xs"
         fw={600}
       >
         Step {currentStep + 1} of {totalSteps}: {currentStepData?.label}
       </Text>
     </Box>
   );
-}; 
+};

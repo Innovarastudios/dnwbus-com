@@ -1,11 +1,11 @@
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { Box, Card, Group, Pagination, Table } from '@mantine/core';
+import { DnwTitle } from '@/components/DnwTitle';
 import { ID, IRoute, IRouteOptionEntitlement, IRouteRun } from '@/types/admin';
 import { DeleteButton } from '../buttons';
 import { AddRouteOptionEntitlementModal } from './AddRouteOptionEntitlementModal';
 
-import { DnwTitle } from '@/components/DnwTitle';
 export interface RouteOptionEntitlementsListProps {
   routeOptionId: ID;
 }

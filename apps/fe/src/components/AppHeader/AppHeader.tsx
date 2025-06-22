@@ -5,11 +5,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Hamburger from 'hamburger-react';
 import { push as Menu } from 'react-burger-menu';
-import classes from './AppHeader.module.css';
 import { LoadingOverlay } from '@mantine/core';
 import { useAuthClient } from '@/hooks/useAuthClient';
-import { DnwLogo } from '../DnwLogo';
 import { Button } from '../Button';
+import { DnwLogo } from '../DnwLogo';
+import classes from './AppHeader.module.css';
 
 export interface NavLink {
   link: string;
@@ -80,7 +80,7 @@ export function AppHeader({
   const handleNavigation = (href: string, buttonId: string) => {
     setLoadingButton(buttonId);
     setIsMenuOpen(false);
-    
+
     // Show full screen loader after menu animation completes
     setTimeout(() => {
       setIsNavigating(true);
@@ -91,19 +91,38 @@ export function AppHeader({
   // Default auth buttons
   const defaultAuthButtons = isUserAuthenticated ? (
     <>
-      <Button variant="default" onClick={handleLogout} className={classes.authButton}>
+      <Button
+        variant="default"
+        onClick={handleLogout}
+        className={classes.authButton}
+      >
         Log out
       </Button>
-      <Button component={Link} href="/portal" variant="filled" className={classes.authButton}>
+      <Button
+        component={Link}
+        href="/portal"
+        variant="filled"
+        className={classes.authButton}
+      >
         Portal
       </Button>
     </>
   ) : (
     <>
-      <Button variant="default" component={Link} href="/login" className={classes.authButton}>
+      <Button
+        variant="default"
+        component={Link}
+        href="/login"
+        className={classes.authButton}
+      >
         Log in
       </Button>
-      <Button component={Link} href="/signup" variant="filled" className={classes.authButton}>
+      <Button
+        component={Link}
+        href="/signup"
+        variant="filled"
+        className={classes.authButton}
+      >
         Sign up
       </Button>
     </>
@@ -111,10 +130,13 @@ export function AppHeader({
 
   const defaultMobileAuthButtons = isUserAuthenticated ? (
     <>
-      <Button 
-        variant="default" 
-        onClick={() => { handleLogout(); closeMenu(); }} 
-        fullWidth 
+      <Button
+        variant="default"
+        onClick={() => {
+          handleLogout();
+          closeMenu();
+        }}
+        fullWidth
         size="lg"
         mb="md"
         loading={loadingButton === 'logout'}
@@ -122,9 +144,9 @@ export function AppHeader({
       >
         Log out
       </Button>
-      <Button 
-        variant="filled" 
-        fullWidth 
+      <Button
+        variant="filled"
+        fullWidth
         size="lg"
         onClick={() => handleNavigation('/portal', 'portal')}
         loading={loadingButton === 'portal'}
@@ -135,9 +157,9 @@ export function AppHeader({
     </>
   ) : (
     <>
-      <Button 
-        variant="default" 
-        fullWidth 
+      <Button
+        variant="default"
+        fullWidth
         size="lg"
         mb="md"
         onClick={() => handleNavigation('/login', 'login')}
@@ -146,9 +168,9 @@ export function AppHeader({
       >
         Log in
       </Button>
-      <Button 
-        variant="filled" 
-        fullWidth 
+      <Button
+        variant="filled"
+        fullWidth
         size="lg"
         onClick={() => handleNavigation('/signup', 'signup')}
         loading={loadingButton === 'signup'}
@@ -159,12 +181,16 @@ export function AppHeader({
     </>
   );
 
-  const desktopAuthSection = authButtons 
-    ? (isUserAuthenticated ? authButtons.authenticated : authButtons.unauthenticated)
+  const desktopAuthSection = authButtons
+    ? isUserAuthenticated
+      ? authButtons.authenticated
+      : authButtons.unauthenticated
     : defaultAuthButtons;
 
   const mobileAuthSection = mobileAuthButtons
-    ? (isUserAuthenticated ? mobileAuthButtons.authenticated : mobileAuthButtons.unauthenticated)
+    ? isUserAuthenticated
+      ? mobileAuthButtons.authenticated
+      : mobileAuthButtons.unauthenticated
     : defaultMobileAuthButtons;
 
   const headerClassName = `${classes.header} ${classes[`header--${variant}`]} ${className || ''}`;
@@ -185,7 +211,11 @@ export function AppHeader({
           {links.length > 0 && (
             <nav className={classes.desktopNav}>
               {links.map((link) => (
-                <Link key={link.label} href={link.link} className={classes.navLink}>
+                <Link
+                  key={link.label}
+                  href={link.link}
+                  className={classes.navLink}
+                >
                   {link.label}
                 </Link>
               ))}
@@ -193,9 +223,7 @@ export function AppHeader({
           )}
 
           {showAuth && (
-            <div className={classes.desktopAuth}>
-              {desktopAuthSection}
-            </div>
+            <div className={classes.desktopAuth}>{desktopAuthSection}</div>
           )}
 
           <div className={classes.mobileMenuButton}>
@@ -223,7 +251,11 @@ export function AppHeader({
         <div className={classes.mobileMenuContent}>
           <div className={classes.mobileMenuHeader}>
             {showLogo && (
-              <Link href={logoHref} className={classes.mobileLogo} onClick={closeMenu}>
+              <Link
+                href={logoHref}
+                className={classes.mobileLogo}
+                onClick={closeMenu}
+              >
                 <div className={classes.mobileLogoImage}>
                   <DnwLogo height={999} />
                 </div>
@@ -257,13 +289,11 @@ export function AppHeader({
           )}
 
           {showAuth && (
-            <div className={classes.mobileAuth}>
-              {mobileAuthSection}
-            </div>
+            <div className={classes.mobileAuth}>{mobileAuthSection}</div>
           )}
         </div>
       </Menu>
-      
+
       <LoadingOverlay
         visible={isNavigating}
         zIndex={2000}

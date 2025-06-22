@@ -1,14 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import classes from './UnderConstructionPage.module.css';
 import { LuConstruction } from 'react-icons/lu';
 import { Button, Container, Divider, Flex, Text } from '@mantine/core';
 import { ContactInfo } from '@/components/ContactInfo/ContactInfo';
+import { DnwTitle } from '@/components/DnwTitle';
 import { Footer } from '@/components/Footer/Footer';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
+import classes from './UnderConstructionPage.module.css';
 
-import { DnwTitle } from '@/components/DnwTitle';
 export const UnderConstructionPage = () => {
   return (
     <Flex direction="column" justify="flex-start">
