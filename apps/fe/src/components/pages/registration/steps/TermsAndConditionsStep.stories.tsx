@@ -4,13 +4,12 @@ import { TermsAndConditionsStep } from './TermsAndConditionsStep';
 const meta = {
   title: 'Pages/Registration/Steps/TermsAndConditionsStep',
   component: TermsAndConditionsStep,
-  parameters: {
-    layout: 'padded',
-  },
   decorators: [
     (Story) => (
-      <div style={{ height: '600px', display: 'flex', flexDirection: 'column' }}>
-        <Story />
+      <div style={{ height: '100dvh', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', padding: '1rem' }}>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+          <Story />
+        </div>
       </div>
     ),
   ],
@@ -24,39 +23,43 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
+    onAgree: () => console.log('Agreed'),
     isLoading: false,
   },
 };
 
 export const Loading: Story = {
   args: {
+    onAgree: () => console.log('Agreed'),
     isLoading: true,
   },
 };
 
 export const ScrolledToBottom: Story = {
   args: {
+    onAgree: () => console.log('Agreed'),
     isLoading: false,
   },
-  play: async ({ canvasElement }) => {
-    // Wait for the component to render
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    // Find the scroll area viewport
-    const viewport = canvasElement.querySelector('.mantine-ScrollArea-viewport');
-    if (viewport) {
-      // Scroll to bottom
-      viewport.scrollTop = viewport.scrollHeight;
-      
-      // Trigger scroll event
-      const scrollEvent = new Event('scroll', { bubbles: true });
-      viewport.dispatchEvent(scrollEvent);
-    }
+  play: ({ canvasElement }) => {
+    // Wait for the component to render then scroll to bottom
+    setTimeout(() => {
+      // Find the scroll area viewport
+      const viewport = canvasElement.querySelector('.mantine-ScrollArea-viewport');
+      if (viewport) {
+        // Scroll to bottom
+        viewport.scrollTop = viewport.scrollHeight;
+
+        // Trigger scroll event
+        const scrollEvent = new Event('scroll', { bubbles: true });
+        viewport.dispatchEvent(scrollEvent);
+      }
+    }, 500);
   },
 };
 
 export const MobileView: Story = {
   args: {
+    onAgree: () => console.log('Agreed'),
     isLoading: false,
   },
   parameters: {
@@ -68,6 +71,7 @@ export const MobileView: Story = {
 
 export const TabletView: Story = {
   args: {
+    onAgree: () => console.log('Agreed'),
     isLoading: false,
   },
   parameters: {

@@ -14,6 +14,7 @@ import {
 } from '@mantine/core';
 import { ChildInfo, RouteOption, SchoolOption } from '../StudentInfoStep/StudentInfoStep';
 import { Money } from 'ts-money';
+import { MoneyView } from '@/components/MoneyView';
 
 export interface DoorToDoorSettings {
   [routeId: number]: boolean;
@@ -86,13 +87,6 @@ export function DoorToDoorStep({
       ...value,
       [routeId]: checked
     });
-  };
-
-  const formatPrice = (price: Money | number) => {
-    if (price instanceof Money) {
-      return `$${price.toString()}`;
-    }
-    return `$${price}`;
   };
 
   const getDoorToDoorPrice = (routeOption: RouteOption) => {
@@ -223,9 +217,11 @@ export function DoorToDoorStep({
                   <Text size="sm">
                     First child: {group.students[0]?.name || 'Child 1'}
                   </Text>
-                  <Text size="sm" fw={600}>
-                    ${getDoorToDoorPrice(group.routeOption)}
-                  </Text>
+                  <MoneyView 
+                    size="sm" 
+                    fw={600}
+                    value={getDoorToDoorPrice(group.routeOption)}
+                  />
                 </Group>
               </Paper>
 
@@ -235,9 +231,11 @@ export function DoorToDoorStep({
                     <Text size="sm">
                       Additional {group.students.length - 1} child{group.students.length > 2 ? 'ren' : ''} (70% discount)
                     </Text>
-                    <Text size="sm" fw={600}>
-                      ${(getDoorToDoorPrice(group.routeOption) * 0.3 * (group.students.length - 1)).toFixed(0)}
-                    </Text>
+                    <MoneyView 
+                      size="sm" 
+                      fw={600}
+                      value={getDoorToDoorPrice(group.routeOption) * 0.3 * (group.students.length - 1)}
+                    />
                   </Group>
                 </Paper>
               )}
@@ -247,9 +245,11 @@ export function DoorToDoorStep({
                   <Text size="sm" fw={700}>
                     Total for this route:
                   </Text>
-                  <Text size="sm" fw={700}>
-                    ${calculateDoorToDoorCost(group).toFixed(0)}
-                  </Text>
+                  <MoneyView 
+                    size="sm" 
+                    fw={700}
+                    value={calculateDoorToDoorCost(group)}
+                  />
                 </Group>
               </Paper>
             </Stack>
@@ -326,9 +326,13 @@ export function DoorToDoorStep({
                 Monthly additional cost
               </Text>
             </Box>
-            <Text size="xl" fw={700} c="schoolBusYellow.8">
-              ${getTotalDoorToDoorCost().toFixed(0)}
-            </Text>
+            <MoneyView 
+              size="xl" 
+              fw={700} 
+              c="schoolBusYellow.8"
+              value={getTotalDoorToDoorCost()}
+              decimals={0}
+            />
           </Group>
         </Paper>
       )}

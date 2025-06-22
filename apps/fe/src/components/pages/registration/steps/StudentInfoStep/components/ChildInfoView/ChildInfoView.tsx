@@ -1,13 +1,11 @@
+import React from 'react';
 import { Group, Stack, Center, Box, Text } from '@mantine/core';
 import { StudentGrade } from '@/lib/registration/interfaces';
 import { ChildInfo, SchoolOption, RouteOption } from '../../StudentInfoStep';
-import { groupBy } from 'lodash-es';
-import { useState } from 'react';
 import { Select, TextInput } from '@/components/inputs';
+import { MoneyView } from '@/components/MoneyView';
 import classes from './ChildInfoView.module.css';
 import { formatGrade } from '@/lib/registration/utils';
-
-const FILTERS = ['Elementary', 'High School', 'Minyan'];
 
 interface ChildInfoViewProps {
   length: number;
@@ -23,27 +21,28 @@ interface ChildInfoViewProps {
 }
 
 export function ChildInfoView(props: ChildInfoViewProps) {
+  // Group schools by type for the select dropdown
+  const schoolData = React.useMemo(() => {
+    if (!props.schools || props.schools.length === 0) return [];
+    
+    // Group schools by type
+    const grouped = props.schools.reduce((acc, school) => {
+      if (!acc[school.type]) {
+        acc[school.type] = [];
+      }
+      acc[school.type].push({
+        value: school.name,
+        label: school.name,
+      });
+      return acc;
+    }, {} as Record<string, Array<{ value: string; label: string }>>);
 
-  const [filter, setFilter] = useState<string | null>(null);
-  const schoolsByType = groupBy(props.schools, 'type');
-
-  const data =
-    filter === null
-      ? [
-        {
-          group: 'Elementary',
-          items: schoolsByType['Elementary']?.map(s => s.name) ?? [],
-        },
-        {
-          group: 'High School',
-          items: schoolsByType['High School']?.map(s => s.name) ?? [],
-        },
-        {
-          group: 'Minyan',
-          items: schoolsByType['Minyan']?.map(s => s.name) ?? [],
-        },
-      ]
-      : (schoolsByType[filter]?.map(s => s.name) ?? []);
+    // Convert to Mantine's grouped format
+    return Object.entries(grouped).map(([group, items]) => ({
+      group,
+      items,
+    }));
+  }, [props.schools]);
 
   return <Stack>
     <TextInput label="Student Name" placeholder="Enter student's full name" value={props.child.name} onChange={(e) =>
@@ -57,70 +56,96 @@ export function ChildInfoView(props: ChildInfoViewProps) {
           age: Number(e.target.value),
         })
       } />
-      <Select label="Grade" placeholder="Select grade" value={props.child.grade} onChange={(grade) =>
+      <Select label="Grade" placeholder="Select grade" value={props.child.grade || ''} onChange={(grade) =>
         props.handleChildChange(props.idx, {
           grade: grade as StudentGrade,
         })
-      } data={Object.values(StudentGrade).map(grade => ({
+      } data={StudentGrade ? Object.values(StudentGrade).map(grade => ({
         label: formatGrade(grade),
         value: grade,
-      }))} />
+      })) : []} />
     </Group>
-    <Select label="School" placeholder="Select school" value={props.school ? props.schools.find(s => s.id === props.school!.id)?.name : ''} onChange={(formattedSchool) => {
-      const school = props.schools.find(
-        (s) => s.name === formattedSchool,
-      );
-      const initialRouteOptionId = school
-        ? props.routeOptionsBySchool[school.id][0].id
-        : undefined;
-      props.handleChildChange(props.idx, {
-        school_id: school?.id,
-        route_option_id: initialRouteOptionId,
-      });
-    }} data={data} />
+    <Select 
+      label="School" 
+      placeholder="Select school" 
+      value={props.school?.name || ''} 
+      onChange={(schoolName) => {
+        const school = props.schools.find((s) => s.name === schoolName);
+        props.handleChildChange(props.idx, {
+          school_id: school?.id,
+          route_option_id: undefined, // Clear route selection when school changes
+        });
+      }} 
+      data={schoolData} 
+    />
     <Stack gap="xs">
       <Box>
-        <Text size="sm" fw={500} mb={4}>School Type</Text>
-        <Text size="xs" c="dimmed">Selecting a school type will filter the available schools. Click again to show all schools.</Text>
+        <Text size="sm" fw={500} mb={4}>Route Options</Text>
+        <Text size="xs" c="dimmed">
+          {props.school 
+            ? "Select a route option for this student" 
+            : "Select a school from the dropdown to see available route options"}
+        </Text>
       </Box>
-      <Stack pt="xs" gap="xs">
-        {FILTERS.map(filterOption => (
-          <Box
-            key={filterOption}
-            onClick={() => {
-              // If clicking the already selected filter, deselect it
-              if (filter === filterOption) {
-                setFilter(null);
-              } else {
-                setFilter(filterOption);
-              }
-            }}
-            className={`${classes.radioCard} ${filter === filterOption ? classes.selected : ''}`}
-            style={{
-              backgroundColor: '#f3f0e7',
-              border: filter === filterOption ? '3px solid #edb12a' : '2px solid transparent',
-              padding: filter === filterOption ? 'calc(1rem - 1px)' : '1rem',
-              borderRadius: '8px',
-              height: '3.5rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'all 0.2s ease',
-              cursor: 'pointer',
-              color: '#1b170e',
-              fontSize: '1rem',
-              fontWeight: 400,
-              lineHeight: 1.5,
-              userSelect: 'none',
-            }}
-            role="radio"
-            aria-checked={filter === filterOption}
-            data-checked={filter === filterOption}
-          >
-            <Center>{filterOption}</Center>
-          </Box>
-        ))}
-      </Stack>
+      {props.school ? (
+        <Stack pt="xs" gap="xs">
+          {(props.routeOptions || []).map(route => (
+            <Box
+              key={route.id}
+              onClick={() => {
+                props.handleChildChange(props.idx, {
+                  route_option_id: route.id,
+                });
+              }}
+              className={`${classes.optionCard} ${props.child.route_option_id === route.id ? classes.selected : ''}`}
+              style={{
+                backgroundColor: '#f3f0e7',
+                border: props.child.route_option_id === route.id ? '3px solid #edb12a' : '2px solid transparent',
+                padding: props.child.route_option_id === route.id ? 'calc(1rem - 1px)' : '1rem',
+                borderRadius: '8px',
+                minHeight: '3.5rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'all 0.2s ease',
+                cursor: 'pointer',
+                color: '#1b170e',
+                fontSize: '1rem',
+                fontWeight: 400,
+                lineHeight: 1.5,
+                userSelect: 'none',
+              }}
+              role="radio"
+              aria-checked={props.child.route_option_id === route.id}
+              data-checked={props.child.route_option_id === route.id}
+            >
+              <Center>
+                <Stack gap={4} align="center">
+                  <Text size="sm" fw={500}>{route.name}</Text>
+                  <Text size="xs" c="dimmed">
+                    <MoneyView value={route.price} span />
+                    {route.is_door_to_door_offered && ' • Door-to-Door Available'}
+                  </Text>
+                </Stack>
+              </Center>
+            </Box>
+          ))}
+        </Stack>
+      ) : (
+        <Box 
+          p="xl" 
+          style={{
+            backgroundColor: '#f8f9fa',
+            borderRadius: '8px',
+            border: '1px dashed #dee2e6',
+            textAlign: 'center',
+          }}
+        >
+          <Text size="sm" c="dimmed">
+            No route options available yet
+          </Text>
+        </Box>
+      )}
     </Stack>
   </Stack>;
 }

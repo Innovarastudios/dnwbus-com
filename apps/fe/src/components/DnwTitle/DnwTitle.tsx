@@ -1,5 +1,5 @@
 import { Title, TitleProps } from '@mantine/core';
-import classes from './DnwTitle.module.scss';
+import classes from './DnwTitle.module.css';
 
 export interface DnwTitleProps extends TitleProps {
   // Additional props if needed

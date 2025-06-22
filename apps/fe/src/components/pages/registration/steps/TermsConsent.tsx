@@ -125,14 +125,24 @@ export function TermsConsent({
           </Stack>
         </Grid.Col>
         <Grid.Col span={{ base: 12, md: 9 }}>
-          <Paper p="xl" shadow="xs" radius="md" withBorder>
+          <Paper
+            p="xl"
+            shadow="xs"
+            radius="md"
+            withBorder
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              minHeight: '500px'
+            }}
+          >
             <DnwTitle order={2} mb="md">
               {section.title}
             </DnwTitle>
             <div
               className="terms-conditions-scroll-container"
               style={{
-                maxHeight: 300,
+                flex: 1,
                 overflowY: 'auto',
                 marginBottom: '1rem',
               }}
@@ -145,24 +155,26 @@ export function TermsConsent({
             >
               {section.content}
             </div>
-            <Button
-              component="a"
-              href={section.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="outline"
-              mb="lg"
-            >
-              View Detailed {section.title}
-            </Button>
-            <Checkbox
-              checked={acknowledged[activeSection as keyof typeof acknowledged]}
-              onChange={(e) =>
-                onAcknowledge(activeSection, e.currentTarget.checked)
-              }
-              disabled={activeSection === 'terms' && !scrolled}
-              label={<span>I acknowledge and agree to {section.title}.</span>}
-            />
+            <div>
+              <Button
+                component="a"
+                href={section.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outline"
+                mb="lg"
+              >
+                View Detailed {section.title}
+              </Button>
+              <Checkbox
+                checked={acknowledged[activeSection as keyof typeof acknowledged]}
+                onChange={(e) =>
+                  onAcknowledge(activeSection, e.currentTarget.checked)
+                }
+                disabled={activeSection === 'terms' && !scrolled}
+                label={<span>I acknowledge and agree to {section.title}.</span>}
+              />
+            </div>
           </Paper>
         </Grid.Col>
       </Grid>

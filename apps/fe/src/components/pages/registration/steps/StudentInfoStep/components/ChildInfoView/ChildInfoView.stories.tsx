@@ -199,63 +199,55 @@ export const DoorToDoorStudentFeeOnly: Story = {
   },
 };
 
-export const SchoolTypeFilterInteraction: Story = {
+export const RouteOptionSelectionInteraction: Story = {
   args: {
     ...Default.args,
   },
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     
-    // Find the school select dropdown
+    // Initially, should show the empty state
+    const emptyState = canvas.getByText('No route options available yet');
+    expect(emptyState).toBeInTheDocument();
+    
+    // Select a school
     const schoolSelect = canvas.getByLabelText('School');
+    await userEvent.click(schoolSelect);
     
-    // Initially, the dropdown should show all schools in groups
-    expect(schoolSelect).toBeInTheDocument();
+    // Select the first school from dropdown
+    const schoolOption = await canvas.findByText('Bais Yaakov Elementary');
+    await userEvent.click(schoolOption);
     
-    // Find and click the Elementary filter
-    const elementaryFilter = canvas.getByText('Elementary');
-    await userEvent.click(elementaryFilter);
-    
-    // Wait a bit for state to update
+    // Wait for state update
     await new Promise(resolve => setTimeout(resolve, 100));
     
-    // The Elementary filter should be selected (has schoolBusYellow border)
-    const elementaryCard = elementaryFilter.closest('[role="radio"]');
-    expect(elementaryCard).toHaveAttribute('data-checked', 'true');
-    expect(elementaryCard).toHaveStyle('border: 3px solid #edb12a');
+    // Empty state should be gone, route options should appear
+    expect(canvas.queryByText('No route options available yet')).not.toBeInTheDocument();
     
-    // Click the Elementary filter again to deselect
-    await userEvent.click(elementaryFilter);
+    // Find route options
+    const routeA = canvas.getByText('Route A - North End');
+    expect(routeA).toBeInTheDocument();
     
-    // Wait a bit for state to update
+    // Click on Route A
+    const routeACard = routeA.closest('[role="radio"]');
+    await userEvent.click(routeACard);
+    
+    // Wait for state update
     await new Promise(resolve => setTimeout(resolve, 100));
     
-    // The Elementary filter should now be deselected
-    expect(elementaryCard).toHaveAttribute('data-checked', 'false');
-    expect(elementaryCard).toHaveStyle('border: 2px solid transparent');
+    // Route A should be selected
+    expect(routeACard).toHaveAttribute('data-checked', 'true');
     
-    // Test selecting High School filter
-    const highSchoolFilter = canvas.getByText('High School');
-    await userEvent.click(highSchoolFilter);
+    // Click on Route B
+    const routeB = canvas.getByText('Route B - South End');
+    const routeBCard = routeB.closest('[role="radio"]');
+    await userEvent.click(routeBCard);
     
-    // Wait a bit for state to update
+    // Wait for state update
     await new Promise(resolve => setTimeout(resolve, 100));
     
-    // The High School filter should be selected
-    const highSchoolCard = highSchoolFilter.closest('[role="radio"]');
-    expect(highSchoolCard).toHaveAttribute('data-checked', 'true');
-    
-    // Elementary should not be selected
-    expect(elementaryCard).toHaveAttribute('data-checked', 'false');
-    
-    // Click High School again to deselect
-    await userEvent.click(highSchoolFilter);
-    
-    // Wait a bit for state to update
-    await new Promise(resolve => setTimeout(resolve, 100));
-    
-    // Both filters should now be deselected
-    expect(elementaryCard).toHaveAttribute('data-checked', 'false');
-    expect(highSchoolCard).toHaveAttribute('data-checked', 'false');
+    // Route B should be selected, Route A should not
+    expect(routeBCard).toHaveAttribute('data-checked', 'true');
+    expect(routeACard).toHaveAttribute('data-checked', 'false');
   },
 }; 
