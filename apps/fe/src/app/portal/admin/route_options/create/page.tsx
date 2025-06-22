@@ -47,15 +47,15 @@ export default function RouteOptionCreate() {
               <>
                 <NumberInput
                   id="door_to_door_price_per_family_units"
-                  label="Door-to-Door Fee Per Family (in cents)"
-                  description="Additional fee charged per family for door-to-door service"
+                  label="Door-to-Door Base Price - First Child (in cents)"
+                  description="Base door-to-door fee for the first child in a family"
                   placeholder="0"
                   {...getInputProps('door_to_door_price_per_family_units')}
                 />
                 <NumberInput
                   id="door_to_door_price_per_student_units"
-                  label="Door-to-Door Fee Per Student (in cents)"
-                  description="Additional fee charged per student for door-to-door service"
+                  label="Door-to-Door Price - Additional Children (in cents)"
+                  description="Fee for each additional child in the same family"
                   placeholder="0"
                   {...getInputProps('door_to_door_price_per_student_units')}
                 />

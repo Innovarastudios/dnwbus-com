@@ -50,7 +50,9 @@ export default function RouteOptionShow() {
                   {routeOptionData.door_to_door_price_per_family_units !==
                     null && (
                     <Group>
-                      <Text fw={600}>Door-to-Door Fee (Per Family):</Text>
+                      <Text fw={600}>
+                        Door-to-Door Base Price (First Child):
+                      </Text>
                       <Text>
                         +$
                         {(
@@ -64,7 +66,9 @@ export default function RouteOptionShow() {
                   {routeOptionData.door_to_door_price_per_student_units !==
                     null && (
                     <Group>
-                      <Text fw={600}>Door-to-Door Fee (Per Student):</Text>
+                      <Text fw={600}>
+                        Door-to-Door Price (Additional Children):
+                      </Text>
                       <Text>
                         +$
                         {(
