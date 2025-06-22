@@ -9,17 +9,17 @@ import { TbInfoCircle } from 'react-icons/tb';
 import {
   Alert,
   Anchor,
-  Button,
   Group,
   Paper,
-  PasswordInput,
   Stack,
   Text,
-  TextInput,
   Title,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { getAuthClient } from '@/lib/auth/client';
+import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
+import { TextInput, PasswordInput } from '@/components/inputs';
+import { Button } from '@/components/Button';
 
 export interface LoginFormProps {
   message?: string;
@@ -46,8 +46,10 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
   });
 
   return (
-    <div className={classes.wrapper}>
-      <Paper className={classes.loginForm}>
+    <div className={classes.pageContainer}>
+      <SiteHeader />
+      <div className={classes.wrapper}>
+        <Paper className={classes.loginForm}>
         <Title size="xl" className={classes.title}>
           Login
         </Title>
@@ -88,8 +90,10 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
             <TextInput
               required
               label="Email"
-              placeholder="ploni.almoni@gmail.com"
+              placeholder="Enter email"
               {...form.getInputProps('email')}
+              variant="primary"
+              type="email"
               classNames={{
                 input: clsx({
                   [classes.inputError]:
@@ -98,17 +102,15 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
                 error: classes.errorText,
                 required: classes.required,
               }}
-              error={
-                (form.isTouched('email') || submitted) && form.errors.email
-              }
-              radius="md"
+              error={(form.isTouched('email') || submitted) && form.errors.email}
             />
 
             <PasswordInput
               required
               label="Password"
-              placeholder="Your password"
+              placeholder="Enter password"
               {...form.getInputProps('password')}
+              variant="primary"
               classNames={{
                 input: clsx({
                   [classes.inputError]:
@@ -122,7 +124,6 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
                 required: classes.required,
               }}
               error={form.isTouched('password') && form.errors.password}
-              radius="md"
             />
           </Stack>
 
@@ -137,12 +138,13 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
                 Register
               </Anchor>
             </Text>
-            <Button type="submit" radius="lg" className={classes.primaryButton}>
+            <Button type="submit" variant="filled" className={classes.primaryButton}>
               Login
             </Button>
           </Group>
         </form>
       </Paper>
+    </div>
     </div>
   );
 };

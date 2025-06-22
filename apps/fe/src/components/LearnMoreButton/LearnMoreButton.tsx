@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import classes from './LearnMoreButton.module.scss';
-import { Button } from '@mantine/core';
+import { Button } from '../Button';
 
 export const LearnMoreButton = () => {
   return (
@@ -8,10 +8,10 @@ export const LearnMoreButton = () => {
       component={Link}
       href="/under-construction"
       color="stopSignRed"
+      variant="filled"
       classNames={{
         root: classes.button,
       }}
-      radius="lg"
       size="lg"
     >
       Book a charter

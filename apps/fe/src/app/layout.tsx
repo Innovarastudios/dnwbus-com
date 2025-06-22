@@ -46,14 +46,16 @@ export default async function RootLayout({
           <ColorSchemeScript />
         </head>
         <body className={`${abolition.variable} ${roboto.variable}`}>
-          <ErrorBoundary>
-            <MantineProvider theme={theme}>
-              <Notifications />
-              {children}
-            </MantineProvider>
-            <Analytics />
-            <SpeedInsights />
-          </ErrorBoundary>
+          <div id="__next">
+            <ErrorBoundary>
+              <MantineProvider theme={theme}>
+                <Notifications />
+                {children}
+              </MantineProvider>
+              <Analytics />
+              <SpeedInsights />
+            </ErrorBoundary>
+          </div>
         </body>
       </html>
     </>

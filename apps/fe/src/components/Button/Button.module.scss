@@ -1,0 +1,17 @@
+@use '@/styles' as *;
+
+.button {
+  font-weight: 600;
+  transition: all 0.2s ease;
+  
+  // Ensure consistent styling across all variants
+  &[data-variant="filled"],
+  &[data-variant="outline"],
+  &[data-variant="default"] {
+    border-radius: var(--mantine-radius-lg);
+  }
+}
+
+.root {
+  // Additional root styles if needed
+}

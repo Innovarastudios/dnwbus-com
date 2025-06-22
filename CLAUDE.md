@@ -195,3 +195,9 @@ See `/docs/MODEL.md` for full schema diagram.
 
 - **UI Testing Best Practices**:
   - Whenever you finish a UI task, reload the page in playwright and check for any errors in the browser console of visual bugs
+
+## Playwright Tools
+
+- **Playwright Workflow**:
+  - Unless you are performaning tasks for playwright to run in a tool or test suite, you should always prefer to use your own playwright mcp tool over running the playwright cli
+```

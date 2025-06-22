@@ -3,12 +3,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Spin as Hamburger } from 'hamburger-react';
-import { slide as Menu } from 'react-burger-menu';
+import Hamburger from 'hamburger-react';
+import { push as Menu } from 'react-burger-menu';
 import classes from './SiteHeader.module.scss';
-import { Button } from '@mantine/core';
+import { LoadingOverlay } from '@mantine/core';
 import { useAuthClient } from '@/hooks/useAuthClient';
 import { DnwLogo } from '../DnwLogo';
+import { Button } from '../Button';
 
 const links = [
   { link: '/', label: 'Home' },
@@ -21,6 +22,8 @@ const links = [
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUserAuthenticated, setIsUserAuthenticated] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
+  const [loadingButton, setLoadingButton] = useState<string | null>(null);
 
   const router = useRouter();
   const authClient = useAuthClient();
@@ -48,6 +51,17 @@ export function SiteHeader() {
   }, [authClient]);
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  const handleNavigation = (href: string, buttonId: string) => {
+    setLoadingButton(buttonId);
+    setIsMenuOpen(false);
+    
+    // Show full screen loader after menu animation completes
+    setTimeout(() => {
+      setIsNavigating(true);
+      router.push(href);
+    }, 300);
+  };
 
   const authButtons = isUserAuthenticated ? (
     <>
@@ -77,16 +91,18 @@ export function SiteHeader() {
         fullWidth 
         size="lg"
         mb="md"
+        loading={loadingButton === 'logout'}
+        disabled={loadingButton !== null}
       >
         Log out
       </Button>
       <Button 
-        component={Link} 
-        href="/portal" 
         variant="filled" 
         fullWidth 
         size="lg"
-        onClick={closeMenu}
+        onClick={() => handleNavigation('/portal', 'portal')}
+        loading={loadingButton === 'portal'}
+        disabled={loadingButton !== null}
       >
         Portal
       </Button>
@@ -95,22 +111,22 @@ export function SiteHeader() {
     <>
       <Button 
         variant="default" 
-        component={Link} 
-        href="/login" 
         fullWidth 
         size="lg"
         mb="md"
-        onClick={closeMenu}
+        onClick={() => handleNavigation('/login', 'login')}
+        loading={loadingButton === 'login'}
+        disabled={loadingButton !== null}
       >
         Log in
       </Button>
       <Button 
-        component={Link} 
-        href="/signup" 
         variant="filled" 
         fullWidth 
         size="lg"
-        onClick={closeMenu}
+        onClick={() => handleNavigation('/signup', 'signup')}
+        loading={loadingButton === 'signup'}
+        disabled={loadingButton !== null}
       >
         Sign up
       </Button>
@@ -156,12 +172,11 @@ export function SiteHeader() {
         isOpen={isMenuOpen}
         onStateChange={(state) => setIsMenuOpen(state.isOpen)}
         className={classes.burgerMenu}
-        width={'100%'}
+        right
+        width={'100vw'}
         customBurgerIcon={false}
         customCrossIcon={false}
         disableAutoFocus
-        pageWrapId="__next"
-        outerContainerId="__next"
       >
         <div className={classes.mobileMenuContent}>
           <div className={classes.mobileMenuHeader}>
@@ -200,6 +215,13 @@ export function SiteHeader() {
           </div>
         </div>
       </Menu>
+      
+      <LoadingOverlay
+        visible={isNavigating}
+        zIndex={2000}
+        overlayProps={{ radius: 0, blur: 3 }}
+        loaderProps={{ size: 'lg' }}
+      />
     </>
   );
 }

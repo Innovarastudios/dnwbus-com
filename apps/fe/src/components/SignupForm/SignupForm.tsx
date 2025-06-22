@@ -8,19 +8,18 @@ import { TbInfoCircle } from 'react-icons/tb';
 import {
   Alert,
   Anchor,
-  Button,
   Grid,
   Group,
   Paper,
-  PasswordInput,
   Stack,
   Text,
-  TextInput,
   Title,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { PrefixSelect } from '@/components/fields/text/PrefixSelect';
 import { getAuthClient } from '@/lib/auth/client';
+import { Button } from '@/components/Button';
+import { TextInput, PasswordInput } from '@/components/inputs';
 
 export interface SignupFormProps {
   message?: string;

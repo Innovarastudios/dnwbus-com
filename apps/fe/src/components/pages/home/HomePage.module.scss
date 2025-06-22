@@ -30,7 +30,8 @@
   box-sizing: border-box;
   padding-inline: 2.5rem;
   padding-block-start: 5rem;
-  overflow-x: clip;
+  overflow-x: hidden;
+  overflow-y: visible;
   inline-size: 100%;
   max-inline-size: 75rem;
   margin-inline: auto;
