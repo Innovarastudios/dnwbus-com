@@ -1,6 +1,7 @@
 import { ActionIcon, Card, Group, Stack, Text } from "@mantine/core";
 import { TbSchool, TbTrash } from "react-icons/tb";
 import { StudentGrade } from "@/lib/registration/interfaces";
+import { formatGrade } from "@/lib/registration/utils";
 
 export interface StudentInfoCardProps {
   name: string;
@@ -8,16 +9,6 @@ export interface StudentInfoCardProps {
   grade?: StudentGrade;
   schoolName?: string;
 }
-
-const formatGrade = (grade: StudentGrade): string => {
-  if (grade === StudentGrade.Kindergarten) {
-    return "Kindergarten";
-  }
-  if (grade === StudentGrade.Yeshiva) {
-    return "Yeshiva";
-  }
-  return `Grade ${grade}`;
-};
 
 export const StudentInfoCard = (props: StudentInfoCardProps) => {
   return <Card

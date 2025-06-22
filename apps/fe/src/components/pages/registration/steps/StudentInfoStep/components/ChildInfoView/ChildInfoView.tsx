@@ -1,10 +1,11 @@
 import { Group, Stack, Radio, Center } from '@mantine/core';
-import { StudentGrade } from '@/types/registration';
+import { StudentGrade } from '@/lib/registration/interfaces';
 import { ChildInfo, SchoolOption, RouteOption } from '../../StudentInfoStep';
 import { groupBy } from 'lodash-es';
 import { useState } from 'react';
 import { Select, TextInput } from '@/components/inputs';
 import classes from './ChildInfoView.module.css';
+import { formatGrade } from '@/lib/registration/utils';
 
 const FILTERS = ['Elementary', 'High School', 'Minyan'];
 
@@ -60,7 +61,10 @@ export function ChildInfoView(props: ChildInfoViewProps) {
         props.handleChildChange(props.idx, {
           grade: grade as StudentGrade,
         })
-      } />
+      } data={Object.values(StudentGrade).map(grade => ({
+        label: formatGrade(grade),
+        value: grade,
+      }))} />
     </Group>
     <Select label="School" placeholder="Select school" value={props.school ? props.schools.find(s => s.id === props.school!.id)?.name : ''} onChange={(formattedSchool) => {
       const school = props.schools.find(
@@ -73,7 +77,7 @@ export function ChildInfoView(props: ChildInfoViewProps) {
         school_id: school?.id,
         route_option_id: initialRouteOptionId,
       });
-    }} />
+    }} data={data} />
     <Radio.Group
       value={filter}
       onChange={setFilter}

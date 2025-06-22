@@ -1,0 +1,5 @@
+.stepIndicator {
+  &[data-active] {
+    background-color: #edb12a;
+  }
+}

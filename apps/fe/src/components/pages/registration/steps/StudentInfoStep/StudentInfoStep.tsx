@@ -10,6 +10,8 @@ import { ChildInfoView } from './components/ChildInfoView';
 import { StudentInfoCard } from './components/StudentInfoCard';
 
 import { DnwTitle } from '@/components/DnwTitle';
+import classes from './StudentInfoStep.module.css';
+
 export interface ChildInfo {
   name: string;
   grade?: StudentGrade;
@@ -138,6 +140,9 @@ export function StudentInfoStep({
           getEmblaApi={setEmbla}
           withControls={false}
           withIndicators
+          classNames={{
+            indicator: classes.stepIndicator,
+          }}
           styles={{
             indicators: {
               bottom: -30,
@@ -149,9 +154,6 @@ export function StudentInfoStep({
               borderRadius: '50%',
               backgroundColor: '#e5e2d9',
               border: 'none',
-              '&[data-active]': {
-                backgroundColor: '#edb12a',
-              },
             },
           }}
           mb={30}

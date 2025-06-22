@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { TbBus, TbUser } from 'react-icons/tb';
+import React from 'react';
+import { TbBus, TbUser, TbHome } from 'react-icons/tb';
 import {
   Stack,
   Paper,
@@ -7,19 +7,19 @@ import {
   Text,
   Avatar,
   Switch,
-  Divider,
   Badge,
-  Box
+  Box,
+  Divider
 } from '@mantine/core';
-import { DnwTitle } from '@/components/DnwTitle';
 import { ChildInfo, RouteOption, SchoolOption } from '../StudentInfoStep/StudentInfoStep';
+import { Money } from 'ts-money';
 
-interface DoorToDoorSettings {
+export interface DoorToDoorSettings {
   [routeId: number]: boolean;
 }
 
-interface DoorToDoorStepProps {
-  children: ChildInfo[];
+export interface DoorToDoorStepProps {
+  students: ChildInfo[];
   schools: SchoolOption[];
   routeOptions: RouteOption[];
   value: DoorToDoorSettings;
@@ -28,213 +28,241 @@ interface DoorToDoorStepProps {
 
 interface RouteGroup {
   routeOption: RouteOption;
-  children: Array<ChildInfo & { school?: SchoolOption }>;
+  students: Array<ChildInfo & { school?: SchoolOption }>;
 }
 
 export function DoorToDoorStep({
-  children,
+  students,
   schools,
   routeOptions,
   value,
   onChange
 }: DoorToDoorStepProps) {
-  // Group children by route
+  // Group children by route - only include routes that have students assigned
   const routeGroups: RouteGroup[] = React.useMemo(() => {
-    const groups = new Map<number, RouteGroup>();
+    const groups: { [key: number]: RouteGroup } = {};
 
-    children.forEach(child => {
+    students.forEach(child => {
       if (child.route_option_id) {
-        const routeOption = routeOptions.find(r => r.id === child.route_option_id);
-        if (routeOption) {
-          if (!groups.has(routeOption.id)) {
-            groups.set(routeOption.id, {
-              routeOption,
-              children: []
-            });
+        let routeOption: RouteOption | undefined;
+        for (const route of routeOptions) {
+          if (route.id === child.route_option_id) {
+            routeOption = route;
+            break;
           }
-          const school = schools.find(s => s.id === child.school_id);
-          groups.get(routeOption.id)!.children.push({ ...child, school });
+        }
+
+        if (routeOption) {
+          if (!groups[routeOption.id]) {
+            groups[routeOption.id] = {
+              routeOption,
+              students: []
+            };
+          }
+
+          let school: SchoolOption | undefined;
+          for (const s of schools) {
+            if (s.id === child.school_id) {
+              school = s;
+              break;
+            }
+          }
+
+          groups[routeOption.id].students.push({ ...child, school });
         }
       }
     });
 
-    return Array.from(groups.values());
-  }, [children, schools, routeOptions]);
+    const result: RouteGroup[] = [];
+    for (const key in groups) {
+      result.push(groups[key]);
+    }
+    return result;
+  }, [students, schools, routeOptions]);
 
-  const handleToggleChange = (routeId: number, checked: boolean) => {
+  const handleDoorToDoorToggle = (routeId: number, checked: boolean) => {
     onChange({
       ...value,
       [routeId]: checked
     });
   };
 
-  const formatPrice = (price: any) => {
-    if (typeof price === 'object' && price.getCurrencyInfo) {
-      return `${price.getCurrencyInfo().symbol_native}${price.toString()}`;
+  const formatPrice = (price: Money | number) => {
+    if (price instanceof Money) {
+      return `$${price.toString()}`;
     }
     return `$${price}`;
   };
 
   const getDoorToDoorPrice = (routeOption: RouteOption) => {
     if (routeOption.door_to_door_price_per_student_units) {
-      return `$${routeOption.door_to_door_price_per_student_units}`;
+      return routeOption.door_to_door_price_per_student_units;
     }
-    return '$50'; // fallback
+    return 50; // fallback
   };
+
+  const calculateDoorToDoorCost = (group: RouteGroup) => {
+    const basePrice = getDoorToDoorPrice(group.routeOption);
+    const additionalChildren = Math.max(0, group.students.length - 1);
+    const discountedPrice = basePrice * 0.3; // 70% discount for additional children
+
+    return basePrice + (additionalChildren * discountedPrice);
+  };
+
+  const getTotalDoorToDoorCost = () => {
+    return routeGroups
+      .filter(group => group.routeOption.is_door_to_door_offered && value[group.routeOption.id])
+      .reduce((total, group) => total + calculateDoorToDoorCost(group), 0);
+  };
+
+  // Filter only routes that offer door-to-door service
+  const doorToDoorRoutes = routeGroups.filter(group => group.routeOption.is_door_to_door_offered);
+
+  if (doorToDoorRoutes.length === 0) {
+    return (
+      <Paper shadow="sm" p="xl" radius="md">
+        <Stack gap="md" align="center">
+          <Avatar size="xl" color="gray" variant="light">
+            <TbHome size={32} />
+          </Avatar>
+          <Text size="lg" fw={500} ta="center" c="dimmed">
+            No door-to-door service available for your selected routes
+          </Text>
+        </Stack>
+      </Paper>
+    );
+  }
 
   return (
     <Stack gap="lg">
-      {routeGroups.map((group) => (
+      {/* Header */}
+      <Paper shadow="sm" p="md" radius="md" bg="blue.0">
+        <Group gap="md">
+          <Avatar size="lg" color="blue" variant="light">
+            <TbHome size={24} />
+          </Avatar>
+          <Box>
+            <Text size="lg" fw={600} c="dark">
+              Door-to-Door Service
+            </Text>
+            <Text size="sm" c="dimmed">
+              Add convenient pickup and drop-off at your home address
+            </Text>
+          </Box>
+        </Group>
+      </Paper>
+
+      {/* Route Options */}
+      {doorToDoorRoutes.map((group) => (
         <Paper key={group.routeOption.id} shadow="sm" p="md" radius="md">
           <Stack gap="md">
-            {/* Route Header */}
-            <Group justify="space-between" align="center">
-              <Group gap="md">
-                <Avatar
-                  size="lg"
-                  radius="xl"
-                  color="schoolBusYellow"
-                  variant="light"
-                >
+            {/* Route Header with Toggle */}
+            <Group justify="space-between" align="flex-start">
+              <Group gap="md" align="flex-start">
+                <Avatar size="lg" color="schoolBusYellow" variant="light">
                   <TbBus size={24} />
                 </Avatar>
                 <Box>
                   <Text size="lg" fw={600} c="dark">
                     {group.routeOption.name}
                   </Text>
-                  <Text size="sm" c="dimmed">
-                    Route {group.routeOption.id}
+                  <Text size="sm" c="dimmed" mb="xs">
+                    Door-to-door service for this route
                   </Text>
+                  <Badge size="sm" color="green" variant="light">
+                    Available
+                  </Badge>
                 </Box>
               </Group>
-              <Badge
-                color="schoolBusYellow"
-                variant="light"
+              <Switch
                 size="lg"
-              >
-                {group.children.length} {group.children.length === 1 ? 'Child' : 'Children'}
-              </Badge>
+                color="green"
+                checked={!!value[group.routeOption.id]}
+                onChange={(event) =>
+                  handleDoorToDoorToggle(group.routeOption.id, event.currentTarget.checked)
+                }
+                label="Enable"
+                labelPosition="left"
+              />
             </Group>
 
-            {/* Children Assigned */}
-            <Stack gap="xs">
-              <Text size="md" fw={500} c="dark">
-                Children Assigned:
+            {/* Children on this route */}
+            <Box>
+              <Text size="sm" fw={500} c="dark" mb="xs">
+                Children on this route ({group.students.length}):
               </Text>
-              <Stack gap="xs">
-                {group.children.map((child, idx) => (
-                  <Paper key={idx} bg="gray.0" p="sm" radius="md">
-                    <Group justify="space-between">
-                      <Group gap="sm">
-                        <Avatar
-                          size="sm"
-                          radius="xl"
-                          color="schoolBusYellow"
-                          variant="filled"
-                        >
-                          <TbUser size={14} />
-                        </Avatar>
-                        <Text size="sm" fw={500}>
-                          {child.name || 'Unnamed Child'}
-                        </Text>
-                      </Group>
-                      <Group gap="md">
-                        {child.grade && (
-                          <Text size="xs" c="dimmed">
-                            Grade {child.grade}
-                          </Text>
-                        )}
-                        {child.school && (
-                          <Text size="xs" c="dimmed">
-                            {child.school.name}
-                          </Text>
-                        )}
-                      </Group>
-                    </Group>
-                  </Paper>
+              <Group gap="xs">
+                {group.students.map((child, idx) => (
+                  <Badge key={idx} size="md" variant="outline" color="blue">
+                    {child.name || 'Unnamed Child'}
+                  </Badge>
                 ))}
-              </Stack>
-            </Stack>
+              </Group>
+            </Box>
 
-            {/* Pricing Details */}
+            <Divider />
+
+            {/* Pricing Breakdown */}
             <Stack gap="xs">
-              <Text size="md" fw={500} c="dark">
-                Pricing Details:
+              <Text size="sm" fw={500} c="dark">
+                Door-to-Door Pricing:
               </Text>
-              <Stack gap="xs">
-                <Paper bg="yellow.0" p="sm" radius="md">
+
+              <Paper bg="gray.0" p="sm" radius="md">
+                <Group justify="space-between">
+                  <Text size="sm">
+                    First child: {group.students[0]?.name || 'Child 1'}
+                  </Text>
+                  <Text size="sm" fw={600}>
+                    ${getDoorToDoorPrice(group.routeOption)}
+                  </Text>
+                </Group>
+              </Paper>
+
+              {group.students.length > 1 && (
+                <Paper bg="green.0" p="sm" radius="md">
                   <Group justify="space-between">
-                    <Text size="sm" fw={500}>
-                      Base Rate (1st Child):
+                    <Text size="sm">
+                      Additional {group.students.length - 1} child{group.students.length > 2 ? 'ren' : ''} (70% discount)
                     </Text>
                     <Text size="sm" fw={600}>
-                      {formatPrice(group.routeOption.price)}
+                      ${(getDoorToDoorPrice(group.routeOption) * 0.3 * (group.students.length - 1)).toFixed(0)}
                     </Text>
                   </Group>
                 </Paper>
-                {group.children.length > 1 && (
-                  <Paper bg="yellow.0" p="sm" radius="md">
-                    <Group justify="space-between">
-                      <Text size="sm" fw={500}>
-                        Additional Child Rate:
-                      </Text>
-                      <Text size="sm" fw={600}>
-                        {formatPrice(group.routeOption.price)} {/* This should be adjusted based on business logic */}
-                      </Text>
-                    </Group>
-                  </Paper>
-                )}
-              </Stack>
+              )}
+
+              <Paper bg="blue.1" p="sm" radius="md">
+                <Group justify="space-between">
+                  <Text size="sm" fw={700}>
+                    Total for this route:
+                  </Text>
+                  <Text size="sm" fw={700}>
+                    ${calculateDoorToDoorCost(group).toFixed(0)}
+                  </Text>
+                </Group>
+              </Paper>
             </Stack>
           </Stack>
         </Paper>
       ))}
 
-      {/* Door-to-Door Service Section */}
-      {routeGroups.some(group => group.routeOption.is_door_to_door_offered) && (
-        <Paper shadow="sm" radius="md" p="md">
-          <Stack gap="md">
-            <DnwTitle order={3}>Door-to-Door Service</DnwTitle>
-
-            <Stack gap={0}>
-              {routeGroups
-                .filter(group => group.routeOption.is_door_to_door_offered)
-                .map((group, index, arr) => (
-                  <React.Fragment key={group.routeOption.id}>
-                    <Group justify="space-between" p="md">
-                      <Group gap="md">
-                        <Avatar
-                          size="xl"
-                          radius="xl"
-                          color="gray"
-                          variant="light"
-                        >
-                          <TbBus size={24} />
-                        </Avatar>
-                        <Box>
-                          <Text size="md" fw={600} c="dark">
-                            {group.routeOption.name}
-                          </Text>
-                          <Text size="sm" c="dimmed">
-                            Add {getDoorToDoorPrice(group.routeOption)} per child
-                          </Text>
-                        </Box>
-                      </Group>
-
-                      <Switch
-                        size="lg"
-                        color="schoolBusYellow"
-                        checked={!!value[group.routeOption.id]}
-                        onChange={(event) =>
-                          handleToggleChange(group.routeOption.id, event.currentTarget.checked)
-                        }
-                      />
-                    </Group>
-                    {index < arr.length - 1 && <Divider />}
-                  </React.Fragment>
-                ))}
-            </Stack>
-          </Stack>
+      {/* Total Summary */}
+      {getTotalDoorToDoorCost() > 0 && (
+        <Paper shadow="md" p="md" radius="md" bg="green.1">
+          <Group justify="space-between" align="center">
+            <Box>
+              <Text size="lg" fw={700} c="dark">
+                Total Door-to-Door Service
+              </Text>
+              <Text size="sm" c="dimmed">
+                Monthly additional cost
+              </Text>
+            </Box>
+            <Text size="xl" fw={700} c="green.8">
+              ${getTotalDoorToDoorCost().toFixed(0)}
+            </Text>
+          </Group>
         </Paper>
       )}
     </Stack>

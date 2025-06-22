@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Money } from 'ts-money';
 import { DoorToDoorStep } from './DoorToDoorStep';
 import { StudentGrade } from '@/lib/registration/interfaces';
+import { RouteOption, ChildInfo, SchoolOption } from '../StudentInfoStep';
 
 const meta: Meta<typeof DoorToDoorStep> = {
-  title: 'Registration/Steps/DoorToDoorStep',
   component: DoorToDoorStep,
   parameters: {
     layout: 'padded',
@@ -101,7 +101,7 @@ const mockChildren: ChildInfo[] = [
 
 export const Default: Story = {
   args: {
-    children: mockChildren,
+    students: mockChildren,
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     value: {},
@@ -111,7 +111,7 @@ export const Default: Story = {
 
 export const WithDoorToDoorEnabled: Story = {
   args: {
-    children: mockChildren,
+    students: mockChildren,
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     value: {
@@ -124,7 +124,7 @@ export const WithDoorToDoorEnabled: Story = {
 
 export const SingleRoute: Story = {
   args: {
-    children: [
+    students: [
       {
         name: 'Emma Wilson',
         grade: StudentGrade.Grade4,
@@ -143,7 +143,7 @@ export const SingleRoute: Story = {
 
 export const MultipleChildrenSameRoute: Story = {
   args: {
-    children: [
+    students: [
       {
         name: 'Alex Thompson',
         grade: StudentGrade.Grade2,
@@ -180,7 +180,7 @@ export const MultipleChildrenSameRoute: Story = {
 
 export const NoDoorToDoorAvailable: Story = {
   args: {
-    children: [
+    students: [
       {
         name: 'Riley Brooks',
         grade: StudentGrade.Grade10,
@@ -199,7 +199,7 @@ export const NoDoorToDoorAvailable: Story = {
 
 export const MixedRoutes: Story = {
   args: {
-    children: [
+    students: [
       {
         name: 'Zoe Martinez',
         grade: StudentGrade.Grade3,
@@ -237,7 +237,7 @@ export const MixedRoutes: Story = {
 
 export const UnnamedChildren: Story = {
   args: {
-    children: [
+    students: [
       {
         name: '',
         grade: StudentGrade.Kindergarten,
@@ -264,7 +264,7 @@ export const UnnamedChildren: Story = {
 
 export const Empty: Story = {
   args: {
-    children: [],
+    students: [],
     schools: mockSchools,
     routeOptions: mockRouteOptions,
     value: {},

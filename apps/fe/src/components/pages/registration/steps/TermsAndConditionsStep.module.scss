@@ -1,0 +1,52 @@
+.termsContainer {
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.scrollArea {
+  // Custom scrollbar styling
+  :global(.mantine-ScrollArea-viewport)::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  :global(.mantine-ScrollArea-viewport)::-webkit-scrollbar-track {
+    background: #f0ebe3;
+    border-radius: 10px;
+  }
+
+  :global(.mantine-ScrollArea-viewport)::-webkit-scrollbar-thumb {
+    background: #e5d8b2;
+    border-radius: 10px;
+  }
+
+  :global(.mantine-ScrollArea-viewport)::-webkit-scrollbar-thumb:hover {
+    background: #c9b892;
+  }
+}
+
+.termsContent {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--mantine-color-dark-6);
+
+  ul {
+    list-style-type: disc;
+    
+    li {
+      margin-bottom: 0.25rem;
+    }
+  }
+}
+
+.scrollPrompt {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}

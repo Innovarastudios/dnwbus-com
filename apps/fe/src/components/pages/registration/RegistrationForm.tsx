@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
 import { Stack } from '@mantine/core';
@@ -9,6 +9,9 @@ import { StudentDto } from '@/lib/registration/interfaces';
 import { DnwStepper, FormControls, FormHeader, StepData } from '@/components/DnwStepper';
 import { ParentInfoStep } from './steps/ParentInfoStep/ParentInfoStep';
 import { ChildInfo, SchoolOption, StudentInfoStep } from './steps/StudentInfoStep/StudentInfoStep';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { DoorToDoorSettings, DoorToDoorStep } from './steps/DoorToDoorStep/DoorToDoorStep';
+import { TermsAndConditionsStep } from './steps/TermsAndConditionsStep';
 
 enum RegFormStep {
   ParentInfo = 0,
@@ -85,6 +88,8 @@ export function RegistrationForm({
 }: RegistrationFormProps) {
   const initialStep = RegFormStep.ParentInfo;
   const [active, setActive] = useState(initialStep);
+  const searchParams = useSearchParams();
+  const router = useRouter();
 
   // State for parent info form
   const [parentInfo, setParentInfo] = useState({
@@ -111,6 +116,14 @@ export function RegistrationForm({
     ],
   );
 
+  const [doorToDoorSettings, setDoorToDoorSettings] = useState<DoorToDoorSettings>(
+    initialData?.students?.reduce((acc, student) => {
+      if (student.routeOptionId) {
+        acc[student.routeOptionId] = true;
+      }
+      return acc;
+    }, {} as DoorToDoorSettings) || {});
+
   const [billingAddress, setBillingAddress] = useState('');
   const [billingAddressComponents, setBillingAddressComponents] =
     useState<GeocodedAddress | null>(null);
@@ -125,83 +138,29 @@ export function RegistrationForm({
   const [finalReviewMode, setFinalReviewMode] = useState(false);
   const isAllAcknowledged = Object.values(acknowledged).every(Boolean);
 
-  // // Sync step from URL on mount
-  // useEffect(() => {
-  //   const stepFromUrl = Number(searchParams.get('step'));
-  //   if (!isNaN(stepFromUrl) && stepFromUrl !== active) {
-  //     setActive(stepFromUrl);
-  //   }
-  //   const finalReviewModeFromUrl = searchParams.get('finalReviewMode');
-  //   if (finalReviewModeFromUrl) {
-  //     setFinalReviewMode(finalReviewModeFromUrl === 'true');
-  //   }
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [searchParams]);
+  // Sync step from URL on mount
+  useEffect(() => {
+    const stepFromUrl = Number(searchParams.get('step'));
+    if (!isNaN(stepFromUrl) && stepFromUrl !== active) {
+      setActive(stepFromUrl);
+    }
+    const finalReviewModeFromUrl = searchParams.get('finalReviewMode');
+    if (finalReviewModeFromUrl) {
+      setFinalReviewMode(finalReviewModeFromUrl === 'true');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
-  // // Update URL when step changes
-  // useEffect(() => {
-  //   const params = new URLSearchParams(Array.from(searchParams.entries()));
-  //   params.set('step', String(active));
-  //   params.set('finalReviewMode', String(finalReviewMode));
-  //   router.replace(`?${params.toString()}`);
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [active, finalReviewMode]);
-
-  // const nextStep = useCallback(async () => {
-  //   setIsLoading(true);
-  //   try {
-  //     if (active === 0) {
-  //       const response = await fetch('/api/registration/parent_info', {
-  //         method: 'POST',
-  //         body: JSON.stringify(parentInfo),
-  //       });
-  //       if (!response.ok) {
-  //         throw new Error('Failed to save parent info');
-  //       }
-  //     } else if (active === 1) {
-  //       const response = await fetch('/api/registration/student_info', {
-  //         method: 'POST',
-  //         body: JSON.stringify({ id: initialData?.id, students: childrenInfo }),
-  //       });
-  //       if (!response.ok) {
-  //         throw new Error('Failed to save student info');
-  //       }
-  //     } else if (active === 2 && isAllAcknowledged && !finalReviewMode) {
-  //       setFinalReviewMode(true);
-  //       return;
-  //     } else if (active === 2 && finalReviewMode) {
-  //       const response = await fetch('/api/registration/submit', {
-  //         method: 'POST',
-  //         body: JSON.stringify({
-  //           id: initialData?.id,
-  //           billing_address: billingAddress,
-  //           billing_address_components: billingAddressComponents,
-  //           use_parent_address: useParentAddress,
-  //         }),
-  //       });
-  //       if (!response.ok) {
-  //         throw new Error('Failed to save parent info');
-  //       }
-  //       router.push('/portal');
-  //     }
-  //     setActive((current) => (current < 2 ? current + 1 : current));
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // }, [
-  //   active,
-  //   parentInfo,
-  //   childrenInfo,
-  //   initialData?.id,
-  //   isAllAcknowledged,
-  //   billingAddress,
-  //   billingAddressComponents,
-  //   finalReviewMode,
-  //   router,
-  //   useParentAddress,
-  // ]);
-  // const prevStep = () =>
-  //   setActive((current) => (current > 0 ? current - 1 : current));
+  // Update URL when step changes
+  useEffect(() => {
+    const params = new URLSearchParams(Array.from(searchParams.entries()));
+    params.set('step', String(active));
+    params.set('finalReviewMode', String(finalReviewMode));
+    router.replace(`?${params.toString()}`, {
+      scroll: false,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, finalReviewMode, router, searchParams]);
 
   const formattedRouteOptionsBySchool = mapValues(
     routeOptionsBySchool,
@@ -242,9 +201,18 @@ export function RegistrationForm({
           routeOptionsBySchool={formattedRouteOptionsBySchool}
         />;
       case RegFormStep.DoorToDoor:
-        return <p>Door to door</p>
+        return <DoorToDoorStep
+          children={childrenInfo}
+          schools={schools}
+          routeOptions={Object.values(formattedRouteOptionsBySchool).flatMap(opts => opts)}
+          value={doorToDoorSettings}
+          onChange={setDoorToDoorSettings}
+        />;
       case RegFormStep.TermsAndConditions:
-        return <p>Terms and conditions</p>
+        return <TermsAndConditionsStep
+          onAgree={() => setActive(active + 1)}
+          isLoading={isLoading}
+        />
       case RegFormStep.PaymentPolicy:
         return <p>Payment policy</p>
       case RegFormStep.OrderSummary:
