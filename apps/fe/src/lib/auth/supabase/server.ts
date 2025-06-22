@@ -53,17 +53,19 @@ class SupabaseAuthService implements AuthService {
   constructor(private supabase: SupabaseClient) {}
 
   async isUserAuthenticated(): Promise<boolean> {
-    const {
-      data: { session },
-    } = await this.supabase.auth.getSession();
-
-    if (!session) {
-      return false;
+    const { data, error } = await this.supabase.auth.getUser();
+    if (error) {
+      throw error;
     }
-    return !!session.user;
+    return !!data.user;
   }
 
   async isAdmin(): Promise<boolean> {
+    const { data: userData, error } = await this.supabase.auth.getUser();
+    if (error || !userData.user) {
+      return false;
+    }
+
     const {
       data: { session },
     } = await this.supabase.auth.getSession();
@@ -80,17 +82,18 @@ class SupabaseAuthService implements AuthService {
   }
 
   async getUser(): Promise<User | undefined> {
-    const {
-      data: { session },
-    } = await this.supabase.auth.getSession();
+    const { data, error } = await this.supabase.auth.getUser();
+    if (error) {
+      throw error;
+    }
 
-    if (!session) {
+    if (!data.user) {
       return undefined;
     }
 
     return {
-      email: session.user.email,
-      id: session.user.id,
+      email: data.user.email,
+      id: data.user.id,
     };
   }
 
