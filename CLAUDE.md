@@ -200,4 +200,7 @@ See `/docs/MODEL.md` for full schema diagram.
 
 - **Playwright Workflow**:
   - Unless you are performaning tasks for playwright to run in a tool or test suite, you should always prefer to use your own playwright mcp tool over running the playwright cli
-```
+
+## Development Workflow Warnings
+
+- Do not ever start a dev server without explicit permission. Use the dev server already running on port 3000

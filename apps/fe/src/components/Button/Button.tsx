@@ -1,13 +1,13 @@
 import React from 'react';
-import { Button as MantineButton, ButtonProps as MantineButtonProps } from '@mantine/core';
+import { Button as MantineButton, type ButtonProps as MantineButtonProps, createPolymorphicComponent } from '@mantine/core';
 import classes from './Button.module.scss';
 import { clsx } from 'clsx';
 
-export interface ButtonProps extends MantineButtonProps {
+interface _ButtonProps extends Omit<MantineButtonProps, 'variant'> {
   variant?: 'filled' | 'outline' | 'default';
 }
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+const _Button = React.forwardRef<HTMLButtonElement, _ButtonProps>(
   ({ className, classNames, radius = 'md', ...props }, ref) => {
     return (
       <MantineButton
@@ -23,4 +23,6 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   }
 );
 
-Button.displayName = 'Button';
+_Button.displayName = 'Button';
+
+export const Button = createPolymorphicComponent<'button', _ButtonProps>(_Button);
