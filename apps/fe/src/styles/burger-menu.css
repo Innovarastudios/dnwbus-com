@@ -14,12 +14,12 @@
 .bm-menu {
   background: white;
   overflow-y: auto;
-  box-shadow: -2px 0 20px rgba(0, 0, 0, 0.1);
+  box-shadow: -2px 0 20px rgb(0, 0, 0, 0.1);
   height: 100%;
 }
 
 .bm-overlay {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgb(0, 0, 0, 0.3);
   top: 0;
   left: 0;
   position: fixed;

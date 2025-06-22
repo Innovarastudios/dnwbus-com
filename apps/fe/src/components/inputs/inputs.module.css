@@ -1,53 +1,52 @@
-
-@use 'sass:color';
-
-/* // Design-based colors - beige/cream with brown text */
-$input-bg: #f5f0e8;
-$input-text: #3d3d3d;
-$input-placeholder: #9b8b6f;
-$input-border: #e8e2d5;
-$input-focus-border: #d4c8b5;
-$label-color: #1a1a1a;
+/* Design-based colors - beige/cream with brown text */
+:root {
+  --input-bg: #f5f0e8;
+  --input-text: #3d3d3d;
+  --input-placeholder: #9b8b6f;
+  --input-border: #e8e2d5;
+  --input-focus-border: #d4c8b5;
+  --label-color: #1a1a1a;
+}
 
 .primaryInput {
-  background-color: $input-bg;
-  color: $input-text;
-  border: 1px solid $input-border;
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--input-border);
   padding: 1rem 1.25rem;
   font-size: 1.125rem;
   line-height: 1.5;
   border-radius: 0.5rem;
   transition: all 0.2s ease;
-  
-  ::placeholder {
-    color: $input-placeholder;
-    font-weight: 400;
-  }
-  
-  &:focus {
-    border-color: $input-focus-border;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(212, 200, 181, 0.2);
-  }
-  
-  &:hover:not(:focus) {
-    border-color: $input-focus-border;
-  }
-  
-  /* // Error state */
-  &[data-invalid] {
-    border-color: var(--color-error-on-light);
-    background-color: color.adjust(var(--color-error-on-light), $lightness: 48%);
-    
-    &:focus {
-      border-color: var(--color-error-on-light);
-      box-shadow: 0 0 0 3px rgba(198, 39, 48, 0.1);
-    }
-  }
+}
+
+.primaryInput::placeholder {
+  color: var(--input-placeholder);
+  font-weight: 400;
+}
+
+.primaryInput:focus {
+  border-color: var(--input-focus-border);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(212, 200, 181, 0.2);
+}
+
+.primaryInput:hover:not(:focus) {
+  border-color: var(--input-focus-border);
+}
+
+/* Error state */
+.primaryInput[data-invalid] {
+  border-color: var(--color-error-on-light);
+  background-color: #fde7e9; /* Lightened error color */
+}
+
+.primaryInput[data-invalid]:focus {
+  border-color: var(--color-error-on-light);
+  box-shadow: 0 0 0 3px rgb(198, 39, 48, 0.1);
 }
 
 .primaryLabel {
-  color: $label-color;
+  color: var(--label-color);
   font-weight: 600;
   font-size: 1.125rem;
   margin-bottom: 0.5rem;

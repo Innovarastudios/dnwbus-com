@@ -1,5 +1,5 @@
-@import './burger-menu.css';
-@import './index.css';
+@import url('./burger-menu.css');
+@import url('./index.css');
 
 * {
   box-sizing: border-box;
