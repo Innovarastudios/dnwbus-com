@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { TermsAndConditionsStep } from './TermsAndConditionsStep';
 
 const meta = {
-  title: 'Pages/Registration/Steps/TermsAndConditionsStep',
   component: TermsAndConditionsStep,
   decorators: [
     (Story) => (

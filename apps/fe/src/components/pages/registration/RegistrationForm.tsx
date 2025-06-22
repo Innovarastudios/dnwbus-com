@@ -8,11 +8,12 @@ import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/use
 import { StudentDto } from '@/lib/registration/interfaces';
 import { DnwStepper, FormControls, FormHeader, StepData } from '@/components/DnwStepper';
 import { ParentInfoStep } from './steps/ParentInfoStep/ParentInfoStep';
-import { ChildInfo, SchoolOption, StudentInfoStep } from './steps/StudentInfoStep/StudentInfoStep';
+import { ChildInfo, SchoolOption, RouteOption, StudentInfoStep } from './steps/StudentInfoStep/StudentInfoStep';
 import { useRouter } from 'next/navigation';
 import { DoorToDoorSettings, DoorToDoorStep } from './steps/DoorToDoorStep/DoorToDoorStep';
 import { TermsAndConditionsStep } from './steps/TermsAndConditionsStep';
 import { PaymentPolicyStep } from './steps/PaymentPolicyStep';
+import { OrderSummaryStep } from './steps/OrderSummaryStep';
 
 enum RegFormStep {
   ParentInfo = 0,
@@ -249,7 +250,14 @@ export function RegistrationForm({
           onAcknowledgeChange={setHasAcknowledgedPaymentPolicy}
         />
       case RegFormStep.OrderSummary:
-        return <p>Order summary</p>
+        return <OrderSummaryStep
+          parentInfo={parentInfo}
+          students={childrenInfo}
+          schools={schools}
+          routeOptions={Object.values(formattedRouteOptionsBySchool).flatMap(opts => opts)}
+          doorToDoorSettings={doorToDoorSettings}
+          paymentMethod={{ type: 'credit_card', last4: '1234', brand: 'visa' }} // TODO: Add actual payment method state
+        />
     }
   })();
 

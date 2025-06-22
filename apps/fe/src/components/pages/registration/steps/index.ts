@@ -8,3 +8,4 @@ export { TermsAndConditionsStep } from './TermsAndConditionsStep';
 export { StudentInfoStepNew } from './StudentInfoStepNew';
 export { ChildInfoNew } from './ChildInfoNew';
 export { PaymentPolicyStep } from './PaymentPolicyStep';
+export { OrderSummaryStep } from './OrderSummaryStep';

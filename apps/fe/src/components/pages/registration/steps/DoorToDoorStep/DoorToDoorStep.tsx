@@ -13,7 +13,6 @@ import {
   Alert
 } from '@mantine/core';
 import { ChildInfo, RouteOption, SchoolOption } from '../StudentInfoStep/StudentInfoStep';
-import { Money } from 'ts-money';
 import { MoneyView } from '@/components/MoneyView';
 
 export interface DoorToDoorSettings {
@@ -217,8 +216,8 @@ export function DoorToDoorStep({
                   <Text size="sm">
                     First child: {group.students[0]?.name || 'Child 1'}
                   </Text>
-                  <MoneyView 
-                    size="sm" 
+                  <MoneyView
+                    size="sm"
                     fw={600}
                     value={getDoorToDoorPrice(group.routeOption)}
                   />
@@ -231,8 +230,8 @@ export function DoorToDoorStep({
                     <Text size="sm">
                       Additional {group.students.length - 1} child{group.students.length > 2 ? 'ren' : ''} (70% discount)
                     </Text>
-                    <MoneyView 
-                      size="sm" 
+                    <MoneyView
+                      size="sm"
                       fw={600}
                       value={getDoorToDoorPrice(group.routeOption) * 0.3 * (group.students.length - 1)}
                     />
@@ -245,8 +244,8 @@ export function DoorToDoorStep({
                   <Text size="sm" fw={700}>
                     Total for this route:
                   </Text>
-                  <MoneyView 
-                    size="sm" 
+                  <MoneyView
+                    size="sm"
                     fw={700}
                     value={calculateDoorToDoorCost(group)}
                   />
@@ -326,9 +325,9 @@ export function DoorToDoorStep({
                 Monthly additional cost
               </Text>
             </Box>
-            <MoneyView 
-              size="xl" 
-              fw={700} 
+            <MoneyView
+              size="xl"
+              fw={700}
               c="schoolBusYellow.8"
               value={getTotalDoorToDoorCost()}
               decimals={0}

@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { PaymentPolicyStep } from './PaymentPolicyStep';
+import { fn } from 'storybook/test';
 
 const meta = {
-  title: 'Pages/Registration/Steps/PaymentPolicyStep',
   component: PaymentPolicyStep,
   parameters: {
     layout: 'padded',
@@ -25,22 +25,28 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     acknowledged: false,
+    onAcknowledgeChange: fn(),
   },
 };
 
 export const Acknowledged: Story = {
   args: {
     acknowledged: true,
+    onAcknowledgeChange: fn(),
   },
 };
 
 export const Interactive: Story = {
+  args: {
+    acknowledged: false,
+    onAcknowledgeChange: () => { },
+  },
   render: () => {
     const [acknowledged, setAcknowledged] = useState(false);
-    
+
     return (
       <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <PaymentPolicyStep 
+        <PaymentPolicyStep
           acknowledged={acknowledged}
           onAcknowledgeChange={setAcknowledged}
         />

@@ -9,10 +9,8 @@ import {
   Box,
   List,
   ThemeIcon,
-  Badge,
   Alert,
   Checkbox,
-  Button,
   Divider,
 } from '@mantine/core';
 import {
@@ -25,7 +23,6 @@ import {
 } from 'react-icons/tb';
 import {
   FaCcVisa,
-  FaCcMastercard,
   FaCcAmex,
 } from 'react-icons/fa';
 import { DnwTitle } from '@/components/DnwTitle';
@@ -61,7 +58,7 @@ export function PaymentPolicyStep({ acknowledged, onAcknowledgeChange }: Payment
             <Text size="sm" c="dimmed">Required to finalize registration</Text>
           </Box>
         </Group>
-        
+
         <Stack gap="md">
           <Alert
             icon={<TbInfoCircle size={20} />}
