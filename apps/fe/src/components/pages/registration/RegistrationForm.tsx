@@ -9,7 +9,7 @@ import { StudentDto } from '@/lib/registration/interfaces';
 import { DnwStepper, FormControls, FormHeader, StepData } from '@/components/DnwStepper';
 import { ParentInfoStep } from './steps/ParentInfoStep/ParentInfoStep';
 import { ChildInfo, SchoolOption, StudentInfoStep } from './steps/StudentInfoStep/StudentInfoStep';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { DoorToDoorSettings, DoorToDoorStep } from './steps/DoorToDoorStep/DoorToDoorStep';
 import { TermsAndConditionsStep } from './steps/TermsAndConditionsStep';
 
@@ -22,6 +22,17 @@ enum RegFormStep {
   OrderSummary = 5,
   ConfirmationAndReceipt = 6,
 }
+
+// Map step numbers to URL step names
+const STEP_NUMBER_TO_NAME: Record<number, string> = {
+  [RegFormStep.ParentInfo]: 'parent-info',
+  [RegFormStep.StudentInfo]: 'student-info',
+  [RegFormStep.DoorToDoor]: 'door-to-door',
+  [RegFormStep.TermsAndConditions]: 'terms-and-conditions',
+  [RegFormStep.PaymentPolicy]: 'payment-policy',
+  [RegFormStep.OrderSummary]: 'order-summary',
+  [RegFormStep.ConfirmationAndReceipt]: 'confirmation',
+};
 
 const STEP_DATA: StepData[] = [
   {
@@ -79,17 +90,22 @@ export interface RegistrationFormProps {
       door_to_door_price_per_student_units: number | null;
     }[]
   >;
+  currentStep?: number;
 }
 
 export function RegistrationForm({
   initialData,
   schools,
   routeOptionsBySchool,
+  currentStep = RegFormStep.ParentInfo,
 }: RegistrationFormProps) {
-  const initialStep = RegFormStep.ParentInfo;
-  const [active, setActive] = useState(initialStep);
-  const searchParams = useSearchParams();
+  const [active, setActive] = useState(currentStep);
   const router = useRouter();
+
+  // Sync local state with route parameter changes
+  useEffect(() => {
+    setActive(currentStep);
+  }, [currentStep]);
 
   // State for parent info form
   const [parentInfo, setParentInfo] = useState({
@@ -138,29 +154,25 @@ export function RegistrationForm({
   const [finalReviewMode, setFinalReviewMode] = useState(false);
   const isAllAcknowledged = Object.values(acknowledged).every(Boolean);
 
-  // Sync step from URL on mount
-  useEffect(() => {
-    const stepFromUrl = Number(searchParams.get('step'));
-    if (!isNaN(stepFromUrl) && stepFromUrl !== active) {
-      setActive(stepFromUrl);
+  // Navigation functions
+  const navigateToStep = (stepNumber: number) => {
+    const stepName = STEP_NUMBER_TO_NAME[stepNumber];
+    if (stepName) {
+      router.push(`/portal/register/${stepName}`, { scroll: false });
     }
-    const finalReviewModeFromUrl = searchParams.get('finalReviewMode');
-    if (finalReviewModeFromUrl) {
-      setFinalReviewMode(finalReviewModeFromUrl === 'true');
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  };
 
-  // Update URL when step changes
-  useEffect(() => {
-    const params = new URLSearchParams(Array.from(searchParams.entries()));
-    params.set('step', String(active));
-    params.set('finalReviewMode', String(finalReviewMode));
-    router.replace(`?${params.toString()}`, {
-      scroll: false,
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, finalReviewMode, router, searchParams]);
+  const handleNext = () => {
+    const nextStep = active + 1;
+    setActive(nextStep);
+    navigateToStep(nextStep);
+  };
+
+  const handlePrevious = () => {
+    const prevStep = active - 1;
+    setActive(prevStep);
+    navigateToStep(prevStep);
+  };
 
   const formattedRouteOptionsBySchool = mapValues(
     routeOptionsBySchool,
@@ -184,8 +196,8 @@ export function RegistrationForm({
     <DnwStepper
       steps={STEP_DATA}
       currentStep={active}
-      onNext={() => setActive(active + 1)}
-      onPrevious={() => setActive(active - 1)}
+      onNext={handleNext}
+      onPrevious={handlePrevious}
     />
   </Stack>;
 
@@ -210,7 +222,7 @@ export function RegistrationForm({
         />;
       case RegFormStep.TermsAndConditions:
         return <TermsAndConditionsStep
-          onAgree={() => setActive(active + 1)}
+          onAgree={handleNext}
           isLoading={isLoading}
         />
       case RegFormStep.PaymentPolicy:
@@ -223,8 +235,8 @@ export function RegistrationForm({
   const footer = <FormControls
     steps={STEP_DATA}
     currentStep={active}
-    onNext={() => setActive(active + 1)}
-    onPrevious={() => setActive(active - 1)}
+    onNext={handleNext}
+    onPrevious={handlePrevious}
   />;
 
   return (

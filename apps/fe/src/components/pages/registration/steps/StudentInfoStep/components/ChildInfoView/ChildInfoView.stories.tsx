@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn, userEvent, within, expect } from '@storybook/test';
+import { fn, userEvent, within, expect } from 'storybook/test';
 import { Money } from 'ts-money';
 import { ChildInfoView } from './ChildInfoView';
 import { ChildInfo, SchoolOption, RouteOption } from '../../StudentInfoStep';
-import { StudentGrade } from '@/types/registration';
+import { StudentGrade } from '@/lib/registration/interfaces';
 
 
 
@@ -205,47 +205,47 @@ export const RouteOptionSelectionInteraction: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    
+
     // Initially, should show the empty state
     const emptyState = canvas.getByText('No route options available yet');
     expect(emptyState).toBeInTheDocument();
-    
+
     // Select a school
     const schoolSelect = canvas.getByLabelText('School');
     await userEvent.click(schoolSelect);
-    
+
     // Select the first school from dropdown
     const schoolOption = await canvas.findByText('Bais Yaakov Elementary');
     await userEvent.click(schoolOption);
-    
+
     // Wait for state update
     await new Promise(resolve => setTimeout(resolve, 100));
-    
+
     // Empty state should be gone, route options should appear
     expect(canvas.queryByText('No route options available yet')).not.toBeInTheDocument();
-    
+
     // Find route options
     const routeA = canvas.getByText('Route A - North End');
     expect(routeA).toBeInTheDocument();
-    
+
     // Click on Route A
     const routeACard = routeA.closest('[role="radio"]');
     await userEvent.click(routeACard);
-    
+
     // Wait for state update
     await new Promise(resolve => setTimeout(resolve, 100));
-    
+
     // Route A should be selected
     expect(routeACard).toHaveAttribute('data-checked', 'true');
-    
+
     // Click on Route B
     const routeB = canvas.getByText('Route B - South End');
     const routeBCard = routeB.closest('[role="radio"]');
     await userEvent.click(routeBCard);
-    
+
     // Wait for state update
     await new Promise(resolve => setTimeout(resolve, 100));
-    
+
     // Route B should be selected, Route A should not
     expect(routeBCard).toHaveAttribute('data-checked', 'true');
     expect(routeACard).toHaveAttribute('data-checked', 'false');
