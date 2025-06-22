@@ -62,11 +62,15 @@ export const theme = createTheme({
   headings: {
     fontFamily: abolition.style.fontFamily,
   },
+  fontSizes: {
+    xs: '0.875rem',  // 14px
+    sm: '1rem',      // 16px
+    md: '1.125rem',  // 18px (increased from default 16px)
+    lg: '1.25rem',   // 20px
+    xl: '1.5rem',    // 24px
+  },
   components: {
     Button: {
-      classNames: {
-        root: classes.buttonRoot,
-      },
       defaultProps: {
         variant: 'filled',
       },

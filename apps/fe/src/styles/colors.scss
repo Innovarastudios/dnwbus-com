@@ -1,3 +1,5 @@
+@use "sass:color";
+
 // Base colors
 $dark-gray: #444342;
 $medium-gray: #4c4a4b;
@@ -19,8 +21,7 @@ $primary-button--hover: $school-bus-yellow-dimmed;
 $hero-title-fg: $header-fg;
 $hero-subtitle-fg: $bright-yellow;
 $error-on-light: $stop-sign-red;
-/* stylelint-disable-next-line scss/no-global-function-names */
-$error-on-dark: lighten($stop-sign-red, 25%);
+$error-on-dark: color.adjust($stop-sign-red, $lightness: 25%);
 
 @mixin colors__header {
   background-color: $header-bg;

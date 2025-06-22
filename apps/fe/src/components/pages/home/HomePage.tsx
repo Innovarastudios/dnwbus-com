@@ -20,25 +20,27 @@ export const HomePage = () => {
         <Container className={classes.card}>
           <ContentCard
             title={
-              <Text size="lg" fw={900} mb="xs" className={classes.cardTitle}>
+              <Text size="xl" fw={900} mb="xs" className={classes.cardTitle}>
                 We are a small company,&nbsp;
                 <br />
                 with big hearts.
               </Text>
             }
           >
-            Committed to safely transporting your children to and from school.
-            <br />
-            After starting out in 2016 with only two buses, we now have 31 buses
-            in our fleet, serving over 23 schools, with over 1000 students in
-            our care. We welcome all inquiries and are always available to
-            discuss your needs.
+            <Text size="md">
+              Committed to safely transporting your children to and from school.
+              <br />
+              After starting out in 2016 with only two buses, we now have 31 buses
+              in our fleet, serving over 23 schools, with over 1000 students in
+              our care. We welcome all inquiries and are always available to
+              discuss your needs.
+            </Text>
           </ContentCard>
         </Container>
       </div>
       <div className={classes.charterSection}>
         <div>
-          <Text className={classes.charterText}>
+          <Text size="lg" className={classes.charterText}>
             We welcome the opportunity to provide you with the information you
             need to plan your bus charter and assist you in making your outing
             safe and successful.

@@ -1,13 +1,5 @@
 @use '@/styles' as *;
 
-.buttonRoot[data-variant="filled"] {
-  color: $on-primary;
-
-  &:hover {
-    color: $on-primary;
-  }
-}
-
 .paginationControl {
   color: $on-primary;
 }

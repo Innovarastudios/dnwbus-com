@@ -3,19 +3,10 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { Spin as Hamburger } from 'hamburger-react';
+import { slide as Menu } from 'react-burger-menu';
 import classes from './SiteHeader.module.scss';
-import {
-  Burger,
-  Button,
-  Container,
-  Divider,
-  Drawer,
-  Flex,
-  Group,
-  ScrollArea,
-  Text,
-} from '@mantine/core';
-import { useDisclosure } from '@mantine/hooks';
+import { Button } from '@mantine/core';
 import { useAuthClient } from '@/hooks/useAuthClient';
 import { DnwLogo } from '../DnwLogo';
 
@@ -27,21 +18,8 @@ const links = [
   { link: '/under-construction', label: 'Contact' },
 ];
 
-function LogoWithTitle() {
-  return (
-    <Flex component={Link} href="/" td="none" gap={6} align="center">
-      <DnwLogo height={20} />
-      <Text ff="heading" c="white" size="xl">
-        Darchei Noam Ways
-      </Text>
-    </Flex>
-  );
-}
-
 export function SiteHeader() {
-  const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
-    useDisclosure(false);
-
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUserAuthenticated, setIsUserAuthenticated] = useState(false);
 
   const router = useRouter();
@@ -51,19 +29,13 @@ export function SiteHeader() {
   const handleLogout = async () => {
     if (authClient) {
       try {
-        await authClient.signOut(); // client-side sign out
+        await authClient.signOut();
       } catch {
         // Optionally handle error
       }
     }
-    router.push('/logout'); // server-side sign out and redirect
+    router.push('/logout');
   };
-
-  const items = links.map((link) => (
-    <Link key={link.label} href={link.link} className={classes.link}>
-      {link.label}
-    </Link>
-  ));
 
   useEffect(() => {
     if (!authClient) {
@@ -75,21 +47,71 @@ export function SiteHeader() {
     });
   }, [authClient]);
 
-  const authItems = isUserAuthenticated ? (
+  const closeMenu = () => setIsMenuOpen(false);
+
+  const authButtons = isUserAuthenticated ? (
     <>
-      <Button variant="default" onClick={handleLogout}>
+      <Button variant="default" onClick={handleLogout} className={classes.authButton}>
         Log out
       </Button>
-      <Button component={Link} href="/portal" variant="filled">
+      <Button component={Link} href="/portal" variant="filled" className={classes.authButton}>
         Portal
       </Button>
     </>
   ) : (
     <>
-      <Button variant="default" component={Link} href="/login">
+      <Button variant="default" component={Link} href="/login" className={classes.authButton}>
         Log in
       </Button>
-      <Button component={Link} href="/signup" variant="filled">
+      <Button component={Link} href="/signup" variant="filled" className={classes.authButton}>
+        Sign up
+      </Button>
+    </>
+  );
+
+  const mobileAuthButtons = isUserAuthenticated ? (
+    <>
+      <Button 
+        variant="default" 
+        onClick={() => { handleLogout(); closeMenu(); }} 
+        fullWidth 
+        size="lg"
+        mb="md"
+      >
+        Log out
+      </Button>
+      <Button 
+        component={Link} 
+        href="/portal" 
+        variant="filled" 
+        fullWidth 
+        size="lg"
+        onClick={closeMenu}
+      >
+        Portal
+      </Button>
+    </>
+  ) : (
+    <>
+      <Button 
+        variant="default" 
+        component={Link} 
+        href="/login" 
+        fullWidth 
+        size="lg"
+        mb="md"
+        onClick={closeMenu}
+      >
+        Log in
+      </Button>
+      <Button 
+        component={Link} 
+        href="/signup" 
+        variant="filled" 
+        fullWidth 
+        size="lg"
+        onClick={closeMenu}
+      >
         Sign up
       </Button>
     </>
@@ -98,57 +120,86 @@ export function SiteHeader() {
   return (
     <>
       <header className={classes.header}>
-        <Container size="md" className={classes.inner}>
-          <LogoWithTitle />
-          <Group gap={5} visibleFrom="sm">
-            {items}
-          </Group>
+        <div className={classes.container}>
+          <Link href="/" className={classes.logo}>
+            <div className={classes.logoImage}>
+              <DnwLogo height={999} />
+            </div>
+            <span className={classes.logoText}>Darchei Noam Ways</span>
+          </Link>
 
-          <Group visibleFrom="sm">{authItems}</Group>
+          <nav className={classes.desktopNav}>
+            {links.map((link) => (
+              <Link key={link.label} href={link.link} className={classes.navLink}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-          <Burger
-            color="white"
-            opened={drawerOpened}
-            onClick={toggleDrawer}
-            hiddenFrom="sm"
-            aria-label={drawerOpened ? 'Close navigation' : 'Open navigation'}
-            size="sm"
-          />
-        </Container>
+          <div className={classes.desktopAuth}>
+            {authButtons}
+          </div>
+
+          <div className={classes.mobileMenuButton}>
+            <Hamburger
+              toggled={isMenuOpen}
+              toggle={setIsMenuOpen}
+              size={24}
+              color="#fff"
+              label="Toggle menu"
+            />
+          </div>
+        </div>
       </header>
 
-      <Drawer
-        opened={drawerOpened}
-        onClose={closeDrawer}
-        size="100%"
-        padding="md"
-        title={<LogoWithTitle />}
-        hiddenFrom="sm"
-        position="top"
-        classNames={{
-          header: classes.drawerHeader,
-          body: classes.drawerBody,
-          close: classes.drawerClose,
-          content: classes.drawerContent,
-          inner: classes.drawerInner,
-          overlay: classes.drawerOverlay,
-          root: classes.drawerRoot,
-          title: classes.drawerTitle,
-        }}
-        zIndex={1000000}
+      <Menu
+        isOpen={isMenuOpen}
+        onStateChange={(state) => setIsMenuOpen(state.isOpen)}
+        className={classes.burgerMenu}
+        width={'100%'}
+        customBurgerIcon={false}
+        customCrossIcon={false}
+        disableAutoFocus
+        pageWrapId="__next"
+        outerContainerId="__next"
       >
-        <ScrollArea h="calc(100vh - 80px" mx="-md">
-          <Divider my="sm" />
+        <div className={classes.mobileMenuContent}>
+          <div className={classes.mobileMenuHeader}>
+            <Link href="/" className={classes.mobileLogo} onClick={closeMenu}>
+              <div className={classes.mobileLogoImage}>
+                <DnwLogo height={999} />
+              </div>
+              <span className={classes.mobileLogoText}>Darchei Noam Ways</span>
+            </Link>
+            <div className={classes.mobileCloseButton}>
+              <Hamburger
+                toggled={isMenuOpen}
+                toggle={setIsMenuOpen}
+                size={24}
+                color="#444342"
+                label="Close menu"
+              />
+            </div>
+          </div>
 
-          {items}
+          <nav className={classes.mobileNav}>
+            {links.map((link) => (
+              <Link
+                key={link.label}
+                href={link.link}
+                className={classes.mobileNavLink}
+                onClick={closeMenu}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-          <Divider my="sm" />
-
-          <Group justify="center" grow pb="xl" px="md">
-            {authItems}
-          </Group>
-        </ScrollArea>
-      </Drawer>
+          <div className={classes.mobileAuth}>
+            {mobileAuthButtons}
+          </div>
+        </div>
+      </Menu>
     </>
   );
 }

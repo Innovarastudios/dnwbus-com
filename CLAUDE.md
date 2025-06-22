@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-DNWbus.com is a Next.js 15 application for bus registration and management with three main user experiences:
+DNWbus.com is a monorepo Next.js 15 application for bus registration and management with three main user experiences:
 - **Public Website**: Landing page at `/`
 - **Parent Portal**: Registration forms at `/portal` 
 - **Admin Portal**: School and route management at `/portal/admin`
@@ -16,14 +16,16 @@ DNWbus.com is a Next.js 15 application for bus registration and management with 
 - **Backend**: Supabase (PostgreSQL + Auth + Edge Functions)
 - **Forms**: React Final Form with Valibot validation
 - **Admin**: Refine framework with custom Refantine UI
-- **Testing**: Cucumber.js E2E, Storybook components
-- **Package Manager**: pnpm
+- **Testing**: Cucumber.js E2E with Playwright, Storybook components
+- **Monorepo**: pnpm workspaces + Turborepo
+- **Monitoring**: Highlight.run integration
 
 ## Essential Commands
 
 ```bash
 # Development
-pnpm -F fe dev                    # Start dev server on http://localhost:3000
+pnpm -F fe dev              # Start dev server on http://localhost:3000
+pnpm dev                    # Start all workspaces in dev mode
 
 # Code Quality (ALWAYS run before completing tasks)
 pnpm lint                   # Run ESLint + Stylelint
@@ -32,11 +34,39 @@ pnpm typecheck              # TypeScript type checking
 pnpm prettier:check         # Check code formatting
 
 # Testing
-pnpm storybook              # Component development
+pnpm storybook              # Component development on http://localhost:6006
 pnpm -F e2e test            # Run Cucumber E2E tests
+pnpm -F e2e test <feature>  # Run specific feature file
 
 # Database
 pnpm supabase:codegen       # Generate TypeScript types from database schema
+pnpm supabase db push       # Apply migrations to local Supabase
+pnpm supabase migration new # Create new migration
+
+# Build
+pnpm build                  # Build all workspaces
+pnpm -F fe build            # Build frontend only
+```
+
+## Project Structure
+
+```
+/apps/fe/               # Main Next.js frontend application
+├── src/
+│   ├── app/           # Next.js App Router pages
+│   │   ├── api/       # API endpoints for registration
+│   │   ├── portal/    # Parent portal pages
+│   │   └── portal/admin/ # Admin portal pages
+│   ├── components/    # React components
+│   │   ├── admin/     # Refine admin UI components
+│   │   ├── fields/    # Form field components
+│   │   └── pages/     # Page-level components
+│   └── lib/           # Core utilities
+│       ├── auth/      # Authentication (Supabase Auth)
+│       ├── supabase/  # Database client and services
+│       └── registration/ # Registration business logic
+/e2e/                  # Cucumber E2E tests with Playwright
+/supabase/             # Database migrations and edge functions
 ```
 
 ## Architecture Patterns
@@ -45,27 +75,32 @@ pnpm supabase:codegen       # Generate TypeScript types from database schema
 - Registration API endpoints in `/src/app/api/registration/`
 - Each step has its own endpoint (e.g., `student_info`, `route_selection`)
 - Use Supabase service classes for database operations
+- Return proper HTTP status codes and error messages
 
 ### Database Access
 - All database queries go through service classes in `/src/lib/supabase/services/`
 - Use generated types from `database.types.ts`
 - Example: `SupabaseRegistrationPersistenceService` handles all registration data
+- Always use Supabase client from server components when possible
 
 ### Form State Management
 - Registration forms use React Final Form
 - Form data persists to localStorage via `useFormStatePersistence` hook
 - Validation with Valibot schemas in form components
+- Multi-step forms maintain state across page navigation
 
 ### Admin CRUD Operations
 - Built with Refine framework
 - Resources defined in `/src/app/portal/admin/layout.tsx`
 - Custom data provider in `/src/lib/supabase/dataProvider.ts`
 - Admin components in `/src/components/admin/`
+- Use Refantine UI components for consistency
 
 ### Styling
 - Use SCSS modules (`.module.scss` files)
 - Mantine components for UI consistency
 - Global styles in `/src/styles/`
+- Design tokens in `_variables.scss`
 
 ## Key Business Logic
 
@@ -102,3 +137,61 @@ See `/docs/MODEL.md` for full schema diagram.
 - Supabase project required for local development
 - Google Maps API key needed for address autocomplete
 - Check `/docs/TODO.md` for current project status and pending tasks
+- Highlight.run project ID required (or disable instrumentation for local dev)
+
+## Common Development Tasks
+
+### Adding a New Registration Step
+1. Create new form component in `/src/components/pages/registration/`
+2. Add API endpoint in `/src/app/api/registration/[step_name]/route.ts`
+3. Update form navigation in parent component
+4. Add validation schema using Valibot
+5. Update database service if new fields are needed
+
+### Creating Admin CRUD Pages
+1. Define resource in `/src/app/portal/admin/layout.tsx`
+2. Create list/edit/create components in `/src/components/admin/`
+3. Follow Refine patterns for data fetching and mutations
+4. Use Refantine UI components for consistency
+
+### Running E2E Tests
+1. Start local Supabase: `pnpm supabase start`
+2. Start frontend: `pnpm -F fe dev`
+3. Run tests: `pnpm -F e2e test`
+4. Debug specific feature: `pnpm -F e2e test features/registration.feature`
+
+### Working with Database Migrations
+1. Create migration: `pnpm supabase migration new <name>`
+2. Edit migration file in `/supabase/migrations/`
+3. Apply locally: `pnpm supabase db push`
+4. Regenerate types: `pnpm supabase:codegen`
+
+## Third-Party Integrations
+
+### QuickBooks
+- Integration for billing and customer management
+- Configuration in `/src/lib/quickbooks/`
+- Profile table stores QuickBooks customer IDs
+
+### Google Maps
+- Used for address autocomplete in registration forms
+- Requires `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` environment variable
+- Components in `/src/components/fields/AddressAutocomplete/`
+
+### Highlight.run
+- Application monitoring and error tracking
+- Configured in `next.config.ts` and layout files
+- Session recording and performance monitoring enabled
+
+### Upcoming Integrations (per TODO.md)
+- BenjiPays for payment processing
+- Email notifications via Supabase Edge Functions
+
+## Development Workflow Guidance
+
+- Do not ever start a dev server in-process unless you are asked to. First, check if a server is already running and, if not, provide the command to run the server and wait for me to run it. When the sev server is running, you do not need to run any command to see your changes reflected. You can simply edit a file and then refresh the page
+
+## Testing and Quality Assurance
+
+- **UI Testing Best Practices**:
+  - Whenever you finish a UI task, reload the page in playwright and check for any errors in the browser console of visual bugs

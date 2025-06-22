@@ -1,5 +1,15 @@
 import { z } from 'zod';
 
+// Note: Next.js automatically loads .env files in the correct order:
+// 1. .env
+// 2. .env.development / .env.production (based on NODE_ENV)
+// 3. .env.local
+// 
+// If environment variables are not being loaded, ensure:
+// - The .env files are in the root of the monorepo (not in apps/fe)
+// - The variables are prefixed with NEXT_PUBLIC_ for client-side access
+// - The server has been restarted after adding new variables
+
 const productionSchema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.string(),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string(),
@@ -24,7 +34,8 @@ export const envSchema = shouldAllowMissing
 
 export type Env = z.infer<typeof productionSchema>;
 
-export const env = envSchema.parse({
+// Parse environment variables with better error handling
+const envVars = {
   NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
   NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
@@ -35,12 +46,19 @@ export const env = envSchema.parse({
   QB_CLIENT_SECRET: process.env.QB_CLIENT_SECRET,
   QB_REDIRECT_URI: process.env.QB_REDIRECT_URI,
   QB_COMPANY_ID: process.env.QB_COMPANY_ID,
-});
+};
 
+// Log missing environment variables in development
 if (shouldAllowMissing) {
-  for (const [key, value] of Object.entries(env)) {
-    if (typeof value === 'undefined') {
-      console.warn(`Environment variable ${key} is undefined`);
-    }
+  const missingVars = Object.entries(envVars)
+    .filter(([key, value]) => !value && !key.startsWith('QB_'))
+    .map(([key]) => key);
+  
+  if (missingVars.length > 0) {
+    console.warn('⚠️  Missing required environment variables:', missingVars);
+    console.warn('Make sure you have a .env.local file with all required variables.');
+    console.warn('See .env.example for a template.');
   }
 }
+
+export const env = envSchema.parse(envVars);

@@ -10,7 +10,7 @@ export const ContentCard = ({ title, children }: ContentCardProps) => {
   return (
     <Card radius="xl" className={classes.card}>
       {title}
-      <Text size="lg">{children}</Text>
+      {children}
     </Card>
   );
 };

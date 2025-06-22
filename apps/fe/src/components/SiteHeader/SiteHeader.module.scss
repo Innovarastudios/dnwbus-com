@@ -1,59 +1,219 @@
 @use '@/styles' as *;
 
+// Desktop Header Styles
 .header {
-  height: 56px;
   background-color: $header-bg;
+  color: $header-fg;
+  position: relative;
+  z-index: 100;
 }
 
-.inner {
-  height: 56px;
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  height: 4rem;
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    padding: 0 2rem;
+    height: 4.5rem;
+    gap: 2rem;
+  }
+
+  @media (min-width: $mantine-breakpoint-md) {
+    height: 5rem;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+  height: 2.5rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    height: 3rem;
+  }
+
+  @media (min-width: $mantine-breakpoint-md) {
+    height: 2.5rem;
+  }
+}
+
+.logoImage {
+  height: 100%;
+  width: auto;
+  display: flex;
+  align-items: center;
+  
+  img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+}
+
+.logoText {
+  font-family: var(--font-abolition);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  height: 100%;
+  display: flex;
+  align-items: center;
+
+  @media (min-width: 400px) {
+    font-size: 2.5rem;
+  }
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    font-size: 3rem;
+  }
+
+  @media (min-width: $mantine-breakpoint-md) {
+    font-size: 2.5rem;
+  }
+}
+
+// Desktop Navigation
+.desktopNav {
+  display: none;
+  
+  @media (min-width: $mantine-breakpoint-md) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+.navLink {
+  color: $header-fg;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.desktopAuth {
+  display: none;
+  
+  @media (min-width: $mantine-breakpoint-md) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+.authButton {
+  white-space: nowrap;
+}
+
+// Mobile Menu Button
+.mobileMenuButton {
+  display: flex;
+  align-items: center;
+  margin-right: -0.5rem; // Compensate for hamburger internal padding
+  
+  @media (min-width: $mantine-breakpoint-md) {
+    display: none;
+  }
+}
+
+// Empty - removed global styles (they're now in burger-menu.scss)
+
+// Mobile Menu Content
+.mobileMenuContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem;
+}
+
+.mobileMenuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 2rem;
+}
+
+.mobileLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: $dark-gray;
+  height: 2.5rem;
+}
+
+.mobileLogoImage {
+  height: 100%;
+  width: auto;
+  display: flex;
+  align-items: center;
+  
+  img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+}
+
+.mobileLogoText {
+  font-family: var(--font-abolition);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1;
+  height: 100%;
+  display: flex;
   align-items: center;
 }
 
-.link {
-  display: block;
-  line-height: 1;
-  padding: 8px 12px;
-  border-radius: var(--mantine-radius-sm);
+.mobileCloseButton {
+  display: flex;
+  align-items: center;
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.mobileNavLink {
+  color: $dark-gray;
   text-decoration: none;
-  color: #fff;
-  font-size: var(--mantine-font-size-sm);
+  padding: 1rem;
+  font-size: 1.125rem;
   font-weight: 500;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease;
 
-  @mixin hover {
-    background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
-  }
-
-  [data-mantine-color-scheme] &[data-active] {
-    background-color: $primary;
-    color: $on-primary;
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
   }
 }
 
-.drawer {
-  &Header {
-    @include colors__header;
-  }
-
-  &Body {
-    @include colors__header;
-  }
-
-  &Close {
-    @include colors__header;
-
-    &:hover {
-      @include colors__header--inverse;
-    }
-  }
-
-  &Content {
-    @include colors__header;
-  }
-
-  &Title {
-    font-family: $font-header;
-  }
+.mobileAuth {
+  padding-top: 2rem;
+  border-top: 1px solid #eee;
+  margin-top: auto;
 }
