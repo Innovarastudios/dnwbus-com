@@ -1,0 +1,42 @@
+.paymentMethod {
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.depositHighlight {
+  background: linear-gradient(135deg, var(--mantine-color-schoolBusYellow-0), var(--mantine-color-schoolBusYellow-1));
+  border: 2px solid var(--mantine-color-schoolBusYellow-2);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, transparent, var(--mantine-color-schoolBusYellow-3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover::before {
+    opacity: 0.3;
+  }
+}
+
+.acknowledgmentSection {
+  background: var(--mantine-color-gray-0);
+  border: 2px dashed var(--mantine-color-gray-3);
+  transition: all 0.3s ease;
+
+  &.acknowledged {
+    background: var(--mantine-color-schoolBusYellow-0);
+    border-color: var(--mantine-color-schoolBusYellow-4);
+  }
+}

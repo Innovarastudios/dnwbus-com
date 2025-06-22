@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from 'react';
 import { Box, Button, Paper, ScrollArea, Text } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import { DnwTitle } from '@/components/DnwTitle';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -10,18 +11,31 @@ import classes from './TermsAndConditionsStep.module.css';
 interface TermsAndConditionsStepProps {
   onAgree: () => void;
   isLoading?: boolean;
+  termsContent?: string; // Pre-loaded terms content for SSR
 }
 
-export function TermsAndConditionsStep({ onAgree, isLoading }: TermsAndConditionsStepProps) {
+export function TermsAndConditionsStep({ onAgree, isLoading, termsContent }: TermsAndConditionsStepProps) {
   const [hasScrolledToBottom, setHasScrolledToBottom] = useState(false);
   const [isAgreed, setIsAgreed] = useState(false);
-  const [markdownContent, setMarkdownContent] = useState<string>('');
-  const [isLoadingContent, setIsLoadingContent] = useState(true);
+  const [markdownContent, setMarkdownContent] = useState<string>(termsContent || '');
+  const [isLoadingContent, setIsLoadingContent] = useState(!termsContent);
+  const [isMounted, setIsMounted] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
 
-  // Load markdown content
+  // Detect if we're on mobile (smaller screens) - only after mounting to avoid SSR issues
+  const isMobile = useMediaQuery('(max-width: 768px)');
+
+  // Track when component is mounted to avoid SSR/hydration issues
   useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // Load markdown content (only if not pre-loaded via props)
+  useEffect(() => {
+    // Skip loading if content was already provided via props
+    if (termsContent) return;
+
     const loadTermsContent = async () => {
       try {
         const response = await fetch('/content/terms-and-conditions.md');
@@ -42,10 +56,13 @@ export function TermsAndConditionsStep({ onAgree, isLoading }: TermsAndCondition
     };
 
     loadTermsContent();
-  }, []);
+  }, [termsContent]);
 
   const handleScroll = () => {
     if (!viewportRef.current) return;
+
+    // Only handle scroll on mobile
+    if (!isMobile) return;
 
     const { scrollTop, scrollHeight, clientHeight } = viewportRef.current;
     // Check if scrolled to bottom with 5px tolerance
@@ -56,13 +73,35 @@ export function TermsAndConditionsStep({ onAgree, isLoading }: TermsAndCondition
     }
   };
 
+  // On desktop, auto-enable the button after content loads
+  useEffect(() => {
+    // Only apply mobile/desktop logic after component is mounted and content is loaded
+    if (!isMounted || isLoadingContent) return;
+
+    if (!isMobile) {
+      console.log('Setting hasScrolledToBottom to true for desktop');
+      setHasScrolledToBottom(true);
+    } else {
+      // On mobile, reset to false to ensure scroll behavior works
+      console.log('Resetting hasScrolledToBottom to false for mobile');
+      setHasScrolledToBottom(false);
+    }
+  }, [isMobile, isLoadingContent, isMounted]);
+
   const handleAgree = () => {
     setIsAgreed(true);
     onAgree();
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+    <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      height: '100%',
+      minHeight: 0,
+      maxHeight: '100%',
+      overflow: 'hidden'
+    }}>
       <Box mb="md" flex={0}>
         <DnwTitle order={2} mb="xs">Terms and Conditions</DnwTitle>
         <Text size="sm" c="dimmed">
@@ -80,15 +119,20 @@ export function TermsAndConditionsStep({ onAgree, isLoading }: TermsAndCondition
           flexDirection: 'column',
           flex: 1,
           minHeight: 0,
+          maxHeight: '100%',
           position: 'relative',
         }}
       >
         <ScrollArea
           ref={scrollAreaRef}
           viewportRef={viewportRef}
-          onScrollPositionChange={handleScroll}
+          onScrollPositionChange={isMounted && isMobile ? handleScroll : undefined}
           className={classes.scrollArea}
-          style={{ flex: 1, minHeight: 0 }}
+          style={{
+            flex: 1,
+            minHeight: 0,
+            maxHeight: '100%',
+          }}
         >
           <Box p="lg" className={classes.termsContent}>
             {isLoadingContent ? (
@@ -112,7 +156,7 @@ export function TermsAndConditionsStep({ onAgree, isLoading }: TermsAndCondition
           </Box>
         </ScrollArea>
 
-        {!hasScrolledToBottom && (
+        {isMounted && !hasScrolledToBottom && isMobile && (
           <Box
             className={classes.scrollOverlay}
             style={{

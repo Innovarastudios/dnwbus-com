@@ -12,6 +12,7 @@ import { ChildInfo, SchoolOption, StudentInfoStep } from './steps/StudentInfoSte
 import { useRouter } from 'next/navigation';
 import { DoorToDoorSettings, DoorToDoorStep } from './steps/DoorToDoorStep/DoorToDoorStep';
 import { TermsAndConditionsStep } from './steps/TermsAndConditionsStep';
+import { PaymentPolicyStep } from './steps/PaymentPolicyStep';
 
 enum RegFormStep {
   ParentInfo = 0,
@@ -91,6 +92,7 @@ export interface RegistrationFormProps {
     }[]
   >;
   currentStep?: number;
+  termsContent?: string; // Pre-loaded terms content for SSR
 }
 
 export function RegistrationForm({
@@ -98,6 +100,7 @@ export function RegistrationForm({
   schools,
   routeOptionsBySchool,
   currentStep = RegFormStep.ParentInfo,
+  termsContent,
 }: RegistrationFormProps) {
   const [active, setActive] = useState(currentStep);
   const router = useRouter();
@@ -105,6 +108,14 @@ export function RegistrationForm({
   // Sync local state with route parameter changes
   useEffect(() => {
     setActive(currentStep);
+    // Reset terms agreement if navigating away from terms step
+    if (currentStep !== RegFormStep.TermsAndConditions) {
+      setHasAgreedToTerms(false);
+    }
+    // Reset payment policy acknowledgment if navigating away from payment policy step
+    if (currentStep !== RegFormStep.PaymentPolicy) {
+      setHasAcknowledgedPaymentPolicy(false);
+    }
   }, [currentStep]);
 
   // State for parent info form
@@ -152,6 +163,8 @@ export function RegistrationForm({
     payment: false,
   });
   const [finalReviewMode, setFinalReviewMode] = useState(false);
+  const [hasAgreedToTerms, setHasAgreedToTerms] = useState(false);
+  const [hasAcknowledgedPaymentPolicy, setHasAcknowledgedPaymentPolicy] = useState(false);
   const isAllAcknowledged = Object.values(acknowledged).every(Boolean);
 
   // Navigation functions
@@ -166,6 +179,10 @@ export function RegistrationForm({
     const nextStep = active + 1;
     setActive(nextStep);
     navigateToStep(nextStep);
+  };
+
+  const handleTermsAgreement = () => {
+    setHasAgreedToTerms(true);
   };
 
   const handlePrevious = () => {
@@ -222,11 +239,15 @@ export function RegistrationForm({
         />;
       case RegFormStep.TermsAndConditions:
         return <TermsAndConditionsStep
-          onAgree={handleNext}
+          onAgree={handleTermsAgreement}
           isLoading={isLoading}
+          termsContent={termsContent}
         />
       case RegFormStep.PaymentPolicy:
-        return <p>Payment policy</p>
+        return <PaymentPolicyStep
+          acknowledged={hasAcknowledgedPaymentPolicy}
+          onAcknowledgeChange={setHasAcknowledgedPaymentPolicy}
+        />
       case RegFormStep.OrderSummary:
         return <p>Order summary</p>
     }
@@ -237,6 +258,10 @@ export function RegistrationForm({
     currentStep={active}
     onNext={handleNext}
     onPrevious={handlePrevious}
+    isNextDisabled={
+      (active === RegFormStep.TermsAndConditions && !hasAgreedToTerms) ||
+      (active === RegFormStep.PaymentPolicy && !hasAcknowledgedPaymentPolicy)
+    }
   />;
 
   return (

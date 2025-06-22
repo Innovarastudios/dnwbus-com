@@ -3,6 +3,7 @@ import { checkAuth } from '@/lib/auth/utils';
 import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
 import { RegistrationFormRepository } from '@/lib/registration/registration';
 import { clientFromServerContext } from '@/lib/supabase/server';
+import { getTermsAndConditionsContent } from '@/lib/terms/server';
 import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 
@@ -187,6 +188,12 @@ export default async function RegisterStepPage({ params }: PageProps) {
     >,
   );
 
+  // Pre-load terms content for SSR if we're on the terms step
+  let termsContent: string | undefined;
+  if (params.step === 'terms-and-conditions') {
+    termsContent = await getTermsAndConditionsContent();
+  }
+
   return (
     <RegistrationForm
       initialData={data}
@@ -201,6 +208,7 @@ export default async function RegisterStepPage({ params }: PageProps) {
       }
       routeOptionsBySchool={routeOptionsBySchool}
       currentStep={STEP_NAME_TO_NUMBER[params.step]}
+      termsContent={termsContent}
     />
   );
 } 
