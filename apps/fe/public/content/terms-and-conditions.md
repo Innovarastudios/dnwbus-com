@@ -1,64 +1,117 @@
-# Terms and Conditions
+# Darchei Noam Ways Ltd. – Terms & Conditions
 
-**Last Updated: January 2025**
+## Registration Eligibility
+Registration for the upcoming school year will only be accepted if all outstanding balances from previous years have been paid in full.
 
-Welcome to Darchei Noam Ways! These terms and conditions outline the rules and regulations for the use of Darchei Noam Ways' bus transportation services.
+Please note that registration is not confirmed until you receive both:
 
-By registering for our services, we assume you accept these terms and conditions. Do not continue to use Darchei Noam Ways services if you do not agree to all of the terms and conditions stated on this page.
+A confirmation from DNW, and
 
-## 1. Service Agreement
+An official invoice issued by our office.
 
-By enrolling your child(ren) in our transportation service, you agree to the terms outlined in this agreement for the entire school year.
+If you have an outstanding balance, please contact the DNW office directly to make arrangements for settlement before attempting to register.
 
-Transportation services are provided based on predetermined routes and schedules. Any changes to routes or schedules will be communicated in advance when possible.
+## Payment Policy
+Tuition and transportation fees are divided into 10 equal instalments, payable over 10 months.
 
-## 2. Payment Terms
+The **first payment must be received by August 15**.
 
-Payment for transportation services is due according to the payment schedule selected during registration. Late payments may result in suspension of service.
+Subsequent instalments will be billed on the **1st day of each month beginning October 1** until all 10 payments have been made.
 
-All fees are non-refundable except in cases of service cancellation by Darchei Noam Ways.
+There is a **2.4% surcharge** for credit card payments using Visa, Mastercard, or American Express.
 
-## 3. Safety and Conduct
+A **valid credit card will be securely kept on file** for all families, **regardless of the selected payment method**. Alternative payment arrangements (e.g., cheque or EFT) must be discussed and approved with the **DNW Registration Department**.
 
-Students must follow all safety rules and driver instructions while on the bus. This includes:
+**Late payments**, or **credit card declines**, will incur a **$25 administration fee** if payment is not received within **5 business days** of the due date.
+If payment remains outstanding after this grace period, **bus service for the student will be suspended** due to non-payment.
 
-- Remaining seated while the bus is in motion
-- Keeping aisles clear of bags and belongings
-- Following the driver's instructions at all times
-- Treating other students and staff with respect
+**Bounced cheques** will incur **all applicable bank fees**, in addition to a **$25 administrative fee** charged by DNW.
 
-Repeated violations of safety rules may result in suspension or termination of transportation privileges.
+## Pick-Up and Drop-Off Procedures
+Our routes are impacted by traffic, weather, construction, and other unpredictable factors. We strive to maintain a reliable schedule and appreciate your cooperation in ensuring smooth operations.
 
-## 4. Pickup and Drop-off
+## Parent & Student Expectations:
+- Students must be at the designated pick-up point at least 5 minutes before the scheduled time.
+- If picked up from a residence, students should wait at the front door 5 minutes in advance.
+- Students must wait in a single-file line, avoiding pushing or roughhousing.
+- Students must not board the bus until the driver opens the door and gives a clear signal.
+- The driver will not wait for late arrivals nor depart early.
+- At drop-off, the designated adult must be at the stop at least 5 minutes before arrival time.
+- If a child is not met as expected, parents must call the DNW office to arrange pickup.
 
-Parents/guardians are responsible for ensuring children are at the designated pickup location on time. Buses will wait a maximum of 2 minutes at each stop.
+## 🚫 IMPORTANT SAFETY NOTICE
+Do **NOT chase or attempt to stop the bus** once it has departed a stop.
+Our drivers are trained not to respond to flag-downs for safety reasons. Repeated violations of this rule will result in **immediate suspension of service with no refund**.
 
-An authorized adult must be present at the drop-off location for students in grades K-3. If no authorized adult is present, the child will be returned to school.
+## Bus Identification and Seating Arrangements
+**Photo ID bus cards** will be issued to all registered students prior to the start of the school year. These must be brought daily and may be required for boarding.
 
-## 5. Weather and Emergencies
+Seating arrangements are determined by the DNW office and are based on factors such as safety, supervision needs, and route logistics.
 
-In case of inclement weather or emergencies, service may be delayed or cancelled. We will make every effort to notify parents as soon as possible through our communication system.
+All students must sit in their assigned seats as per the official seating chart provided by DNW. These assignments are mandatory and must be followed at all times.
 
-Parents are responsible for having alternative transportation arrangements in case of service disruptions.
+Failure to comply with assigned seating may result in disciplinary action as outlined in the Passenger Conduct Policy below.
 
-## 6. Liability
+## Passenger Conduct Policy
+To ensure a safe and respectful environment, all passengers are expected to follow these rules:
 
-Darchei Noam Ways maintains appropriate insurance coverage for all vehicles and operations. However, we are not responsible for personal items left on buses.
+- Remain seated at all times while the vehicle is moving.
 
-Parents/guardians agree to indemnify and hold harmless Darchei Noam Ways from any claims arising from their child's behavior that causes injury or damage.
+- No eating or drinking on the bus.
+- No throwing objects inside or outside the vehicle.
+- Use respectful, appropriate language at a low volume.
+- Treat DNW property with care — no standing on seats, writing on surfaces, or damaging equipment.
+- Bullying, harassment, or any form of abuse (verbal or physical) is strictly prohibited.
+- Respect fellow passengers’ property — no touching or interfering with others’ belongings.
+- Follow the driver’s instructions at all times.
+- Avoid any behaviour that may endanger the safety of others or distract the driver.
 
-## 7. Privacy
+## Consequences for Misconduct:
+DNW is committed to maintaining a safe and respectful environment for all passengers and drivers. Inappropriate conduct on the bus will be addressed promptly and in collaboration with relevant stakeholders.
 
-We respect your privacy and will only use personal information for the purpose of providing transportation services. We will not share your information with third parties except as required by law.
+- **1st Offense**: Written warning issued to parents/guardians
+- **2nd Offense**: One-week suspension from service
+- **3rd Offense**: Permanent removal from service, **no refund issued**
 
-## 8. Modifications
+## 🔔 Important Note:
+DNW works closely with the **school administration** and, when appropriate, **Rabbinic leaders** to address behavioural concerns.
+Please be advised that any incidents of serious or repeated misconduct will be reported to the student’s school. Further disciplinary action may be taken at the school’s discretion in addition to DNW’s response.
 
-Darchei Noam Ways reserves the right to modify these terms and conditions at any time. Parents will be notified of any significant changes.
+## Vandalism or Willful Damage
+- Parents/guardians will be held financially responsible for any damage caused by their children.
+- DNW will seek full reimbursement for repair or replacement costs.
+- In cases involving multiple individuals, families must determine shared liability privately. DNW will issue a single invoice and expects full payment.
+- Failure to pay for damages will result in suspension of services.
+- DNW reserves the right to suspend service at its discretion, pending review of serious or repeated incidents.
 
-## 9. Contact Information
+## Privacy Policy
+DNW collects and manages personal information to provide safe and efficient transportation services. This includes:
 
-For questions or concerns regarding these terms and conditions, please contact us at:
+- Student and parent names, contact details, emergency contacts, ID numbers, medical info, and behavioural records (including audio/video footage).
+- Information is collected through schools or directly from parents/guardians.
 
-**Phone:** 416-642-2006  
-**Email:** office@dnwbus.com  
-**Address:** 147 Overbrook Place, Toronto, ON M3H 4R1 
+### Video & Audio Recordings
+Some buses are equipped with cameras that record video and audio. Cameras are clearly visible.
+Footage may be shared with schools or law enforcement for safety, behaviour review, or legal purposes.
+
+### Information Usage & Sharing
+Personal data is only used to deliver our services and is shared:
+
+- With schools and school boards
+- With subcontractors (bound by similar privacy obligations)
+- With law enforcement, where legally required
+
+Information is stored securely in paper and digital formats. You may access or request corrections to your data by contacting our Privacy Officer.
+
+## Policy Updates
+This policy may be updated periodically. Material changes will be communicated and, where required, additional consent will be requested.
+
+## Acknowledgment and Agreement
+We really **appreciate your choosing Darchei Noam Ways Ltd.** to serve your transportation needs. Your cooperation in adhering to our policies helps us maintain a safe, reliable, and respectful environment for all students and families.
+
+Please **click "I agree" below** to indicate that you have read, understood, and agree to comply with the terms and conditions outlined above.
+
+By continuing to register, you indicate that you agree to this document. By agreeing to this document, you also acknowledge the following:
+
+- **A valid credit card will be kept securely on file**, even if you opt for an alternative payment method (e.g., EFT or cheque).
+- Any alternative arrangements must be discussed and approved with the **DNW Registration Department**.

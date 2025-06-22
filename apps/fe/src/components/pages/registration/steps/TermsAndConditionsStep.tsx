@@ -97,9 +97,9 @@ export function TermsAndConditionsStep({ onAgree, isLoading }: TermsAndCondition
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
-                  h1: ({ children }) => <DnwTitle order={1} mb="md">{children}</DnwTitle>,
+                  h1: ({ children }) => <DnwTitle order={3} mb="md">{children}</DnwTitle>,
                   h2: ({ children }) => <DnwTitle order={3} size="h4" mt="lg" mb="sm">{children}</DnwTitle>,
-                  h3: ({ children }) => <DnwTitle order={4} size="h5" mt="md" mb="sm">{children}</DnwTitle>,
+                  h3: ({ children }) => <DnwTitle order={3} size="h5" mt="md" mb="sm">{children}</DnwTitle>,
                   p: ({ children }) => <Text mb="md">{children}</Text>,
                   ul: ({ children }) => <Box component="ul" ml="xl" mb="md">{children}</Box>,
                   li: ({ children }) => <Text component="li" mb="xs">{children}</Text>,
