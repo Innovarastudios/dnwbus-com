@@ -8,7 +8,7 @@ export interface ButtonProps extends MantineButtonProps {
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, classNames, radius = 'lg', ...props }, ref) => {
+  ({ className, classNames, radius = 'md', ...props }, ref) => {
     return (
       <MantineButton
         ref={ref}
@@ -16,7 +16,6 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={clsx(classes.button, className)}
         classNames={{
           ...classNames,
-          root: clsx(classes.root, classNames?.root),
         }}
         {...props}
       />
