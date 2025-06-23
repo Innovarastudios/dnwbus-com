@@ -122,7 +122,7 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                   <TextInput
                     required
                     label="First Name"
-                    placeholder="Jane"
+                    placeholder="Ploni"
                     {...form.getInputProps('firstName')}
                     classNames={{
                       input: clsx({

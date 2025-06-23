@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CHROMATIC: true
+      STORYBOOK: true
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -45,4 +46,7 @@ jobs:
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           workingDir: apps/fe
+        env:
+          CHROMATIC: true
+          STORYBOOK: true
 

@@ -47,38 +47,39 @@ export default function RouteOptionShow() {
 
               {routeOptionData?.is_door_to_door_offered && (
                 <Stack gap="xs">
-                  {routeOptionData.door_to_door_price_per_family_units !==
-                    null && (
-                    <Group>
-                      <Text fw={600}>
-                        Door-to-Door Base Price (First Child):
-                      </Text>
-                      <Text>
-                        +$
-                        {(
-                          routeOptionData.door_to_door_price_per_family_units /
-                          100
-                        ).toFixed(2)}{' '}
-                        {routeOptionData.price_currency}
-                      </Text>
-                    </Group>
-                  )}
+                  {(routeOptionData.door_to_door_price_per_family_units !== null ||
+                    routeOptionData.door_to_door_price_per_student_units !== null) && (
+                      <Group>
+                        <Text fw={600}>
+                          Door-to-Door Base Price (First Child):
+                        </Text>
+                        <Text>
+                          +$
+                          {(
+                            ((routeOptionData.door_to_door_price_per_family_units || 0) +
+                              (routeOptionData.door_to_door_price_per_student_units || 0)) /
+                            100
+                          ).toFixed(2)}{' '}
+                          {routeOptionData.price_currency}
+                        </Text>
+                      </Group>
+                    )}
                   {routeOptionData.door_to_door_price_per_student_units !==
                     null && (
-                    <Group>
-                      <Text fw={600}>
-                        Door-to-Door Price (Additional Children):
-                      </Text>
-                      <Text>
-                        +$
-                        {(
-                          routeOptionData.door_to_door_price_per_student_units /
-                          100
-                        ).toFixed(2)}{' '}
-                        {routeOptionData.price_currency}
-                      </Text>
-                    </Group>
-                  )}
+                      <Group>
+                        <Text fw={600}>
+                          Door-to-Door Price (Additional Children):
+                        </Text>
+                        <Text>
+                          +$
+                          {(
+                            routeOptionData.door_to_door_price_per_student_units /
+                            100
+                          ).toFixed(2)}{' '}
+                          {routeOptionData.price_currency}
+                        </Text>
+                      </Group>
+                    )}
                 </Stack>
               )}
             </Stack>
