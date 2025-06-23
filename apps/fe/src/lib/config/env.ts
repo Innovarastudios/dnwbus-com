@@ -14,6 +14,7 @@ const productionSchema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.string(),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string(),
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string(),
+  NEXT_PUBLIC_URL: z.string().optional(),
   QB_ENVIRONMENT: z.enum(['mock', 'sandbox', 'production']).default('mock'),
   QB_CLIENT_ID: z.string().optional(),
   QB_CLIENT_SECRET: z.string().optional(),
@@ -35,9 +36,18 @@ export type Env = z.infer<typeof productionSchema>;
 
 // Parse environment variables with better error handling
 const envVars = {
-  NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
-  NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
+  NEXT_PUBLIC_SUPABASE_URL:
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    (shouldAllowMissing ? '' : undefined),
+  NEXT_PUBLIC_SUPABASE_ANON_KEY:
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    (shouldAllowMissing ? '' : undefined),
+  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY:
+    process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ||
+    (shouldAllowMissing ? '' : undefined),
+  NEXT_PUBLIC_URL:
+    process.env.NEXT_PUBLIC_URL ||
+    (shouldAllowMissing ? 'http://localhost:3000' : undefined),
   QB_ENVIRONMENT: process.env.QB_ENVIRONMENT,
   QB_CLIENT_ID: process.env.QB_CLIENT_ID,
   QB_CLIENT_SECRET: process.env.QB_CLIENT_SECRET,

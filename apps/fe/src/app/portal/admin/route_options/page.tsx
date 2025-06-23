@@ -53,7 +53,8 @@ const columns: ColumnDef<IRouteOption>[] = [
             Available
           </Badge>
           <Text size="xs">
-            {perFamily && `+$${(perFamily / 100).toFixed(2)} first child`}
+            {(perFamily || perStudent) &&
+              `+$${(((perFamily || 0) + (perStudent || 0)) / 100).toFixed(2)} first child`}
             {perFamily && perStudent && ', '}
             {perStudent && `+$${(perStudent / 100).toFixed(2)} each additional`}
           </Text>

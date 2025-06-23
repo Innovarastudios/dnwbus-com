@@ -47,8 +47,10 @@ export default function RouteOptionShow() {
 
               {routeOptionData?.is_door_to_door_offered && (
                 <Stack gap="xs">
-                  {routeOptionData.door_to_door_price_per_family_units !==
-                    null && (
+                  {(routeOptionData.door_to_door_price_per_family_units !==
+                    null ||
+                    routeOptionData.door_to_door_price_per_student_units !==
+                      null) && (
                     <Group>
                       <Text fw={600}>
                         Door-to-Door Base Price (First Child):
@@ -56,7 +58,10 @@ export default function RouteOptionShow() {
                       <Text>
                         +$
                         {(
-                          routeOptionData.door_to_door_price_per_family_units /
+                          ((routeOptionData.door_to_door_price_per_family_units ||
+                            0) +
+                            (routeOptionData.door_to_door_price_per_student_units ||
+                              0)) /
                           100
                         ).toFixed(2)}{' '}
                         {routeOptionData.price_currency}

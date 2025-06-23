@@ -14,8 +14,8 @@
     "prettier:check": "turbo run prettier:check",
     "fix": "turbo run fix",
     "supabase:codegen": "turbo run supabase:codegen",
-    "e2e": "turbo run e2e --filter=e2e",
-    "build-storybook": "pnpm --filter fe run build-storybook",
+    "e2e": "turbo run e2e",
+    "build-storybook": "turbo run build-storybook",
     "qb:test": "pnpm --filter fe exec tsx tests/quickbooks.test.ts",
     "clean": "rm -rf .turbo && rm -rf node_modules/.cache && pnpm -r exec rm -rf .turbo .next .cache"
   },

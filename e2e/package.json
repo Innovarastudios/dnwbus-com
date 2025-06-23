@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "description": "E2E tests for DNWbus.com",
   "scripts": {
-    "e2e": "cucumber-js --require-module tsx"
+    "e2e": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js",
+    "test": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^11.3.0",
