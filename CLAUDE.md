@@ -191,16 +191,10 @@ See `/docs/MODEL.md` for full schema diagram.
 
 - Do not ever start a dev server in-process unless you are asked to. First, check if a server is already running and, if not, provide the command to run the server and wait for me to run it. When the sev server is running, you do not need to run any command to see your changes reflected. You can simply edit a file and then refresh the page
 
-## Testing and Quality Assurance
-
-- **UI Testing Best Practices**:
-  - Whenever you finish a UI task, reload the page in playwright and check for any errors in the browser console of visual bugs
-
-## Playwright Tools
-
-- **Playwright Workflow**:
-  - Unless you are performaning tasks for playwright to run in a tool or test suite, you should always prefer to use your own playwright mcp tool over running the playwright cli
-
 ## Development Workflow Warnings
 
 - Do not ever start a dev server without explicit permission. Use the dev server already running on port 3000
+
+## Memories
+
+- We use pnpm in this monorepo

@@ -5,8 +5,28 @@ import { Create } from '@/components/admin';
 import { MoneyInput } from '@/components/fields';
 import { useForm } from '@/hooks/admin';
 
+interface RouteOptionFormValues {
+  name: string;
+  price_units: number;
+  is_door_to_door_offered: boolean;
+  doorToDoorBasePriceFirstChildUnits: number | null;
+  doorToDoorAdditionalChildrenUnits: number | null;
+  [key: string]: unknown; // Index signature for Record compatibility
+}
+
+interface RouteOptionDatabaseValues {
+  name: string;
+  price_units: number;
+  is_door_to_door_offered: boolean;
+  door_to_door_price_per_family_units: number | null;
+  door_to_door_price_per_student_units: number | null;
+  [key: string]: unknown; // Index signature for Record compatibility
+}
+
 // Transform admin form values to database format
-const transformFormToDatabase = (values: any) => {
+const transformFormToDatabase = (
+  values: RouteOptionFormValues,
+): RouteOptionDatabaseValues => {
   const {
     doorToDoorBasePriceFirstChildUnits,
     doorToDoorAdditionalChildrenUnits,
@@ -22,7 +42,8 @@ const transformFormToDatabase = (values: any) => {
     ...rest,
     // Database stores family base (no children) + per child separately
     door_to_door_price_per_family_units: familyPrice > 0 ? familyPrice : null,
-    door_to_door_price_per_student_units: studentPrice > 0 ? studentPrice : null,
+    door_to_door_price_per_student_units:
+      studentPrice > 0 ? studentPrice : null,
   };
 };
 

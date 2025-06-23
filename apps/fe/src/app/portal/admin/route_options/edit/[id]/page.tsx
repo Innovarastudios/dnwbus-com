@@ -1,13 +1,34 @@
 'use client';
 
+import React from 'react';
+import type { HttpError } from '@refinedev/core';
 import { Checkbox, ScrollArea, Stack, TextInput } from '@mantine/core';
 import { Edit } from '@/components/admin';
 import { MoneyInput } from '@/components/fields';
 import { useForm } from '@/hooks/admin';
-import React from 'react';
+
+interface RouteOptionFormValues {
+  name: string;
+  price_units: number;
+  is_door_to_door_offered: boolean;
+  doorToDoorBasePriceFirstChildUnits: number | null;
+  doorToDoorAdditionalChildrenUnits: number | null;
+  [key: string]: unknown; // Index signature for Record compatibility
+}
+
+interface RouteOptionDatabaseValues {
+  name: string;
+  price_units: number;
+  is_door_to_door_offered: boolean;
+  door_to_door_price_per_family_units: number | null;
+  door_to_door_price_per_student_units: number | null;
+  [key: string]: unknown; // Index signature for Record compatibility
+}
 
 // Transform database values to admin-friendly form values
-const transformDatabaseToForm = (data: any) => {
+const transformDatabaseToForm = (
+  data: RouteOptionDatabaseValues,
+): RouteOptionFormValues => {
   if (!data) return data;
 
   const {
@@ -18,7 +39,8 @@ const transformDatabaseToForm = (data: any) => {
 
   // Calculate admin-friendly "base price (first child)" = family_price + student_price
   const adminBasePrice =
-    (door_to_door_price_per_family_units || 0) + (door_to_door_price_per_student_units || 0);
+    (door_to_door_price_per_family_units || 0) +
+    (door_to_door_price_per_student_units || 0);
 
   return {
     ...rest,
@@ -30,7 +52,9 @@ const transformDatabaseToForm = (data: any) => {
 };
 
 // Transform admin form values to database format
-const transformFormToDatabase = (values: any) => {
+const transformFormToDatabase = (
+  values: RouteOptionFormValues,
+): RouteOptionDatabaseValues => {
   const {
     doorToDoorBasePriceFirstChildUnits,
     doorToDoorAdditionalChildrenUnits,
@@ -46,26 +70,35 @@ const transformFormToDatabase = (values: any) => {
     ...rest,
     // Database stores family base (no children) + per child separately
     door_to_door_price_per_family_units: familyPrice > 0 ? familyPrice : null,
-    door_to_door_price_per_student_units: studentPrice > 0 ? studentPrice : null,
+    door_to_door_price_per_student_units:
+      studentPrice > 0 ? studentPrice : null,
   };
 };
 
 export default function EditRouteOption() {
-  const { saveButtonProps, getInputProps, values, refineCore, initialize } = useForm({
-    initialValues: {
-      name: '',
-      price_units: 0,
-      is_door_to_door_offered: false,
-      doorToDoorBasePriceFirstChildUnits: null,
-      doorToDoorAdditionalChildrenUnits: null,
-    },
-    transformValues: transformFormToDatabase,
-  });
+  const { saveButtonProps, getInputProps, values, refineCore, initialize } =
+    useForm<
+      RouteOptionDatabaseValues,
+      HttpError,
+      RouteOptionFormValues,
+      RouteOptionDatabaseValues
+    >({
+      initialValues: {
+        name: '',
+        price_units: 0,
+        is_door_to_door_offered: false,
+        doorToDoorBasePriceFirstChildUnits: null,
+        doorToDoorAdditionalChildrenUnits: null,
+      },
+      transformValues: transformFormToDatabase,
+    });
 
   // Transform the loaded data for the form
   React.useEffect(() => {
     if (refineCore.query?.data?.data) {
-      const transformedData = transformDatabaseToForm(refineCore.query.data.data);
+      const transformedData = transformDatabaseToForm(
+        refineCore.query.data.data as RouteOptionDatabaseValues,
+      );
       initialize(transformedData);
     }
   }, [refineCore.query?.data, initialize]);
