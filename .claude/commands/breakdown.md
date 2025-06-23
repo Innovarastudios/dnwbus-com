@@ -1,0 +1,3 @@
+# Breaking down some tasks
+
+Help me break down the task of "$ARGUMENTS" into small steps. Plan out the steps with me, initially saving your work in the docs/plans/ directory in a new file. As we discuss, iterate on the plan by suggesting edits to the plan's markdown file. The goal is to break down the work into manageable chunks and get a full picture of the current state, the goals, and the roadmap.
