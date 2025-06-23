@@ -1,10 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
-import { Stack } from '@mantine/core';
+import { LoadingOverlay, Stack } from '@mantine/core';
 import {
   DnwStepper,
   FormControls,
@@ -12,6 +11,8 @@ import {
   StepData,
 } from '@/components/DnwStepper';
 import { GeocodedAddress } from '@/components/fields/text/AddressInput/hooks/usePlacesAutocomplete';
+import { useAuthClient } from '@/hooks/useAuthClient';
+import { useRegistrationSync } from '@/hooks/useRegistrationSync';
 import { StudentDto } from '@/lib/registration/interfaces';
 import {
   DoorToDoorSettings,
@@ -116,7 +117,9 @@ export function RegistrationForm({
   termsContent,
 }: RegistrationFormProps) {
   const [active, setActive] = useState(currentStep);
-  const router = useRouter();
+  const { syncAndNavigate } = useRegistrationSync();
+  const authClient = useAuthClient();
+  const [userEmail, setUserEmail] = useState<string>('');
 
   // Sync local state with route parameter changes
   useEffect(() => {
@@ -131,6 +134,17 @@ export function RegistrationForm({
     }
   }, [currentStep]);
 
+  // Get user email
+  useEffect(() => {
+    if (authClient) {
+      authClient.getUser().then((user) => {
+        if (user?.email) {
+          setUserEmail(user.email);
+        }
+      });
+    }
+  }, [authClient]);
+
   // State for parent info form
   const [parentInfo, setParentInfo] = useState({
     prefix: initialData?.prefix || '',
@@ -142,57 +156,112 @@ export function RegistrationForm({
     address_components: initialData?.address_components || null,
   });
 
-  const [childrenInfo, setChildrenInfo] = useState<ChildInfo[]>(
-    initialData?.students?.map((student) => ({
-      name: student.name,
-      age: student.age,
-      grade: student.grade,
-      school_id: student.schoolId,
-      route_option_id: student.routeOptionId,
-    })) || [
-      {
-        name: '',
-      },
-    ],
-  );
+  const [childrenInfo, setChildrenInfo] = useState<ChildInfo[]>(() => {
+    const mappedStudents =
+      initialData?.students?.map((student) => ({
+        name: student.name || '',
+        age: student.age,
+        grade: student.grade,
+        school_id: student.schoolId,
+        route_option_id: student.routeOptionId,
+        door_to_door_selected: student.doorToDoorSelected,
+        door_to_door_pickup_address: student.doorToDoorPickupAddress,
+      })) || [];
+
+    // Ensure there's always at least one child
+    if (mappedStudents.length === 0) {
+      return [
+        {
+          name: '',
+          age: undefined,
+          grade: undefined,
+          school_id: undefined,
+          route_option_id: undefined,
+          door_to_door_selected: undefined,
+          door_to_door_pickup_address: undefined,
+        },
+      ];
+    }
+
+    return mappedStudents;
+  });
 
   const [doorToDoorSettings, setDoorToDoorSettings] =
     useState<DoorToDoorSettings>(
       initialData?.students?.reduce((acc, student) => {
-        if (student.routeOptionId) {
+        if (student.routeOptionId && student.doorToDoorSelected) {
           acc[student.routeOptionId] = true;
         }
         return acc;
       }, {} as DoorToDoorSettings) || {},
     );
 
-  const [isLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [hasAgreedToTerms, setHasAgreedToTerms] = useState(false);
   const [hasAcknowledgedPaymentPolicy, setHasAcknowledgedPaymentPolicy] =
     useState(false);
 
   // Navigation functions
-  const navigateToStep = (stepNumber: number) => {
-    const stepName = STEP_NUMBER_TO_NAME[stepNumber];
-    if (stepName) {
-      router.push(`/portal/register/${stepName}`, { scroll: false });
-    }
+  // const navigateToStep = (stepNumber: number) => {
+  //   const stepName = STEP_NUMBER_TO_NAME[stepNumber];
+  //   if (stepName) {
+  //     router.push(`/portal/register/${stepName}`, { scroll: false });
+  //   }
+  // };
+
+  const buildSyncData = () => {
+    return {
+      parentInfo: {
+        ...parentInfo,
+        email: userEmail || parentInfo.email,
+      },
+      students: childrenInfo,
+      doorToDoorSettings,
+      hasAgreedToTerms,
+      hasAcknowledgedPaymentPolicy,
+    };
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     const nextStep = active + 1;
-    setActive(nextStep);
-    navigateToStep(nextStep);
+    const nextStepName = STEP_NUMBER_TO_NAME[nextStep];
+
+    if (nextStepName) {
+      setIsLoading(true);
+      try {
+        // Sync data before navigating
+        await syncAndNavigate(
+          buildSyncData(),
+          `/portal/register/${nextStepName}`,
+        );
+        setActive(nextStep);
+      } finally {
+        setIsLoading(false);
+      }
+    }
   };
 
   const handleTermsAgreement = () => {
     setHasAgreedToTerms(true);
   };
 
-  const handlePrevious = () => {
+  const handlePrevious = async () => {
     const prevStep = active - 1;
-    setActive(prevStep);
-    navigateToStep(prevStep);
+    const prevStepName = STEP_NUMBER_TO_NAME[prevStep];
+
+    if (prevStepName) {
+      setIsLoading(true);
+      try {
+        // Sync data before navigating back
+        await syncAndNavigate(
+          buildSyncData(),
+          `/portal/register/${prevStepName}`,
+        );
+        setActive(prevStep);
+      } finally {
+        setIsLoading(false);
+      }
+    }
   };
 
   const formattedRouteOptionsBySchool = mapValues(
@@ -293,7 +362,13 @@ export function RegistrationForm({
   );
 
   return (
-    <Stack p="md" h="100%" align="space-between">
+    <Stack p="md" h="100%" align="space-between" pos="relative">
+      <LoadingOverlay
+        visible={isLoading}
+        zIndex={1000}
+        overlayProps={{ radius: 'sm', blur: 2 }}
+        loaderProps={{ color: 'schoolBusYellow', type: 'bars' }}
+      />
       {header}
       {body}
       {footer}

@@ -137,3 +137,6 @@ dist
 .turbo
 
 storybook-static
+/debug
+/screenshots
+/screenshots-auth

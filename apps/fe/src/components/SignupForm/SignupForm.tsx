@@ -21,6 +21,7 @@ export interface SignupFormProps {
 export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
   const [message, setMessage] = useState(initialMessage);
   const [submitted, setSubmitted] = useState(false);
+  console.log('SignupForm rendered');
 
   const form = useForm({
     initialValues: {
@@ -37,7 +38,18 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
         value.length === 0 ? 'First name is required' : null,
       lastName: (value) =>
         value.length === 0 ? 'Last name is required' : null,
-      email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Invalid email'),
+      email: (value) => {
+        console.log('Email validation called with value:', value);
+        if (!value || value.length === 0) {
+          return 'Email is required';
+        }
+        // RFC-compliant email regex that allows + and other valid characters
+        const emailRegex =
+          /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+        const isValid = emailRegex.test(value);
+        console.log('Email validation result:', isValid);
+        return isValid ? null : 'Invalid email';
+      },
       phoneNumber: (value) =>
         value.length === 0 ? 'Phone number is required' : null,
       password: (value) =>
@@ -75,29 +87,46 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
             </Alert>
           )}
           <form
-            onSubmit={form.onSubmit(
-              async (values) => {
-                setSubmitted(true);
-                const authClient = await getAuthClient();
-                try {
-                  await authClient.signUp(values.email, values.password, {
-                    first_name: values.firstName,
-                    last_name: values.lastName,
-                    prefix: values.prefix || undefined,
-                    phone_number: values.phoneNumber,
-                  });
-                  setMessage(
-                    'A confirmation link has been sent to your email.',
+            onSubmit={(e) => {
+              e.preventDefault();
+              console.log('Form submit event triggered');
+              console.log('Current form values:', form.values);
+              form.onSubmit(
+                async (values) => {
+                  console.log('Form submitted with values:', values);
+                  setSubmitted(true);
+                  const authClient = await getAuthClient();
+                  try {
+                    console.log('Calling authClient.signUp...');
+                    await authClient.signUp(values.email, values.password, {
+                      first_name: values.firstName,
+                      last_name: values.lastName,
+                      prefix: values.prefix || undefined,
+                      phone_number: values.phoneNumber,
+                    });
+                    console.log('Signup successful!');
+                    setMessage(
+                      'A confirmation link has been sent to your email.',
+                    );
+                    // Don't reset form - let user keep their data
+                  } catch (error) {
+                    console.error('Signup error:', error);
+                    setMessage(
+                      'An error occurred during signup. Please try again.',
+                    );
+                    // Do NOT reset form on error
+                  }
+                },
+                (errors) => {
+                  console.log('Form validation failed:', errors);
+                  console.log(
+                    'Form values at validation failure:',
+                    form.values,
                   );
-                } catch (error) {
-                  console.error(error);
-                  setMessage(
-                    'An error occurred during signup. Please try again.',
-                  );
-                }
-              },
-              () => setSubmitted(true),
-            )}
+                  setSubmitted(true);
+                },
+              )();
+            }}
           >
             <Stack>
               <Grid>

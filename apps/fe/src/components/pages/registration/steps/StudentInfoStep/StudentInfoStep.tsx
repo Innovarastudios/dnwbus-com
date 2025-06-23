@@ -18,7 +18,6 @@ export interface ChildInfo {
   route_option_id?: number;
   door_to_door_selected?: boolean;
   door_to_door_pickup_address?: string;
-  door_to_door_special_instructions?: string;
 }
 
 export interface SchoolOption {
@@ -82,7 +81,18 @@ export function StudentInfoStep({
   };
 
   const handleAddChild = () => {
-    onChange((prev) => [...prev, { name: '' }]);
+    onChange((prev) => [
+      ...prev,
+      {
+        name: '',
+        age: undefined,
+        grade: undefined,
+        school_id: undefined,
+        route_option_id: undefined,
+        door_to_door_selected: undefined,
+        door_to_door_pickup_address: undefined,
+      },
+    ]);
   };
 
   const handleSlideClick = (idx: number) => {

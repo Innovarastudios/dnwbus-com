@@ -248,7 +248,7 @@ importers:
         specifier: ^1.53.0
         version: 1.53.1
       tsx:
-        specifier: ^4.19.4
+        specifier: ^4.20.3
         version: 4.20.3
 
   packages/emails:
@@ -9549,7 +9549,7 @@ snapshots:
       json-schema-typed: 7.0.3
       onetime: 5.1.2
       pkg-up: 3.1.0
-      semver: 7.5.2
+      semver: 7.7.2
 
   confbox@0.2.2: {}
 

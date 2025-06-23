@@ -99,7 +99,11 @@ export function TermsAndConditionsStep({
                     {children}
                   </DnwTitle>
                 ),
-                p: ({ children }) => <Text mb="md">{children}</Text>,
+                p: ({ children }) => (
+                  <Box component="p" mb="md">
+                    {children}
+                  </Box>
+                ),
                 ul: ({ children }) => (
                   <Box component="ul" ml="xl" mb="md">
                     {children}
@@ -131,11 +135,7 @@ export function TermsAndConditionsStep({
           onClick={handleAgree}
           loading={isLoading}
           color="schoolBusYellow"
-          className={
-            isAgreed || isLoading
-              ? classes.disabledButton
-              : ''
-          }
+          className={isAgreed || isLoading ? classes.disabledButton : ''}
         >
           {isAgreed ? 'Agreed' : 'I Agree'}
         </Button>

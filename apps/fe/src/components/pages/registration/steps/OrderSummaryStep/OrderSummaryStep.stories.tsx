@@ -3,7 +3,6 @@ import { Money } from 'ts-money';
 import { OrderSummaryStep } from './OrderSummaryStep';
 
 const meta: Meta<typeof OrderSummaryStep> = {
-  title: 'Registration/Steps/OrderSummaryStep',
   component: OrderSummaryStep,
   parameters: {
     layout: 'padded',
@@ -257,7 +256,48 @@ export const NoDiscounts: Story = {
     docs: {
       description: {
         story:
-          'Single child scenario with no discounts applied. Shows the basic pricing structure.',
+          'Single child scenario with door-to-door service. No discounts are applied since there\'s only one child.',
+      },
+    },
+  },
+};
+
+export const NoDiscountsNoDoorToDoor: Story = {
+  args: {
+    parentInfo: {
+      ...mockParentInfo,
+      first_name: 'David',
+      last_name: 'Anderson',
+      email: 'david.anderson@email.com',
+    },
+    students: [
+      {
+        name: 'Emily Anderson',
+        age: 10,
+        grade: '5',
+        school_id: 1,
+        route_option_id: 1,
+      },
+      {
+        name: 'James Anderson',
+        age: 7,
+        grade: '2',
+        school_id: 2,
+        route_option_id: 2,
+      },
+    ],
+    schools: mockSchools,
+    routeOptions: mockRouteOptions,
+    doorToDoorSettings: {}, // No door-to-door service selected
+    taxRate: 0.13,
+    onEditParentInfo: () => console.log('Edit parent info'),
+    onEditStudents: () => console.log('Edit students'),
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Multiple children on different routes with no door-to-door service selected. Shows the simplest payment summary with just "Subtotal" (not "Subtotal After Discounts").',
       },
     },
   },

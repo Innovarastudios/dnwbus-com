@@ -5,11 +5,13 @@
   "description": "E2E tests for DNWbus.com",
   "scripts": {
     "e2e": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js",
-    "test": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js"
+    "test": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js",
+    "capture:screenshots": "tsx scripts/capture-screenshots.ts",
+    "capture:registration": "tsx scripts/capture-registration-authenticated.ts"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^11.3.0",
     "@playwright/test": "^1.53.0",
-    "tsx": "^4.19.4"
+    "tsx": "^4.20.3"
   }
 }

@@ -58,7 +58,7 @@ I think the contact and charter inquiry pages are no longer necessary / could be
 [2024-12-12, 7:10:08 AM] Yisroel Goldstein: Let’s do this
 [2024-12-12, 7:10:24 AM] Yisroel Goldstein: I’m not sure what I’m asking for
 [2024-12-12, 7:10:47 AM] Yisroel Goldstein: Should I solicit help from Yechiel as well?
-[2024-12-12, 7:55:57 AM] Tzvi Melamed: https://dnwbus-com.vercel.app/
+[2024-12-12, 7:55:58 AM] Tzvi Melamed: https://dnwbus-com.vercel.app/
 [2024-12-12, 7:56:08 AM] Tzvi Melamed: mobile view should look correct. Desktop hasn’t been touched yet
 [2024-12-12, 7:58:57 AM] Tzvi Melamed: I just tested provisioning with a custom domain. This should work too: http://dnwbus-com.tzvipm.xyz
 [2024-12-12, 7:59:28 AM] Tzvi Melamed: Ah, sorry. Https is taking a while.
@@ -67,12 +67,12 @@ I think the contact and charter inquiry pages are no longer necessary / could be
 [2024-12-12, 8:29:40 AM] ~ Ariella: Hi! 
 I noticed a small mistake, the address should have the numbers first
 [2024-12-12, 8:30:06 AM] Tzvi Melamed: That’s identical to the design mock, but yes. Please send me any changes you’d like and I’ll apply them later today
-‎[2024-12-12, 8:32:49 AM] Tzvi Melamed: Website Mobile mockup.pdf • ‎1 page ‎<attached: 00000056-Website Mobile mockup.pdf>
-‎[2024-12-12, 8:32:49 AM] Tzvi Melamed: Website Desctop mockup.pdf • ‎1 page ‎<attached: 00000057-Website Desctop mockup.pdf>
+‎[2024-12-12, 8:32:49 AM] Tzvi Melamed: Website Mobile mockup.pdf • ‎1 page ‎document omitted
+‎[2024-12-12, 8:32:49 AM] Tzvi Melamed: Website Desctop mockup.pdf • ‎1 page ‎document omitted
 [2024-12-12, 8:37:39 AM] Tzvi Melamed: similar to what he gave me before is fine, just for a page that we can link to saying something like “site is still under construction, in the meantime, contact us” with a link.
 [2024-12-12, 8:38:21 AM] Tzvi Melamed: I don’t see a need to at the moment
 [2024-12-12, 8:58:27 AM] Yisroel Goldstein: Ok
-‎[2024-12-12, 5:17:59 PM] Tzvi Melamed: ‎<attached: 00000061-AUDIO-2024-12-12-17-17-59.opus>
+‎[2024-12-12, 5:17:59 PM] Tzvi Melamed: ‎audio omitted
 [2024-12-12, 5:18:54 PM] Yisroel Goldstein: @16478838715 Please provide here
 [2024-12-12, 7:24:35 PM] ~ Frank D’Angelo: WordPress is the web development platform.
 Hosting is with WSG, contact is Avi.
@@ -87,23 +87,23 @@ pass : yYcKRg+RbpIN
 [2024-12-12, 8:30:39 PM] Tzvi Melamed: I can probably configure a subdomain such as legacy.dnwbus.com to point to the old server, or we can do the opposite and put the new site at beta.dnwbus.com. What would you like @16474029961?
 [2024-12-12, 8:34:35 PM] Yisroel Goldstein: I don’t really understand that language I’ll let Frank weigh in
 [2024-12-12, 10:01:54 PM] Tzvi Melamed: Did you get a design for this type of page?
-‎[2024-12-12, 10:06:52 PM] Tzvi Melamed: ‎<attached: 00000071-PHOTO-2024-12-12-22-06-52.jpg>
+‎[2024-12-12, 10:06:52 PM] Tzvi Melamed: ‎image omitted
 [2024-12-12, 11:48:20 PM] Tzvi Melamed: https://dnwbus-com.tzvipm.xyz/ is ready to look at now
 [2024-12-12, 11:48:49 PM] Tzvi Melamed: @16477191067 can you confirm how you would like the address to look?
-‎[2024-12-12, 11:49:24 PM] Tzvi Melamed: ‎<attached: 00000074-PHOTO-2024-12-12-23-49-24.jpg>
+‎[2024-12-12, 11:49:24 PM] Tzvi Melamed: ‎image omitted
 [2024-12-12, 11:49:42 PM] Tzvi Melamed: This is what I put together for the under construction page
 [2024-12-13, 7:59:05 AM] Tzvi Melamed: If you want this to be ready to be online today, I need answers from you by 9am
 [2024-12-13, 8:02:36 AM] Yisroel Goldstein: The structure looks good, but I would prefer to have book a charter as a button on the front page and register instead of the menu drop down on the top right or left thoughts
 [2024-12-13, 8:27:56 AM] Tzvi Melamed: I won’t be able to alter the design at this point for today, but if you send me an updated design, I can change it early next week
 [2024-12-13, 8:28:30 AM] Tzvi Melamed: There is a button for charters already that says “Learn more”. Could we change the text there to “Book a charter”?
 [2024-12-13, 8:29:29 AM] Tzvi Melamed: For register, I was thinking we could expand the header on mobile devices to include a button for sign in / register. That button will eventually provide access to the parent portal, right?
-‎[2024-12-13, 8:37:53 AM] Tzvi Melamed: ‎<attached: 00000081-PHOTO-2024-12-13-08-37-53.jpg>
+‎[2024-12-13, 8:37:53 AM] Tzvi Melamed: ‎image omitted
 [2024-12-13, 8:38:35 AM] Tzvi Melamed: I won’t have time to work on this again today, except for a few minutes around noon. @16478838715 please follow the instructions above (set the A record) and let me know when it’s done
 [2024-12-13, 8:38:57 AM] Tzvi Melamed: If you are able to get that done in the next hour, the site should be live on dnwbus.com by the end of the day
-‎[2024-12-13, 8:39:22 AM] Tzvi Melamed: ‎<attached: 00000084-PHOTO-2024-12-13-08-39-22.jpg>
+‎[2024-12-13, 8:39:22 AM] Tzvi Melamed: ‎image omitted
 [2024-12-13, 8:39:58 AM] Tzvi Melamed: Alternatively, @16474029961 or @16478838715, if you can get me access to the account where you purchased your domain name (sounds like that is squarespace?), then I can make these changes myself
-[2024-12-13, 8:40:36 AM] Tzvi Melamed: Also, @16474029961 if you let me know about the “Learn more” button text, I can make the change quickly
-[2024-12-13, 8:43:03 AM] Tzvi Melamed: This is a link to a preview with the button text changed: https://dnwbus-com-git-learn-more-text-charter-dnwclouds-projects.vercel.app/
+[2024-12-13, 8:40:37 AM] Tzvi Melamed: Also, @16474029961 if you let me know about the “Learn more” button text, I can make the change quickly
+[2024-12-13, 8:43:04 AM] Tzvi Melamed: This is a link to a preview with the button text changed: https://dnwbus-com-git-learn-more-text-charter-dnwclouds-projects.vercel.app/
 [2024-12-13, 2:22:36 PM] Tzvi Melamed: Any updates?
 [2024-12-14, 8:02:47 PM] Tzvi Melamed: Hey, shavuah tov. Please let me know when you’re ready for next steps.
 [2024-12-14, 8:48:23 PM] Yisroel Goldstein: Shavua Tov.
@@ -179,30 +179,30 @@ let's talk tomorrow.
 3. ⁠Observe the address bar has coordinates
 
 4. ⁠copy and paste those into the google sheet I will provide (in this case “43.7992618”, “-79.4419348”
-‎[2024-12-25, 11:56:10 AM] Tzvi Melamed: ‎<attached: 00000122-PHOTO-2024-12-25-11-56-10.jpg>
-‎[2024-12-25, 11:56:19 AM] Tzvi Melamed: ‎<attached: 00000123-PHOTO-2024-12-25-11-56-19.jpg>
-‎[2024-12-25, 11:56:27 AM] Tzvi Melamed: ‎<attached: 00000124-PHOTO-2024-12-25-11-56-27.jpg>
-‎[2024-12-25, 11:56:36 AM] Tzvi Melamed: ‎<attached: 00000125-PHOTO-2024-12-25-11-56-36.jpg>
+‎[2024-12-25, 11:56:10 AM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 11:56:19 AM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 11:56:27 AM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 11:56:36 AM] Tzvi Melamed: ‎image omitted
 [2024-12-25, 11:57:07 AM] Tzvi Melamed: Here is the link to the spreadsheet. You will need to request access with your. gmail account and I can grant it: https://docs.google.com/spreadsheets/d/1GNgmIcq3FHdVznybH_ZGPQJZ5xudN4a0TsdeUYBxX8E/edit?usp=sharing
 [2024-12-25, 11:57:26 AM] Tzvi Melamed: feel free to add / remove addresses as needed
 [2024-12-25, 11:57:49 AM] Tzvi Melamed: You can do this 1-by-1 in the admin portal as well, but I think this method is easier for the initial bulk import of existing data
 [2024-12-25, 11:58:12 AM] Tzvi Melamed: Also, I finished earlier than expected, so we can schedule a call whenever you’re available
-[2024-12-25, 11:58:18 AM] Tzvi Melamed: @16474029961 @16477191067
-[2024-12-25, 12:00:24 PM] Tzvi Melamed: For the admin portal:
-‎[2024-12-25, 12:00:39 PM] Tzvi Melamed: ‎<attached: 00000132-PHOTO-2024-12-25-12-00-39.jpg>
-‎[2024-12-25, 12:01:02 PM] Tzvi Melamed: ‎<attached: 00000133-PHOTO-2024-12-25-12-01-02.jpg>
+[2024-12-25, 11:58:19 AM] Tzvi Melamed: @16474029961 @16477191067
+[2024-12-25, 12:00:25 PM] Tzvi Melamed: For the admin portal:
+‎[2024-12-25, 12:00:39 PM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 12:01:02 PM] Tzvi Melamed: ‎image omitted
 [2024-12-25, 12:01:12 PM] ~ Ariella: Potentially available around 2:30 for a call. @16474029961 will you be available then?
-‎[2024-12-25, 12:01:25 PM] Tzvi Melamed: ‎<attached: 00000135-PHOTO-2024-12-25-12-01-25.jpg>
-‎[2024-12-25, 12:01:49 PM] Tzvi Melamed: ‎<attached: 00000136-PHOTO-2024-12-25-12-01-49.jpg>
-‎[2024-12-25, 12:01:57 PM] Tzvi Melamed: ‎<attached: 00000137-PHOTO-2024-12-25-12-01-57.jpg>
-‎[2024-12-25, 12:02:13 PM] Tzvi Melamed: ‎<attached: 00000138-PHOTO-2024-12-25-12-02-13.jpg>
+‎[2024-12-25, 12:01:25 PM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 12:01:49 PM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 12:01:57 PM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 12:02:13 PM] Tzvi Melamed: ‎image omitted
 [2024-12-25, 12:02:27 PM] Tzvi Melamed: That will work for me too
-‎[2024-12-25, 12:07:29 PM] Tzvi Melamed: ‎<attached: 00000140-PHOTO-2024-12-25-12-07-29.jpg>
-‎[2024-12-25, 12:07:29 PM] Tzvi Melamed: ‎<attached: 00000141-PHOTO-2024-12-25-12-07-29.jpg>
-‎[2024-12-25, 12:07:30 PM] Tzvi Melamed: ‎<attached: 00000142-PHOTO-2024-12-25-12-07-30.jpg>
-‎[2024-12-25, 12:08:08 PM] Tzvi Melamed: ‎<attached: 00000143-PHOTO-2024-12-25-12-08-08.jpg>
-‎[2024-12-25, 12:08:09 PM] Tzvi Melamed: ‎<attached: 00000144-PHOTO-2024-12-25-12-08-09.jpg>
-‎[2024-12-25, 12:08:09 PM] Tzvi Melamed: ‎<attached: 00000145-PHOTO-2024-12-25-12-08-09.jpg>
+‎[2024-12-25, 12:07:29 PM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 12:07:29 PM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 12:07:30 PM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 12:08:09 PM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 12:08:09 PM] Tzvi Melamed: ‎image omitted
+‎[2024-12-25, 12:08:10 PM] Tzvi Melamed: ‎image omitted
 [2024-12-25, 2:25:57 PM] Tzvi Melamed: @16474029961 are we on for 2:30?
 [2024-12-25, 2:36:24 PM] Tzvi Melamed: Freilichen Chanukkah! Let’s touch base when you’re available
 [2024-12-25, 2:37:13 PM] Yisroel Goldstein: Ready
@@ -314,8 +314,8 @@ Also, all invoices should be made dated the 1rst of that month. (Dec 1  - due. D
 [2025-06-09, 11:55:09 AM] Tzvi Melamed: I’m confused. So you want to cut out benji pays entirely?
 [2025-06-09, 12:03:11 PM] ~ Ariella: No, Benji pay would be the credit card processor. 
 I'm going to write out the overall plan for clarification
-‎[2025-06-09, 2:11:31 PM] Tzvi Melamed: ‎<attached: 00000219-PHOTO-2025-06-09-14-11-31.jpg>
-[2025-06-09, 2:14:53 PM] Tzvi Melamed: Which schools have their own bus routes vs are grouped together @255353035989043 ? For example:
+‎[2025-06-09, 2:11:31 PM] Tzvi Melamed: ‎image omitted
+[2025-06-09, 2:14:54 PM] Tzvi Melamed: Which schools have their own bus routes vs are grouped together @255353035989043 ? For example:
 
 All highschools are the same cost: $1650
 
@@ -326,7 +326,7 @@ Bnos
 One way trips are $1195 and are subject to availability.
 
 Would this mean that there are essentially 8 routes? (TBY am/pm, BCH am/pm, BYHS am/pm, and Bnos am/pm)?
-[2025-06-09, 2:15:33 PM] Tzvi Melamed: And for elementary schools, I have 2 routes right now:
+[2025-06-09, 2:15:34 PM] Tzvi Melamed: And for elementary schools, I have 2 routes right now:
 
 Elementary Schools: 
 BCM north  - $1500 (registration included)  
@@ -354,19 +354,19 @@ Minyan you have 2
 2. All other south yeshivas as in the document
 [2025-06-09, 2:18:31 PM] Tzvi Melamed: I see; so we want parents to choose BCM North or BCM South? Or just BCM and you’ll sort out north/south after?
 [2025-06-09, 2:19:10 PM] ~ Ariella: I think North Vs South, is better as per Rabbi Vidal their principal
-‎[2025-06-09, 2:33:41 PM] Tzvi Melamed: ‎<attached: 00000225-PHOTO-2025-06-09-14-33-41.jpg>
-‎[2025-06-09, 2:33:47 PM] Tzvi Melamed: ‎<attached: 00000226-PHOTO-2025-06-09-14-33-47.jpg>
+‎[2025-06-09, 2:33:41 PM] Tzvi Melamed: ‎image omitted
+‎[2025-06-09, 2:33:47 PM] Tzvi Melamed: ‎image omitted
 [2025-06-09, 2:33:55 PM] Tzvi Melamed: ^ these are the route options I have
-‎[2025-06-09, 2:35:23 PM] Tzvi Melamed: ‎<attached: 00000228-PHOTO-2025-06-09-14-35-23.jpg>
+‎[2025-06-09, 2:35:23 PM] Tzvi Melamed: ‎image omitted
 [2025-06-09, 2:47:31 PM] ~ Ariella: This is great, only change is 
 BYES/YYH, should say YYH PM is 4:10 only. (Very impt because we don't accommodate the later time )
-‎[2025-06-09, 5:07:38 PM] Tzvi Melamed: ‎<attached: 00000230-VIDEO-2025-06-09-17-07-38.mov>
+‎[2025-06-09, 5:07:38 PM] Tzvi Melamed: ‎video omitted
 [2025-06-09, 5:08:59 PM] ~ Ariella: Looks great 👍🏽
 [2025-06-10, 2:53:45 AM] Tzvi Melamed: I didn’t quite finish, but it’s about 90% done and I think it can be brought the rest of the way today. Whenever you get a chance, please take a look at https://dnwbus-com.tzvipm.xyz. Sign up for an account and let me know your email address so I can make you an administrator
 [2025-06-10, 7:19:11 AM] ~ Ariella: My email is ariella@dnwbus.com. 
 Once I fill the info, the register button isn't working.
 [2025-06-10, 7:20:02 AM] Tzvi Melamed: Hmm. Which info are you referring to? On the sign up form? And what indicates for you that it isn’t working?
-‎[2025-06-10, 7:20:29 AM] ~ Ariella: ‎<attached: 00000235-PHOTO-2025-06-10-07-20-29.jpg>
+‎[2025-06-10, 7:20:29 AM] ~ Ariella: ‎image omitted
 [2025-06-10, 7:20:49 AM] ~ Ariella: Button doesn't click. The log in button does for current users
 [2025-06-10, 7:22:11 AM] Tzvi Melamed: I’m just setting my kids up for the day and then I’ll take a look
 [2025-06-10, 7:22:33 AM] ~ Ariella: Np
@@ -419,7 +419,7 @@ Let me know if there's anything else I can help you with. I really want to push 
 [2025-06-12, 7:17:11 PM] Tzvi Melamed: “420 per family +40$ an additional child.” is that the same logic as above? so then $380 per family plus $40 per child (including the first)?
 [2025-06-12, 7:17:48 PM] ~ Ariella: I think that may confuse the client. I would want it to be base 700 as the base, plus additional 75 per kid
 [2025-06-12, 7:18:50 PM] Tzvi Melamed: for the clients we can show it however makes the most sense for them. question is if it will confuse you then I can adjust the numbers int he admin too
-‎[2025-06-12, 7:18:54 PM] ~ Ariella: ‎<attached: 00000270-AUDIO-2025-06-12-19-18-54.opus>
+‎[2025-06-12, 7:18:54 PM] ~ Ariella: ‎audio omitted
 [2025-06-12, 7:19:12 PM] ~ Ariella: On the admin end, I don't mind.
 [2025-06-12, 7:20:05 PM] Tzvi Melamed: just to confirm, if they have 2 kids on the same route, they must pay for door-to-door for all or none, right?
 [2025-06-12, 7:21:11 PM] ~ Ariella: Yes
@@ -428,10 +428,64 @@ Let me know if there's anything else I can help you with. I really want to push 
 [2025-06-13, 12:33:52 PM] Tzvi Melamed: Thanks. I did actually get some of those tasks done last night; I’m sorry for all the delays ‎<This message was edited>
 [2025-06-15, 12:48:26 PM] ~ Ariella: Just following up. 
 Also, I'm wondering if a forgot your password button when you log in is a good idea?
-‎[2025-06-15, 5:04:39 PM] ~ Ariella: ‎<attached: 00000278-PHOTO-2025-06-15-17-04-39.jpg>
+‎[2025-06-15, 5:04:39 PM] ~ Ariella: ‎image omitted
 [2025-06-15, 5:05:00 PM] Tzvi Melamed: Yeah, needs work. Not ready to go yet
 [2025-06-15, 5:05:23 PM] Tzvi Melamed: My kids are driving me a bit crazy right now, but I will update tonight if that’s okay
 [2025-06-15, 5:06:10 PM] ~ Ariella: It should be the 650 per route + 75 versus over here where it's 650 per family and $75 per kid. 
 If it's simpler, you can just charge each family and make a disclaimer saying the office will adjust it accordingly. That way I can catch any mistakes etc.
 [2025-06-16, 3:06:52 PM] ~ Ariella: Hi. Just following up regarding progress @221002239848556
 [2025-06-16, 6:59:05 PM] ~ Ariella: Can this be worked on/ finished in the next 24 hours?
+[2025-06-18, 7:01:58 PM] ~ Ariella: Following up @221002239848556
+[2025-06-18, 7:33:03 PM] Tzvi Melamed: Sorry, I work during the day from 9-5. I was able to finish almost everything you mentioned today. I’ll try to get you some screenshots by 9pm for you to critique on an updated design and we can adjust a bit before I have to go to bed at 10pm. My doctor put me on heavily reduced screen time for the next 2 weeks. I do think we can have this ready by the end of the week, but I was too ambitious to guarantee it earlier than that. At this point, I am spending about 4-5 hours a day on this and I do expect I can keep that up and finish within a few days
+[2025-06-18, 7:57:24 PM] ~ Ariella: Thank you. 
+I appreciate it. Keep me posted please.
+[2025-06-18, 9:01:22 PM] Tzvi Melamed: Just got my kids to bed. Will send you something soon
+[2025-06-18, 9:47:49 PM] Tzvi Melamed: weird UI bug today at 9:18pm was that you exploring? I will have it fixed in a sec
+[2025-06-18, 9:54:27 PM] Tzvi Melamed: I will have to get back to this in the morning. What I worked on tonight:
+
+- Terms and conditions including a page + in registration form
+- ⁠some errors in our builds preventing me from seeing the visual tests (and ensuring that there are no errors for users)
+- ⁠fixed email validation
+- ⁠fixed some layout problems int he login and registration forms
+- ⁠Fixed the button for “Book a charter”
+- ⁠making the user interface components more granular so we can make adjustments to the form in a more collaborative way (screenshots coming soon for your feedback tomorrow AM)
+- ⁠Setting up the quickbooks API to look for a new customer based on an exact match of their email address (testing this tomorrow and hope to set up a call with you to finalize it soon)
+- ⁠working on the door-to-door feature and making sure that the checkbox and pricing is clear (will finish tomorrow morning or over lunch)
+[2025-06-19, 4:02:37 PM] ~ Ariella: No it wasn't.
+[2025-06-19, 4:06:22 PM] ~ Ariella: My priority is the registration. 
+I want the parents to be able to receive registration on Sunday the latest. 
+
+The main issue I see is the door to door pricing - as mentioned above. 
+I'm hearing through the grapevine that people are beginning to carpool, which means we are losing out business everyday that people aren't receiving registration.
+[2025-06-21, 10:59:48 PM] Tzvi Melamed: Gut vocht. Let me see what I can have ready for tomorrow. I’ll keep you posted shortly
+[2025-06-22, 2:21:20 PM] ~ Ariella: Thanks for updating the terms and conditions. The only outstanding main issues 
+#1 -corporate carrier button goes no where 
+#2. The issue with the inaccurate pricing for the DTD bussing is still there. It needs to be per bus, 
+When I check out 2 different schools it's only charging 625 +75, not school bus specific
+[2025-06-22, 2:45:56 PM] Tzvi Melamed: I made quite a few changes since shabbos; I stayed up through the night tot Ty to get this out today. I’ll have a deployment for you shortly that fixes all the things you mentioned
+[2025-06-22, 2:47:18 PM] Tzvi Melamed: I misunderstood your suggestion initially for the door to door on a separate page. I looked over your email again and I re-worked the form the way you wrote it. I think it will be a lot less confusing to pick the per-child options first (school and route) and then the per-route options (DTD) with clearer pricing breakdowns
+‎[2025-06-22, 2:55:48 PM] Tzvi Melamed: ‎image omitted
+[2025-06-22, 2:56:31 PM] ~ Ariella: Right, but if Ethan and Olivia are on two separate buses, the base rate is 500 per child
+[2025-06-22, 2:56:41 PM] Tzvi Melamed: Exactly.
+[2025-06-22, 2:56:55 PM] ~ Ariella: Ty. Just making sure we are on the same page
+[2025-06-22, 2:57:28 PM] Tzvi Melamed: It’s hard to see from the screenshot, but it’s broken down like that per route
+[2025-06-22, 2:57:46 PM] Tzvi Melamed: And the toggles are per route, not per child
+‎[2025-06-22, 3:00:50 PM] Tzvi Melamed: ‎audio omitted
+‎[2025-06-22, 3:00:58 PM] Tzvi Melamed: ‎audio omitted
+[2025-06-22, 3:09:31 PM] ~ Ariella: Ok keep me posted 
+Thanks!
+[2025-06-22, 4:44:58 PM] Tzvi Melamed: "Please sign below to indicate that you have read, understood, and agree to comply with the terms and conditions outlined above.
+
+By signing this document, you also acknowledge the following:”
+[2025-06-22, 4:45:11 PM] Tzvi Melamed: ^ this can be “select ‘I agree’”?
+[2025-06-22, 4:46:13 PM] Tzvi Melamed: Here’s what I put for now: 
+
+"Please click "I agree" below to indicate that you have read, understood, and agree to comply with the terms and conditions outlined above.
+
+By continuing to register, you indicate that you agree to this document. By agreeing to this document, you also acknowledge the following:”
+[2025-06-22, 4:46:14 PM] Tzvi Melamed: thoughts?
+[2025-06-22, 4:50:33 PM] ~ Ariella: By proceeding, you confirm that you have read, understood, and agree to the terms and conditions outlined above, and acknowledge the following:
+
+As a side note, I do want them to have to click off that they read it.
+[2025-06-22, 4:51:01 PM] Tzvi Melamed: Yes, I’m just implementing that now. Until they click “I agree”, they cannot click “next”
+[2025-06-22, 4:51:34 PM] Tzvi Melamed: for mobile devices, they must scroll all the way to the bottom first. For desktop, it’s a bit different since the button only appears after scrolling

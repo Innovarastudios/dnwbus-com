@@ -8,7 +8,7 @@ export interface CustomerProfile {
   firstName: string;
   lastName: string;
   phoneNumber: string;
-  address: {
+  address?: {
     line1: string;
     line2?: string;
     city: string;
@@ -61,19 +61,24 @@ export async function createOrGetCustomer(
   if (existingCustomer) {
     return existingCustomer.Id;
   }
-  const customer = await qb.createCustomer({
+  const customerData: Record<string, unknown> = {
     DisplayName: `${data.firstName} ${data.lastName}`,
     PrimaryEmailAddr: { Address: data.email },
     PrimaryPhone: { FreeFormNumber: data.phoneNumber },
-    BillAddr: {
+  };
+
+  if (data.address) {
+    customerData.BillAddr = {
       Line1: data.address.line1,
       Line2: data.address.line2 ?? '',
       City: data.address.city,
       CountrySubDivisionCode: data.address.state,
       PostalCode: data.address.postalCode,
       Country: data.address.country,
-    },
-  });
+    };
+  }
+
+  const customer = await qb.createCustomer(customerData);
   return customer.Id;
 }
 

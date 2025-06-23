@@ -327,40 +327,36 @@ export function OrderSummaryStep({
                           <Stack gap={0} align="flex-end">
                             {hasDiscount ? (
                               <>
-                                <Text
-                                  size="xs"
-                                  c="dimmed"
-                                  td="line-through"
-                                  ta="right"
-                                >
-                                  <MoneyView
-                                    value={
-                                      route.door_to_door_price_per_student_units ||
-                                      0
-                                    }
-                                    span
-                                  />
-                                </Text>
-                                <Text size="sm" c="green" fw={500} ta="right">
-                                  <MoneyView
-                                    value={
-                                      (route.door_to_door_price_per_student_units ||
-                                        0) * 0.3
-                                    }
-                                    span
-                                  />
-                                </Text>
-                              </>
-                            ) : (
-                              <Text size="sm" ta="right">
                                 <MoneyView
                                   value={
                                     route.door_to_door_price_per_student_units ||
                                     0
                                   }
-                                  span
+                                  size="xs"
+                                  c="dimmed"
+                                  td="line-through"
+                                  ta="right"
                                 />
-                              </Text>
+                                <MoneyView
+                                  value={
+                                    (route.door_to_door_price_per_student_units ||
+                                      0) * 0.3
+                                  }
+                                  size="sm"
+                                  c="green"
+                                  fw={500}
+                                  ta="right"
+                                />
+                              </>
+                            ) : (
+                              <MoneyView
+                                value={
+                                  route.door_to_door_price_per_student_units ||
+                                  0
+                                }
+                                size="sm"
+                                ta="right"
+                              />
                             )}
                           </Stack>
                         </Grid.Col>
@@ -377,21 +373,20 @@ export function OrderSummaryStep({
                       </Text>
                     </Grid.Col>
                     <Grid.Col span={4}>
-                      <Text size="sm" ta="right" fw={500}>
-                        <MoneyView
-                          value={
-                            (route?.price.getAmount() || 0) +
-                            (hasDoorToDoor
-                              ? hasDiscount
-                                ? (route.door_to_door_price_per_student_units ||
-                                    0) * 0.3
-                                : route.door_to_door_price_per_student_units ||
-                                  0
-                              : 0)
-                          }
-                          span
-                        />
-                      </Text>
+                      <MoneyView
+                        value={
+                          (route?.price.getAmount() || 0) +
+                          (hasDoorToDoor
+                            ? hasDiscount
+                              ? (route.door_to_door_price_per_student_units ||
+                                  0) * 0.3
+                              : route.door_to_door_price_per_student_units || 0
+                            : 0)
+                        }
+                        size="sm"
+                        ta="right"
+                        fw={500}
+                      />
                     </Grid.Col>
                   </Grid>
                 </Stack>
@@ -411,45 +406,70 @@ export function OrderSummaryStep({
         <Stack gap="sm">
           <Group justify="space-between">
             <Text size="sm" c="dimmed">
-              Route Fees Subtotal
+              Route Fees
             </Text>
             <MoneyView value={subtotal} size="sm" />
           </Group>
 
-          <Group justify="space-between">
-            <Text size="sm" c="dimmed">
-              Door-to-Door Fees
-            </Text>
-            <MoneyView value={doorToDoorFees} size="sm" />
-          </Group>
-
-          {totalDoorToDoorSavings > 0 && (
+          {doorToDoorFees > 0 && (
             <Group justify="space-between">
-              <Group gap="xs">
-                <Text size="sm" c="green" fw={500}>
-                  Multi-Child Discount
-                </Text>
-                <Badge color="green" size="xs">
-                  70% OFF
-                </Badge>
-              </Group>
-              <MoneyView
-                value={-totalDoorToDoorSavings}
-                size="sm"
-                c="green"
-                showNegative
-              />
+              <Text size="sm" c="dimmed">
+                Door-to-Door Fees
+              </Text>
+              <MoneyView value={doorToDoorFees} size="sm" />
             </Group>
           )}
 
-          <Divider my="xs" />
+          {totalDoorToDoorSavings > 0 ? (
+            <>
+              <Divider my="xs" />
+              
+              <Group justify="space-between">
+                <Text size="sm" fw={500}>
+                  Subtotal Before Discounts
+                </Text>
+                <MoneyView value={subtotal + doorToDoorFees} size="sm" fw={500} />
+              </Group>
 
-          <Group justify="space-between">
-            <Text size="sm" fw={500}>
-              Subtotal After Discounts
-            </Text>
-            <MoneyView value={subtotalAfterDiscounts} size="sm" fw={500} />
-          </Group>
+              <Box bg="green.0" p="sm" radius="sm" my="xs">
+                <Group justify="space-between">
+                  <Group gap="xs">
+                    <Text size="sm" c="green.8" fw={600}>
+                      Multi-Child Door-to-Door Discount
+                    </Text>
+                    <Badge color="green" size="sm" variant="filled">
+                      70% OFF
+                    </Badge>
+                  </Group>
+                  <MoneyView
+                    value={-totalDoorToDoorSavings}
+                    size="sm"
+                    c="green.8"
+                    fw={600}
+                    showNegative
+                  />
+                </Group>
+              </Box>
+
+              <Group justify="space-between">
+                <Text size="sm" fw={500}>
+                  Subtotal After Discounts
+                </Text>
+                <MoneyView value={subtotalAfterDiscounts} size="sm" fw={500} />
+              </Group>
+            </>
+          ) : (
+            <>
+              <Divider my="xs" />
+              
+              <Group justify="space-between">
+                <Text size="sm" fw={500}>
+                  Subtotal
+                </Text>
+                <MoneyView value={subtotalAfterDiscounts} size="sm" fw={500} />
+              </Group>
+            </>
+          )}
 
           <Group justify="space-between">
             <Text size="sm" c="dimmed">
@@ -464,9 +484,12 @@ export function OrderSummaryStep({
             <Text size="xl" fw={700}>
               Grand Total
             </Text>
-            <Text size="xl" fw={700} c="schoolBusYellow.8">
-              <MoneyView value={grandTotal} />
-            </Text>
+            <MoneyView
+              value={grandTotal}
+              size="xl"
+              fw={700}
+              c="schoolBusYellow.8"
+            />
           </Group>
         </Stack>
       </Card>

@@ -52,7 +52,7 @@ export function ChildInfoView(props: ChildInfoViewProps) {
       <TextInput
         label="Student Name"
         placeholder="Enter student's full name"
-        value={props.child.name}
+        value={props.child.name || ''}
         onChange={(e) =>
           props.handleChildChange(props.idx, {
             name: e.target.value,
@@ -63,10 +63,10 @@ export function ChildInfoView(props: ChildInfoViewProps) {
         <TextInput
           label="Age"
           placeholder="Enter student's age"
-          value={props.child.age}
+          value={props.child.age || ''}
           onChange={(e) =>
             props.handleChildChange(props.idx, {
-              age: Number(e.target.value),
+              age: e.target.value ? Number(e.target.value) : undefined,
             })
           }
         />

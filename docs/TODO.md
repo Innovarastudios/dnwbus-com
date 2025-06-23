@@ -23,6 +23,8 @@
 - [ ] Make full terms and conditions visible on the review/consent step (not hidden behind a link)
 - [ ] Fix "read more" buttons for terms and policies so they display the full content
 - [ ] Ensure the "Go Back" button on the final review page works and allows editing before submission
+- [ ] Animate scroll to top of page when pressing next button
+- [ ] Sync state for agreeing to various terms (terms and conditions, payment policy)
 
 ## 2. Automated Notifications
 - [ ] Implement automated email notifications for:

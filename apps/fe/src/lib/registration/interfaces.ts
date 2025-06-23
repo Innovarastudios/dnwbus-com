@@ -33,6 +33,8 @@ export interface StudentDto {
   schoolId: number;
   routeOptionId: number;
   requestedDoorToDoor: boolean;
+  doorToDoorSelected?: boolean;
+  doorToDoorPickupAddress?: string;
 }
 
 export interface RegistrationFormPersistenceService {
