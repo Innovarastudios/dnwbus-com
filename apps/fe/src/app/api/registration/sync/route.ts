@@ -190,6 +190,43 @@ export const POST = async (request: Request) => {
       registrationFormId = newForm.id;
     }
 
+    // 3.5. Update acceptance timestamps on the registration form
+    const acceptanceUpdates: {
+      terms_accepted_at?: string | null;
+      payment_policy_accepted_at?: string | null;
+    } = {};
+    
+    // Set or clear terms acceptance timestamp
+    if (parsed.hasAgreedToTerms) {
+      acceptanceUpdates.terms_accepted_at = new Date().toISOString();
+    } else {
+      acceptanceUpdates.terms_accepted_at = null;
+    }
+    
+    // Set or clear payment policy acceptance timestamp
+    if (parsed.hasAcknowledgedPaymentPolicy) {
+      acceptanceUpdates.payment_policy_accepted_at = new Date().toISOString();
+    } else {
+      acceptanceUpdates.payment_policy_accepted_at = null;
+    }
+    
+    // Only update if there are acceptance fields to update
+    if (Object.keys(acceptanceUpdates).length > 0) {
+      const { error: updateError } = await supabase
+        .schema('public')
+        .from('registration_forms')
+        .update(acceptanceUpdates)
+        .eq('id', registrationFormId);
+        
+      if (updateError) {
+        console.error('Registration form update error:', updateError);
+        return new NextResponse(updateError.message, {
+          status: 500,
+          headers: response?.headers,
+        });
+      }
+    }
+
     // 4. Handle students - delete existing and create new ones
     // First, delete all existing students for this registration form
     const { error: deleteError } = await supabase

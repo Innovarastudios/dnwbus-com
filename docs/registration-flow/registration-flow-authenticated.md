@@ -1,6 +1,6 @@
 # DNWbus Registration Flow - Complete Walkthrough
-Generated: 6/23/2025, 7:37:25 AM
-Test Account: tzvi+jun23v1@melamed.biz
+Generated: 6/23/2025, 9:22:56 AM
+Test Account: user@example.com
 
 ## Overview
 This document contains a complete walkthrough of the DNWbus registration system, including:
@@ -13,92 +13,106 @@ This document contains a complete walkthrough of the DNWbus registration system,
 ## Registration Flow Screenshots
 
 
-### 1. Parent Portal Home (Desktop)
+### 1. Email Verified
+Screen after email verification
+
+![Email Verified](../../screenshots-auth/01-email-verified.png)
+
+
+### 2. Parent Portal Home (Desktop)
 Parent portal dashboard - Desktop view
 
 ![Parent Portal Home (Desktop)](../../screenshots-auth/07-portal-home-desktop.png)
 
 
-### 2. Parent Portal Home (Mobile)
+### 3. Parent Portal Home (Mobile)
 Parent portal dashboard - Mobile view
 
 ![Parent Portal Home (Mobile)](../../screenshots-auth/07-portal-home-mobile.png)
 
 
-### 3. Student Information (Desktop)
-Student details and route selection - Desktop view
+### 4. Parent Information (Desktop)
+Parent/guardian contact details - Desktop view
 
-![Student Information (Desktop)](../../screenshots-auth/08-parent-info-desktop.png)
-
-
-### 4. Student Information (Mobile)
-Student details and route selection - Mobile view
-
-![Student Information (Mobile)](../../screenshots-auth/08-parent-info-mobile.png)
+![Parent Information (Desktop)](../../screenshots-auth/08-parent-info-desktop.png)
 
 
-### 5. Door-to-Door Service (Desktop)
+### 5. Parent Information (Mobile)
+Parent/guardian contact details - Mobile view
+
+![Parent Information (Mobile)](../../screenshots-auth/08-parent-info-mobile.png)
+
+
+### 6. Student Information (Desktop)
+Student details and school selection - Desktop view
+
+![Student Information (Desktop)](../../screenshots-auth/09-student-info-desktop.png)
+
+
+### 7. Student Information (Mobile)
+Student details and school selection - Mobile view
+
+![Student Information (Mobile)](../../screenshots-auth/09-student-info-mobile.png)
+
+
+### 8. Door-to-Door Service (Desktop)
 Optional door-to-door service selection - Desktop view
 
-![Door-to-Door Service (Desktop)](../../screenshots-auth/09-student-info-desktop.png)
+![Door-to-Door Service (Desktop)](../../screenshots-auth/10-door-to-door-desktop.png)
 
 
-### 6. Door-to-Door Service (Mobile)
+### 9. Door-to-Door Service (Mobile)
 Optional door-to-door service selection - Mobile view
 
-![Door-to-Door Service (Mobile)](../../screenshots-auth/09-student-info-mobile.png)
+![Door-to-Door Service (Mobile)](../../screenshots-auth/10-door-to-door-mobile.png)
 
 
-### 7. Terms & Conditions (Desktop)
+### 10. Terms & Conditions (Desktop)
 Service terms and conditions - Desktop view
 
-![Terms & Conditions (Desktop)](../../screenshots-auth/10-door-to-door-desktop.png)
+![Terms & Conditions (Desktop)](../../screenshots-auth/11-terms-desktop.png)
 
 
-### 8. Terms & Conditions (Mobile)
+### 11. Terms & Conditions (Mobile)
 Service terms and conditions - Mobile view
 
-![Terms & Conditions (Mobile)](../../screenshots-auth/10-door-to-door-mobile.png)
+![Terms & Conditions (Mobile)](../../screenshots-auth/11-terms-mobile.png)
 
 
-### 9. Payment Policy (Desktop)
+### 12. Payment Policy (Desktop)
 Payment terms and policies - Desktop view
 
-![Payment Policy (Desktop)](../../screenshots-auth/11-terms-desktop.png)
+![Payment Policy (Desktop)](../../screenshots-auth/12-payment-desktop.png)
 
 
-### 10. Payment Policy (Mobile)
+### 13. Payment Policy (Mobile)
 Payment terms and policies - Mobile view
 
-![Payment Policy (Mobile)](../../screenshots-auth/11-terms-mobile.png)
+![Payment Policy (Mobile)](../../screenshots-auth/12-payment-mobile.png)
 
 
-### 11. Order Summary (Desktop)
+### 14. Order Summary (Desktop)
 Final review and submission - Desktop view
 
-![Order Summary (Desktop)](../../screenshots-auth/12-payment-desktop.png)
+![Order Summary (Desktop)](../../screenshots-auth/13-summary-desktop.png)
 
 
-### 12. Order Summary (Mobile)
+### 15. Order Summary (Mobile)
 Final review and submission - Mobile view
 
-![Order Summary (Mobile)](../../screenshots-auth/12-payment-mobile.png)
+![Order Summary (Mobile)](../../screenshots-auth/13-summary-mobile.png)
 
 
-### 13. Confirmation (Desktop)
+### 16. Confirmation (Desktop)
 Registration confirmation - Desktop view
 
-![Confirmation (Desktop)](../../screenshots-auth/13-summary-desktop.png)
+![Confirmation (Desktop)](../../screenshots-auth/14-confirmation-desktop.png)
 
 
-### 14. Confirmation (Mobile)
+### 17. Confirmation (Mobile)
 Registration confirmation - Mobile view
 
-![Confirmation (Mobile)](../../screenshots-auth/13-summary-mobile.png)
-
-
-
-
+![Confirmation (Mobile)](../../screenshots-auth/14-confirmation-mobile.png)
 
 
 ## Key Observations for Review
