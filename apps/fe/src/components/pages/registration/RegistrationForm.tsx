@@ -91,6 +91,8 @@ export interface RegistrationFormProps {
     address?: string;
     address_components?: GeocodedAddress;
     students?: Omit<StudentDto, 'id' | 'registrationFormId'>[];
+    termsAcceptedAt?: Date | null;
+    paymentPolicyAcceptedAt?: Date | null;
   };
   schools: SchoolOption[];
   routeOptionsBySchool: Record<
@@ -124,14 +126,6 @@ export function RegistrationForm({
   // Sync local state with route parameter changes
   useEffect(() => {
     setActive(currentStep);
-    // Reset terms agreement if navigating away from terms step
-    if (currentStep !== RegFormStep.TermsAndConditions) {
-      setHasAgreedToTerms(false);
-    }
-    // Reset payment policy acknowledgment if navigating away from payment policy step
-    if (currentStep !== RegFormStep.PaymentPolicy) {
-      setHasAcknowledgedPaymentPolicy(false);
-    }
   }, [currentStep]);
 
   // Get user email
@@ -164,7 +158,7 @@ export function RegistrationForm({
         grade: student.grade,
         school_id: student.schoolId,
         route_option_id: student.routeOptionId,
-        door_to_door_selected: student.doorToDoorSelected,
+        door_to_door_selected: student.requestedDoorToDoor,
         door_to_door_pickup_address: student.doorToDoorPickupAddress,
       })) || [];
 
@@ -187,19 +181,26 @@ export function RegistrationForm({
   });
 
   const [doorToDoorSettings, setDoorToDoorSettings] =
-    useState<DoorToDoorSettings>(
-      initialData?.students?.reduce((acc, student) => {
-        if (student.routeOptionId && student.doorToDoorSelected) {
-          acc[student.routeOptionId] = true;
-        }
-        return acc;
-      }, {} as DoorToDoorSettings) || {},
-    );
+    useState<DoorToDoorSettings>(() => {
+      // Build door-to-door settings from student data
+      // Using requestedDoorToDoor since that's what comes from the database
+      const settings: DoorToDoorSettings = {};
+      if (initialData?.students) {
+        initialData.students.forEach((student) => {
+          if (student.routeOptionId && student.requestedDoorToDoor) {
+            settings[student.routeOptionId] = true;
+          }
+        });
+      }
+      return settings;
+    });
 
   const [isLoading, setIsLoading] = useState(false);
-  const [hasAgreedToTerms, setHasAgreedToTerms] = useState(false);
+  const [hasAgreedToTerms, setHasAgreedToTerms] = useState(
+    !!initialData?.termsAcceptedAt
+  );
   const [hasAcknowledgedPaymentPolicy, setHasAcknowledgedPaymentPolicy] =
-    useState(false);
+    useState(!!initialData?.paymentPolicyAcceptedAt);
 
   // Navigation functions
   // const navigateToStep = (stepNumber: number) => {
@@ -210,12 +211,20 @@ export function RegistrationForm({
   // };
 
   const buildSyncData = () => {
+    // Merge door-to-door settings into student objects
+    const studentsWithDoorToDoor = childrenInfo.map((student) => ({
+      ...student,
+      door_to_door_selected: student.route_option_id 
+        ? doorToDoorSettings[student.route_option_id] || false
+        : false,
+    }));
+
     return {
       parentInfo: {
         ...parentInfo,
         email: userEmail || parentInfo.email,
       },
-      students: childrenInfo,
+      students: studentsWithDoorToDoor,
       doorToDoorSettings,
       hasAgreedToTerms,
       hasAcknowledgedPaymentPolicy,
@@ -227,6 +236,12 @@ export function RegistrationForm({
     const nextStepName = STEP_NUMBER_TO_NAME[nextStep];
 
     if (nextStepName) {
+      // Smooth scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Small delay to let the scroll animation start
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
       setIsLoading(true);
       try {
         // Sync data before navigating
@@ -250,6 +265,12 @@ export function RegistrationForm({
     const prevStepName = STEP_NUMBER_TO_NAME[prevStep];
 
     if (prevStepName) {
+      // Smooth scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Small delay to let the scroll animation start
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
       setIsLoading(true);
       try {
         // Sync data before navigating back

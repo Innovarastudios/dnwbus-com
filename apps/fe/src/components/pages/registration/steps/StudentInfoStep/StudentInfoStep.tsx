@@ -10,6 +10,7 @@ import { ChildInfoView } from './components/ChildInfoView';
 import { StudentInfoCard } from './components/StudentInfoCard';
 import classes from './StudentInfoStep.module.css';
 
+
 export interface ChildInfo {
   name: string;
   grade?: StudentGrade;

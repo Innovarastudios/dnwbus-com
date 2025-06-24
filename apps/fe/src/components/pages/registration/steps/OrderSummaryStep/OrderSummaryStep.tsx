@@ -1,11 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   TbDiscount,
   TbEdit,
   TbHome,
-  TbInfoCircle,
   TbMail,
   TbPhone,
   TbSchool,
@@ -34,6 +33,10 @@ import {
   RouteOption,
   SchoolOption,
 } from '../StudentInfoStep/StudentInfoStep';
+import { calculateOrderSummary, TAX_RATE } from './utils/calculateOrderSummary';
+
+
+
 
 interface OrderSummaryStepProps {
   parentInfo: {
@@ -62,90 +65,15 @@ export function OrderSummaryStep({
   doorToDoorSettings,
   onEditParentInfo,
   onEditStudents,
-  taxRate = 0.13,
 }: OrderSummaryStepProps) {
-  // Helper functions to get school and route info
-  const getSchool = (schoolId?: number) => {
-    return schools.find((s) => s.id === schoolId);
-  };
-
-  const getRoute = (routeId?: number) => {
-    return routeOptions.find((r) => r.id === routeId);
-  };
-
-  // Calculate door-to-door discounts by route
-  const calculateDoorToDoorDiscounts = () => {
-    const discounts: Record<
-      number,
-      { students: ChildInfo[]; discount: number; savings: number }
-    > = {};
-
-    // Group students by route
-    const studentsByRoute: Record<number, ChildInfo[]> = {};
-    students.forEach((student) => {
-      if (
-        student.route_option_id &&
-        doorToDoorSettings[student.route_option_id]
-      ) {
-        if (!studentsByRoute[student.route_option_id]) {
-          studentsByRoute[student.route_option_id] = [];
-        }
-        studentsByRoute[student.route_option_id].push(student);
-      }
+  const orderSummary = useMemo(() => {
+    return calculateOrderSummary({
+      students,
+      schools,
+      routeOptions,
+      doorToDoorSettings,
     });
-
-    // Calculate discounts for each route with multiple students
-    Object.entries(studentsByRoute).forEach(([routeId, routeStudents]) => {
-      const route = getRoute(Number(routeId));
-      if (
-        route &&
-        routeStudents.length > 1 &&
-        route.door_to_door_price_per_student_units
-      ) {
-        const fullPrice = route.door_to_door_price_per_student_units;
-        const discountedPrice = fullPrice * 0.3; // 70% discount = pay 30%
-        const savings =
-          (fullPrice - discountedPrice) * (routeStudents.length - 1);
-
-        discounts[Number(routeId)] = {
-          students: routeStudents,
-          discount: 0.7, // 70% discount
-          savings: savings,
-        };
-      }
-    });
-
-    return discounts;
-  };
-
-  // Calculate totals
-  const subtotal = students.reduce((sum, student) => {
-    const route = getRoute(student.route_option_id);
-    return sum + (route ? route.price.getAmount() : 0);
-  }, 0);
-
-  const doorToDoorFees = students.reduce((sum, student) => {
-    const route = getRoute(student.route_option_id);
-    if (
-      route &&
-      doorToDoorSettings[route.id] &&
-      route.door_to_door_price_per_student_units
-    ) {
-      return sum + route.door_to_door_price_per_student_units;
-    }
-    return sum;
-  }, 0);
-
-  const doorToDoorDiscounts = calculateDoorToDoorDiscounts();
-  const totalDoorToDoorSavings = Object.values(doorToDoorDiscounts).reduce(
-    (sum, discount) => sum + discount.savings,
-    0,
-  );
-
-  const subtotalAfterDiscounts =
-    subtotal + doorToDoorFees - totalDoorToDoorSavings;
-  const taxes = subtotalAfterDiscounts * taxRate;
-  const grandTotal = subtotalAfterDiscounts + taxes;
+  }, [students, schools, routeOptions, doorToDoorSettings]);
 
   return (
     <Stack gap="lg">
@@ -161,15 +89,20 @@ export function OrderSummaryStep({
       </Box>
 
       {/* Multi-child discount info */}
-      {totalDoorToDoorSavings > 0 && (
+      {orderSummary.totalDiscount.isPositive() && (
         <Alert icon={<TbDiscount />} color="green" variant="light">
           <Text fw={600} mb="xs">
             Multi-Child Door-to-Door Discount Applied!
           </Text>
           <Text size="sm">
-            Additional children on the same route receive a 70% discount on
+            Additional students on the same route receive a discount on
             door-to-door service. You&apos;re saving{' '}
-            <MoneyView value={totalDoorToDoorSavings} span fw={600} c="green" />{' '}
+            <MoneyView
+              value={orderSummary.totalDiscount}
+              span
+              fw={600}
+              c="green"
+            />{' '}
             with this discount.
           </Text>
         </Alert>
@@ -235,15 +168,7 @@ export function OrderSummaryStep({
           )}
         </Group>
         <Stack gap="md">
-          {students.map((student, index) => {
-            const school = getSchool(student.school_id);
-            const route = getRoute(student.route_option_id);
-            const hasDoorToDoor = route && doorToDoorSettings[route.id];
-            const routeDiscount = route ? doorToDoorDiscounts[route.id] : null;
-            const isFirstChildOnRoute =
-              routeDiscount && routeDiscount.students[0] === student;
-            const hasDiscount = routeDiscount && !isFirstChildOnRoute;
-
+          {orderSummary.students.map((student, index) => {
             return (
               <Paper key={index} shadow="xs" p="md" radius="md" bg="gray.0">
                 <Stack gap="md">
@@ -253,20 +178,10 @@ export function OrderSummaryStep({
                       <TbUser size={24} />
                     </Avatar>
                     <Box flex={1}>
-                      <Group gap="xs">
-                        <Text fw={500}>
-                          {student.name || `Student ${index + 1}`}
-                        </Text>
-                        {hasDiscount && (
-                          <Badge
-                            color="green"
-                            size="sm"
-                            leftSection={<TbDiscount size={12} />}
-                          >
-                            70% Off Door-to-Door
-                          </Badge>
-                        )}
-                      </Group>
+                      <Text fw={500}>
+                        {student.name || `Student ${index + 1}`}
+                      </Text>
+
                       <Text size="sm" c="dimmed">
                         Age: {student.age || 'Not specified'}, Grade{' '}
                         {student.grade || 'Not specified'}
@@ -280,7 +195,7 @@ export function OrderSummaryStep({
                       <Group gap="xs" mb="xs">
                         <TbSchool size={16} />
                         <Text size="sm" fw={500}>
-                          {school?.name || 'School not selected'}
+                          {student.schoolName || 'School not selected'}
                         </Text>
                       </Group>
                     </Grid.Col>
@@ -292,7 +207,7 @@ export function OrderSummaryStep({
                     </Grid.Col>
                     <Grid.Col span={4}>
                       <Text size="sm" ta="right">
-                        {route?.name || 'Not selected'}
+                        {student.routeOptionName || 'Not selected'}
                       </Text>
                     </Grid.Col>
 
@@ -302,35 +217,35 @@ export function OrderSummaryStep({
                       </Text>
                     </Grid.Col>
                     <Grid.Col span={4}>
-                      <Text size="sm" ta="right">
-                        {route ? (
-                          <MoneyView value={route.price.getAmount()} span />
-                        ) : (
-                          '$0.00'
-                        )}
-                      </Text>
+                      <MoneyView
+                        size="sm"
+                        ta="right"
+                        value={student.routePrice}
+                      />
                     </Grid.Col>
 
-                    {hasDoorToDoor && (
+                    {student.doorToDoorPrice && (
                       <>
                         <Grid.Col span={8}>
                           <Group gap={4}>
                             <Text size="sm" c="dimmed">
                               Door-to-Door Service:
                             </Text>
-                            {hasDiscount && (
-                              <TbInfoCircle size={12} color="green" />
+                            {student.doorToDoorDiscount && (
+                              <Badge color="green" size="xs" variant="filled">
+                                DISCOUNTED
+                              </Badge>
                             )}
                           </Group>
                         </Grid.Col>
                         <Grid.Col span={4}>
                           <Stack gap={0} align="flex-end">
-                            {hasDiscount ? (
+                            {student.doorToDoorDiscount &&
+                            !student.doorToDoorDiscount.firstChild ? (
                               <>
                                 <MoneyView
                                   value={
-                                    route.door_to_door_price_per_student_units ||
-                                    0
+                                    student.doorToDoorDiscount.firstChildPrice
                                   }
                                   size="xs"
                                   c="dimmed"
@@ -338,10 +253,7 @@ export function OrderSummaryStep({
                                   ta="right"
                                 />
                                 <MoneyView
-                                  value={
-                                    (route.door_to_door_price_per_student_units ||
-                                      0) * 0.3
-                                  }
+                                  value={student.doorToDoorPrice}
                                   size="sm"
                                   c="green"
                                   fw={500}
@@ -350,44 +262,44 @@ export function OrderSummaryStep({
                               </>
                             ) : (
                               <MoneyView
-                                value={
-                                  route.door_to_door_price_per_student_units ||
-                                  0
-                                }
+                                value={student.doorToDoorPrice}
                                 size="sm"
                                 ta="right"
                               />
                             )}
+                            {student.doorToDoorDiscount?.firstChild ? (
+                              <Text size="xs" c="dimmed" ta="left">
+                                Subsequent students only{' '}
+                                <MoneyView
+                                  value={
+                                    student.doorToDoorDiscount
+                                      .additionalChildPrice
+                                  }
+                                  span
+                                />
+                              </Text>
+                            ) : undefined}
                           </Stack>
+                        </Grid.Col>
+                        <Grid.Col span={12}>
+                          <Divider my="xs" />
+                          <Group justify="space-between">
+                            <Text size="sm" c="dimmed">
+                              Student Total:
+                            </Text>
+                            <MoneyView
+                              value={student.routePrice.add(
+                                student.doorToDoorPrice,
+                              )}
+                              size="md"
+                              fw={700}
+                              c="schoolBusYellow.8"
+                              ta="right"
+                            />
+                          </Group>
                         </Grid.Col>
                       </>
                     )}
-
-                    <Grid.Col span={12}>
-                      <Divider my="xs" />
-                    </Grid.Col>
-
-                    <Grid.Col span={8}>
-                      <Text size="sm" fw={500}>
-                        Student Total:
-                      </Text>
-                    </Grid.Col>
-                    <Grid.Col span={4}>
-                      <MoneyView
-                        value={
-                          (route?.price.getAmount() || 0) +
-                          (hasDoorToDoor
-                            ? hasDiscount
-                              ? (route.door_to_door_price_per_student_units ||
-                                  0) * 0.3
-                              : route.door_to_door_price_per_student_units || 0
-                            : 0)
-                        }
-                        size="sm"
-                        ta="right"
-                        fw={500}
-                      />
-                    </Grid.Col>
                   </Grid>
                 </Stack>
               </Paper>
@@ -396,86 +308,86 @@ export function OrderSummaryStep({
         </Stack>
       </Card>
 
+      {/* Discounts Applied */}
+      {orderSummary.discounts.length > 0 && (
+        <Card shadow="sm" padding="md" radius="md">
+          <Text fw={600} size="lg">
+            Discounts Applied
+          </Text>
+          <Stack gap="sm" mt="xs">
+            {orderSummary.discounts.map((discount, index) => (
+              <Group key={index} justify="space-between">
+                <Group gap="xs">
+                  <TbDiscount size={16} />
+                  <Text size="sm" fw={500}>
+                    {discount.name}
+                  </Text>
+                </Group>
+                <MoneyView
+                  value={discount.amount}
+                  size="sm"
+                  c="green.8"
+                  fw={600}
+                  showNegative
+                />
+              </Group>
+            ))}
+          </Stack>
+        </Card>
+      )}
+
       {/* Payment Summary */}
       <Card shadow="sm" padding="md" radius="md">
         <Group justify="space-between" mb="sm">
           <Text fw={600} size="lg">
-            Payment Summary
+            Order Total
           </Text>
         </Group>
         <Stack gap="sm">
           <Group justify="space-between">
             <Text size="sm" c="dimmed">
-              Route Fees
+              Subtotal
             </Text>
-            <MoneyView value={subtotal} size="sm" />
+            <MoneyView value={orderSummary.subtotalBeforeDiscount} size="sm" />
           </Group>
 
-          {doorToDoorFees > 0 && (
+          {orderSummary.totalDiscount.isPositive() && (
             <Group justify="space-between">
               <Text size="sm" c="dimmed">
-                Door-to-Door Fees
+                Discounts
               </Text>
-              <MoneyView value={doorToDoorFees} size="sm" />
+              <MoneyView
+                value={orderSummary.totalDiscount.multiply(-1)}
+                size="sm"
+                showNegative
+                c={'green.8'}
+                fw={600}
+              />
             </Group>
           )}
 
-          {totalDoorToDoorSavings > 0 ? (
+          {orderSummary.totalDiscount.isPositive() && (
             <>
               <Divider my="xs" />
-              
-              <Group justify="space-between">
-                <Text size="sm" fw={500}>
-                  Subtotal Before Discounts
-                </Text>
-                <MoneyView value={subtotal + doorToDoorFees} size="sm" fw={500} />
-              </Group>
-
-              <Box bg="green.0" p="sm" radius="sm" my="xs">
-                <Group justify="space-between">
-                  <Group gap="xs">
-                    <Text size="sm" c="green.8" fw={600}>
-                      Multi-Child Door-to-Door Discount
-                    </Text>
-                    <Badge color="green" size="sm" variant="filled">
-                      70% OFF
-                    </Badge>
-                  </Group>
-                  <MoneyView
-                    value={-totalDoorToDoorSavings}
-                    size="sm"
-                    c="green.8"
-                    fw={600}
-                    showNegative
-                  />
-                </Group>
-              </Box>
 
               <Group justify="space-between">
                 <Text size="sm" fw={500}>
                   Subtotal After Discounts
                 </Text>
-                <MoneyView value={subtotalAfterDiscounts} size="sm" fw={500} />
-              </Group>
-            </>
-          ) : (
-            <>
-              <Divider my="xs" />
-              
-              <Group justify="space-between">
-                <Text size="sm" fw={500}>
-                  Subtotal
-                </Text>
-                <MoneyView value={subtotalAfterDiscounts} size="sm" fw={500} />
+                <MoneyView
+                  value={orderSummary.subtotalAfterDiscount}
+                  size="sm"
+                  fw={500}
+                />
               </Group>
             </>
           )}
 
           <Group justify="space-between">
             <Text size="sm" c="dimmed">
-              HST ({(taxRate * 100).toFixed(0)}%)
+              HST ({TAX_RATE}%)
             </Text>
-            <MoneyView value={taxes} size="sm" />
+            <MoneyView value={orderSummary.tax} size="sm" />
           </Group>
 
           <Divider my="sm" />
@@ -485,7 +397,7 @@ export function OrderSummaryStep({
               Grand Total
             </Text>
             <MoneyView
-              value={grandTotal}
+              value={orderSummary.grandTotal}
               size="xl"
               fw={700}
               c="schoolBusYellow.8"

@@ -5,6 +5,8 @@ export interface RegistrationFormDto {
   createdAt: Date;
   updatedAt: Date;
   submittedAt?: Date | null;
+  termsAcceptedAt?: Date | null;
+  paymentPolicyAcceptedAt?: Date | null;
 }
 
 export enum StudentGrade {

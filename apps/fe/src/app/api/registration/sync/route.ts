@@ -191,23 +191,35 @@ export const POST = async (request: Request) => {
     }
 
     // 3.5. Update acceptance timestamps on the registration form
+    // First, get the current registration form to check existing timestamps
+    const { data: currentForm, error: fetchError } = await supabase
+      .schema('public')
+      .from('registration_forms')
+      .select('terms_accepted_at, payment_policy_accepted_at')
+      .eq('id', registrationFormId)
+      .single();
+
+    if (fetchError) {
+      console.error('Error fetching registration form:', fetchError);
+      return new NextResponse(fetchError.message, {
+        status: 500,
+        headers: response?.headers,
+      });
+    }
+
     const acceptanceUpdates: {
-      terms_accepted_at?: string | null;
-      payment_policy_accepted_at?: string | null;
+      terms_accepted_at?: string;
+      payment_policy_accepted_at?: string;
     } = {};
     
-    // Set or clear terms acceptance timestamp
-    if (parsed.hasAgreedToTerms) {
+    // Only set terms acceptance timestamp if transitioning from not accepted to accepted
+    if (parsed.hasAgreedToTerms && !currentForm.terms_accepted_at) {
       acceptanceUpdates.terms_accepted_at = new Date().toISOString();
-    } else {
-      acceptanceUpdates.terms_accepted_at = null;
     }
     
-    // Set or clear payment policy acceptance timestamp
-    if (parsed.hasAcknowledgedPaymentPolicy) {
+    // Only set payment policy acceptance timestamp if transitioning from not accepted to accepted
+    if (parsed.hasAcknowledgedPaymentPolicy && !currentForm.payment_policy_accepted_at) {
       acceptanceUpdates.payment_policy_accepted_at = new Date().toISOString();
-    } else {
-      acceptanceUpdates.payment_policy_accepted_at = null;
     }
     
     // Only update if there are acceptance fields to update

@@ -47,15 +47,15 @@ const mockRouteOptions: RouteOption[] = [
   {
     id: 123,
     name: 'Morning Route - Route 123',
-    price: new Money(500, 'USD'),
+    price: new Money(500, 'CAD'),
     is_door_to_door_offered: true,
-    door_to_door_price_per_family_units: null,
-    door_to_door_price_per_student_units: 50,
+    door_to_door_price_per_family_units: 62500,
+    door_to_door_price_per_student_units: 7500,
   },
   {
     id: 456,
     name: 'Afternoon Route - Route 456',
-    price: new Money(480, 'USD'),
+    price: new Money(480, 'CAD'),
     is_door_to_door_offered: true,
     door_to_door_price_per_family_units: null,
     door_to_door_price_per_student_units: 45,
@@ -63,7 +63,7 @@ const mockRouteOptions: RouteOption[] = [
   {
     id: 789,
     name: 'Express Route - Route 789',
-    price: new Money(600, 'USD'),
+    price: new Money(600, 'CAD'),
     is_door_to_door_offered: false,
     door_to_door_price_per_family_units: null,
     door_to_door_price_per_student_units: null,

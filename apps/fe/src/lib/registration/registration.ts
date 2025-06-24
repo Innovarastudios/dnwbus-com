@@ -40,6 +40,14 @@ export class RegistrationForm {
     return this.data.id;
   }
 
+  get termsAcceptedAt(): Date | null | undefined {
+    return this.data.termsAcceptedAt;
+  }
+
+  get paymentPolicyAcceptedAt(): Date | null | undefined {
+    return this.data.paymentPolicyAcceptedAt;
+  }
+
   async validate(): Promise<void> {
     const students = await this.getStudents();
 

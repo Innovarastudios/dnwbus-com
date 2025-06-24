@@ -133,6 +133,8 @@ export default async function RegisterStepPage({ params }: PageProps) {
     email: user.email,
     id: currentRegistrationForm.id,
     students: students.map((student) => student.toDto()),
+    termsAcceptedAt: currentRegistrationForm.termsAcceptedAt,
+    paymentPolicyAcceptedAt: currentRegistrationForm.paymentPolicyAcceptedAt,
   };
 
   const { data: schoolsData = [] } = await supabase

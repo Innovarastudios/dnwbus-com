@@ -2,6 +2,7 @@ import React from 'react';
 import { Money } from 'ts-money';
 import { Text, TextProps } from '@mantine/core';
 
+
 export interface MoneyViewProps extends Omit<TextProps, 'children'> {
   /**
    * The Money object to display
@@ -64,8 +65,7 @@ export function MoneyView({
   }
 
   // Get the amount in the major currency unit (e.g., dollars instead of cents)
-  const amount =
-    money.getAmount() / Math.pow(10, money.getCurrencyInfo().decimal_digits);
+  const amount = money.toDecimal();
 
   // Handle negative values
   const isNegative = money.isNegative();

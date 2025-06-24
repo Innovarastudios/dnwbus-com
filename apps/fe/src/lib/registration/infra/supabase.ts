@@ -12,6 +12,8 @@ const KEY_TO_DB_COLUMN = {
   createdAt: 'created_at',
   updatedAt: 'updated_at',
   submittedAt: 'submitted_at',
+  termsAcceptedAt: 'terms_accepted_at',
+  paymentPolicyAcceptedAt: 'payment_policy_accepted_at',
 };
 
 const DB_KEYS = Object.values(KEY_TO_DB_COLUMN);

@@ -45,16 +45,16 @@ const mockRouteOptions = [
     name: 'Route A - Downtown to Riverside',
     price: new Money(45000, 'CAD'), // $450
     is_door_to_door_offered: true,
-    door_to_door_price_per_family_units: null,
-    door_to_door_price_per_student_units: 70000, // $700
+    door_to_door_price_per_family_units: 62500,
+    door_to_door_price_per_student_units: 7500, // $700
   },
   {
     id: 2,
     name: 'Route B - North End to Oakwood',
     price: new Money(38000, 'CAD'), // $380
     is_door_to_door_offered: true,
-    door_to_door_price_per_family_units: null,
-    door_to_door_price_per_student_units: 50000, // $500
+    door_to_door_price_per_family_units: 45000,
+    door_to_door_price_per_student_units: 5000, // $500
   },
 ];
 
@@ -256,7 +256,7 @@ export const NoDiscounts: Story = {
     docs: {
       description: {
         story:
-          'Single child scenario with door-to-door service. No discounts are applied since there\'s only one child.',
+          "Single child scenario with door-to-door service. No discounts are applied since there's only one child.",
       },
     },
   },

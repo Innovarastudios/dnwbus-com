@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Money } from 'ts-money';
 import { MoneyView } from './MoneyView';
 
+
 const meta = {
   title: 'Components/MoneyView',
   component: MoneyView,
@@ -87,7 +88,7 @@ export const NegativeWithoutSign: Story = {
 
 export const USDCurrency: Story = {
   args: {
-    value: new Money(priceInCents, 'USD'),
+    value: new Money(priceInCents, 'CAD'),
   },
 };
 
@@ -138,7 +139,7 @@ export const FrenchCanadian: Story = {
 export const USLocale: Story = {
   name: 'US Locale ($750.00 USD)',
   args: {
-    value: new Money(priceInCents, 'USD'),
+    value: new Money(priceInCents, 'CAD'),
     locale: 'en-US',
   },
 };
