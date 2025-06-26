@@ -9,12 +9,12 @@ export interface CustomerProfile {
   lastName: string;
   phoneNumber: string;
   address?: {
-    line1: string;
+    line1?: string;
     line2?: string;
-    city: string;
-    state: string;
-    postalCode: string;
-    country: string;
+    city?: string;
+    state?: string;
+    postalCode?: string;
+    country?: string;
   };
 }
 

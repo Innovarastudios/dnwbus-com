@@ -17,14 +17,14 @@ const registrationSyncSchema = z.object({
     address: z.string(),
     address_components: z
       .object({
-        addressLine1: z.string().optional(),
-        addressLine2: z.string().optional(),
-        city: z.string().optional(),
-        state: z.string().optional(),
-        zip: z.string().optional(),
-        country: z.string().optional(),
-        latitude: z.number().optional(),
-        longitude: z.number().optional(),
+        addressLine1: z.string().optional().nullable(),
+        addressLine2: z.string().optional().nullable(),
+        city: z.string().optional().nullable(),
+        state: z.string().optional().nullable(),
+        zip: z.string().optional().nullable(),
+        country: z.string().optional().nullable(),
+        latitude: z.number().optional().nullable(),
+        longitude: z.number().optional().nullable(),
       })
       .nullable(),
   }),
@@ -300,12 +300,14 @@ export const POST = async (request: Request) => {
           lastName: parsed.parentInfo.last_name,
           phoneNumber: parsed.parentInfo.phone_number,
           address: {
-            line1: parsed.parentInfo.address_components.addressLine1 ?? '',
-            line2: parsed.parentInfo.address_components.addressLine2,
-            city: parsed.parentInfo.address_components.city ?? '',
-            state: parsed.parentInfo.address_components.state ?? '',
-            postalCode: parsed.parentInfo.address_components.zip ?? '',
-            country: parsed.parentInfo.address_components.country ?? '',
+            line1:
+              parsed.parentInfo.address_components.addressLine1 ?? undefined,
+            line2:
+              parsed.parentInfo.address_components.addressLine2 ?? undefined,
+            city: parsed.parentInfo.address_components.city ?? undefined,
+            state: parsed.parentInfo.address_components.state ?? undefined,
+            postalCode: parsed.parentInfo.address_components.zip ?? undefined,
+            country: parsed.parentInfo.address_components.country ?? undefined,
           },
         });
       } else {
