@@ -24,6 +24,9 @@ importers:
 
   apps/fe:
     dependencies:
+      '@dnwcloud/emails':
+        specifier: workspace:*
+        version: link:../../packages/emails
       '@googlemaps/js-api-loader':
         specifier: ^1.16.8
         version: 1.16.8
@@ -193,9 +196,6 @@ importers:
       dotenv:
         specifier: ^16.5.0
         version: 16.5.0
-      emails:
-        specifier: workspace:*
-        version: link:../../packages/emails
       eslint:
         specifier: ^9
         version: 9.29.0(jiti@1.21.6)
