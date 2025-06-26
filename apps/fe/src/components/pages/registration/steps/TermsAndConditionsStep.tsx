@@ -10,15 +10,17 @@ import classes from './TermsAndConditionsStep.module.css';
 interface TermsAndConditionsStepProps {
   onAgree: () => void;
   isLoading?: boolean;
+  hasAgreedToTerms?: boolean;
   termsContent?: string; // Pre-loaded terms content for SSR
 }
 
 export function TermsAndConditionsStep({
   onAgree,
   isLoading,
+  hasAgreedToTerms,
   termsContent,
 }: TermsAndConditionsStepProps) {
-  const [isAgreed, setIsAgreed] = useState(false);
+  const [isAgreed, setIsAgreed] = useState(hasAgreedToTerms ?? false);
   const [markdownContent, setMarkdownContent] = useState<string>(
     termsContent || '',
   );

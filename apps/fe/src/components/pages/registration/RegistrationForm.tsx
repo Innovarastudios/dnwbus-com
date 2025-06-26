@@ -74,11 +74,31 @@ const STEP_DATA: StepData[] = [
     label: 'Order Summary',
     description: 'Review the order summary',
   },
-  {
-    label: 'Confirmation and Receipt',
-    description: 'Review the confirmation and receipt',
-  },
+  // {
+  //   label: 'Confirmation and Receipt',
+  //   description: 'Review the confirmation and receipt',
+  // },
 ];
+
+/**
+ * On clicking submit for the entire form:
+ * 
+ * 1. validate the form, note any errors, show a warning with the errors and an option to fix them of contionue anyway
+ * 2. proceed even with errors.
+ * 
+ * for submit:
+ * 1. mark the registration as submitted / locked
+ * 2. send confirmation email
+ * 
+ * 
+ * 
+ * 
+ */
+
+// TODO(tzvipm): fix password to use magic link
+// TODO(tzvipm): add forgot password flow
+
+
 
 export interface RegistrationFormProps {
   initialData?: {
@@ -214,7 +234,7 @@ export function RegistrationForm({
     // Merge door-to-door settings into student objects
     const studentsWithDoorToDoor = childrenInfo.map((student) => ({
       ...student,
-      door_to_door_selected: student.route_option_id 
+      door_to_door_selected: student.route_option_id
         ? doorToDoorSettings[student.route_option_id] || false
         : false,
     }));
@@ -238,10 +258,10 @@ export function RegistrationForm({
     if (nextStepName) {
       // Smooth scroll to top
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      
+
       // Small delay to let the scroll animation start
       await new Promise(resolve => setTimeout(resolve, 100));
-      
+
       setIsLoading(true);
       try {
         // Sync data before navigating
@@ -267,10 +287,10 @@ export function RegistrationForm({
     if (prevStepName) {
       // Smooth scroll to top
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      
+
       // Small delay to let the scroll animation start
       await new Promise(resolve => setTimeout(resolve, 100));
-      
+
       setIsLoading(true);
       try {
         // Sync data before navigating back
@@ -343,6 +363,7 @@ export function RegistrationForm({
         return (
           <TermsAndConditionsStep
             onAgree={handleTermsAgreement}
+            hasAgreedToTerms={hasAgreedToTerms}
             isLoading={isLoading}
             termsContent={termsContent}
           />

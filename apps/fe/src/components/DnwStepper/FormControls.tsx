@@ -8,9 +8,11 @@ export interface FormControlsProps {
   steps: StepData[];
   currentStep: number;
   onNext?: () => void;
+  onSubmit?: () => void;
   onPrevious?: () => void;
   nextLabel?: string;
   previousLabel?: string;
+  submitLabel?: string;
   isNextDisabled?: boolean;
   isPreviousDisabled?: boolean;
   showNavigation?: boolean;
@@ -27,8 +29,10 @@ export const FormControls: React.FC<FormControlsProps> = ({
   currentStep,
   onNext,
   onPrevious,
+  onSubmit,
   nextLabel = 'Next',
   previousLabel = 'Back',
+  submitLabel = 'Submit',
   isNextDisabled = false,
   isPreviousDisabled = false,
   showNavigation = true,
@@ -40,6 +44,8 @@ export const FormControls: React.FC<FormControlsProps> = ({
   },
 }) => {
   const totalSteps = steps.length;
+
+  const isFinalStep = currentStep === totalSteps - 1;
 
   return (
     <Stack gap="xs">
@@ -100,11 +106,11 @@ export const FormControls: React.FC<FormControlsProps> = ({
           </Button>
           <Button
             color="schoolBusYellow"
-            onClick={onNext}
-            disabled={isNextDisabled || currentStep === totalSteps - 1}
+            onClick={isFinalStep ? onSubmit : onNext}
+            disabled={isNextDisabled}
             size="md"
           >
-            {nextLabel}
+            {isFinalStep ? submitLabel : nextLabel}
           </Button>
         </Group>
       )}
