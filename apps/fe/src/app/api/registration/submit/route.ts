@@ -93,7 +93,9 @@ export const POST = async (request: Request) => {
       to: [user!.email!],
       subject: 'Your 2025-2026 School Bus Registrration Form was received!',
       // TODO(tzvipm): use prod url from env
-      react: DnwConfirmationEmail({ siteUrl: 'https://dnwbus-com.tzvipm.xyz' }),
+      react: DnwConfirmationEmail({
+        site_url: 'https://dnwbus-com.tzvipm.xyz',
+      }),
     });
 
     if (error) {
