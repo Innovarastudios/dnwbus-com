@@ -12,8 +12,6 @@ const registrationSubmitSchema = z.object({
   schoolYear: z.number().default(2025),
 });
 
-const resend = new Resend(config.resend.apiKey);
-
 export const POST = async (request: Request) => {
   try {
     const body = await request.json();
@@ -88,6 +86,7 @@ export const POST = async (request: Request) => {
     }
 
     // success! send email:
+    const resend = new Resend(config.resend.apiKey);
     const { data, error } = await resend.emails.send({
       from: 'Darchei Noam Ways <office@dnwbus.tzvipm.xyz>',
       to: [user!.email!],
