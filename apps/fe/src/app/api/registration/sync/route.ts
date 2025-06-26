@@ -17,14 +17,14 @@ const registrationSyncSchema = z.object({
     address: z.string(),
     address_components: z
       .object({
-        addressLine1: z.string(),
-        addressLine2: z.string(),
-        city: z.string(),
-        state: z.string(),
-        zip: z.string(),
-        country: z.string(),
-        latitude: z.number(),
-        longitude: z.number(),
+        addressLine1: z.string().optional(),
+        addressLine2: z.string().optional(),
+        city: z.string().optional(),
+        state: z.string().optional(),
+        zip: z.string().optional(),
+        country: z.string().optional(),
+        latitude: z.number().optional(),
+        longitude: z.number().optional(),
       })
       .nullable(),
   }),
@@ -211,17 +211,20 @@ export const POST = async (request: Request) => {
       terms_accepted_at?: string;
       payment_policy_accepted_at?: string;
     } = {};
-    
+
     // Only set terms acceptance timestamp if transitioning from not accepted to accepted
     if (parsed.hasAgreedToTerms && !currentForm.terms_accepted_at) {
       acceptanceUpdates.terms_accepted_at = new Date().toISOString();
     }
-    
+
     // Only set payment policy acceptance timestamp if transitioning from not accepted to accepted
-    if (parsed.hasAcknowledgedPaymentPolicy && !currentForm.payment_policy_accepted_at) {
+    if (
+      parsed.hasAcknowledgedPaymentPolicy &&
+      !currentForm.payment_policy_accepted_at
+    ) {
       acceptanceUpdates.payment_policy_accepted_at = new Date().toISOString();
     }
-    
+
     // Only update if there are acceptance fields to update
     if (Object.keys(acceptanceUpdates).length > 0) {
       const { error: updateError } = await supabase
@@ -229,7 +232,7 @@ export const POST = async (request: Request) => {
         .from('registration_forms')
         .update(acceptanceUpdates)
         .eq('id', registrationFormId);
-        
+
       if (updateError) {
         console.error('Registration form update error:', updateError);
         return new NextResponse(updateError.message, {
@@ -297,12 +300,12 @@ export const POST = async (request: Request) => {
           lastName: parsed.parentInfo.last_name,
           phoneNumber: parsed.parentInfo.phone_number,
           address: {
-            line1: parsed.parentInfo.address_components.addressLine1,
+            line1: parsed.parentInfo.address_components.addressLine1 ?? '',
             line2: parsed.parentInfo.address_components.addressLine2,
-            city: parsed.parentInfo.address_components.city,
-            state: parsed.parentInfo.address_components.state,
-            postalCode: parsed.parentInfo.address_components.zip,
-            country: parsed.parentInfo.address_components.country,
+            city: parsed.parentInfo.address_components.city ?? '',
+            state: parsed.parentInfo.address_components.state ?? '',
+            postalCode: parsed.parentInfo.address_components.zip ?? '',
+            country: parsed.parentInfo.address_components.country ?? '',
           },
         });
       } else {
