@@ -1,0 +1,129 @@
+import {
+  Body,
+  Button,
+  Container,
+  Head,
+  Hr,
+  Html,
+  Img,
+  Link,
+  Preview,
+  Section,
+  Text,
+} from "npm:@react-email/components@0.0.41";
+
+interface DnwWelcomeEmailProps {
+  site_url: string;
+  email_action_type: string;
+  token_hash: string;
+}
+
+export const DnwWelcomeEmail = ({
+  site_url,
+  email_action_type,
+  token_hash,
+}: DnwWelcomeEmailProps) => (
+  <Html>
+    <Head />
+    <Body style={main}>
+      <Preview>
+        Welcome to Darchei Noam Ways.
+      </Preview>
+      <Container style={container}>
+        <Img
+          src={`${site_url}/logo.png`}
+          width="110"
+          height="54"
+          alt="Dnw"
+          style={logo}
+        />
+        <Text style={paragraph}>Welcome to Darchei Noam Ways,</Text>
+        <Text style={paragraph}>
+          Confirm your email to sign in to the DNW Parent Portal.
+        </Text>
+        <Section style={btnContainer}>
+          <Button style={button} href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}>
+            Get started
+          </Button>
+        </Section>
+        <Text style={paragraph}>
+          Best,
+          <br />
+          <br />
+          The DNW Team
+        </Text>
+        <Hr style={hr} />
+        <Text style={footer}>
+          <Link
+            href={site_url}
+            target="_blank"
+            style={{ ...link, color: '#ecac19', fontWeight: 800, textDecoration: 'none' }}
+          >
+            Darchei Noam Ways
+          </Link>
+          &nbsp; Your Partner In Safe, Reliable School Bus Transportation.
+        </Text>
+      </Container>
+    </Body>
+  </Html>
+);
+
+DnwWelcomeEmail.PreviewProps = {
+  site_url: 'http://localhost:3000',
+} as DnwWelcomeEmailProps;
+
+export default DnwWelcomeEmail;
+
+const main = {
+  backgroundColor: '#ffffff',
+  fontFamily:
+    '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif',
+};
+
+const container = {
+  margin: '0 auto',
+  padding: '20px 0 48px',
+};
+
+const logo = {
+  margin: '0 auto',
+};
+
+const paragraph = {
+  fontSize: '16px',
+  lineHeight: '26px',
+  color: '#4c4a4b',
+};
+
+const btnContainer = {
+  textAlign: 'center' as const,
+};
+
+const button = {
+  backgroundColor: '#ecac19',
+  borderRadius: '3px',
+  color: '#4c4a4b',
+  fontSize: '16px',
+  textDecoration: 'none',
+  textAlign: 'center' as const,
+  display: 'block',
+  padding: '12px',
+};
+
+const hr = {
+  borderColor: '#4c4a4b',
+  margin: '20px 0',
+};
+
+const footer = {
+  color: '#4c4a4b',
+  fontSize: '12px',
+};
+
+const link = {
+  color: '#ecac19',
+  fontFamily:
+    "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
+  fontSize: '14px',
+  textDecoration: 'underline',
+};

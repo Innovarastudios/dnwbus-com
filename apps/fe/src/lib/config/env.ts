@@ -15,6 +15,7 @@ const productionSchema = z.object({
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string(),
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string(),
   NEXT_PUBLIC_URL: z.string().optional(),
+  RESEND_API_KEY: z.string().optional(),
   QB_ENVIRONMENT: z.enum(['mock', 'sandbox', 'production']).default('mock'),
   QB_CLIENT_ID: z.string().optional(),
   QB_CLIENT_SECRET: z.string().optional(),
@@ -53,6 +54,7 @@ const envVars = {
   QB_CLIENT_SECRET: process.env.QB_CLIENT_SECRET,
   QB_REDIRECT_URI: process.env.QB_REDIRECT_URI,
   QB_COMPANY_ID: process.env.QB_COMPANY_ID,
+  RESEND_API_KEY: process.env.RESEND_API_KEY,
 };
 
 // Log missing environment variables in development

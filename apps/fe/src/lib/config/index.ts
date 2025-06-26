@@ -15,4 +15,7 @@ export const config = {
     redirectUri: env.QB_REDIRECT_URI,
     companyId: env.QB_COMPANY_ID,
   },
+  resend: {
+    apiKey: env.RESEND_API_KEY || '',
+  },
 };

@@ -216,6 +216,7 @@ export default async function RegisterStepPage({ params }: PageProps) {
       routeOptionsBySchool={routeOptionsBySchool}
       currentStep={STEP_NAME_TO_NUMBER[step]}
       termsContent={termsContent}
+      schoolYear={currentRegistrationForm.schoolYear}
     />
   );
 }

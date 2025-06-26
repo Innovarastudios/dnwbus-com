@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
 import { LoadingOverlay, Stack } from '@mantine/core';
+import { notifications } from '@mantine/notifications';
 import {
   DnwStepper,
   FormControls,
@@ -27,6 +28,8 @@ import {
   StudentInfoStep,
 } from './steps/StudentInfoStep/StudentInfoStep';
 import { TermsAndConditionsStep } from './steps/TermsAndConditionsStep';
+
+const currentYear = new Date().getFullYear();
 
 enum RegFormStep {
   ParentInfo = 0,
@@ -129,6 +132,7 @@ export interface RegistrationFormProps {
   >;
   currentStep?: number;
   termsContent?: string; // Pre-loaded terms content for SSR
+  schoolYear?: number;
 }
 
 export function RegistrationForm({
@@ -137,6 +141,7 @@ export function RegistrationForm({
   routeOptionsBySchool,
   currentStep = RegFormStep.ParentInfo,
   termsContent,
+  schoolYear = currentYear,
 }: RegistrationFormProps) {
   const [active, setActive] = useState(currentStep);
   const { syncAndNavigate } = useRegistrationSync();
@@ -276,6 +281,47 @@ export function RegistrationForm({
     }
   };
 
+  const handleSubmit = async () => {
+    setIsLoading(true)
+    try {
+      const response = await fetch('/api/registration/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          schoolYear,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || 'Failed to submit registration form');
+      }
+
+      const result = await response.json();
+
+      return { success: true, data: result };
+    } catch (error) {
+      console.error('Failed to submit registration form:', error);
+
+      // Show user-friendly error notification
+      notifications.show({
+        title: 'Submit Error',
+        message:
+          "The registration form failed to submit. Please try again, or if the issue persists, then email us at office@dnwbus.com",
+        color: 'yellow',
+      });
+
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : 'Unknown error',
+      };
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   const handleTermsAgreement = () => {
     setHasAgreedToTerms(true);
   };
@@ -396,6 +442,7 @@ export function RegistrationForm({
       currentStep={active}
       onNext={handleNext}
       onPrevious={handlePrevious}
+      onSubmit={handleSubmit}
       isNextDisabled={
         (active === RegFormStep.TermsAndConditions && !hasAgreedToTerms) ||
         (active === RegFormStep.PaymentPolicy && !hasAcknowledgedPaymentPolicy)

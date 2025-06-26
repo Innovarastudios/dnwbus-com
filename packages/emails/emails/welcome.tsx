@@ -6,61 +6,73 @@ import {
   Hr,
   Html,
   Img,
+  Link,
   Preview,
   Section,
   Text,
 } from '@react-email/components';
 
-interface KoalaWelcomeEmailProps {
-  userFirstname: string;
+interface DnwWelcomeEmailProps {
+  site_url: string;
+  email_action_type: string;
+  token_hash: string;
 }
 
-export const KoalaWelcomeEmail = ({
-  userFirstname,
-}: KoalaWelcomeEmailProps) => (
+export const DnwWelcomeEmail = ({
+  site_url,
+  email_action_type,
+  token_hash,
+}: DnwWelcomeEmailProps) => (
   <Html>
     <Head />
     <Body style={main}>
       <Preview>
-        The sales intelligence platform that helps you uncover qualified leads.
+        Welcome to the DNW Family!
       </Preview>
       <Container style={container}>
         <Img
-          src={`https://dnwbus-com.tzvipm.xyz/static/koala-logo.png`}
-          width="170"
-          height="50"
-          alt="Koala"
+          src={`${site_url}/logo.png`}
+          width="110"
+          height="54"
+          alt="Dnw"
           style={logo}
         />
-        <Text style={paragraph}>Hi {userFirstname},</Text>
+        <Text style={paragraph}>Welcome to Darchei Noam Ways,</Text>
         <Text style={paragraph}>
-          Welcome to Koala, the sales intelligence platform that helps you
-          uncover qualified leads and close deals faster.
+          Confirm your email to sign in to the DNW Parent Portal.
         </Text>
         <Section style={btnContainer}>
-          <Button style={button} href="https://getkoala.com">
+          <Button style={button} href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}>
             Get started
           </Button>
         </Section>
         <Text style={paragraph}>
           Best,
           <br />
-          The Koala team
+          <br />
+          The DNW Team
         </Text>
         <Hr style={hr} />
         <Text style={footer}>
-          470 Noor Ave STE B #1148, South San Francisco, CA 94080
+          <Link
+            href={site_url}
+            target="_blank"
+            style={{ ...link, color: '#ecac19', fontWeight: 800, textDecoration: 'none' }}
+          >
+            Darchei Noam Ways
+          </Link>
+          &nbsp; Your Partner In Safe, Reliable School Bus Transportation.
         </Text>
       </Container>
     </Body>
   </Html>
 );
 
-KoalaWelcomeEmail.PreviewProps = {
-  userFirstname: 'Alan',
-} as KoalaWelcomeEmailProps;
+DnwWelcomeEmail.PreviewProps = {
+  site_url: 'http://localhost:3000',
+} as DnwWelcomeEmailProps;
 
-export default KoalaWelcomeEmail;
+export default DnwWelcomeEmail;
 
 const main = {
   backgroundColor: '#ffffff',
@@ -80,6 +92,7 @@ const logo = {
 const paragraph = {
   fontSize: '16px',
   lineHeight: '26px',
+  color: '#4c4a4b',
 };
 
 const btnContainer = {
@@ -87,9 +100,9 @@ const btnContainer = {
 };
 
 const button = {
-  backgroundColor: '#5F51E8',
+  backgroundColor: '#ecac19',
   borderRadius: '3px',
-  color: '#fff',
+  color: '#4c4a4b',
   fontSize: '16px',
   textDecoration: 'none',
   textAlign: 'center' as const,
@@ -98,11 +111,19 @@ const button = {
 };
 
 const hr = {
-  borderColor: '#cccccc',
+  borderColor: '#4c4a4b',
   margin: '20px 0',
 };
 
 const footer = {
-  color: '#8898aa',
+  color: '#4c4a4b',
   fontSize: '12px',
+};
+
+const link = {
+  color: '#ecac19',
+  fontFamily:
+    "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
+  fontSize: '14px',
+  textDecoration: 'underline',
 };

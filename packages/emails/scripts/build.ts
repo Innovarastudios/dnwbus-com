@@ -1,9 +1,9 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import fg from 'fast-glob';
-import { loadFile, ProxifiedModule, writeFile } from 'magicast';
-import { deepMergeObject } from 'magicast/helpers';
-import { readPackageJSON } from 'pkg-types';
+import fs from "node:fs/promises";
+import path from "node:path";
+import fg from "fast-glob";
+import { loadFile, ProxifiedModule, writeFile } from "magicast";
+import { deepMergeObject } from "magicast/helpers";
+import { readPackageJSON } from "pkg-types";
 
 async function extractImports(mod: ProxifiedModule<any>) {
   // get a list of import specifiers
@@ -14,7 +14,7 @@ async function extractImports(mod: ProxifiedModule<any>) {
 
 async function resolveImports(
   imports: string[],
-  importMap: Map<string, string>,
+  importMap: Map<string, string>
 ) {
   for (const importSpecifier of imports) {
     // if already in map, skip
@@ -23,7 +23,7 @@ async function resolveImports(
     }
 
     // skip relative imports
-    if (importSpecifier.startsWith('.')) {
+    if (importSpecifier.startsWith(".")) {
       continue;
     }
 
@@ -42,7 +42,7 @@ async function resolveImports(
 
 async function modifyImports(
   mod: ProxifiedModule<any>,
-  importMap: Map<string, string>,
+  importMap: Map<string, string>
 ) {
   for (const i of mod.imports.$items) {
     const oldFrom = i.from;
@@ -61,34 +61,34 @@ async function modifyImports(
 }
 
 async function build() {
-  const rootUrl = new URL('..', import.meta.url);
-  console.log('🚀 ~ build ~ rootUrl.pathname:', rootUrl.pathname);
+  const rootUrl = new URL("..", import.meta.url);
+  console.log("🚀 ~ build ~ rootUrl.pathname:", rootUrl.pathname);
 
-  const srcUrl = new URL('emails', rootUrl);
-  console.log('🚀 ~ build ~ srcUrl.pathname:', srcUrl.pathname);
+  const srcUrl = new URL("emails", rootUrl);
+  console.log("🚀 ~ build ~ srcUrl.pathname:", srcUrl.pathname);
 
-  const outUrl = new URL('dist', rootUrl);
-  console.log('🚀 ~ build ~ outUrl.pathname:', outUrl.pathname);
+  const outUrl = new URL("dist", rootUrl);
+  console.log("🚀 ~ build ~ outUrl.pathname:", outUrl.pathname);
 
   // create dist directory
-  console.log('🚀 ~ build ~ creating dist directory');
+  console.log("🚀 ~ build ~ creating dist directory");
   await fs.mkdir(outUrl.pathname, { recursive: true });
-  console.log('🚀 ~ build ~ dist directory created');
+  console.log("🚀 ~ build ~ dist directory created");
 
   const importMap = new Map<string, string>();
 
   // process each template
-  for await (const template of fg.stream('**/*.tsx', {
+  for await (const template of fg.stream("**/*.tsx", {
     cwd: srcUrl.pathname,
   })) {
     const templatePath = path.join(srcUrl.pathname, template.toString());
-    console.log('🚀 ~ build ~ templatePath:', templatePath);
+    console.log("🚀 ~ build ~ templatePath:", templatePath);
     const mod = await loadFile(templatePath);
-    console.log('🚀 ~ build ~ mod:', mod);
+    console.log("🚀 ~ build ~ mod:", mod);
     const imports = await extractImports(mod);
-    console.log('🚀 ~ build ~ imports:', imports);
+    console.log("🚀 ~ build ~ imports:", imports);
     await resolveImports(imports, importMap);
-    console.log('🚀 ~ build ~ importMap:', importMap);
+    console.log("🚀 ~ build ~ importMap:", importMap);
     await modifyImports(mod, importMap);
 
     // write to dist
@@ -96,7 +96,7 @@ async function build() {
     await writeFile(mod, outPath);
   }
 
-  console.log('🚀 ~ build ~ importMap:', importMap);
+  console.log("🚀 ~ build ~ importMap:", importMap);
 }
 
 build()

@@ -1,72 +1,139 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { DnwConfirmationEmail } from '@dnwcloud/emails/emails/confirmation';
+import { Resend } from 'resend';
 import { z } from 'zod';
 import { getAuthServiceFactory } from '@/lib/auth/server';
-import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
-import { RegistrationFormRepository } from '@/lib/registration/registration';
+import { config } from '@/lib/config';
 import { clientFromServerContext } from '@/lib/supabase/server';
 
-const schema = z.object({
-  id: z.number(),
-  billing_address: z.string().optional(),
-  billing_address_components: z
-    .object({
-      addressLine1: z.string(),
-      addressLine2: z.string(),
-      city: z.string(),
-      state: z.string(),
-      zip: z.string(),
-      country: z.string(),
-      latitude: z.number(),
-      longitude: z.number(),
-    })
-    .optional()
-    .nullable(),
-  use_parent_address: z.boolean(),
+// Define the schema for the entire registration form state
+const registrationSubmitSchema = z.object({
+  // Registration form metadata
+  schoolYear: z.number().default(2025),
 });
 
+const resend = new Resend(config.resend.apiKey);
+
 export const POST = async (request: Request) => {
-  const body = await request.json();
-  const parsed = schema.parse(body);
-  // console.log('🚀 ~ POST ~ parsed:', parsed);
+  try {
+    const body = await request.json();
+    const parsed = registrationSubmitSchema.parse(body);
 
-  let response!: NextResponse | undefined;
+    let response!: NextResponse | undefined;
 
-  const supabase = await clientFromServerContext();
-  const authServiceFactory = await getAuthServiceFactory();
-  const authService = await authServiceFactory.fromRequest(
-    request as NextRequest,
-    (res) => {
-      response = res;
-    },
-  );
-  const user = await authService.getUser();
+    const supabase = await clientFromServerContext();
+    const authServiceFactory = await getAuthServiceFactory();
+    const authService = await authServiceFactory.fromRequest(
+      request as NextRequest,
+      (res) => {
+        response = res;
+      },
+    );
+    const user = await authService.getUser();
 
-  const registrationFormPersistenceService =
-    new SupabaseRegistrationFormPersistenceService(supabase);
-  const registrationFormRepository = new RegistrationFormRepository(
-    registrationFormPersistenceService,
-  );
+    if (!user) {
+      return new NextResponse('Unauthorized', {
+        status: 401,
+        headers: response?.headers,
+      });
+    }
 
-  const registrationForm =
-    await registrationFormRepository.getRegistrationFormById(parsed.id);
+    // Start a transaction-like approach
+    const userId = user.id;
 
-  if (!registrationForm) {
-    return new NextResponse('Registration form not found', {
-      status: 404,
-      headers: response?.headers,
+    // Check if registration form exists
+    const { data: existingForm, error: formCheckError } = await supabase
+      .schema('public')
+      .from('registration_forms')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('school_year', parsed.schoolYear)
+      .single();
+
+    if (formCheckError && formCheckError.code !== 'PGRST116') {
+      // PGRST116 = no rows returned
+      console.error('Form check error:', formCheckError);
+      return new NextResponse(formCheckError.message, {
+        status: 500,
+        headers: response?.headers,
+      });
+    }
+
+    if (!existingForm) {
+      return new NextResponse(
+        'No form found for school year ' + parsed.schoolYear,
+        {
+          status: 404,
+          headers: response?.headers,
+        },
+      );
+    }
+
+    const registrationFormId = existingForm.id;
+
+    const { error: submitError } = await supabase
+      .schema('public')
+      .from('registration_forms')
+      .update({
+        submitted_at: new Date(),
+      })
+      .eq('id', registrationFormId);
+
+    if (submitError) {
+      console.error('Registration form submit error:', submitError);
+      return new NextResponse(submitError.message, {
+        status: 500,
+        headers: response?.headers,
+      });
+    }
+
+    // success! send email:
+    const { data, error } = await resend.emails.send({
+      from: 'Darchei Noam Ways <office@dnwbus.tzvipm.xyz>',
+      to: [user!.email!],
+      subject: 'Your 2025-2026 School Bus Registrration Form was received!',
+      // TODO(tzvipm): use prod url from env
+      react: DnwConfirmationEmail({ siteUrl: 'https://dnwbus-com.tzvipm.xyz' }),
+    });
+
+    if (error) {
+      return NextResponse.json(
+        {
+          success: true,
+          registrationFormId,
+          message:
+            'Your registration form was submitted, but the confirmation email did not send. Please contact us to confirm your registration.',
+        },
+        { headers: response?.headers },
+      );
+    }
+
+    return NextResponse.json(
+      {
+        success: true,
+        registrationFormId,
+        message: 'Registration submitted successfully',
+      },
+      { headers: response?.headers },
+    );
+  } catch (error) {
+    console.error('Submit error:', error);
+
+    if (error instanceof z.ZodError) {
+      return new NextResponse(
+        JSON.stringify({
+          error: 'Validation error',
+          details: error.errors,
+        }),
+        {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' },
+        },
+      );
+    }
+
+    return new NextResponse('Internal Server Error', {
+      status: 500,
     });
   }
-
-  if (registrationForm.userId !== user!.id) {
-    return new NextResponse('Unauthorized', {
-      status: 401,
-      headers: response?.headers,
-    });
-  }
-
-  // TODO: set parent billing address for form
-
-  await registrationForm.submit();
-
-  return new NextResponse('OK', { headers: response?.headers });
 };

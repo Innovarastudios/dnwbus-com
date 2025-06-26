@@ -3,20 +3,20 @@
 // This enables autocomplete, go to definition, etc.
 
 // Setup type definitions for built-in Supabase Runtime APIs
-import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
-import { Webhook } from 'https://esm.sh/standardwebhooks@1.0.0';
-import { renderAsync } from 'npm:@react-email/components@0.0.22';
-import React from 'npm:react@18.3.1';
-import { Resend } from 'npm:resend@4.0.0';
-import SignupEmail from './_templates/signup.tsx';
+import { Webhook } from "https://esm.sh/standardwebhooks@1.0.0";
+import { renderAsync } from "npm:@react-email/components@0.0.22";
+import React from "npm:react@18.3.1";
+import { Resend } from "npm:resend@4.0.0";
+import WelcomeEmail from "./_templates/welcome.tsx";
 
-const resend = new Resend(Deno.env.get('RESEND_API_KEY') as string);
-const hookSecret = Deno.env.get('SEND_EMAIL_HOOK_SECRET') as string;
+const resend = new Resend(Deno.env.get("RESEND_API_KEY") as string);
+const hookSecret = Deno.env.get("SEND_EMAIL_HOOK_SECRET") as string;
 
 Deno.serve(async (req) => {
-  if (req.method !== 'POST') {
-    return new Response('not allowed', { status: 400 });
+  if (req.method !== "POST") {
+    return new Response("not allowed", { status: 400 });
   }
 
   const payload = await req.text();
@@ -42,17 +42,17 @@ Deno.serve(async (req) => {
     };
 
     const html = await renderAsync(
-      React.createElement(SignupEmail, {
-        site_url: 'https://dnwbus-com.tzvipm.xyz',
+      React.createElement(WelcomeEmail, {
+        site_url: "https://dnwbus-com.tzvipm.xyz",
         token_hash,
         email_action_type,
-      }),
+      })
     );
 
     const { error } = await resend.emails.send({
-      from: 'Darchei Noam Ways <office@dnwbus.tzvipm.xyz>',
+      from: "Darchei Noam Ways <office@dnwbus.tzvipm.xyz>",
       to: [user.email],
-      subject: 'Welcome to the DNW Family!',
+      subject: "Welcome to the DNW Family!",
       html,
     });
     if (error) {
@@ -69,13 +69,13 @@ Deno.serve(async (req) => {
       }),
       {
         status: 401,
-        headers: { 'Content-Type': 'application/json' },
-      },
+        headers: { "Content-Type": "application/json" },
+      }
     );
   }
 
   const responseHeaders = new Headers();
-  responseHeaders.set('Content-Type', 'application/json');
+  responseHeaders.set("Content-Type", "application/json");
   return new Response(JSON.stringify({}), {
     status: 200,
     headers: responseHeaders,
