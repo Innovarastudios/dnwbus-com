@@ -17,5 +17,6 @@ export const config = {
   },
   resend: {
     apiKey: env.RESEND_API_KEY || '',
+    fromEmail: env.RESEND_FROM_EMAIL || 'office@dnwbus.com',
   },
 };

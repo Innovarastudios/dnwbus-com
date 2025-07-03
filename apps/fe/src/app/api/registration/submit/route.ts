@@ -88,12 +88,11 @@ export const POST = async (request: Request) => {
     // success! send email:
     const resend = new Resend(config.resend.apiKey);
     const { data, error } = await resend.emails.send({
-      from: 'Darchei Noam Ways <office@dnwbus.tzvipm.xyz>',
+      from: `Darchei Noam Ways <${config.resend.fromEmail || 'office@dnwbus.com'}>`,
       to: [user!.email!],
-      subject: 'Your 2025-2026 School Bus Registrration Form was received!',
-      // TODO(tzvipm): use prod url from env
+      subject: 'Your 2025-2026 School Bus Registration Form was received!',
       react: DnwConfirmationEmail({
-        site_url: 'https://dnwbus-com.tzvipm.xyz',
+        site_url: config.siteUrl || process.env.NEXT_PUBLIC_URL || 'https://dnwbus.com',
       }),
     });
 

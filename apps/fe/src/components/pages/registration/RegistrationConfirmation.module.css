@@ -1,0 +1,44 @@
+.container {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  inline-size: 100%;
+}
+
+.confirmationCard {
+  padding: 2rem;
+  background-color: var(--color-white);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgb(0, 0, 0, 0.1);
+}
+
+.successIcon {
+  inline-size: 5rem;
+  block-size: 5rem;
+  border-radius: 50%;
+  background-color: var(--mantine-color-green-1);
+  color: var(--mantine-color-green-7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-end: 1rem;
+}
+
+.title {
+  text-align: center;
+  margin-block-end: 0.5rem;
+}
+
+.totalCard {
+  background-color: var(--mantine-color-gray-0);
+  border: 2px solid var(--color-primary);
+}
+
+@media print {
+  .container {
+    max-inline-size: 100%;
+  }
+  
+  button {
+    display: none;
+  }
+}

@@ -221,6 +221,7 @@ export function RegistrationForm({
     });
 
   const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasAgreedToTerms, setHasAgreedToTerms] = useState(
     !!initialData?.termsAcceptedAt
   );
@@ -282,7 +283,7 @@ export function RegistrationForm({
   };
 
   const handleSubmit = async () => {
-    setIsLoading(true)
+    setIsSubmitting(true);
     try {
       const response = await fetch('/api/registration/submit', {
         method: 'POST',
@@ -301,6 +302,16 @@ export function RegistrationForm({
 
       const result = await response.json();
 
+      // Show success notification
+      notifications.show({
+        title: 'Success!',
+        message: 'Your registration has been submitted successfully.',
+        color: 'green',
+      });
+
+      // Navigate to confirmation page
+      await router.push('/portal/register/confirmation');
+
       return { success: true, data: result };
     } catch (error) {
       console.error('Failed to submit registration form:', error);
@@ -318,7 +329,7 @@ export function RegistrationForm({
         error: error instanceof Error ? error.message : 'Unknown error',
       };
     } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
     }
   }
 
@@ -447,6 +458,7 @@ export function RegistrationForm({
         (active === RegFormStep.TermsAndConditions && !hasAgreedToTerms) ||
         (active === RegFormStep.PaymentPolicy && !hasAcknowledgedPaymentPolicy)
       }
+      isSubmitting={isSubmitting}
     />
   );
 

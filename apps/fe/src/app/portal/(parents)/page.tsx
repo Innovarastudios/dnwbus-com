@@ -76,7 +76,12 @@ export default async function Page() {
                 ? `Submitted ${formatRelative(form.submittedAt!, new Date())}`
                 : 'Not submitted'}
             </Text>
-            <Button>View</Button>
+            <Button
+              component="a"
+              href={form.isSubmitted() ? '/portal/register/confirmation' : '/portal/register'}
+            >
+              {form.isSubmitted() ? 'View Registration' : 'Continue Registration'}
+            </Button>
           </Paper>
         ))}
       </Stack>
