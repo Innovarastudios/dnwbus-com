@@ -35,9 +35,6 @@ import {
 } from '../StudentInfoStep/StudentInfoStep';
 import { calculateOrderSummary, TAX_RATE } from './utils/calculateOrderSummary';
 
-
-
-
 interface OrderSummaryStepProps {
   parentInfo: {
     prefix?: string;

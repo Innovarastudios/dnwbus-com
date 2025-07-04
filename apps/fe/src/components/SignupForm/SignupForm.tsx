@@ -76,7 +76,11 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
           {message && (
             <Alert
               variant="filled"
-              color={message.includes('confirmation link') ? 'green' : 'schoolBusYellow'}
+              color={
+                message.includes('confirmation link')
+                  ? 'green'
+                  : 'schoolBusYellow'
+              }
               classNames={{
                 root: classes.messageRoot,
                 message: classes.messageBody,
@@ -109,20 +113,21 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                       'A confirmation link has been sent to your email.',
                     );
                     // Don't reset form - let user keep their data
-                  } catch (error: any) {
+                  } catch (error) {
                     console.error('Signup error:', error);
                     // Check for specific error messages
-                    if (error?.message?.includes('already registered')) {
+                    const errorMessage =
+                      error instanceof Error ? error.message : String(error);
+                    if (errorMessage?.includes('already registered')) {
                       setMessage(
                         'This email is already registered. Please login instead.',
                       );
-                    } else if (error?.message?.includes('rate limit')) {
-                      setMessage(
-                        'Too many attempts. Please try again later.',
-                      );
+                    } else if (errorMessage?.includes('rate limit')) {
+                      setMessage('Too many attempts. Please try again later.');
                     } else {
                       setMessage(
-                        error?.message || 'An error occurred during signup. Please try again.',
+                        errorMessage ||
+                          'An error occurred during signup. Please try again.',
                       );
                     }
                     // Do NOT reset form on error

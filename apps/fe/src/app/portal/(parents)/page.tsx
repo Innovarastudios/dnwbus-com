@@ -78,9 +78,15 @@ export default async function Page() {
             </Text>
             <Button
               component="a"
-              href={form.isSubmitted() ? '/portal/register/confirmation' : '/portal/register'}
+              href={
+                form.isSubmitted()
+                  ? '/portal/register/confirmation'
+                  : '/portal/register'
+              }
             >
-              {form.isSubmitted() ? 'View Registration' : 'Continue Registration'}
+              {form.isSubmitted()
+                ? 'View Registration'
+                : 'Continue Registration'}
             </Button>
           </Paper>
         ))}

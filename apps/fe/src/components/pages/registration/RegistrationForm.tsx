@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
 import { LoadingOverlay, Stack } from '@mantine/core';
@@ -85,23 +86,21 @@ const STEP_DATA: StepData[] = [
 
 /**
  * On clicking submit for the entire form:
- * 
+ *
  * 1. validate the form, note any errors, show a warning with the errors and an option to fix them of contionue anyway
  * 2. proceed even with errors.
- * 
+ *
  * for submit:
  * 1. mark the registration as submitted / locked
  * 2. send confirmation email
- * 
- * 
- * 
- * 
+ *
+ *
+ *
+ *
  */
 
 // TODO(tzvipm): fix password to use magic link
 // TODO(tzvipm): add forgot password flow
-
-
 
 export interface RegistrationFormProps {
   initialData?: {
@@ -143,6 +142,7 @@ export function RegistrationForm({
   termsContent,
   schoolYear = currentYear,
 }: RegistrationFormProps) {
+  const router = useRouter();
   const [active, setActive] = useState(currentStep);
   const { syncAndNavigate } = useRegistrationSync();
   const authClient = useAuthClient();
@@ -223,7 +223,7 @@ export function RegistrationForm({
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasAgreedToTerms, setHasAgreedToTerms] = useState(
-    !!initialData?.termsAcceptedAt
+    !!initialData?.termsAcceptedAt,
   );
   const [hasAcknowledgedPaymentPolicy, setHasAcknowledgedPaymentPolicy] =
     useState(!!initialData?.paymentPolicyAcceptedAt);
@@ -266,7 +266,7 @@ export function RegistrationForm({
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       // Small delay to let the scroll animation start
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
 
       setIsLoading(true);
       try {
@@ -320,7 +320,7 @@ export function RegistrationForm({
       notifications.show({
         title: 'Submit Error',
         message:
-          "The registration form failed to submit. Please try again, or if the issue persists, then email us at office@dnwbus.com",
+          'The registration form failed to submit. Please try again, or if the issue persists, then email us at office@dnwbus.com',
         color: 'yellow',
       });
 
@@ -331,7 +331,7 @@ export function RegistrationForm({
     } finally {
       setIsSubmitting(false);
     }
-  }
+  };
 
   const handleTermsAgreement = () => {
     setHasAgreedToTerms(true);
@@ -346,7 +346,7 @@ export function RegistrationForm({
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       // Small delay to let the scroll animation start
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
 
       setIsLoading(true);
       try {

@@ -39,7 +39,7 @@ export const UpdatePasswordForm = () => {
     setIsLoading(true);
     setError(null);
     setMessage(null);
-    
+
     try {
       const authClient = await getAuthClient();
       await authClient.updatePassword(values.password);
@@ -47,8 +47,9 @@ export const UpdatePasswordForm = () => {
       setTimeout(() => {
         router.push('/login');
       }, 2000);
-    } catch (err: any) {
-      setError(err.message || 'Failed to update password');
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : String(err);
+      setError(errorMessage || 'Failed to update password');
     } finally {
       setIsLoading(false);
     }
@@ -65,7 +66,7 @@ export const UpdatePasswordForm = () => {
           <Text size="lg" className={classes.description}>
             Enter your new password
           </Text>
-          
+
           {message && (
             <Alert
               variant="filled"
@@ -79,7 +80,7 @@ export const UpdatePasswordForm = () => {
               {message}
             </Alert>
           )}
-          
+
           {error && (
             <Alert
               variant="filled"
@@ -115,10 +116,11 @@ export const UpdatePasswordForm = () => {
                   required: classes.required,
                 }}
                 error={
-                  (form.isTouched('password') || submitted) && form.errors.password
+                  (form.isTouched('password') || submitted) &&
+                  form.errors.password
                 }
               />
-              
+
               <PasswordInput
                 required
                 label="Confirm Password"
@@ -130,10 +132,11 @@ export const UpdatePasswordForm = () => {
                   required: classes.required,
                 }}
                 error={
-                  (form.isTouched('confirmPassword') || submitted) && form.errors.confirmPassword
+                  (form.isTouched('confirmPassword') || submitted) &&
+                  form.errors.confirmPassword
                 }
               />
-              
+
               <Button
                 type="submit"
                 variant="filled"

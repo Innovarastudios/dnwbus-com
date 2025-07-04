@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { TbCheck, TbInfoCircle } from 'react-icons/tb';
 import { Alert, Anchor, Group, Paper, Stack, Tabs, Text } from '@mantine/core';
 import { useForm } from '@mantine/form';
@@ -19,7 +18,6 @@ export const ForgotPasswordForm = () => {
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
 
   const form = useForm({
     initialValues: {
@@ -35,14 +33,25 @@ export const ForgotPasswordForm = () => {
     setIsLoading(true);
     setError(null);
     setMessage(null);
-    
+
     try {
       const authClient = await getAuthClient();
       await authClient.forgotPassword(email);
       setMessage('Password reset instructions have been sent to your email.');
       form.reset();
-    } catch (err: any) {
-      setError(err.message || 'Failed to send password reset email');
+    } catch (err) {
+      console.error('Password reset error:', err);
+
+      // If we get a hook error, show a helpful message
+      const errorMessage = err instanceof Error ? err.message : String(err);
+      if (errorMessage?.includes('hook') || errorMessage?.includes('Hook')) {
+        setError(
+          'Password reset is temporarily unavailable due to a configuration issue. ' +
+            'Please contact support at office@dnwbus.com for assistance.',
+        );
+      } else {
+        setError(errorMessage || 'Failed to send password reset email');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -52,7 +61,7 @@ export const ForgotPasswordForm = () => {
     setIsLoading(true);
     setError(null);
     setMessage(null);
-    
+
     try {
       const supabase = getOrCreateClient();
       const { error } = await supabase.auth.signInWithOtp({
@@ -62,20 +71,25 @@ export const ForgotPasswordForm = () => {
           shouldCreateUser: false, // Don't create new users via magic link
         },
       });
-      
+
       if (error) throw error;
-      
-      setMessage('A magic link has been sent to your email. Click the link to log in.');
+
+      setMessage(
+        'A magic link has been sent to your email. Click the link to log in.',
+      );
       form.reset();
-    } catch (err: any) {
+    } catch (err) {
       console.error('Magic link error:', err);
       // Provide more helpful error messages
-      if (err.message?.includes('hook')) {
-        setError('Magic link feature is currently unavailable. Please use password reset instead.');
-      } else if (err.message?.includes('not authorized')) {
+      const errorMessage = err instanceof Error ? err.message : String(err);
+      if (errorMessage?.includes('hook')) {
+        setError(
+          'Magic link feature is currently unavailable. Please use password reset instead.',
+        );
+      } else if (errorMessage?.includes('not authorized')) {
         setError('This email is not registered. Please sign up first.');
       } else {
-        setError(err.message || 'Failed to send magic link');
+        setError(errorMessage || 'Failed to send magic link');
       }
     } finally {
       setIsLoading(false);
@@ -93,7 +107,7 @@ export const ForgotPasswordForm = () => {
           <Text size="lg" className={classes.description}>
             Choose how you want to access your account
           </Text>
-          
+
           {message && (
             <Alert
               variant="filled"
@@ -107,7 +121,7 @@ export const ForgotPasswordForm = () => {
               {message}
             </Alert>
           )}
-          
+
           {error && (
             <Alert
               variant="filled"
@@ -140,7 +154,8 @@ export const ForgotPasswordForm = () => {
               >
                 <Stack>
                   <Text size="sm" c="dimmed">
-                    We&apos;ll send you a magic link to log in without a password.
+                    We&apos;ll send you a magic link to log in without a
+                    password.
                   </Text>
                   <TextInput
                     required
@@ -154,7 +169,8 @@ export const ForgotPasswordForm = () => {
                       required: classes.required,
                     }}
                     error={
-                      (form.isTouched('email') || submitted) && form.errors.email
+                      (form.isTouched('email') || submitted) &&
+                      form.errors.email
                     }
                   />
                   <Button
@@ -196,7 +212,8 @@ export const ForgotPasswordForm = () => {
                       required: classes.required,
                     }}
                     error={
-                      (form.isTouched('email') || submitted) && form.errors.email
+                      (form.isTouched('email') || submitted) &&
+                      form.errors.email
                     }
                   />
                   <Button
@@ -216,11 +233,7 @@ export const ForgotPasswordForm = () => {
           <Group justify="center" mt="xl">
             <Text size="sm">
               Remember your password? &nbsp;
-              <Anchor
-                component={Link}
-                href="/login"
-                className={classes.toggle}
-              >
+              <Anchor component={Link} href="/login" className={classes.toggle}>
                 Back to login
               </Anchor>
             </Text>

@@ -8,7 +8,7 @@ const currentYear = new Date().getFullYear();
 
 async function getFirstIncompleteStep(userId: string): Promise<string> {
   const supabase = await clientFromServerContext();
-  
+
   const registrationFormPersistenceService =
     new SupabaseRegistrationFormPersistenceService(supabase);
   const registrationFormRepository = new RegistrationFormRepository(
@@ -35,7 +35,11 @@ async function getFirstIncompleteStep(userId: string): Promise<string> {
     .eq('id', userId)
     .maybeSingle();
 
-  if (!profileData?.first_name || !profileData?.last_name || !profileData?.phone_number) {
+  if (
+    !profileData?.first_name ||
+    !profileData?.last_name ||
+    !profileData?.phone_number
+  ) {
     return 'parent-info';
   }
 
@@ -47,14 +51,14 @@ async function getFirstIncompleteStep(userId: string): Promise<string> {
 
   // Check if all students have required fields
   const hasIncompleteStudents = students.some(
-    (student) => !student.name || !student.schoolId || !student.routeOptionId
+    (student) => !student.name || !student.schoolId || !student.routeOptionId,
   );
   if (hasIncompleteStudents) {
     return 'student-info';
   }
 
   // Door-to-door is optional, so we check if they've visited it by checking the next steps
-  
+
   // Check terms acceptance
   if (!currentRegistrationForm.termsAcceptedAt) {
     // If they haven't been to door-to-door yet, send them there
@@ -92,7 +96,7 @@ export default async function RegisterPage() {
 
   // Determine the first incomplete step
   const firstIncompleteStep = await getFirstIncompleteStep(user.id);
-  
+
   // Redirect to the appropriate step
   redirect(`/portal/register/${firstIncompleteStep}`);
 }
