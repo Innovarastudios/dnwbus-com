@@ -2,10 +2,10 @@
 
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
-import { Group, Pagination, ScrollArea, Table, Badge } from '@mantine/core';
+import { Money } from 'ts-money';
+import { Badge, Group, Pagination, ScrollArea, Table } from '@mantine/core';
 import { List, ShowButton } from '@/components/admin';
 import { IRegistrationAdminView } from '@/types/registration';
-import { Money } from 'ts-money';
 
 const columns: ColumnDef<IRegistrationAdminView>[] = [
   { id: 'id', header: 'ID', accessorKey: 'id' },
@@ -48,14 +48,19 @@ const columns: ColumnDef<IRegistrationAdminView>[] = [
     accessorKey: 'status',
     cell: ({ getValue }) => {
       const status = getValue() as string;
-      const color = {
-        'Submitted': 'green',
-        'Payment Policy Accepted': 'blue',
-        'Terms Accepted': 'cyan',
-        'In Progress': 'yellow',
-      }[status] || 'gray';
-      
-      return <Badge color={color} variant="filled">{status}</Badge>;
+      const color =
+        {
+          Submitted: 'green',
+          'Payment Policy Accepted': 'blue',
+          'Terms Accepted': 'cyan',
+          'In Progress': 'yellow',
+        }[status] || 'gray';
+
+      return (
+        <Badge color={color} variant="filled">
+          {status}
+        </Badge>
+      );
     },
   },
   {
@@ -89,7 +94,7 @@ export default function RegistrationsList() {
     getHeaderGroups,
     getRowModel,
     refineCore: { setCurrent, pageCount, current },
-  } = useTable<IRegistrationAdminView>({ 
+  } = useTable<IRegistrationAdminView>({
     columns,
     refineCoreProps: {
       resource: 'registrations_admin_view',

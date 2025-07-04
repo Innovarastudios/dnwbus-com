@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation';
 import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
 import { LoadingOverlay, Stack } from '@mantine/core';
-import { notifications } from '@mantine/notifications';
 import { modals } from '@mantine/modals';
+import { notifications } from '@mantine/notifications';
 import {
   DnwStepper,
   FormControls,
@@ -290,16 +290,18 @@ export function RegistrationForm({
       centered: true,
       children: (
         <Stack gap="md">
-          <p>
-            Are you sure you want to submit this registration form?
-          </p>
+          <p>Are you sure you want to submit this registration form?</p>
           <p style={{ fontWeight: 'bold' }}>
-            Please note: Once submitted, you cannot make changes online. 
-            Any modifications will need to be made by contacting the office directly.
+            Please note: Once submitted, you cannot make changes online. Any
+            modifications will need to be made by contacting the office
+            directly.
           </p>
         </Stack>
       ),
-      labels: { confirm: 'Yes, Submit Registration', cancel: "No, I'm not ready" },
+      labels: {
+        confirm: 'Yes, Submit Registration',
+        cancel: "No, I'm not ready",
+      },
       confirmProps: { color: 'schoolBusYellow' },
       onConfirm: async () => {
         setIsSubmitting(true);

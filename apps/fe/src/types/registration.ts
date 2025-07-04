@@ -69,6 +69,10 @@ export interface IRegistrationAdminView {
   parent_full_name: string;
   student_count: number;
   total_cost_units: number;
-  status: 'Submitted' | 'Payment Policy Accepted' | 'Terms Accepted' | 'In Progress';
+  status:
+    | 'Submitted'
+    | 'Payment Policy Accepted'
+    | 'Terms Accepted'
+    | 'In Progress';
   students: IStudentAdminView[];
 }

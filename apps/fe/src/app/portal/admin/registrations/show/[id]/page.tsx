@@ -1,20 +1,20 @@
 'use client';
 
 import { useShow } from '@refinedev/core';
-import { Show } from '@/components/admin';
-import { 
-  Title, 
-  Text, 
-  Stack, 
-  Group, 
-  Badge, 
-  Card, 
-  Divider,
-  Table,
-  SimpleGrid
-} from '@mantine/core';
-import { IRegistrationAdminView } from '@/types/registration';
 import { Money } from 'ts-money';
+import {
+  Badge,
+  Card,
+  Divider,
+  Group,
+  SimpleGrid,
+  Stack,
+  Table,
+  Text,
+  Title,
+} from '@mantine/core';
+import { Show } from '@/components/admin';
+import { IRegistrationAdminView } from '@/types/registration';
 
 export default function RegistrationShow() {
   const { queryResult } = useShow<IRegistrationAdminView>({
@@ -25,7 +25,7 @@ export default function RegistrationShow() {
 
   const getStatusColor = (status: string) => {
     const colors = {
-      'Submitted': 'green',
+      Submitted: 'green',
       'Payment Policy Accepted': 'blue',
       'Terms Accepted': 'cyan',
       'In Progress': 'yellow',
@@ -50,63 +50,95 @@ export default function RegistrationShow() {
           {/* Header with Status */}
           <Group justify="space-between" align="center">
             <Title order={2}>Registration #{record.id}</Title>
-            <Badge size="lg" color={getStatusColor(record.status)} variant="filled">
+            <Badge
+              size="lg"
+              color={getStatusColor(record.status)}
+              variant="filled"
+            >
               {record.status}
             </Badge>
           </Group>
 
           {/* Parent Information */}
           <Card withBorder>
-            <Title order={4} mb="md">Parent Information</Title>
+            <Title order={4} mb="md">
+              Parent Information
+            </Title>
             <SimpleGrid cols={2} spacing="md">
               <div>
-                <Text size="sm" c="dimmed">Name</Text>
+                <Text size="sm" c="dimmed">
+                  Name
+                </Text>
                 <Text fw={500}>{record.parent_full_name}</Text>
               </div>
               <div>
-                <Text size="sm" c="dimmed">Email</Text>
+                <Text size="sm" c="dimmed">
+                  Email
+                </Text>
                 <Text fw={500}>{record.parent_email}</Text>
               </div>
               <div>
-                <Text size="sm" c="dimmed">Phone</Text>
+                <Text size="sm" c="dimmed">
+                  Phone
+                </Text>
                 <Text fw={500}>{record.parent_phone}</Text>
               </div>
               <div>
-                <Text size="sm" c="dimmed">User ID</Text>
-                <Text fw={500} size="sm">{record.user_id}</Text>
+                <Text size="sm" c="dimmed">
+                  User ID
+                </Text>
+                <Text fw={500} size="sm">
+                  {record.user_id}
+                </Text>
               </div>
             </SimpleGrid>
           </Card>
 
           {/* Registration Details */}
           <Card withBorder>
-            <Title order={4} mb="md">Registration Details</Title>
+            <Title order={4} mb="md">
+              Registration Details
+            </Title>
             <SimpleGrid cols={2} spacing="md">
               <div>
-                <Text size="sm" c="dimmed">School Year</Text>
+                <Text size="sm" c="dimmed">
+                  School Year
+                </Text>
                 <Text fw={500}>{record.school_year}</Text>
               </div>
               <div>
-                <Text size="sm" c="dimmed">Total Cost</Text>
+                <Text size="sm" c="dimmed">
+                  Total Cost
+                </Text>
                 <Text fw={700} size="lg" c="green">
                   {formatMoney(record.total_cost_units)}
                 </Text>
               </div>
               <div>
-                <Text size="sm" c="dimmed">Created At</Text>
+                <Text size="sm" c="dimmed">
+                  Created At
+                </Text>
                 <Text fw={500}>{formatDate(record.created_at)}</Text>
               </div>
               <div>
-                <Text size="sm" c="dimmed">Submitted At</Text>
+                <Text size="sm" c="dimmed">
+                  Submitted At
+                </Text>
                 <Text fw={500}>{formatDate(record.submitted_at)}</Text>
               </div>
               <div>
-                <Text size="sm" c="dimmed">Terms Accepted</Text>
+                <Text size="sm" c="dimmed">
+                  Terms Accepted
+                </Text>
                 <Text fw={500}>{formatDate(record.terms_accepted_at)}</Text>
               </div>
               <div>
-                <Text size="sm" c="dimmed">Payment Policy Accepted</Text>
-                <Text fw={500}>{formatDate(record.payment_policy_accepted_at)}</Text>
+                <Text size="sm" c="dimmed">
+                  Payment Policy Accepted
+                </Text>
+                <Text fw={500}>
+                  {formatDate(record.payment_policy_accepted_at)}
+                </Text>
               </div>
             </SimpleGrid>
           </Card>
@@ -138,9 +170,13 @@ export default function RegistrationShow() {
                       <td>{student.route_option_name}</td>
                       <td>
                         {student.door_to_door_requested ? (
-                          <Badge color="green" variant="light">Yes</Badge>
+                          <Badge color="green" variant="light">
+                            Yes
+                          </Badge>
                         ) : (
-                          <Badge color="gray" variant="light">No</Badge>
+                          <Badge color="gray" variant="light">
+                            No
+                          </Badge>
                         )}
                       </td>
                     </tr>
@@ -150,19 +186,29 @@ export default function RegistrationShow() {
             ) : (
               <Text c="dimmed">No students registered</Text>
             )}
-            
+
             {/* Door-to-Door Addresses */}
-            {record.students?.some(s => s.door_to_door_requested && s.door_to_door_pickup_address) && (
+            {record.students?.some(
+              (s) => s.door_to_door_requested && s.door_to_door_pickup_address,
+            ) && (
               <>
                 <Divider my="md" />
-                <Title order={5} mb="sm">Door-to-Door Pickup Addresses</Title>
+                <Title order={5} mb="sm">
+                  Door-to-Door Pickup Addresses
+                </Title>
                 <Stack gap="xs">
                   {record.students
-                    .filter(s => s.door_to_door_requested && s.door_to_door_pickup_address)
+                    .filter(
+                      (s) =>
+                        s.door_to_door_requested &&
+                        s.door_to_door_pickup_address,
+                    )
                     .map((student) => (
                       <Group key={student.id} gap="sm">
                         <Text fw={500}>{student.name}:</Text>
-                        <Text size="sm">{student.door_to_door_pickup_address}</Text>
+                        <Text size="sm">
+                          {student.door_to_door_pickup_address}
+                        </Text>
                       </Group>
                     ))}
                 </Stack>

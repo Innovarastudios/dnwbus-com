@@ -4,648 +4,648 @@ export type Json =
   | boolean
   | null
   | { [key: string]: Json | undefined }
-  | Json[]
+  | Json[];
 
 export type Database = {
   graphql_public: {
     Tables: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     Views: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     Functions: {
       graphql: {
         Args: {
-          operationName?: string
-          query?: string
-          variables?: Json
-          extensions?: Json
-        }
-        Returns: Json
-      }
-    }
+          operationName?: string;
+          query?: string;
+          variables?: Json;
+          extensions?: Json;
+        };
+        Returns: Json;
+      };
+    };
     Enums: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     CompositeTypes: {
-      [_ in never]: never
-    }
-  }
+      [_ in never]: never;
+    };
+  };
   public: {
     Tables: {
       addresses: {
         Row: {
-          address_line1: string | null
-          address_line2: string | null
-          address_text: string | null
-          address_type: Database["public"]["Enums"]["address_type"] | null
-          city: string | null
-          country: string | null
-          id: number
-          latitude: number | null
-          longitude: number | null
-          state: string | null
-          user_id: string
-          zip: string | null
-        }
+          address_line1: string | null;
+          address_line2: string | null;
+          address_text: string | null;
+          address_type: Database['public']['Enums']['address_type'] | null;
+          city: string | null;
+          country: string | null;
+          id: number;
+          latitude: number | null;
+          longitude: number | null;
+          state: string | null;
+          user_id: string;
+          zip: string | null;
+        };
         Insert: {
-          address_line1?: string | null
-          address_line2?: string | null
-          address_text?: string | null
-          address_type?: Database["public"]["Enums"]["address_type"] | null
-          city?: string | null
-          country?: string | null
-          id?: number
-          latitude?: number | null
-          longitude?: number | null
-          state?: string | null
-          user_id: string
-          zip?: string | null
-        }
+          address_line1?: string | null;
+          address_line2?: string | null;
+          address_text?: string | null;
+          address_type?: Database['public']['Enums']['address_type'] | null;
+          city?: string | null;
+          country?: string | null;
+          id?: number;
+          latitude?: number | null;
+          longitude?: number | null;
+          state?: string | null;
+          user_id: string;
+          zip?: string | null;
+        };
         Update: {
-          address_line1?: string | null
-          address_line2?: string | null
-          address_text?: string | null
-          address_type?: Database["public"]["Enums"]["address_type"] | null
-          city?: string | null
-          country?: string | null
-          id?: number
-          latitude?: number | null
-          longitude?: number | null
-          state?: string | null
-          user_id?: string
-          zip?: string | null
-        }
+          address_line1?: string | null;
+          address_line2?: string | null;
+          address_text?: string | null;
+          address_type?: Database['public']['Enums']['address_type'] | null;
+          city?: string | null;
+          country?: string | null;
+          id?: number;
+          latitude?: number | null;
+          longitude?: number | null;
+          state?: string | null;
+          user_id?: string;
+          zip?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "addresses_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "user_admin_view"
-            referencedColumns: ["id"]
+            foreignKeyName: 'addresses_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_admin_view';
+            referencedColumns: ['id'];
           },
-        ]
-      }
+        ];
+      };
       profiles: {
         Row: {
-          first_name: string
-          id: string
-          last_name: string
-          phone_number: string
-          prefix: Database["public"]["Enums"]["prefix"] | null
-          quickbooks_customer_id: string | null
-        }
+          first_name: string;
+          id: string;
+          last_name: string;
+          phone_number: string;
+          prefix: Database['public']['Enums']['prefix'] | null;
+          quickbooks_customer_id: string | null;
+        };
         Insert: {
-          first_name: string
-          id: string
-          last_name: string
-          phone_number: string
-          prefix?: Database["public"]["Enums"]["prefix"] | null
-          quickbooks_customer_id?: string | null
-        }
+          first_name: string;
+          id: string;
+          last_name: string;
+          phone_number: string;
+          prefix?: Database['public']['Enums']['prefix'] | null;
+          quickbooks_customer_id?: string | null;
+        };
         Update: {
-          first_name?: string
-          id?: string
-          last_name?: string
-          phone_number?: string
-          prefix?: Database["public"]["Enums"]["prefix"] | null
-          quickbooks_customer_id?: string | null
-        }
+          first_name?: string;
+          id?: string;
+          last_name?: string;
+          phone_number?: string;
+          prefix?: Database['public']['Enums']['prefix'] | null;
+          quickbooks_customer_id?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "profiles_id_fkey"
-            columns: ["id"]
-            isOneToOne: true
-            referencedRelation: "user_admin_view"
-            referencedColumns: ["id"]
+            foreignKeyName: 'profiles_id_fkey';
+            columns: ['id'];
+            isOneToOne: true;
+            referencedRelation: 'user_admin_view';
+            referencedColumns: ['id'];
           },
-        ]
-      }
+        ];
+      };
       registration_forms: {
         Row: {
-          created_at: string
-          id: number
-          payment_policy_accepted_at: string | null
-          school_year: number
-          submitted_at: string | null
-          terms_accepted_at: string | null
-          updated_at: string
-          user_id: string
-        }
+          created_at: string;
+          id: number;
+          payment_policy_accepted_at: string | null;
+          school_year: number;
+          submitted_at: string | null;
+          terms_accepted_at: string | null;
+          updated_at: string;
+          user_id: string;
+        };
         Insert: {
-          created_at?: string
-          id?: never
-          payment_policy_accepted_at?: string | null
-          school_year: number
-          submitted_at?: string | null
-          terms_accepted_at?: string | null
-          updated_at?: string
-          user_id: string
-        }
+          created_at?: string;
+          id?: never;
+          payment_policy_accepted_at?: string | null;
+          school_year: number;
+          submitted_at?: string | null;
+          terms_accepted_at?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
         Update: {
-          created_at?: string
-          id?: never
-          payment_policy_accepted_at?: string | null
-          school_year?: number
-          submitted_at?: string | null
-          terms_accepted_at?: string | null
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
+          created_at?: string;
+          id?: never;
+          payment_policy_accepted_at?: string | null;
+          school_year?: number;
+          submitted_at?: string | null;
+          terms_accepted_at?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       route_option_entitlements: {
         Row: {
-          id: number
-          route_option_id: number
-          route_run_id: number
-        }
+          id: number;
+          route_option_id: number;
+          route_run_id: number;
+        };
         Insert: {
-          id?: number
-          route_option_id: number
-          route_run_id: number
-        }
+          id?: number;
+          route_option_id: number;
+          route_run_id: number;
+        };
         Update: {
-          id?: number
-          route_option_id?: number
-          route_run_id?: number
-        }
+          id?: number;
+          route_option_id?: number;
+          route_run_id?: number;
+        };
         Relationships: [
           {
-            foreignKeyName: "route_option_entitlements_route_option_id_fkey"
-            columns: ["route_option_id"]
-            isOneToOne: false
-            referencedRelation: "route_options"
-            referencedColumns: ["id"]
+            foreignKeyName: 'route_option_entitlements_route_option_id_fkey';
+            columns: ['route_option_id'];
+            isOneToOne: false;
+            referencedRelation: 'route_options';
+            referencedColumns: ['id'];
           },
           {
-            foreignKeyName: "route_option_entitlements_route_run_id_fkey"
-            columns: ["route_run_id"]
-            isOneToOne: false
-            referencedRelation: "route_runs"
-            referencedColumns: ["id"]
+            foreignKeyName: 'route_option_entitlements_route_run_id_fkey';
+            columns: ['route_run_id'];
+            isOneToOne: false;
+            referencedRelation: 'route_runs';
+            referencedColumns: ['id'];
           },
-        ]
-      }
+        ];
+      };
       route_options: {
         Row: {
-          door_to_door_price_per_family_units: number | null
-          door_to_door_price_per_student_units: number | null
-          id: number
-          is_door_to_door_offered: boolean
-          name: string
-          price_currency: string
-          price_units: number
-        }
+          door_to_door_price_per_family_units: number | null;
+          door_to_door_price_per_student_units: number | null;
+          id: number;
+          is_door_to_door_offered: boolean;
+          name: string;
+          price_currency: string;
+          price_units: number;
+        };
         Insert: {
-          door_to_door_price_per_family_units?: number | null
-          door_to_door_price_per_student_units?: number | null
-          id?: number
-          is_door_to_door_offered?: boolean
-          name: string
-          price_currency?: string
-          price_units: number
-        }
+          door_to_door_price_per_family_units?: number | null;
+          door_to_door_price_per_student_units?: number | null;
+          id?: number;
+          is_door_to_door_offered?: boolean;
+          name: string;
+          price_currency?: string;
+          price_units: number;
+        };
         Update: {
-          door_to_door_price_per_family_units?: number | null
-          door_to_door_price_per_student_units?: number | null
-          id?: number
-          is_door_to_door_offered?: boolean
-          name?: string
-          price_currency?: string
-          price_units?: number
-        }
-        Relationships: []
-      }
+          door_to_door_price_per_family_units?: number | null;
+          door_to_door_price_per_student_units?: number | null;
+          id?: number;
+          is_door_to_door_offered?: boolean;
+          name?: string;
+          price_currency?: string;
+          price_units?: number;
+        };
+        Relationships: [];
+      };
       route_run_stops: {
         Row: {
-          id: number
-          position: number
-          route_run_id: number
-          stop_id: number
-        }
+          id: number;
+          position: number;
+          route_run_id: number;
+          stop_id: number;
+        };
         Insert: {
-          id?: number
-          position: number
-          route_run_id: number
-          stop_id: number
-        }
+          id?: number;
+          position: number;
+          route_run_id: number;
+          stop_id: number;
+        };
         Update: {
-          id?: number
-          position?: number
-          route_run_id?: number
-          stop_id?: number
-        }
+          id?: number;
+          position?: number;
+          route_run_id?: number;
+          stop_id?: number;
+        };
         Relationships: [
           {
-            foreignKeyName: "route_run_stops_route_run_id_fkey"
-            columns: ["route_run_id"]
-            isOneToOne: false
-            referencedRelation: "route_runs"
-            referencedColumns: ["id"]
+            foreignKeyName: 'route_run_stops_route_run_id_fkey';
+            columns: ['route_run_id'];
+            isOneToOne: false;
+            referencedRelation: 'route_runs';
+            referencedColumns: ['id'];
           },
           {
-            foreignKeyName: "route_run_stops_stop_id_fkey"
-            columns: ["stop_id"]
-            isOneToOne: false
-            referencedRelation: "stops"
-            referencedColumns: ["id"]
+            foreignKeyName: 'route_run_stops_stop_id_fkey';
+            columns: ['stop_id'];
+            isOneToOne: false;
+            referencedRelation: 'stops';
+            referencedColumns: ['id'];
           },
-        ]
-      }
+        ];
+      };
       route_runs: {
         Row: {
-          id: number
-          route_id: number
-          route_time: Database["public"]["Enums"]["route_time"]
-        }
+          id: number;
+          route_id: number;
+          route_time: Database['public']['Enums']['route_time'];
+        };
         Insert: {
-          id?: number
-          route_id: number
-          route_time: Database["public"]["Enums"]["route_time"]
-        }
+          id?: number;
+          route_id: number;
+          route_time: Database['public']['Enums']['route_time'];
+        };
         Update: {
-          id?: number
-          route_id?: number
-          route_time?: Database["public"]["Enums"]["route_time"]
-        }
+          id?: number;
+          route_id?: number;
+          route_time?: Database['public']['Enums']['route_time'];
+        };
         Relationships: [
           {
-            foreignKeyName: "route_runs_route_id_fkey"
-            columns: ["route_id"]
-            isOneToOne: false
-            referencedRelation: "routes"
-            referencedColumns: ["id"]
+            foreignKeyName: 'route_runs_route_id_fkey';
+            columns: ['route_id'];
+            isOneToOne: false;
+            referencedRelation: 'routes';
+            referencedColumns: ['id'];
           },
-        ]
-      }
+        ];
+      };
       routes: {
         Row: {
-          code: string
-          id: number
-          name: string
-        }
+          code: string;
+          id: number;
+          name: string;
+        };
         Insert: {
-          code: string
-          id?: number
-          name: string
-        }
+          code: string;
+          id?: number;
+          name: string;
+        };
         Update: {
-          code?: string
-          id?: number
-          name?: string
-        }
-        Relationships: []
-      }
+          code?: string;
+          id?: number;
+          name?: string;
+        };
+        Relationships: [];
+      };
       school_route_options: {
         Row: {
-          id: number
-          route_option_id: number
-          school_id: number
-        }
+          id: number;
+          route_option_id: number;
+          school_id: number;
+        };
         Insert: {
-          id?: number
-          route_option_id: number
-          school_id: number
-        }
+          id?: number;
+          route_option_id: number;
+          school_id: number;
+        };
         Update: {
-          id?: number
-          route_option_id?: number
-          school_id?: number
-        }
+          id?: number;
+          route_option_id?: number;
+          school_id?: number;
+        };
         Relationships: [
           {
-            foreignKeyName: "school_route_options_route_option_id_fkey"
-            columns: ["route_option_id"]
-            isOneToOne: false
-            referencedRelation: "route_options"
-            referencedColumns: ["id"]
+            foreignKeyName: 'school_route_options_route_option_id_fkey';
+            columns: ['route_option_id'];
+            isOneToOne: false;
+            referencedRelation: 'route_options';
+            referencedColumns: ['id'];
           },
           {
-            foreignKeyName: "school_route_options_school_id_fkey"
-            columns: ["school_id"]
-            isOneToOne: false
-            referencedRelation: "schools"
-            referencedColumns: ["id"]
+            foreignKeyName: 'school_route_options_school_id_fkey';
+            columns: ['school_id'];
+            isOneToOne: false;
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
           },
-        ]
-      }
+        ];
+      };
       schools: {
         Row: {
-          code: string
-          disclaimer: string | null
-          id: number
-          name: string
-          type: Database["public"]["Enums"]["school_type"] | null
-        }
+          code: string;
+          disclaimer: string | null;
+          id: number;
+          name: string;
+          type: Database['public']['Enums']['school_type'] | null;
+        };
         Insert: {
-          code: string
-          disclaimer?: string | null
-          id?: number
-          name: string
-          type?: Database["public"]["Enums"]["school_type"] | null
-        }
+          code: string;
+          disclaimer?: string | null;
+          id?: number;
+          name: string;
+          type?: Database['public']['Enums']['school_type'] | null;
+        };
         Update: {
-          code?: string
-          disclaimer?: string | null
-          id?: number
-          name?: string
-          type?: Database["public"]["Enums"]["school_type"] | null
-        }
-        Relationships: []
-      }
+          code?: string;
+          disclaimer?: string | null;
+          id?: number;
+          name?: string;
+          type?: Database['public']['Enums']['school_type'] | null;
+        };
+        Relationships: [];
+      };
       stops: {
         Row: {
-          address: string
-          id: number
-          lat: number
-          lon: number
-        }
+          address: string;
+          id: number;
+          lat: number;
+          lon: number;
+        };
         Insert: {
-          address: string
-          id?: number
-          lat: number
-          lon: number
-        }
+          address: string;
+          id?: number;
+          lat: number;
+          lon: number;
+        };
         Update: {
-          address?: string
-          id?: number
-          lat?: number
-          lon?: number
-        }
-        Relationships: []
-      }
+          address?: string;
+          id?: number;
+          lat?: number;
+          lon?: number;
+        };
+        Relationships: [];
+      };
       students: {
         Row: {
-          age: number | null
-          door_to_door_pickup_address: string | null
-          grade: Database["public"]["Enums"]["student_grade"] | null
-          id: number
-          name: string | null
-          registration_form_id: number
-          requested_door_to_door: boolean
-          route_option_id: number
-          school_id: number
-        }
+          age: number | null;
+          door_to_door_pickup_address: string | null;
+          grade: Database['public']['Enums']['student_grade'] | null;
+          id: number;
+          name: string | null;
+          registration_form_id: number;
+          requested_door_to_door: boolean;
+          route_option_id: number;
+          school_id: number;
+        };
         Insert: {
-          age?: number | null
-          door_to_door_pickup_address?: string | null
-          grade?: Database["public"]["Enums"]["student_grade"] | null
-          id?: never
-          name?: string | null
-          registration_form_id: number
-          requested_door_to_door?: boolean
-          route_option_id: number
-          school_id: number
-        }
+          age?: number | null;
+          door_to_door_pickup_address?: string | null;
+          grade?: Database['public']['Enums']['student_grade'] | null;
+          id?: never;
+          name?: string | null;
+          registration_form_id: number;
+          requested_door_to_door?: boolean;
+          route_option_id: number;
+          school_id: number;
+        };
         Update: {
-          age?: number | null
-          door_to_door_pickup_address?: string | null
-          grade?: Database["public"]["Enums"]["student_grade"] | null
-          id?: never
-          name?: string | null
-          registration_form_id?: number
-          requested_door_to_door?: boolean
-          route_option_id?: number
-          school_id?: number
-        }
+          age?: number | null;
+          door_to_door_pickup_address?: string | null;
+          grade?: Database['public']['Enums']['student_grade'] | null;
+          id?: never;
+          name?: string | null;
+          registration_form_id?: number;
+          requested_door_to_door?: boolean;
+          route_option_id?: number;
+          school_id?: number;
+        };
         Relationships: [
           {
-            foreignKeyName: "students_registration_form_id_fkey"
-            columns: ["registration_form_id"]
-            isOneToOne: false
-            referencedRelation: "registration_forms"
-            referencedColumns: ["id"]
+            foreignKeyName: 'students_registration_form_id_fkey';
+            columns: ['registration_form_id'];
+            isOneToOne: false;
+            referencedRelation: 'registration_forms';
+            referencedColumns: ['id'];
           },
           {
-            foreignKeyName: "students_registration_form_id_fkey"
-            columns: ["registration_form_id"]
-            isOneToOne: false
-            referencedRelation: "registrations_admin_view"
-            referencedColumns: ["id"]
+            foreignKeyName: 'students_registration_form_id_fkey';
+            columns: ['registration_form_id'];
+            isOneToOne: false;
+            referencedRelation: 'registrations_admin_view';
+            referencedColumns: ['id'];
           },
           {
-            foreignKeyName: "students_route_option_id_fkey"
-            columns: ["route_option_id"]
-            isOneToOne: false
-            referencedRelation: "route_options"
-            referencedColumns: ["id"]
+            foreignKeyName: 'students_route_option_id_fkey';
+            columns: ['route_option_id'];
+            isOneToOne: false;
+            referencedRelation: 'route_options';
+            referencedColumns: ['id'];
           },
           {
-            foreignKeyName: "students_school_id_fkey"
-            columns: ["school_id"]
-            isOneToOne: false
-            referencedRelation: "schools"
-            referencedColumns: ["id"]
+            foreignKeyName: 'students_school_id_fkey';
+            columns: ['school_id'];
+            isOneToOne: false;
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
           },
-        ]
-      }
+        ];
+      };
       user_roles: {
         Row: {
-          id: number
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
-        }
+          id: number;
+          role: Database['public']['Enums']['app_role'];
+          user_id: string;
+        };
         Insert: {
-          id?: number
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
-        }
+          id?: number;
+          role: Database['public']['Enums']['app_role'];
+          user_id: string;
+        };
         Update: {
-          id?: number
-          role?: Database["public"]["Enums"]["app_role"]
-          user_id?: string
-        }
+          id?: number;
+          role?: Database['public']['Enums']['app_role'];
+          user_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "user_roles_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "user_admin_view"
-            referencedColumns: ["id"]
+            foreignKeyName: 'user_roles_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_admin_view';
+            referencedColumns: ['id'];
           },
-        ]
-      }
-    }
+        ];
+      };
+    };
     Views: {
       registrations_admin_view: {
         Row: {
-          created_at: string | null
-          id: number | null
-          parent_email: string | null
-          parent_first_name: string | null
-          parent_full_name: string | null
-          parent_last_name: string | null
-          parent_phone: string | null
-          payment_policy_accepted_at: string | null
-          school_year: number | null
-          status: string | null
-          student_count: number | null
-          students: Json | null
-          submitted_at: string | null
-          terms_accepted_at: string | null
-          total_cost_units: number | null
-          updated_at: string | null
-          user_id: string | null
-        }
-        Relationships: []
-      }
+          created_at: string | null;
+          id: number | null;
+          parent_email: string | null;
+          parent_first_name: string | null;
+          parent_full_name: string | null;
+          parent_last_name: string | null;
+          parent_phone: string | null;
+          payment_policy_accepted_at: string | null;
+          school_year: number | null;
+          status: string | null;
+          student_count: number | null;
+          students: Json | null;
+          submitted_at: string | null;
+          terms_accepted_at: string | null;
+          total_cost_units: number | null;
+          updated_at: string | null;
+          user_id: string | null;
+        };
+        Relationships: [];
+      };
       user_admin_view: {
         Row: {
-          email: string | null
-          first_name: string | null
-          id: string | null
-          last_name: string | null
-          phone_number: string | null
-          prefix: Database["public"]["Enums"]["prefix"] | null
-          roles: Database["public"]["Enums"]["app_role"][] | null
-        }
-        Relationships: []
-      }
-    }
+          email: string | null;
+          first_name: string | null;
+          id: string | null;
+          last_name: string | null;
+          phone_number: string | null;
+          prefix: Database['public']['Enums']['prefix'] | null;
+          roles: Database['public']['Enums']['app_role'][] | null;
+        };
+        Relationships: [];
+      };
+    };
     Functions: {
       authorize_admin: {
-        Args: Record<PropertyKey, never>
-        Returns: boolean
-      }
+        Args: Record<PropertyKey, never>;
+        Returns: boolean;
+      };
       custom_access_token_hook: {
-        Args: { event: Json }
-        Returns: Json
-      }
-    }
+        Args: { event: Json };
+        Returns: Json;
+      };
+    };
     Enums: {
-      address_type: "primary" | "alternate" | "billing" | "pickup" | "drop-off"
-      app_role: "admin"
-      prefix: "Mr" | "Mrs" | "Miss" | "Dr" | "Rabbi"
-      route_time: "am" | "pm" | "both"
-      school_type: "Elementary" | "High School" | "Minyan"
+      address_type: 'primary' | 'alternate' | 'billing' | 'pickup' | 'drop-off';
+      app_role: 'admin';
+      prefix: 'Mr' | 'Mrs' | 'Miss' | 'Dr' | 'Rabbi';
+      route_time: 'am' | 'pm' | 'both';
+      school_type: 'Elementary' | 'High School' | 'Minyan';
       student_grade:
-        | "Kindergarten"
-        | "1"
-        | "2"
-        | "3"
-        | "4"
-        | "5"
-        | "6"
-        | "7"
-        | "8"
-        | "9"
-        | "10"
-        | "11"
-        | "12"
-        | "Yeshiva"
-    }
+        | 'Kindergarten'
+        | '1'
+        | '2'
+        | '3'
+        | '4'
+        | '5'
+        | '6'
+        | '7'
+        | '8'
+        | '9'
+        | '10'
+        | '11'
+        | '12'
+        | 'Yeshiva';
+    };
     CompositeTypes: {
-      [_ in never]: never
-    }
-  }
-}
+      [_ in never]: never;
+    };
+  };
+};
 
-type DefaultSchema = Database[Extract<keyof Database, "public">]
+type DefaultSchema = Database[Extract<keyof Database, 'public'>];
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
-    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
     | { schema: keyof Database },
   TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof Database
+    schema: keyof Database;
   }
-    ? keyof (Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-        Database[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    ? keyof (Database[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+        Database[DefaultSchemaTableNameOrOptions['schema']]['Views'])
     : never = never,
 > = DefaultSchemaTableNameOrOptions extends { schema: keyof Database }
-  ? (Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-      Database[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R
+  ? (Database[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+      Database[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+      Row: infer R;
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] &
+        DefaultSchema['Views'])
+    ? (DefaultSchema['Tables'] &
+        DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
       }
       ? R
       : never
-    : never
+    : never;
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
+    | keyof DefaultSchema['Tables']
     | { schema: keyof Database },
   TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof Database
+    schema: keyof Database;
   }
-    ? keyof Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    ? keyof Database[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never = never,
 > = DefaultSchemaTableNameOrOptions extends { schema: keyof Database }
-  ? Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I
+  ? Database[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Insert: infer I;
     }
     ? I
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
-    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
       }
       ? I
       : never
-    : never
+    : never;
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
+    | keyof DefaultSchema['Tables']
     | { schema: keyof Database },
   TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof Database
+    schema: keyof Database;
   }
-    ? keyof Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    ? keyof Database[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never = never,
 > = DefaultSchemaTableNameOrOptions extends { schema: keyof Database }
-  ? Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U
+  ? Database[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Update: infer U;
     }
     ? U
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
-    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
       }
       ? U
       : never
-    : never
+    : never;
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    | keyof DefaultSchema["Enums"]
+    | keyof DefaultSchema['Enums']
     | { schema: keyof Database },
   EnumName extends DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof Database
+    schema: keyof Database;
   }
-    ? keyof Database[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    ? keyof Database[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
     : never = never,
 > = DefaultSchemaEnumNameOrOptions extends { schema: keyof Database }
-  ? Database[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
-  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
-    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never
+  ? Database[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
+    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+    : never;
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema["CompositeTypes"]
+    | keyof DefaultSchema['CompositeTypes']
     | { schema: keyof Database },
   CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
-    schema: keyof Database
+    schema: keyof Database;
   }
-    ? keyof Database[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    ? keyof Database[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
     : never = never,
 > = PublicCompositeTypeNameOrOptions extends { schema: keyof Database }
-  ? Database[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
-  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
-    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never
+  ? Database[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
+    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+    : never;
 
 export const Constants = {
   graphql_public: {
@@ -653,27 +653,27 @@ export const Constants = {
   },
   public: {
     Enums: {
-      address_type: ["primary", "alternate", "billing", "pickup", "drop-off"],
-      app_role: ["admin"],
-      prefix: ["Mr", "Mrs", "Miss", "Dr", "Rabbi"],
-      route_time: ["am", "pm", "both"],
-      school_type: ["Elementary", "High School", "Minyan"],
+      address_type: ['primary', 'alternate', 'billing', 'pickup', 'drop-off'],
+      app_role: ['admin'],
+      prefix: ['Mr', 'Mrs', 'Miss', 'Dr', 'Rabbi'],
+      route_time: ['am', 'pm', 'both'],
+      school_type: ['Elementary', 'High School', 'Minyan'],
       student_grade: [
-        "Kindergarten",
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9",
-        "10",
-        "11",
-        "12",
-        "Yeshiva",
+        'Kindergarten',
+        '1',
+        '2',
+        '3',
+        '4',
+        '5',
+        '6',
+        '7',
+        '8',
+        '9',
+        '10',
+        '11',
+        '12',
+        'Yeshiva',
       ],
     },
   },
-} as const
+} as const;
