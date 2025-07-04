@@ -1,8 +1,13 @@
--- Create prefix enum type
-create type "public"."prefix" as enum ('Mr', 'Mrs', 'Miss', 'Dr', 'Rabbi');
+-- Create prefix enum type if it doesn't exist
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'prefix') THEN
+        CREATE TYPE "public"."prefix" AS ENUM ('Mr', 'Mrs', 'Miss', 'Dr', 'Rabbi');
+    END IF;
+END$$;
 
--- Create profiles table
-create table "public"."profiles" (
+-- Create profiles table if it doesn't exist
+CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "id" uuid references auth.users on delete cascade not null,
     first_name character varying not null,
     last_name character varying not null,
@@ -11,26 +16,47 @@ create table "public"."profiles" (
     primary key (id)
 );
 
-alter table "public"."profiles" enable row level security;
+-- Enable row level security if not already enabled
+ALTER TABLE "public"."profiles" ENABLE ROW LEVEL SECURITY;
 
-grant delete on table "public"."profiles" to "service_role";
-grant insert on table "public"."profiles" to "service_role";
-grant references on table "public"."profiles" to "service_role";
-grant select on table "public"."profiles" to "service_role";
-grant trigger on table "public"."profiles" to "service_role";
-grant truncate on table "public"."profiles" to "service_role";
-grant update on table "public"."profiles" to "service_role";
+-- Grant permissions (GRANT is idempotent by default)
+GRANT DELETE ON TABLE "public"."profiles" TO "service_role";
+GRANT INSERT ON TABLE "public"."profiles" TO "service_role";
+GRANT REFERENCES ON TABLE "public"."profiles" TO "service_role";
+GRANT SELECT ON TABLE "public"."profiles" TO "service_role";
+GRANT TRIGGER ON TABLE "public"."profiles" TO "service_role";
+GRANT TRUNCATE ON TABLE "public"."profiles" TO "service_role";
+GRANT UPDATE ON TABLE "public"."profiles" TO "service_role";
 
-create policy "Enable all access for admins"
-on "public"."profiles"
-as permissive
-for all
-to authenticated
-using (( SELECT authorize_admin() AS authorize_admin));
+-- Create policies if they don't exist
+DO $$ 
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_policies 
+        WHERE tablename = 'profiles' 
+        AND policyname = 'Enable all access for admins'
+    ) THEN
+        CREATE POLICY "Enable all access for admins"
+        ON "public"."profiles"
+        AS PERMISSIVE
+        FOR ALL
+        TO authenticated
+        USING (( SELECT authorize_admin() AS authorize_admin));
+    END IF;
+END$$;
 
-create policy "Individuals can view their own profiles."
-on "public"."profiles"
-as permissive
-for all
-to authenticated
-using ( (select auth.uid()) = id );
+DO $$ 
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_policies 
+        WHERE tablename = 'profiles' 
+        AND policyname = 'Individuals can view their own profiles.'
+    ) THEN
+        CREATE POLICY "Individuals can view their own profiles."
+        ON "public"."profiles"
+        AS PERMISSIVE
+        FOR ALL
+        TO authenticated
+        USING ( (select auth.uid()) = id );
+    END IF;
+END$$;

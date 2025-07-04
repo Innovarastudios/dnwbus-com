@@ -47,6 +47,12 @@ export const DnwWelcomeEmail = ({
           </Button>
         </Section>
         <Text style={paragraph}>
+          Or copy and paste this link into your browser:
+        </Text>
+        <Text style={linkText}>
+          {`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}
+        </Text>
+        <Text style={paragraph}>
           Best,
           <br />
           <br />
@@ -126,4 +132,15 @@ const link = {
     "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
   fontSize: '14px',
   textDecoration: 'underline',
+};
+
+const linkText = {
+  fontSize: '14px',
+  lineHeight: '24px',
+  color: '#666666',
+  wordBreak: 'break-all' as const,
+  backgroundColor: '#f4f4f4',
+  padding: '12px',
+  borderRadius: '4px',
+  fontFamily: 'monospace',
 };

@@ -18,10 +18,12 @@
     "build-storybook": "turbo run build-storybook",
     "qb:test": "pnpm --filter fe exec tsx tests/quickbooks.test.ts",
     "clean": "rm -rf .turbo && rm -rf node_modules/.cache && pnpm -r exec rm -rf .turbo .next .cache",
-    "capture:registration": "tsx scripts/capture-registration-flow.ts"
+    "capture:registration": "tsx scripts/capture-registration-flow.ts",
+    "supabase:build": "node scripts/build-functions.js"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
+    "esbuild": "^0.25.5",
     "stylelint-config-standard": "^38.0.0",
     "turbo": "^2.5.4"
   },

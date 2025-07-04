@@ -1,51 +1,68 @@
-create or replace function public.custom_access_token_hook(event jsonb)
-returns jsonb
-language plpgsql
-stable
-as $$
-  declare
+-- Create or replace the custom_access_token_hook function
+CREATE OR REPLACE FUNCTION public.custom_access_token_hook(event jsonb)
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE
+AS $$
+  DECLARE
     claims jsonb;
     user_role public.app_role;
-  begin
+  BEGIN
     -- Fetch the user role in the user_roles table
-    select role into user_role from public.user_roles where user_id = (event->>'user_id')::uuid;
+    SELECT role INTO user_role FROM public.user_roles WHERE user_id = (event->>'user_id')::uuid;
 
     claims := event->'claims';
 
-    if user_role is not null then
+    IF user_role IS NOT NULL THEN
       -- Set the claim
       claims := jsonb_set(claims, '{user_role}', to_jsonb(user_role));
-    else
+    ELSE
       claims := jsonb_set(claims, '{user_role}', 'null');
-    end if;
+    END IF;
 
     -- Update the 'claims' object in the original event
     event := jsonb_set(event, '{claims}', claims);
 
     -- Return the modified or original event
-    return event;
-  end;
+    RETURN event;
+  END;
 $$;
 
-grant usage on schema public to supabase_auth_admin;
+-- Grant usage on schema public to supabase_auth_admin
+GRANT USAGE ON SCHEMA public TO supabase_auth_admin;
 
-grant execute
-  on function public.custom_access_token_hook
-  to supabase_auth_admin;
+-- Grant execute on function to supabase_auth_admin
+GRANT EXECUTE
+  ON FUNCTION public.custom_access_token_hook
+  TO supabase_auth_admin;
 
-revoke execute
-  on function public.custom_access_token_hook
-  from authenticated, anon, public;
+-- Revoke execute from other roles
+REVOKE EXECUTE
+  ON FUNCTION public.custom_access_token_hook
+  FROM authenticated, anon, public;
 
-grant all
-  on table public.user_roles
-to supabase_auth_admin;
+-- Grant all privileges on user_roles table to supabase_auth_admin
+GRANT ALL
+  ON TABLE public.user_roles
+TO supabase_auth_admin;
 
-revoke all
-  on table public.user_roles
-  from authenticated, anon, public;
+-- Revoke all privileges from other roles
+REVOKE ALL
+  ON TABLE public.user_roles
+  FROM authenticated, anon, public;
 
-create policy "Allow auth admin to read user roles" ON public.user_roles
-as permissive for select
-to supabase_auth_admin
-using (true)
+-- Create policy if it doesn't exist
+DO $$ 
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_policies 
+        WHERE schemaname = 'public' 
+        AND tablename = 'user_roles' 
+        AND policyname = 'Allow auth admin to read user roles'
+    ) THEN
+        CREATE POLICY "Allow auth admin to read user roles" ON public.user_roles
+        AS PERMISSIVE FOR SELECT
+        TO supabase_auth_admin
+        USING (true);
+    END IF;
+END $$;
