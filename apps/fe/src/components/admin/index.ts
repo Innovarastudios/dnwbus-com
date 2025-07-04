@@ -17,3 +17,5 @@ export * from './layout/title';
 export * from './layout/types';
 
 export * from './autoSaveIndicator';
+
+export * from './RegistrationCostBreakdown';

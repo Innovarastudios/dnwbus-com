@@ -1,9 +1,9 @@
 'use client';
 
-import { useShow } from '@refinedev/core';
-import { Money } from 'ts-money';
+import { useList, useShow, useUpdate } from '@refinedev/core';
 import {
   Badge,
+  Button,
   Card,
   Divider,
   Group,
@@ -14,7 +14,16 @@ import {
   Title,
 } from '@mantine/core';
 import { Show } from '@/components/admin';
+import { RegistrationCostBreakdown } from '@/components/admin/RegistrationCostBreakdown';
 import { IRegistrationAdminView } from '@/types/registration';
+
+interface RouteOptionData {
+  id: string;
+  name: string;
+  price_units: number;
+  door_to_door_price_per_family_units?: number;
+  door_to_door_price_per_student_units?: number;
+}
 
 export default function RegistrationShow() {
   const { queryResult } = useShow<IRegistrationAdminView>({
@@ -22,6 +31,14 @@ export default function RegistrationShow() {
   });
   const { data, isLoading } = queryResult;
   const record = data?.data;
+
+  const { mutate: updateRegistration } = useUpdate();
+
+  // Fetch route options for cost calculation
+  const { data: routeOptionsData } = useList({
+    resource: 'route_options',
+    pagination: { mode: 'off' },
+  });
 
   const getStatusColor = (status: string) => {
     const colors = {
@@ -38,9 +55,22 @@ export default function RegistrationShow() {
     return new Date(date).toLocaleString();
   };
 
-  const formatMoney = (units: number) => {
-    if (!units) return '$0.00';
-    return Money.fromDecimal(units / 100, 'USD').toString();
+  const handleUnlockRegistration = () => {
+    if (!record) return;
+
+    updateRegistration(
+      {
+        resource: 'registration_forms',
+        id: record.id,
+        values: { submitted_at: null },
+        mutationMode: 'optimistic',
+      },
+      {
+        onSuccess: () => {
+          queryResult.refetch();
+        },
+      },
+    );
   };
 
   return (
@@ -50,13 +80,24 @@ export default function RegistrationShow() {
           {/* Header with Status */}
           <Group justify="space-between" align="center">
             <Title order={2}>Registration #{record.id}</Title>
-            <Badge
-              size="lg"
-              color={getStatusColor(record.status)}
-              variant="filled"
-            >
-              {record.status}
-            </Badge>
+            <Group>
+              <Badge
+                size="lg"
+                color={getStatusColor(record.status)}
+                variant="filled"
+              >
+                {record.status}
+              </Badge>
+              {record.status === 'Submitted' && (
+                <Button
+                  variant="light"
+                  color="yellow"
+                  onClick={handleUnlockRegistration}
+                >
+                  Unlock for Editing
+                </Button>
+              )}
+            </Group>
           </Group>
 
           {/* Parent Information */}
@@ -108,14 +149,6 @@ export default function RegistrationShow() {
               </div>
               <div>
                 <Text size="sm" c="dimmed">
-                  Total Cost
-                </Text>
-                <Text fw={700} size="lg" c="green">
-                  {formatMoney(record.total_cost_units)}
-                </Text>
-              </div>
-              <div>
-                <Text size="sm" c="dimmed">
                   Created At
                 </Text>
                 <Text fw={500}>{formatDate(record.created_at)}</Text>
@@ -142,6 +175,14 @@ export default function RegistrationShow() {
               </div>
             </SimpleGrid>
           </Card>
+
+          {/* Cost Breakdown */}
+          {routeOptionsData && (
+            <RegistrationCostBreakdown
+              registration={record}
+              routeOptions={routeOptionsData.data as RouteOptionData[]}
+            />
+          )}
 
           {/* Students */}
           <Card withBorder>
