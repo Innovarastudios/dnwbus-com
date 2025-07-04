@@ -6,6 +6,7 @@ import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
 import { LoadingOverlay, Stack } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
+import { modals } from '@mantine/modals';
 import {
   DnwStepper,
   FormControls,
@@ -283,54 +284,75 @@ export function RegistrationForm({
   };
 
   const handleSubmit = async () => {
-    setIsSubmitting(true);
-    try {
-      const response = await fetch('/api/registration/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+    // Show confirmation dialog
+    modals.openConfirmModal({
+      title: 'Submit Registration',
+      centered: true,
+      children: (
+        <Stack gap="md">
+          <p>
+            Are you sure you want to submit this registration form?
+          </p>
+          <p style={{ fontWeight: 'bold' }}>
+            Please note: Once submitted, you cannot make changes online. 
+            Any modifications will need to be made by contacting the office directly.
+          </p>
+        </Stack>
+      ),
+      labels: { confirm: 'Yes, Submit Registration', cancel: "No, I'm not ready" },
+      confirmProps: { color: 'schoolBusYellow' },
+      onConfirm: async () => {
+        setIsSubmitting(true);
+        try {
+          const response = await fetch('/api/registration/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              schoolYear,
+            }),
+          });
+
+            if (!response.ok) {
+              const errorText = await response.text();
+              throw new Error(errorText || 'Failed to submit registration form');
+            }
+
+            const result = await response.json();
+
+            // Show success notification
+            notifications.show({
+              title: 'Success!',
+              message: 'Your registration has been submitted successfully.',
+              color: 'green',
+            });
+
+            // Navigate to confirmation page
+            await router.push('/portal/register/confirmation');
+
+            return { success: true, data: result };
+          } catch (error) {
+            console.error('Failed to submit registration form:', error);
+
+            // Show user-friendly error notification
+            notifications.show({
+              title: 'Submit Error',
+              message:
+                'The registration form failed to submit. Please try again, or if the issue persists, then email us at office@dnwbus.com',
+              color: 'yellow',
+            });
+
+            return {
+              success: false,
+              error: error instanceof Error ? error.message : 'Unknown error',
+            };
+          } finally {
+            setIsSubmitting(false);
+          }
         },
-        body: JSON.stringify({
-          schoolYear,
-        }),
-      });
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(errorText || 'Failed to submit registration form');
-      }
-
-      const result = await response.json();
-
-      // Show success notification
-      notifications.show({
-        title: 'Success!',
-        message: 'Your registration has been submitted successfully.',
-        color: 'green',
-      });
-
-      // Navigate to confirmation page
-      await router.push('/portal/register/confirmation');
-
-      return { success: true, data: result };
-    } catch (error) {
-      console.error('Failed to submit registration form:', error);
-
-      // Show user-friendly error notification
-      notifications.show({
-        title: 'Submit Error',
-        message:
-          'The registration form failed to submit. Please try again, or if the issue persists, then email us at office@dnwbus.com',
-        color: 'yellow',
-      });
-
-      return {
-        success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      };
-    } finally {
-      setIsSubmitting(false);
-    }
+      },
+    });
   };
 
   const handleTermsAgreement = () => {
