@@ -1,4 +1,5 @@
-create table public.registration_forms (
+-- Create registration_forms table
+create table if not exists public.registration_forms (
     id bigint primary key generated always as identity,
     user_id uuid not null,
     school_year integer not null,
@@ -8,6 +9,7 @@ create table public.registration_forms (
     unique (user_id, school_year)
 );
 
+-- Create or replace the update_updated_at_column function
 create or replace function public.update_updated_at_column()
 returns trigger as $$
 begin
@@ -16,18 +18,27 @@ begin
 end;
 $$ language 'plpgsql';
 
+-- Drop and recreate the trigger
+drop trigger if exists update_registration_forms_updated_at on public.registration_forms;
 create trigger update_registration_forms_updated_at
 before update on public.registration_forms
 for each row
 execute procedure public.update_updated_at_column();
 
-create type public.student_grade as enum (
-    'Kindergarten',
-    '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12',
-    'Yeshiva'
-);
+-- Create student_grade enum type
+do $$ 
+begin
+    if not exists (select 1 from pg_type where typname = 'student_grade') then
+        create type public.student_grade as enum (
+            'Kindergarten',
+            '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12',
+            'Yeshiva'
+        );
+    end if;
+end $$;
 
-create table public.students (
+-- Create students table
+create table if not exists public.students (
     id bigint primary key generated always as identity,
     registration_form_id bigint not null references public.registration_forms(id) on delete cascade,
     name text,
