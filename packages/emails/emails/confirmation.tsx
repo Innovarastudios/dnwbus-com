@@ -34,15 +34,20 @@ export const DnwConfirmationEmail = ({
           style={logo}
         />
         <Text style={paragraph}>
-          Thank you for submitting your bussing registration for the 2025 - 2026 school year.
+          Thank you for submitting your bussing registration for the 2025 - 2026
+          school year.
         </Text>
         <Text style={paragraph}>
           We have received your form and are currently processing it.
         </Text>
         <Text style={paragraph}>
-          <strong>Please note</strong>&nbsp;
-          that this is <strong>not</strong> a confirmation of registration.</Text>
-        <Text style={paragraph}>Our registration department will follow up with you shortly regarding the next steps.</Text>
+          <strong>Please note</strong>&nbsp; that this is <strong>not</strong> a
+          confirmation of registration.
+        </Text>
+        <Text style={paragraph}>
+          Our registration department will follow up with you shortly regarding
+          the next steps.
+        </Text>
         <Text style={paragraph}>
           Best,
           <br />
@@ -54,7 +59,12 @@ export const DnwConfirmationEmail = ({
           <Link
             href={site_url}
             target="_blank"
-            style={{ ...link, color: '#ecac19', fontWeight: 800, textDecoration: 'none' }}
+            style={{
+              ...link,
+              color: '#ecac19',
+              fontWeight: 800,
+              textDecoration: 'none',
+            }}
           >
             Darchei Noam Ways
           </Link>

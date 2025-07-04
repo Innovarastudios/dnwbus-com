@@ -26,9 +26,7 @@ export const DnwResetPasswordEmail = ({
   <Html>
     <Head />
     <Body style={main}>
-      <Preview>
-        Reset your DNW password
-      </Preview>
+      <Preview>Reset your DNW password</Preview>
       <Container style={container}>
         <Img
           src={`${site_url}/logo.png`}
@@ -41,7 +39,10 @@ export const DnwResetPasswordEmail = ({
           We received a request to reset your DNW password.
         </Text>
         <Section style={btnContainer}>
-          <Button style={button} href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}>
+          <Button
+            style={button}
+            href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}
+          >
             Reset your password
           </Button>
         </Section>
@@ -59,7 +60,12 @@ export const DnwResetPasswordEmail = ({
           <Link
             href={site_url}
             target="_blank"
-            style={{ ...link, color: '#ecac19', fontWeight: 800, textDecoration: 'none' }}
+            style={{
+              ...link,
+              color: '#ecac19',
+              fontWeight: 800,
+              textDecoration: 'none',
+            }}
           >
             Darchei Noam Ways
           </Link>

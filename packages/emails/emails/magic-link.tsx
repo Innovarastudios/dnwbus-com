@@ -26,9 +26,7 @@ export const DnwMagicLinkEmail = ({
   <Html>
     <Head />
     <Body style={main}>
-      <Preview>
-        Sign in to your DNW account
-      </Preview>
+      <Preview>Sign in to your DNW account</Preview>
       <Container style={container}>
         <Img
           src={`${site_url}/logo.png`}
@@ -38,10 +36,14 @@ export const DnwMagicLinkEmail = ({
           style={logo}
         />
         <Text style={paragraph}>
-          Click the button below to sign in to your DNW account. This link will expire in 1 hour.
+          Click the button below to sign in to your DNW account. This link will
+          expire in 1 hour.
         </Text>
         <Section style={btnContainer}>
-          <Button style={button} href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}>
+          <Button
+            style={button}
+            href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}
+          >
             Sign in to DNW
           </Button>
         </Section>
@@ -59,7 +61,12 @@ export const DnwMagicLinkEmail = ({
           <Link
             href={site_url}
             target="_blank"
-            style={{ ...link, color: '#ecac19', fontWeight: 800, textDecoration: 'none' }}
+            style={{
+              ...link,
+              color: '#ecac19',
+              fontWeight: 800,
+              textDecoration: 'none',
+            }}
           >
             Darchei Noam Ways
           </Link>
@@ -141,4 +148,4 @@ const linkText = {
   padding: '12px',
   borderRadius: '4px',
   fontFamily: 'monospace',
-}; 
+};

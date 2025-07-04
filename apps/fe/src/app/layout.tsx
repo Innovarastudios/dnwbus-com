@@ -14,8 +14,8 @@ import {
   mantineHtmlProps,
   MantineProvider,
 } from '@mantine/core';
-import { Notifications } from '@mantine/notifications';
 import { ModalsProvider } from '@mantine/modals';
+import { Notifications } from '@mantine/notifications';
 import { ErrorBoundary } from '@/components/ErrorBoundary/ErrorBoundary';
 import { abolition, roboto, theme } from '@/theme';
 

@@ -26,9 +26,7 @@ export const DnwWelcomeEmail = ({
   <Html>
     <Head />
     <Body style={main}>
-      <Preview>
-        Welcome to the DNW Family!
-      </Preview>
+      <Preview>Welcome to the DNW Family!</Preview>
       <Container style={container}>
         <Img
           src={`${site_url}/logo.png`}
@@ -42,7 +40,10 @@ export const DnwWelcomeEmail = ({
           Confirm your email to sign in to the DNW Parent Portal.
         </Text>
         <Section style={btnContainer}>
-          <Button style={button} href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}>
+          <Button
+            style={button}
+            href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}
+          >
             Get started
           </Button>
         </Section>
@@ -63,7 +64,12 @@ export const DnwWelcomeEmail = ({
           <Link
             href={site_url}
             target="_blank"
-            style={{ ...link, color: '#ecac19', fontWeight: 800, textDecoration: 'none' }}
+            style={{
+              ...link,
+              color: '#ecac19',
+              fontWeight: 800,
+              textDecoration: 'none',
+            }}
           >
             Darchei Noam Ways
           </Link>
