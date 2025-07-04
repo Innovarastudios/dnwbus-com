@@ -314,43 +314,42 @@ export function RegistrationForm({
             }),
           });
 
-            if (!response.ok) {
-              const errorText = await response.text();
-              throw new Error(errorText || 'Failed to submit registration form');
-            }
-
-            const result = await response.json();
-
-            // Show success notification
-            notifications.show({
-              title: 'Success!',
-              message: 'Your registration has been submitted successfully.',
-              color: 'green',
-            });
-
-            // Navigate to confirmation page
-            await router.push('/portal/register/confirmation');
-
-            return { success: true, data: result };
-          } catch (error) {
-            console.error('Failed to submit registration form:', error);
-
-            // Show user-friendly error notification
-            notifications.show({
-              title: 'Submit Error',
-              message:
-                'The registration form failed to submit. Please try again, or if the issue persists, then email us at office@dnwbus.com',
-              color: 'yellow',
-            });
-
-            return {
-              success: false,
-              error: error instanceof Error ? error.message : 'Unknown error',
-            };
-          } finally {
-            setIsSubmitting(false);
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(errorText || 'Failed to submit registration form');
           }
-        },
+
+          const result = await response.json();
+
+          // Show success notification
+          notifications.show({
+            title: 'Success!',
+            message: 'Your registration has been submitted successfully.',
+            color: 'green',
+          });
+
+          // Navigate to confirmation page
+          await router.push('/portal/register/confirmation');
+
+          return { success: true, data: result };
+        } catch (error) {
+          console.error('Failed to submit registration form:', error);
+
+          // Show user-friendly error notification
+          notifications.show({
+            title: 'Submit Error',
+            message:
+              'The registration form failed to submit. Please try again, or if the issue persists, then email us at office@dnwbus.com',
+            color: 'yellow',
+          });
+
+          return {
+            success: false,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          };
+        } finally {
+          setIsSubmitting(false);
+        }
       },
     });
   };
