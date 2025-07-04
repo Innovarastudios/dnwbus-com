@@ -78,9 +78,12 @@ Deno.serve(async (req) => {
       EmailTemplate = ResetPasswordEmail;
     }
 
+    // Override site_url to use custom domain
+    const customSiteUrl = "https://dnwbus.com";
+    
     const html = await renderAsync(
       React.createElement(EmailTemplate, {
-        site_url: site_url || "https://dnwbus.com",
+        site_url: customSiteUrl,
         token_hash,
         email_action_type,
       })
