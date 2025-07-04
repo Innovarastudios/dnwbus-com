@@ -20,6 +20,12 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
       routerProvider={routerProvider}
       resources={[
         {
+          name: 'registrations_admin_view',
+          options: { label: 'Registrations' },
+          list: '/portal/admin/registrations',
+          show: '/portal/admin/registrations/show/:id',
+        },
+        {
           name: 'schools',
           list: '/portal/admin/schools',
           create: '/portal/admin/schools/create',

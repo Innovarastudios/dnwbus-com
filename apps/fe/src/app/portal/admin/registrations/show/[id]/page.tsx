@@ -1,0 +1,176 @@
+'use client';
+
+import { useShow } from '@refinedev/core';
+import { Show } from '@/components/admin';
+import { 
+  Title, 
+  Text, 
+  Stack, 
+  Group, 
+  Badge, 
+  Card, 
+  Divider,
+  Table,
+  SimpleGrid
+} from '@mantine/core';
+import { IRegistrationAdminView } from '@/types/registration';
+import { Money } from 'ts-money';
+
+export default function RegistrationShow() {
+  const { queryResult } = useShow<IRegistrationAdminView>({
+    resource: 'registrations_admin_view',
+  });
+  const { data, isLoading } = queryResult;
+  const record = data?.data;
+
+  const getStatusColor = (status: string) => {
+    const colors = {
+      'Submitted': 'green',
+      'Payment Policy Accepted': 'blue',
+      'Terms Accepted': 'cyan',
+      'In Progress': 'yellow',
+    };
+    return colors[status as keyof typeof colors] || 'gray';
+  };
+
+  const formatDate = (date: string | null) => {
+    if (!date) return 'N/A';
+    return new Date(date).toLocaleString();
+  };
+
+  const formatMoney = (units: number) => {
+    if (!units) return '$0.00';
+    return Money.fromDecimal(units / 100, 'USD').toString();
+  };
+
+  return (
+    <Show isLoading={isLoading}>
+      {record && (
+        <Stack gap="lg">
+          {/* Header with Status */}
+          <Group justify="space-between" align="center">
+            <Title order={2}>Registration #{record.id}</Title>
+            <Badge size="lg" color={getStatusColor(record.status)} variant="filled">
+              {record.status}
+            </Badge>
+          </Group>
+
+          {/* Parent Information */}
+          <Card withBorder>
+            <Title order={4} mb="md">Parent Information</Title>
+            <SimpleGrid cols={2} spacing="md">
+              <div>
+                <Text size="sm" c="dimmed">Name</Text>
+                <Text fw={500}>{record.parent_full_name}</Text>
+              </div>
+              <div>
+                <Text size="sm" c="dimmed">Email</Text>
+                <Text fw={500}>{record.parent_email}</Text>
+              </div>
+              <div>
+                <Text size="sm" c="dimmed">Phone</Text>
+                <Text fw={500}>{record.parent_phone}</Text>
+              </div>
+              <div>
+                <Text size="sm" c="dimmed">User ID</Text>
+                <Text fw={500} size="sm">{record.user_id}</Text>
+              </div>
+            </SimpleGrid>
+          </Card>
+
+          {/* Registration Details */}
+          <Card withBorder>
+            <Title order={4} mb="md">Registration Details</Title>
+            <SimpleGrid cols={2} spacing="md">
+              <div>
+                <Text size="sm" c="dimmed">School Year</Text>
+                <Text fw={500}>{record.school_year}</Text>
+              </div>
+              <div>
+                <Text size="sm" c="dimmed">Total Cost</Text>
+                <Text fw={700} size="lg" c="green">
+                  {formatMoney(record.total_cost_units)}
+                </Text>
+              </div>
+              <div>
+                <Text size="sm" c="dimmed">Created At</Text>
+                <Text fw={500}>{formatDate(record.created_at)}</Text>
+              </div>
+              <div>
+                <Text size="sm" c="dimmed">Submitted At</Text>
+                <Text fw={500}>{formatDate(record.submitted_at)}</Text>
+              </div>
+              <div>
+                <Text size="sm" c="dimmed">Terms Accepted</Text>
+                <Text fw={500}>{formatDate(record.terms_accepted_at)}</Text>
+              </div>
+              <div>
+                <Text size="sm" c="dimmed">Payment Policy Accepted</Text>
+                <Text fw={500}>{formatDate(record.payment_policy_accepted_at)}</Text>
+              </div>
+            </SimpleGrid>
+          </Card>
+
+          {/* Students */}
+          <Card withBorder>
+            <Title order={4} mb="md">
+              Students ({record.student_count})
+            </Title>
+            {record.students && record.students.length > 0 ? (
+              <Table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Grade</th>
+                    <th>School</th>
+                    <th>Route Option</th>
+                    <th>Door-to-Door</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {record.students.map((student) => (
+                    <tr key={student.id}>
+                      <td>{student.name}</td>
+                      <td>{student.age}</td>
+                      <td>{student.grade}</td>
+                      <td>{student.school_name}</td>
+                      <td>{student.route_option_name}</td>
+                      <td>
+                        {student.door_to_door_requested ? (
+                          <Badge color="green" variant="light">Yes</Badge>
+                        ) : (
+                          <Badge color="gray" variant="light">No</Badge>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            ) : (
+              <Text c="dimmed">No students registered</Text>
+            )}
+            
+            {/* Door-to-Door Addresses */}
+            {record.students?.some(s => s.door_to_door_requested && s.door_to_door_pickup_address) && (
+              <>
+                <Divider my="md" />
+                <Title order={5} mb="sm">Door-to-Door Pickup Addresses</Title>
+                <Stack gap="xs">
+                  {record.students
+                    .filter(s => s.door_to_door_requested && s.door_to_door_pickup_address)
+                    .map((student) => (
+                      <Group key={student.id} gap="sm">
+                        <Text fw={500}>{student.name}:</Text>
+                        <Text size="sm">{student.door_to_door_pickup_address}</Text>
+                      </Group>
+                    ))}
+                </Stack>
+              </>
+            )}
+          </Card>
+        </Stack>
+      )}
+    </Show>
+  );
+}
