@@ -1,7 +1,7 @@
 'use client';
 
-import { useList, useShow, useUpdate } from '@refinedev/core';
 import { useEffect, useState } from 'react';
+import { useList, useShow, useUpdate } from '@refinedev/core';
 import {
   Badge,
   Button,
@@ -50,7 +50,6 @@ export default function RegistrationShow() {
   const { data, isLoading } = queryResult;
   const record = data?.data;
   const [addresses, setAddresses] = useState<AddressData[]>([]);
-  const [addressLoading, setAddressLoading] = useState(false);
 
   const { mutate: updateRegistration } = useUpdate();
 
@@ -65,7 +64,6 @@ export default function RegistrationShow() {
     const fetchAddresses = async () => {
       if (!record?.user_id) return;
 
-      setAddressLoading(true);
       try {
         const supabase = getOrCreateClient();
         const { data, error } = await supabase
@@ -81,8 +79,6 @@ export default function RegistrationShow() {
         }
       } catch (error) {
         console.error('Error fetching addresses:', error);
-      } finally {
-        setAddressLoading(false);
       }
     };
 
@@ -177,8 +173,8 @@ export default function RegistrationShow() {
                 <Text size="sm" c="dimmed">
                   User ID
                 </Text>
-                <Text 
-                  fw={500} 
+                <Text
+                  fw={500}
                   size="sm"
                   component="a"
                   href={`/portal/admin/users/show/${record.user_id}`}
@@ -191,8 +187,8 @@ export default function RegistrationShow() {
           </Card>
 
           {/* Address Information */}
-          <AddressMapView 
-            addresses={addresses} 
+          <AddressMapView
+            addresses={addresses}
             googleMapsApiKey={config.googleMaps.apiKey}
           />
 

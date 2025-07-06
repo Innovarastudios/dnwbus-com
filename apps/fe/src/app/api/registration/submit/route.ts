@@ -16,8 +16,10 @@ export const POST = async (request: Request) => {
   try {
     const body = await request.json();
     const parsed = registrationSubmitSchema.parse(body);
-    
-    console.log('Submit registration request:', { schoolYear: parsed.schoolYear });
+
+    console.log('Submit registration request:', {
+      schoolYear: parsed.schoolYear,
+    });
 
     let response!: NextResponse | undefined;
 
@@ -118,7 +120,9 @@ export const POST = async (request: Request) => {
         // Don't fail the registration if email fails
       }
     } else {
-      console.warn('RESEND_API_KEY not configured - skipping confirmation email');
+      console.warn(
+        'RESEND_API_KEY not configured - skipping confirmation email',
+      );
     }
 
     return NextResponse.json(

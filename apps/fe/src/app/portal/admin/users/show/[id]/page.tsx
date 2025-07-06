@@ -1,12 +1,11 @@
 'use client';
 
-import { useList, useShow } from '@refinedev/core';
 import { useEffect, useState } from 'react';
+import { useList, useShow } from '@refinedev/core';
 import {
   Badge,
   Button,
   Card,
-  Group,
   SimpleGrid,
   Stack,
   Table,
@@ -38,7 +37,6 @@ export default function UserShow() {
     query: { data, isLoading },
   } = useShow<IUser>();
   const [addresses, setAddresses] = useState<AddressData[]>([]);
-  const [addressLoading, setAddressLoading] = useState(false);
 
   const record = data?.data;
 
@@ -63,7 +61,6 @@ export default function UserShow() {
     const fetchAddresses = async () => {
       if (!record?.id) return;
 
-      setAddressLoading(true);
       try {
         const supabase = getOrCreateClient();
         const { data, error } = await supabase
@@ -79,8 +76,6 @@ export default function UserShow() {
         }
       } catch (error) {
         console.error('Error fetching addresses:', error);
-      } finally {
-        setAddressLoading(false);
       }
     };
 
@@ -135,8 +130,8 @@ export default function UserShow() {
           </Card>
 
           {/* Address Information */}
-          <AddressMapView 
-            addresses={addresses} 
+          <AddressMapView
+            addresses={addresses}
             googleMapsApiKey={config.googleMaps.apiKey}
           />
 
@@ -160,13 +155,17 @@ export default function UserShow() {
                   </tr>
                 </thead>
                 <tbody>
-                  {registrationsData.data.map((registration: any) => (
+                  {registrationsData.data.map((registration) => (
                     <tr key={registration.id}>
                       <td>{registration.id}</td>
                       <td>{registration.school_year}</td>
                       <td>
-                        <Badge 
-                          color={registration.status === 'Submitted' ? 'green' : 'yellow'}
+                        <Badge
+                          color={
+                            registration.status === 'Submitted'
+                              ? 'green'
+                              : 'yellow'
+                          }
                           variant="filled"
                         >
                           {registration.status}
@@ -174,10 +173,11 @@ export default function UserShow() {
                       </td>
                       <td>{registration.student_count || 0}</td>
                       <td>
-                        {registration.submitted_at 
-                          ? new Date(registration.submitted_at).toLocaleDateString()
-                          : 'Not submitted'
-                        }
+                        {registration.submitted_at
+                          ? new Date(
+                              registration.submitted_at,
+                            ).toLocaleDateString()
+                          : 'Not submitted'}
                       </td>
                       <td>
                         <Button

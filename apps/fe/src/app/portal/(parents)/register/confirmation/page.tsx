@@ -68,16 +68,22 @@ export default async function ConfirmationPage() {
       const { data: routeOption } = await supabase
         .schema('public')
         .from('route_options')
-        .select('name, price_units, price_currency, is_door_to_door_offered, door_to_door_price_per_family_units, door_to_door_price_per_student_units')
+        .select(
+          'name, price_units, price_currency, is_door_to_door_offered, door_to_door_price_per_family_units, door_to_door_price_per_student_units',
+        )
         .eq('id', student.route_option_id)
         .single();
 
       return {
         ...student,
         schools: school || { name: 'Unknown School' },
-        route_options: routeOption || { name: 'Unknown Route', price_units: 0, price_currency: 'USD' },
+        route_options: routeOption || {
+          name: 'Unknown Route',
+          price_units: 0,
+          price_currency: 'USD',
+        },
       };
-    })
+    }),
   );
 
   console.log('Processed students:', students);

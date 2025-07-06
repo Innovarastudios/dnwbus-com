@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Card, Stack, Text, Title } from '@mantine/core';
 import { TbMapPin } from 'react-icons/tb';
+import { Card, Stack, Text, Title } from '@mantine/core';
 
 interface AddressData {
   address_line1?: string | null;
@@ -21,7 +21,10 @@ interface AddressMapViewProps {
   googleMapsApiKey: string;
 }
 
-export function AddressMapView({ addresses, googleMapsApiKey }: AddressMapViewProps) {
+export function AddressMapView({
+  addresses,
+  googleMapsApiKey,
+}: AddressMapViewProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<google.maps.Map | null>(null);
 
@@ -45,11 +48,17 @@ export function AddressMapView({ addresses, googleMapsApiKey }: AddressMapViewPr
       if (!mapRef.current) return;
 
       // Find the primary address or first address with coordinates
-      const primaryAddress = addresses.find(addr => 
-        addr.address_type === 'primary' && addr.latitude && addr.longitude
-      ) || addresses.find(addr => addr.latitude && addr.longitude);
+      const primaryAddress =
+        addresses.find(
+          (addr) =>
+            addr.address_type === 'primary' && addr.latitude && addr.longitude,
+        ) || addresses.find((addr) => addr.latitude && addr.longitude);
 
-      if (!primaryAddress || !primaryAddress.latitude || !primaryAddress.longitude) {
+      if (
+        !primaryAddress ||
+        !primaryAddress.latitude ||
+        !primaryAddress.longitude
+      ) {
         return;
       }
 
@@ -131,29 +140,33 @@ export function AddressMapView({ addresses, googleMapsApiKey }: AddressMapViewPr
       <Card withBorder>
         <Stack align="center" gap="xs">
           <TbMapPin size={24} style={{ opacity: 0.5 }} />
-          <Text c="dimmed" size="sm">No address information available</Text>
+          <Text c="dimmed" size="sm">
+            No address information available
+          </Text>
         </Stack>
       </Card>
     );
   }
 
-  const hasCoordinates = addresses.some(addr => addr.latitude && addr.longitude);
+  const hasCoordinates = addresses.some(
+    (addr) => addr.latitude && addr.longitude,
+  );
 
   return (
     <Card withBorder>
-      <Title order={4} mb="md">Address Information</Title>
+      <Title order={4} mb="md">
+        Address Information
+      </Title>
       <Stack gap="md">
         {addresses.map((address, index) => (
           <div key={index}>
             <Text size="sm" c="dimmed" fw={500}>
               {formatAddressLabel(address)}
             </Text>
-            <Text size="sm">
-              {formatAddressDisplay(address)}
-            </Text>
+            <Text size="sm">{formatAddressDisplay(address)}</Text>
           </div>
         ))}
-        
+
         {hasCoordinates && (
           <div
             ref={mapRef}
