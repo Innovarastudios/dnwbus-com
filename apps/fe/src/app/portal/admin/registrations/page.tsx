@@ -126,7 +126,7 @@ function CostBreakdownCell({
           onMouseEnter={() => setOpened(true)}
           onMouseLeave={() => setOpened(false)}
         >
-          <MoneyView value={grandTotal} />
+          <MoneyView value={grandTotal} span />
         </Text>
       </Popover.Target>
       <Popover.Dropdown>
@@ -138,7 +138,7 @@ function CostBreakdownCell({
           <Group justify="space-between">
             <Text size="sm">Subtotal</Text>
             <Text size="sm">
-              <MoneyView value={subtotal} />
+              <MoneyView value={subtotal} span />
             </Text>
           </Group>
           {discounts.map((discount, idx) => (
@@ -147,7 +147,7 @@ function CostBreakdownCell({
                 {discount.name}
               </Text>
               <Text size="xs" c="green">
-                -<MoneyView value={discount.amount} />
+                -<MoneyView value={discount.amount} span />
               </Text>
             </Group>
           ))}
@@ -157,7 +157,7 @@ function CostBreakdownCell({
               <Group justify="space-between">
                 <Text size="sm">After discount</Text>
                 <Text size="sm">
-                  <MoneyView value={subtotalAfterDiscount} />
+                  <MoneyView value={subtotalAfterDiscount} span />
                 </Text>
               </Group>
             </>
@@ -165,7 +165,7 @@ function CostBreakdownCell({
           <Group justify="space-between">
             <Text size="xs">HST ({TAX_RATE}%)</Text>
             <Text size="xs">
-              <MoneyView value={tax} />
+              <MoneyView value={tax} span />
             </Text>
           </Group>
           <Divider />
@@ -174,7 +174,7 @@ function CostBreakdownCell({
               Total
             </Text>
             <Text size="sm" fw={600} c="green">
-              <MoneyView value={grandTotal} />
+              <MoneyView value={grandTotal} span />
             </Text>
           </Group>
         </Stack>

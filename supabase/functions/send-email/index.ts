@@ -14,7 +14,11 @@ import MagicLinkEmail from "./_templates/magic-link.tsx";
 import ResetPasswordEmail from "./_templates/reset-password.tsx";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY") as string);
-const hookSecret = Deno.env.get("SEND_EMAIL_HOOK_SECRET") as string;
+const hookSecretRaw = Deno.env.get("SEND_EMAIL_HOOK_SECRET") as string;
+// Handle Supabase's webhook secret format: "v1,whsec_..."
+const hookSecret = hookSecretRaw.includes(",") 
+  ? hookSecretRaw.split(",")[1] 
+  : hookSecretRaw;
 
 // Define email subjects and content based on action type
 const emailConfig = {

@@ -7,6 +7,7 @@ import {
   Alert,
   Button,
   Card,
+  Divider,
   Group,
   Paper,
   Stack,
@@ -21,9 +22,16 @@ interface Student {
   name: string;
   school_id: number;
   route_option_id: number;
-  is_door_to_door: boolean;
+  requested_door_to_door: boolean;
   schools: { name: string };
-  route_options: { name: string; price_units: number; price_currency: string };
+  route_options: { 
+    name: string; 
+    price_units: number; 
+    price_currency: string;
+    is_door_to_door_offered?: boolean;
+    door_to_door_price_per_family_units?: number;
+    door_to_door_price_per_student_units?: number;
+  };
 }
 
 interface RegistrationConfirmationProps {
@@ -50,17 +58,36 @@ export const RegistrationConfirmation = ({
     minute: '2-digit',
   });
 
-  // Calculate total price
-  let totalPrice = 0;
+  // Calculate total price including door-to-door fees
+  let subtotal = 0;
   const currency = students[0]?.route_options?.price_currency || 'USD';
+  const TAX_RATE = 0.13; // 13% tax
+  
+  // Track which routes have already had the per-family fee applied
+  const routesWithFamilyFeeApplied = new Set<number>();
 
   students.forEach((student) => {
     if (student.route_options) {
-      totalPrice += student.route_options.price_units;
+      // Add base route price
+      subtotal += student.route_options.price_units;
+      
+      // Add door-to-door fees if applicable
+      if (student.requested_door_to_door && student.route_options.is_door_to_door_offered) {
+        // Add per-student fee
+        subtotal += student.route_options.door_to_door_price_per_student_units || 0;
+        
+        // Add per-family fee only once per route
+        if (!routesWithFamilyFeeApplied.has(student.route_option_id)) {
+          subtotal += student.route_options.door_to_door_price_per_family_units || 0;
+          routesWithFamilyFeeApplied.add(student.route_option_id);
+        }
+      }
     }
   });
 
-  const totalMoney = new Money(totalPrice, currency);
+  const subtotalMoney = new Money(subtotal, currency);
+  const taxAmount = subtotalMoney.multiply(TAX_RATE);
+  const totalWithTax = subtotalMoney.add(taxAmount);
 
   return (
     <Stack p="md" h="100%" className={classes.container}>
@@ -111,39 +138,104 @@ export const RegistrationConfirmation = ({
         </Title>
 
         <Stack gap="md" mb="xl">
-          {students.map((student) => (
-            <Card key={student.id} withBorder p="md">
-              <Group justify="space-between">
-                <div>
-                  <Text fw={600}>{student.name}</Text>
-                  <Text size="sm" c="dimmed">
-                    {student.schools.name}
-                  </Text>
-                  <Text size="sm">
-                    Route: {student.route_options.name}
-                    {student.is_door_to_door && ' (Door-to-Door)'}
-                  </Text>
-                </div>
-                <Text fw={600}>
-                  {new Money(
-                    student.route_options.price_units,
-                    student.route_options.price_currency,
-                  ).toString()}
-                </Text>
-              </Group>
-            </Card>
-          ))}
+          {students.map((student, index) => {
+            // Calculate individual student price including door-to-door
+            let studentPrice = student.route_options.price_units;
+            
+            // Check if this is the first student on this route (for per-family fee)
+            const isFirstOnRoute = students
+              .slice(0, index)
+              .every(s => s.route_option_id !== student.route_option_id);
+            
+            if (student.requested_door_to_door && student.route_options.is_door_to_door_offered) {
+              // Add per-student fee
+              studentPrice += student.route_options.door_to_door_price_per_student_units || 0;
+              
+              if (isFirstOnRoute) {
+                studentPrice += student.route_options.door_to_door_price_per_family_units || 0;
+              }
+            }
+            
+            return (
+              <Card key={student.id} withBorder p="md">
+                <Group justify="space-between">
+                  <div>
+                    <Text fw={600}>{student.name}</Text>
+                    <Text size="sm" c="dimmed">
+                      {student.schools.name}
+                    </Text>
+                    <Text size="sm">
+                      Route: {student.route_options.name}
+                      {student.requested_door_to_door && ' (Door-to-Door)'}
+                    </Text>
+                  </div>
+                  <Stack gap={2} align="flex-end">
+                    {student.requested_door_to_door && student.route_options.is_door_to_door_offered ? (
+                      <>
+                        <Text size="sm" c="dimmed">
+                          Base Route: {new Money(student.route_options.price_units, student.route_options.price_currency).toString()}
+                        </Text>
+                        {isFirstOnRoute ? (
+                          <Text size="sm" c="dimmed">
+                            DTD Price (first child): {new Money(
+                              (student.route_options.door_to_door_price_per_student_units || 0) + 
+                              (student.route_options.door_to_door_price_per_family_units || 0), 
+                              student.route_options.price_currency
+                            ).toString()}
+                          </Text>
+                        ) : (
+                          <Text size="sm" c="dimmed">
+                            DTD Price (multi-child rate): {new Money(
+                              student.route_options.door_to_door_price_per_student_units || 0, 
+                              student.route_options.price_currency
+                            ).toString()}
+                          </Text>
+                        )}
+                        <Divider size="xs" style={{ width: '100%' }} />
+                        <Text fw={600}>
+                          Total: {new Money(studentPrice, student.route_options.price_currency).toString()}
+                        </Text>
+                      </>
+                    ) : (
+                      <Text fw={600}>
+                        {new Money(studentPrice, student.route_options.price_currency).toString()}
+                      </Text>
+                    )}
+                  </Stack>
+                </Group>
+              </Card>
+            );
+          })}
         </Stack>
 
         <Card withBorder p="lg" className={classes.totalCard}>
-          <Group justify="space-between">
-            <Text size="lg" fw={600}>
-              Total Amount
-            </Text>
-            <Text size="xl" fw={700} c="schoolBusYellow.6">
-              {totalMoney.toString()}
-            </Text>
-          </Group>
+          <Stack gap="sm">
+            <Group justify="space-between">
+              <Text size="md">
+                Subtotal
+              </Text>
+              <Text size="md">
+                {subtotalMoney.toString()}
+              </Text>
+            </Group>
+            <Group justify="space-between">
+              <Text size="md">
+                Tax (13%)
+              </Text>
+              <Text size="md">
+                {taxAmount.toString()}
+              </Text>
+            </Group>
+            <Divider />
+            <Group justify="space-between">
+              <Text size="lg" fw={600}>
+                Total Amount
+              </Text>
+              <Text size="xl" fw={700} c="schoolBusYellow.6">
+                {totalWithTax.toString()}
+              </Text>
+            </Group>
+          </Stack>
         </Card>
 
         <Stack gap="md" mt="xl">

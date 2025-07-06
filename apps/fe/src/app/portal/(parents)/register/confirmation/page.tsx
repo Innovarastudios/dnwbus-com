@@ -42,22 +42,45 @@ export default async function ConfirmationPage() {
     .eq('id', user.id)
     .single();
 
-  // Get registered students with their schools and routes
-  const { data: students } = await supabase
+  // Get registered students first
+  const { data: studentsData, error: studentsError } = await supabase
     .schema('public')
     .from('students')
-    .select(
-      `
-      id,
-      name,
-      school_id,
-      route_option_id,
-      is_door_to_door,
-      schools (name),
-      route_options (name, price_units, price_currency)
-    `,
-    )
+    .select('*')
     .eq('registration_form_id', registrationForm.id);
+
+  if (studentsError) {
+    console.error('Error fetching students:', studentsError);
+  }
+
+  // Now fetch the related data for each student
+  const students = await Promise.all(
+    (studentsData || []).map(async (student) => {
+      // Fetch school data
+      const { data: school } = await supabase
+        .schema('public')
+        .from('schools')
+        .select('name')
+        .eq('id', student.school_id)
+        .single();
+
+      // Fetch route option data with door-to-door pricing
+      const { data: routeOption } = await supabase
+        .schema('public')
+        .from('route_options')
+        .select('name, price_units, price_currency, is_door_to_door_offered, door_to_door_price_per_family_units, door_to_door_price_per_student_units')
+        .eq('id', student.route_option_id)
+        .single();
+
+      return {
+        ...student,
+        schools: school || { name: 'Unknown School' },
+        route_options: routeOption || { name: 'Unknown Route', price_units: 0, price_currency: 'USD' },
+      };
+    })
+  );
+
+  console.log('Processed students:', students);
 
   return (
     <RegistrationConfirmation
