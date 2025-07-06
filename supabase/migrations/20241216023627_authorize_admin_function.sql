@@ -1,12 +1,13 @@
-create or replace function public.authorize_admin()
-returns boolean as $$
-declare
+-- Create or replace the authorize_admin function
+CREATE OR REPLACE FUNCTION public.authorize_admin()
+RETURNS boolean AS $$
+DECLARE
   user_role public.app_role;
   admin_role public.app_role;
-begin
+BEGIN
   -- Fetch user role once and store it to reduce number of calls
-  select (auth.jwt() ->> 'user_role')::public.app_role into user_role;
-  select 'admin'::public.app_role into admin_role;
-  return user_role = admin_role;
-end;
-$$ language plpgsql stable security definer set search_path = '';
+  SELECT (auth.jwt() ->> 'user_role')::public.app_role INTO user_role;
+  SELECT 'admin'::public.app_role INTO admin_role;
+  RETURN user_role = admin_role;
+END;
+$$ LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = '';

@@ -2,7 +2,6 @@ import React from 'react';
 import { Money } from 'ts-money';
 import { Text, TextProps } from '@mantine/core';
 
-
 export interface MoneyViewProps extends Omit<TextProps, 'children'> {
   /**
    * The Money object to display

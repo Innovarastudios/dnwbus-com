@@ -17,6 +17,10 @@ export const POST = async (request: Request) => {
     const body = await request.json();
     const parsed = registrationSubmitSchema.parse(body);
 
+    console.log('Submit registration request:', {
+      schoolYear: parsed.schoolYear,
+    });
+
     let response!: NextResponse | undefined;
 
     const supabase = await clientFromServerContext();
@@ -43,7 +47,7 @@ export const POST = async (request: Request) => {
     const { data: existingForm, error: formCheckError } = await supabase
       .schema('public')
       .from('registration_forms')
-      .select('id')
+      .select('id, submitted_at')
       .eq('user_id', userId)
       .eq('school_year', parsed.schoolYear)
       .single();
@@ -69,11 +73,12 @@ export const POST = async (request: Request) => {
 
     const registrationFormId = existingForm.id;
 
+    // For re-submission after unlock, we need to update the timestamp
     const { error: submitError } = await supabase
       .schema('public')
       .from('registration_forms')
       .update({
-        submitted_at: new Date(),
+        submitted_at: new Date().toISOString(),
       })
       .eq('id', registrationFormId);
 
@@ -86,26 +91,37 @@ export const POST = async (request: Request) => {
     }
 
     // success! send email:
-    const resend = new Resend(config.resend.apiKey);
-    const { data, error } = await resend.emails.send({
-      from: 'Darchei Noam Ways <office@dnwbus.tzvipm.xyz>',
-      to: [user!.email!],
-      subject: 'Your 2025-2026 School Bus Registrration Form was received!',
-      // TODO(tzvipm): use prod url from env
-      react: DnwConfirmationEmail({
-        site_url: 'https://dnwbus-com.tzvipm.xyz',
-      }),
-    });
+    if (config.resend.apiKey) {
+      try {
+        const resend = new Resend(config.resend.apiKey);
+        const { error } = await resend.emails.send({
+          from: `Darchei Noam Ways <${config.resend.fromEmail || 'office@dnwbus.com'}>`,
+          to: [user!.email!],
+          subject: 'Your 2025-2026 School Bus Registration Form was received!',
+          react: DnwConfirmationEmail({
+            site_url: config.siteUrl,
+          }),
+        });
 
-    if (error) {
-      return NextResponse.json(
-        {
-          success: true,
-          registrationFormId,
-          message:
-            'Your registration form was submitted, but the confirmation email did not send. Please contact us to confirm your registration.',
-        },
-        { headers: response?.headers },
+        if (error) {
+          console.error('Email send error:', error);
+          return NextResponse.json(
+            {
+              success: true,
+              registrationFormId,
+              message:
+                'Your registration form was submitted, but the confirmation email did not send. Please contact us to confirm your registration.',
+            },
+            { headers: response?.headers },
+          );
+        }
+      } catch (emailError) {
+        console.error('Email service error:', emailError);
+        // Don't fail the registration if email fails
+      }
+    } else {
+      console.warn(
+        'RESEND_API_KEY not configured - skipping confirmation email',
       );
     }
 

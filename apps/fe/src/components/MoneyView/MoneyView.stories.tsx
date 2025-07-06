@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Money } from 'ts-money';
 import { MoneyView } from './MoneyView';
 
-
 const meta = {
   title: 'Components/MoneyView',
   component: MoneyView,

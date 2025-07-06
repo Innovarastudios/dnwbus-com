@@ -40,3 +40,39 @@ export class RegistrationFormEntity implements RegistrationForm {
     this.students = data.students || [];
   }
 }
+
+// Admin view types
+export interface IStudentAdminView {
+  id: number;
+  name: string;
+  age: number;
+  grade: string;
+  school_name: string;
+  route_option_name: string;
+  door_to_door_requested: boolean;
+  door_to_door_pickup_address?: string;
+}
+
+export interface IRegistrationAdminView {
+  id: number;
+  user_id: string;
+  school_year: number;
+  created_at: string;
+  updated_at: string;
+  submitted_at: string | null;
+  terms_accepted_at: string | null;
+  payment_policy_accepted_at: string | null;
+  parent_first_name: string;
+  parent_last_name: string;
+  parent_email: string;
+  parent_phone: string;
+  parent_full_name: string;
+  student_count: number;
+  total_cost_units: number;
+  status:
+    | 'Submitted'
+    | 'Payment Policy Accepted'
+    | 'Terms Accepted'
+    | 'In Progress';
+  students: IStudentAdminView[];
+}

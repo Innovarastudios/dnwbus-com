@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
 import { LoadingOverlay, Stack } from '@mantine/core';
+import { modals } from '@mantine/modals';
 import { notifications } from '@mantine/notifications';
 import {
   DnwStepper,
@@ -85,23 +87,21 @@ const STEP_DATA: StepData[] = [
 
 /**
  * On clicking submit for the entire form:
- * 
+ *
  * 1. validate the form, note any errors, show a warning with the errors and an option to fix them of contionue anyway
  * 2. proceed even with errors.
- * 
+ *
  * for submit:
  * 1. mark the registration as submitted / locked
  * 2. send confirmation email
- * 
- * 
- * 
- * 
+ *
+ *
+ *
+ *
  */
 
 // TODO(tzvipm): fix password to use magic link
 // TODO(tzvipm): add forgot password flow
-
-
 
 export interface RegistrationFormProps {
   initialData?: {
@@ -143,6 +143,7 @@ export function RegistrationForm({
   termsContent,
   schoolYear = currentYear,
 }: RegistrationFormProps) {
+  const router = useRouter();
   const [active, setActive] = useState(currentStep);
   const { syncAndNavigate } = useRegistrationSync();
   const authClient = useAuthClient();
@@ -221,8 +222,9 @@ export function RegistrationForm({
     });
 
   const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasAgreedToTerms, setHasAgreedToTerms] = useState(
-    !!initialData?.termsAcceptedAt
+    !!initialData?.termsAcceptedAt,
   );
   const [hasAcknowledgedPaymentPolicy, setHasAcknowledgedPaymentPolicy] =
     useState(!!initialData?.paymentPolicyAcceptedAt);
@@ -265,7 +267,7 @@ export function RegistrationForm({
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       // Small delay to let the scroll animation start
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
 
       setIsLoading(true);
       try {
@@ -282,45 +284,77 @@ export function RegistrationForm({
   };
 
   const handleSubmit = async () => {
-    setIsLoading(true)
-    try {
-      const response = await fetch('/api/registration/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          schoolYear,
-        }),
-      });
+    // Show confirmation dialog
+    modals.openConfirmModal({
+      title: 'Submit Registration',
+      centered: true,
+      children: (
+        <Stack gap="md">
+          <p>Are you sure you want to submit this registration form?</p>
+          <p style={{ fontWeight: 'bold' }}>
+            Please note: Once submitted, you cannot make changes online. Any
+            modifications will need to be made by contacting the office
+            directly.
+          </p>
+        </Stack>
+      ),
+      labels: {
+        confirm: 'Yes, Submit Registration',
+        cancel: "No, I'm not ready",
+      },
+      confirmProps: { color: 'schoolBusYellow' },
+      onConfirm: async () => {
+        setIsSubmitting(true);
+        try {
+          const response = await fetch('/api/registration/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              schoolYear,
+            }),
+          });
 
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(errorText || 'Failed to submit registration form');
-      }
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(errorText || 'Failed to submit registration form');
+          }
 
-      const result = await response.json();
+          const result = await response.json();
 
-      return { success: true, data: result };
-    } catch (error) {
-      console.error('Failed to submit registration form:', error);
+          // Show success notification
+          notifications.show({
+            title: 'Success!',
+            message: 'Your registration has been submitted successfully.',
+            color: 'green',
+          });
 
-      // Show user-friendly error notification
-      notifications.show({
-        title: 'Submit Error',
-        message:
-          "The registration form failed to submit. Please try again, or if the issue persists, then email us at office@dnwbus.com",
-        color: 'yellow',
-      });
+          // Navigate to confirmation page
+          await router.push('/portal/register/confirmation');
 
-      return {
-        success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      };
-    } finally {
-      setIsLoading(false);
-    }
-  }
+          return { success: true, data: result };
+        } catch (error) {
+          console.error('Failed to submit registration form:', error);
+
+          // Show user-friendly error notification
+          notifications.show({
+            title: 'Submit Error',
+            message:
+              'The registration form failed to submit. Please try again, or if the issue persists, then email us at office@dnwbus.com',
+            color: 'yellow',
+          });
+
+          return {
+            success: false,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          };
+        } finally {
+          setIsSubmitting(false);
+        }
+      },
+    });
+  };
 
   const handleTermsAgreement = () => {
     setHasAgreedToTerms(true);
@@ -335,7 +369,7 @@ export function RegistrationForm({
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       // Small delay to let the scroll animation start
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
 
       setIsLoading(true);
       try {
@@ -447,6 +481,7 @@ export function RegistrationForm({
         (active === RegFormStep.TermsAndConditions && !hasAgreedToTerms) ||
         (active === RegFormStep.PaymentPolicy && !hasAcknowledgedPaymentPolicy)
       }
+      isSubmitting={isSubmitting}
     />
   );
 

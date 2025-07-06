@@ -123,25 +123,37 @@ export const LoginForm = ({ message: initialMessage }: LoginFormProps) => {
               />
             </Stack>
 
-            <Group justify="space-between" mt="xl">
-              <Text size="sm">
-                Don&apos;t have an account? &nbsp;
-                <Anchor
-                  component={Link}
-                  href="/signup"
-                  className={classes.toggle}
-                >
-                  Register
-                </Anchor>
-              </Text>
+            <Stack mt="xl">
+              <Group justify="space-between">
+                <Text size="sm">
+                  Don&apos;t have an account? &nbsp;
+                  <Anchor
+                    component={Link}
+                    href="/signup"
+                    className={classes.toggle}
+                  >
+                    Register
+                  </Anchor>
+                </Text>
+                <Text size="sm">
+                  <Anchor
+                    component={Link}
+                    href="/forgot-password"
+                    className={classes.toggle}
+                  >
+                    Forgot password?
+                  </Anchor>
+                </Text>
+              </Group>
               <Button
                 type="submit"
                 variant="filled"
                 className={classes.primaryButton}
+                fullWidth
               >
                 Login
               </Button>
-            </Group>
+            </Stack>
           </form>
         </Paper>
       </div>

@@ -14,6 +14,7 @@ import {
   mantineHtmlProps,
   MantineProvider,
 } from '@mantine/core';
+import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { ErrorBoundary } from '@/components/ErrorBoundary/ErrorBoundary';
 import { abolition, roboto, theme } from '@/theme';
@@ -37,8 +38,10 @@ export default async function RootLayout({
         <div id="__next">
           <ErrorBoundary>
             <MantineProvider theme={theme}>
-              <Notifications />
-              {children}
+              <ModalsProvider>
+                <Notifications />
+                {children}
+              </ModalsProvider>
             </MantineProvider>
             <Analytics />
             <SpeedInsights />

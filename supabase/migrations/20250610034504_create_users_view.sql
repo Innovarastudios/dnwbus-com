@@ -1,22 +1,22 @@
 -- Create a view that joins auth.users, public.profiles, and public.user_roles
 -- Exposes: id, email, first_name, last_name, prefix, phone_number, roles (array)
 
-create or replace view public.user_admin_view as
-select
+CREATE OR REPLACE VIEW public.user_admin_view AS
+SELECT
   u.id,
   u.email,
   p.first_name,
   p.last_name,
   p.prefix,
   p.phone_number,
-  coalesce(array_agg(ur.role) filter (where ur.role is not null), '{}') as roles
-from auth.users u
-left join public.profiles p on p.id = u.id
-left join public.user_roles ur on ur.user_id = u.id
-group by u.id, u.email, p.first_name, p.last_name, p.prefix, p.phone_number;
+  COALESCE(array_agg(ur.role) FILTER (WHERE ur.role IS NOT NULL), '{}') AS roles
+FROM auth.users u
+LEFT JOIN public.profiles p ON p.id = u.id
+LEFT JOIN public.user_roles ur ON ur.user_id = u.id
+GROUP BY u.id, u.email, p.first_name, p.last_name, p.prefix, p.phone_number;
 
-comment on view public.user_admin_view is 'Admin view of users, profiles, and roles.';
+COMMENT ON VIEW public.user_admin_view IS 'Admin view of users, profiles, and roles.';
 
-
-grant select on public.user_admin_view to authenticated;
-grant select on public.user_admin_view to service_role;
+-- Grant permissions (idempotent - grants are automatically replaced)
+GRANT SELECT ON public.user_admin_view TO authenticated;
+GRANT SELECT ON public.user_admin_view TO service_role;

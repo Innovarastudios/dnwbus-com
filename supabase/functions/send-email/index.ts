@@ -10,9 +10,37 @@ import { renderAsync } from "npm:@react-email/components@0.0.22";
 import React from "npm:react@18.3.1";
 import { Resend } from "npm:resend@4.0.0";
 import WelcomeEmail from "./_templates/welcome.tsx";
+import MagicLinkEmail from "./_templates/magic-link.tsx";
+import ResetPasswordEmail from "./_templates/reset-password.tsx";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY") as string);
-const hookSecret = Deno.env.get("SEND_EMAIL_HOOK_SECRET") as string;
+const hookSecretRaw = Deno.env.get("SEND_EMAIL_HOOK_SECRET") as string;
+// Handle Supabase's webhook secret format: "v1,whsec_..."
+const hookSecret = hookSecretRaw.includes(",") 
+  ? hookSecretRaw.split(",")[1] 
+  : hookSecretRaw;
+
+// Define email subjects and content based on action type
+const emailConfig = {
+  signup: {
+    subject: "Welcome to the DNW Family!",
+  },
+  magiclink: {
+    subject: "Sign in to DNW",
+  },
+  invite: {
+    subject: "You've been invited to DNW",
+  },
+  recovery: {
+    subject: "Reset your DNW password",
+  },
+  email_change: {
+    subject: "Confirm your new email address",
+  },
+  reauthenticate: {
+    subject: "Confirm your DNW account",
+  },
+};
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") {
@@ -25,7 +53,7 @@ Deno.serve(async (req) => {
   try {
     const {
       user,
-      email_data: { token_hash, email_action_type },
+      email_data: { token_hash, email_action_type, site_url },
     } = wh.verify(payload, headers) as {
       user: {
         email: string;
@@ -41,18 +69,34 @@ Deno.serve(async (req) => {
       };
     };
 
+    // Get email configuration based on action type
+    const config =
+      emailConfig[email_action_type as keyof typeof emailConfig] ||
+      emailConfig.signup;
+
+    // Select the appropriate template based on email action type
+    let EmailTemplate = WelcomeEmail;
+    if (email_action_type === "magiclink") {
+      EmailTemplate = MagicLinkEmail;
+    } else if (email_action_type === "recovery") {
+      EmailTemplate = ResetPasswordEmail;
+    }
+
+    // Override site_url to use custom domain
+    const customSiteUrl = "https://dnwbus.com";
+    
     const html = await renderAsync(
-      React.createElement(WelcomeEmail, {
-        site_url: "https://dnwbus-com.tzvipm.xyz",
+      React.createElement(EmailTemplate, {
+        site_url: customSiteUrl,
         token_hash,
         email_action_type,
       })
     );
 
     const { error } = await resend.emails.send({
-      from: "Darchei Noam Ways <office@dnwbus.tzvipm.xyz>",
+      from: "Darchei Noam Ways <office@dnwbus.com>",
       to: [user.email],
-      subject: "Welcome to the DNW Family!",
+      subject: config.subject,
       html,
     });
     if (error) {

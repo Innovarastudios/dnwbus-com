@@ -1,10 +1,24 @@
 import React from 'react';
 import { TbBus, TbHome, TbInfoCircle } from 'react-icons/tb';
 import { Money } from 'ts-money';
-import { Alert, Avatar, Badge, Box, Divider, Group, Paper, Stack, Switch, Text } from '@mantine/core';
+import {
+  Alert,
+  Avatar,
+  Badge,
+  Box,
+  Divider,
+  Group,
+  Paper,
+  Stack,
+  Switch,
+  Text,
+} from '@mantine/core';
 import { MoneyView } from '@/components/MoneyView';
-import { ChildInfo, RouteOption, SchoolOption } from '../StudentInfoStep/StudentInfoStep';
-
+import {
+  ChildInfo,
+  RouteOption,
+  SchoolOption,
+} from '../StudentInfoStep/StudentInfoStep';
 
 export interface DoorToDoorSettings {
   [routeId: number]: boolean;

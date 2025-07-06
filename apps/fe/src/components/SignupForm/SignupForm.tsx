@@ -76,7 +76,11 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
           {message && (
             <Alert
               variant="filled"
-              color="schoolBusYellow"
+              color={
+                message.includes('confirmation link')
+                  ? 'green'
+                  : 'schoolBusYellow'
+              }
               classNames={{
                 root: classes.messageRoot,
                 message: classes.messageBody,
@@ -111,9 +115,21 @@ export const SignupForm = ({ message: initialMessage }: SignupFormProps) => {
                     // Don't reset form - let user keep their data
                   } catch (error) {
                     console.error('Signup error:', error);
-                    setMessage(
-                      'An error occurred during signup. Please try again.',
-                    );
+                    // Check for specific error messages
+                    const errorMessage =
+                      error instanceof Error ? error.message : String(error);
+                    if (errorMessage?.includes('already registered')) {
+                      setMessage(
+                        'This email is already registered. Please login instead.',
+                      );
+                    } else if (errorMessage?.includes('rate limit')) {
+                      setMessage('Too many attempts. Please try again later.');
+                    } else {
+                      setMessage(
+                        errorMessage ||
+                          'An error occurred during signup. Please try again.',
+                      );
+                    }
                     // Do NOT reset form on error
                   }
                 },

@@ -26,9 +26,7 @@ export const DnwWelcomeEmail = ({
   <Html>
     <Head />
     <Body style={main}>
-      <Preview>
-        Welcome to the DNW Family!
-      </Preview>
+      <Preview>Welcome to the DNW Family!</Preview>
       <Container style={container}>
         <Img
           src={`${site_url}/logo.png`}
@@ -42,10 +40,19 @@ export const DnwWelcomeEmail = ({
           Confirm your email to sign in to the DNW Parent Portal.
         </Text>
         <Section style={btnContainer}>
-          <Button style={button} href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}>
+          <Button
+            style={button}
+            href={`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}
+          >
             Get started
           </Button>
         </Section>
+        <Text style={paragraph}>
+          Or copy and paste this link into your browser:
+        </Text>
+        <Text style={linkText}>
+          {`${site_url}/auth/callback?token_hash=${token_hash}&type=${email_action_type}`}
+        </Text>
         <Text style={paragraph}>
           Best,
           <br />
@@ -57,7 +64,12 @@ export const DnwWelcomeEmail = ({
           <Link
             href={site_url}
             target="_blank"
-            style={{ ...link, color: '#ecac19', fontWeight: 800, textDecoration: 'none' }}
+            style={{
+              ...link,
+              color: '#ecac19',
+              fontWeight: 800,
+              textDecoration: 'none',
+            }}
           >
             Darchei Noam Ways
           </Link>
@@ -126,4 +138,15 @@ const link = {
     "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
   fontSize: '14px',
   textDecoration: 'underline',
+};
+
+const linkText = {
+  fontSize: '14px',
+  lineHeight: '24px',
+  color: '#666666',
+  wordBreak: 'break-all' as const,
+  backgroundColor: '#f4f4f4',
+  padding: '12px',
+  borderRadius: '4px',
+  fontFamily: 'monospace',
 };

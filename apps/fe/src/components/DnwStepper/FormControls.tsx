@@ -18,6 +18,7 @@ export interface FormControlsProps {
   showNavigation?: boolean;
   showStepLabels?: boolean;
   isTransitioning?: boolean;
+  isSubmitting?: boolean;
   displayStepData?: {
     previous?: StepData;
     next?: StepData;
@@ -38,6 +39,7 @@ export const FormControls: React.FC<FormControlsProps> = ({
   showNavigation = true,
   showStepLabels = true,
   isTransitioning = false,
+  isSubmitting = false,
   displayStepData = {
     previous: steps[currentStep - 1],
     next: steps[currentStep + 1],
@@ -107,7 +109,8 @@ export const FormControls: React.FC<FormControlsProps> = ({
           <Button
             color="schoolBusYellow"
             onClick={isFinalStep ? onSubmit : onNext}
-            disabled={isNextDisabled}
+            disabled={isNextDisabled || (isFinalStep && isSubmitting)}
+            loading={isFinalStep && isSubmitting}
             size="md"
           >
             {isFinalStep ? submitLabel : nextLabel}

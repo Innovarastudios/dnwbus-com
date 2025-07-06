@@ -16,6 +16,10 @@ export const GET = async (request: Request) => {
       token_hash,
     });
     if (!error) {
+      // For password recovery, redirect to update password page
+      if (type === 'recovery') {
+        redirect('/update-password');
+      }
       // redirect user to specified redirect URL or root of app
       redirect(next);
     }
