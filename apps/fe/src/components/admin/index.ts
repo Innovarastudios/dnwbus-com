@@ -19,3 +19,5 @@ export * from './layout/types';
 export * from './autoSaveIndicator';
 
 export * from './RegistrationCostBreakdown';
+
+export * from './AddressMapView';

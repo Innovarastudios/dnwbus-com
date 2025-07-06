@@ -1,6 +1,7 @@
 'use client';
 
 import { useList, useShow, useUpdate } from '@refinedev/core';
+import { useEffect, useState } from 'react';
 import {
   Badge,
   Button,
@@ -14,7 +15,10 @@ import {
   Title,
 } from '@mantine/core';
 import { Show } from '@/components/admin';
+import { AddressMapView } from '@/components/admin/AddressMapView';
 import { RegistrationCostBreakdown } from '@/components/admin/RegistrationCostBreakdown';
+import { config } from '@/lib/config';
+import { getOrCreateClient } from '@/lib/supabase/client';
 import { IRegistrationAdminView } from '@/types/registration';
 
 interface RouteOptionData {
@@ -25,12 +29,28 @@ interface RouteOptionData {
   door_to_door_price_per_student_units?: number;
 }
 
+interface AddressData {
+  id: number;
+  user_id: string;
+  address_line1?: string | null;
+  address_line2?: string | null;
+  city?: string | null;
+  state?: string | null;
+  zip?: string | null;
+  country?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  address_type?: string;
+}
+
 export default function RegistrationShow() {
   const { queryResult } = useShow<IRegistrationAdminView>({
     resource: 'registrations_admin_view',
   });
   const { data, isLoading } = queryResult;
   const record = data?.data;
+  const [addresses, setAddresses] = useState<AddressData[]>([]);
+  const [addressLoading, setAddressLoading] = useState(false);
 
   const { mutate: updateRegistration } = useUpdate();
 
@@ -39,6 +59,35 @@ export default function RegistrationShow() {
     resource: 'route_options',
     pagination: { mode: 'off' },
   });
+
+  // Fetch user addresses
+  useEffect(() => {
+    const fetchAddresses = async () => {
+      if (!record?.user_id) return;
+
+      setAddressLoading(true);
+      try {
+        const supabase = getOrCreateClient();
+        const { data, error } = await supabase
+          .from('addresses')
+          .select('*')
+          .eq('user_id', record.user_id)
+          .order('address_type');
+
+        if (error) {
+          console.error('Error fetching addresses:', error);
+        } else {
+          setAddresses(data || []);
+        }
+      } catch (error) {
+        console.error('Error fetching addresses:', error);
+      } finally {
+        setAddressLoading(false);
+      }
+    };
+
+    fetchAddresses();
+  }, [record?.user_id]);
 
   const getStatusColor = (status: string) => {
     const colors = {
@@ -128,12 +177,24 @@ export default function RegistrationShow() {
                 <Text size="sm" c="dimmed">
                   User ID
                 </Text>
-                <Text fw={500} size="sm">
+                <Text 
+                  fw={500} 
+                  size="sm"
+                  component="a"
+                  href={`/portal/admin/users/show/${record.user_id}`}
+                  style={{ color: 'inherit', textDecoration: 'underline' }}
+                >
                   {record.user_id}
                 </Text>
               </div>
             </SimpleGrid>
           </Card>
+
+          {/* Address Information */}
+          <AddressMapView 
+            addresses={addresses} 
+            googleMapsApiKey={config.googleMaps.apiKey}
+          />
 
           {/* Registration Details */}
           <Card withBorder>
