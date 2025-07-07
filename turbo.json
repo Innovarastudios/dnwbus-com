@@ -1,7 +1,14 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
-  "globalEnv": ["!NEW_RELIC_LICENSE_KEY", "!NEW_RELIC_APP_NAME"],
+  "globalEnv": [
+    "NEW_RELIC_LICENSE_KEY",
+    "NEW_RELIC_APP_NAME",
+    "QB_ENVIRONMENT",
+    "RESEND_API_KEY",
+    "QB_CLIENT_ID",
+    "QB_CLIENT_SECRET"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
