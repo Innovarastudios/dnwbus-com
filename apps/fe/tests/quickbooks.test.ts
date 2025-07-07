@@ -1,4 +1,9 @@
+import dotenv from 'dotenv';
+import path from 'path';
 import { createOrGetCustomer } from '../src/lib/quickbooks';
+
+// Load environment variables from .env.local
+dotenv.config({ path: path.join(process.cwd(), '.env.local') });
 
 async function main() {
   const id = await createOrGetCustomer({

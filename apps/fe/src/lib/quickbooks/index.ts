@@ -42,7 +42,7 @@ function createClient(): QuickBooksClient {
     config.quickbooks.clientId ?? '',
     config.quickbooks.clientSecret ?? '',
     process.env.QB_ACCESS_TOKEN ?? '',
-    process.env.QB_ACCESS_TOKEN_SECRET ?? '',
+    false, // tokenSecret not needed for OAuth2
     config.quickbooks.companyId ?? '',
     config.quickbooks.environment === 'sandbox',
     false,

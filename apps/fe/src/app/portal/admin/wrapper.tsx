@@ -60,6 +60,14 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
           show: '/portal/admin/users/show/:id',
           edit: '/portal/admin/users/edit/:id',
         },
+        {
+          name: 'quickbooks',
+          options: { label: 'QuickBooks' },
+          list: '/portal/admin/quickbooks',
+          meta: {
+            canDelete: false,
+          },
+        },
       ]}
     >
       <AdminLayout>{children}</AdminLayout>

@@ -17,6 +17,8 @@
     "e2e": "turbo run e2e",
     "build-storybook": "turbo run build-storybook",
     "qb:test": "pnpm --filter fe exec tsx tests/quickbooks.test.ts",
+    "qb:oauth": "pnpm --filter fe exec tsx scripts/quickbooks-oauth-v2.ts",
+    "qb:oauth:debug": "pnpm --filter fe exec tsx scripts/quickbooks-oauth-debug.ts",
     "clean": "rm -rf .turbo && rm -rf node_modules/.cache && pnpm -r exec rm -rf .turbo .next .cache",
     "capture:registration": "tsx scripts/capture-registration-flow.ts"
   },
