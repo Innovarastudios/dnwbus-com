@@ -71,7 +71,6 @@ const authProvider: AuthProvider = {
     }
   },
   onError: async (error) => {
-    console.error(error);
     return { error };
   },
   check: async () => {
