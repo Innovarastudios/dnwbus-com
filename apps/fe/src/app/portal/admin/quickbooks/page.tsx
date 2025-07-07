@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Container, Title, Paper, Group, Button, Text, Badge, Stack, Alert, Skeleton, TextInput, Divider, Select } from '@mantine/core';
-import { IconCheck, IconX, IconRefresh, IconExternalLink } from '@tabler/icons-react';
+import { FaCheck, FaTimes, FaSync, FaExternalLinkAlt } from 'react-icons/fa';
 import { notifications } from '@mantine/notifications';
 
 interface QuickBooksStatus {
@@ -233,7 +233,7 @@ export default function QuickBooksPage() {
                 <Badge 
                   size="lg" 
                   color={status?.connected ? 'green' : 'red'}
-                  leftSection={status?.connected ? <IconCheck size={16} /> : <IconX size={16} />}
+                  leftSection={status?.connected ? <FaCheck size={16} /> : <FaTimes size={16} />}
                 >
                   {status?.connected ? 'Connected' : 'Not Connected'}
                 </Badge>
@@ -252,7 +252,7 @@ export default function QuickBooksPage() {
                   {/* Action Buttons */}
                   {!status.connected && organizationId && (
                     <Button
-                      leftSection={<IconExternalLink size={18} />}
+                      leftSection={<FaExternalLinkAlt size={18} />}
                       onClick={handleConnect}
                       fullWidth
                     >
@@ -263,7 +263,7 @@ export default function QuickBooksPage() {
                   {status.connected && (
                     <>
                       <Button
-                        leftSection={<IconRefresh size={18} />}
+                        leftSection={<FaSync size={18} />}
                         onClick={handleSync}
                         loading={syncing}
                         disabled={syncing}

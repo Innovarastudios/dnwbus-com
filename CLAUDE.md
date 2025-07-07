@@ -198,3 +198,4 @@ See `/docs/MODEL.md` for full schema diagram.
 ## Memories
 
 - We use pnpm in this monorepo
+- We use react-icons in this project
