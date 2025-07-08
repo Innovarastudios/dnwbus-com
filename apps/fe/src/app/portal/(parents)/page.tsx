@@ -35,7 +35,7 @@ export default async function Page() {
   const registrationForms =
     await registrationFormRepository.getRegistrationFormsByUserId(user.id);
 
-  const currentRegistrationForm = registrationForms.find(
+  const currentRegistrationForm = (registrationForms || []).find(
     (form) => form.schoolYear === currentYear,
   );
 
@@ -66,7 +66,7 @@ export default async function Page() {
   return (
     <Container size="md">
       <Stack>
-        {registrationForms.map((form) => (
+        {(registrationForms || []).map((form) => (
           <Paper key={form.id}>
             <Text fw={600} size="xl">
               {form.schoolYear}

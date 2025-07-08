@@ -26,7 +26,7 @@ export function ChildInfoView(props: ChildInfoViewProps) {
     if (!props.schools || props.schools.length === 0) return [];
 
     // Group schools by type
-    const grouped = props.schools.reduce(
+    const grouped = (props.schools || []).reduce(
       (acc, school) => {
         if (!acc[school.type]) {
           acc[school.type] = [];

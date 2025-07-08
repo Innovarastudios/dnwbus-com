@@ -47,7 +47,7 @@ interface OrderSummary {
 export const calculateOrderSummary = (
   registrationData: RegistrationOrderData,
 ): OrderSummary => {
-  const studentsByRouteId = registrationData.students.reduce<{
+  const studentsByRouteId = (registrationData.students || []).reduce<{
     [routeId: number]: ChildInfo[];
   }>((acc, student) => {
     return {
@@ -61,7 +61,7 @@ export const calculateOrderSummary = (
 
   const routesWithFirstStudentSeen = new Set();
 
-  const students: StudentInfoSummary[] = registrationData.students.map(
+  const students: StudentInfoSummary[] = (registrationData.students || []).map(
     (student) => {
       const name = student.name;
       const grade = student.grade;
@@ -134,51 +134,51 @@ export const calculateOrderSummary = (
     },
   );
 
-  const discounts: DiscountInfo[] = registrationData.routeOptions.flatMap(
-    (routeOption) => {
-      const hasDoorToDoor =
-        routeOption.is_door_to_door_offered &&
-        registrationData.doorToDoorSettings[routeOption.id];
-      if (!hasDoorToDoor) return [];
+  const discounts: DiscountInfo[] = (
+    registrationData.routeOptions || []
+  ).flatMap((routeOption) => {
+    const hasDoorToDoor =
+      routeOption.is_door_to_door_offered &&
+      registrationData.doorToDoorSettings[routeOption.id];
+    if (!hasDoorToDoor) return [];
 
-      const studentsInRoute = studentsByRouteId[routeOption.id] || [];
-      const multiChildDiscountQuantity = studentsInRoute.length - 1;
-      if (multiChildDiscountQuantity === 0) return [];
+    const studentsInRoute = studentsByRouteId[routeOption.id] || [];
+    const multiChildDiscountQuantity = studentsInRoute.length - 1;
+    if (multiChildDiscountQuantity === 0) return [];
 
-      const doorToDoorPricePerFamily = new Money(
-        routeOption.door_to_door_price_per_family_units ?? 0,
-        'CAD',
-      );
+    const doorToDoorPricePerFamily = new Money(
+      routeOption.door_to_door_price_per_family_units ?? 0,
+      'CAD',
+    );
 
-      let discountName = `Door-to-Door Multi-Child - ${routeOption.name}`;
-      if (multiChildDiscountQuantity > 1) {
-        // Use Intl.NumberFormat for proper localization
-        const formatter = new Intl.NumberFormat('en-CA', {
-          style: 'currency',
-          currency: 'CAD',
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        });
-        discountName += ` (${formatter.format(
-          doorToDoorPricePerFamily.toDecimal(),
-        )} x ${multiChildDiscountQuantity})`;
-      }
+    let discountName = `Door-to-Door Multi-Child - ${routeOption.name}`;
+    if (multiChildDiscountQuantity > 1) {
+      // Use Intl.NumberFormat for proper localization
+      const formatter = new Intl.NumberFormat('en-CA', {
+        style: 'currency',
+        currency: 'CAD',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+      discountName += ` (${formatter.format(
+        doorToDoorPricePerFamily.toDecimal(),
+      )} x ${multiChildDiscountQuantity})`;
+    }
 
-      return [
-        {
-          name: discountName,
-          amount: doorToDoorPricePerFamily.multiply(multiChildDiscountQuantity),
-        },
-      ];
-    },
-  );
+    return [
+      {
+        name: discountName,
+        amount: doorToDoorPricePerFamily.multiply(multiChildDiscountQuantity),
+      },
+    ];
+  });
 
-  const totalDiscount = discounts.reduce(
+  const totalDiscount = (discounts || []).reduce(
     (total, discount) => total.add(discount.amount),
     new Money(0, 'CAD'),
   );
 
-  const subtotalAfterDiscount = students.reduce(
+  const subtotalAfterDiscount = (students || []).reduce(
     (total, student) =>
       total
         .add(student.routePrice)

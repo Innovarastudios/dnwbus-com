@@ -28,7 +28,7 @@ export function RegistrationCostBreakdown({
   routeOptions,
 }: RegistrationCostBreakdownProps) {
   // Group students by route to calculate door-to-door discounts
-  const studentsByRouteId = registration.students.reduce<{
+  const studentsByRouteId = (registration.students || []).reduce<{
     [routeId: string]: IStudentAdminView[];
   }>((acc, student) => {
     const routeOption = routeOptions.find(
@@ -44,7 +44,7 @@ export function RegistrationCostBreakdown({
 
   // Calculate costs for each student
   const routesWithFirstStudentSeen = new Set<string>();
-  const studentCosts = registration.students.map((student) => {
+  const studentCosts = (registration.students || []).map((student) => {
     const routeOption = routeOptions.find(
       (r) => r.name === student.route_option_name,
     );
@@ -108,13 +108,13 @@ export function RegistrationCostBreakdown({
   });
 
   // Calculate totals
-  const subtotalBeforeDiscount = studentCosts.reduce(
+  const subtotalBeforeDiscount = (studentCosts || []).reduce(
     (total, { basePrice, doorToDoorPrice }) =>
       total.add(basePrice).add(doorToDoorPrice),
     new Money(0, 'CAD'),
   );
 
-  const totalDiscount = discounts.reduce(
+  const totalDiscount = (discounts || []).reduce(
     (total, { amount }) => total.add(amount),
     new Money(0, 'CAD'),
   );

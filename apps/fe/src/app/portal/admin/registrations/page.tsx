@@ -40,7 +40,7 @@ function CostBreakdownCell({
   const [opened, setOpened] = useState(false);
 
   // Group students by route
-  const studentsByRouteId = registration.students.reduce<{
+  const studentsByRouteId = (registration.students || []).reduce<{
     [routeId: string]: typeof registration.students;
   }>((acc, student) => {
     const routeOption = routeOptions.find(

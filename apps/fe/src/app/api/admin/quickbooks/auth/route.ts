@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { checkAdmin } from '@/lib/auth/utils';
 import { clientFromServerContext } from '@/lib/supabase/server';
+import { config } from '@/lib/config';
 import crypto from 'crypto';
 
 export async function GET(request: Request) {
@@ -66,7 +67,7 @@ export async function GET(request: Request) {
     const params = new URLSearchParams({
       client_id: clientId,
       scope: 'com.intuit.quickbooks.accounting',
-      redirect_uri: `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/api/admin/quickbooks/callback`,
+      redirect_uri: config.quickbooks.redirectUri || `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/api/admin/quickbooks/callback`,
       response_type: 'code',
       state: state,
       access_type: 'offline',

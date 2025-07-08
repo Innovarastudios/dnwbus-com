@@ -146,7 +146,7 @@ export function DoorToDoorStep({
     (group) => !group.routeOption.is_door_to_door_offered,
   );
 
-  const totalDoorToDoorCost = availableRoutes
+  const totalDoorToDoorCost = (availableRoutes || [])
     .filter((group) => value[group.routeOption.id])
     .reduce(
       (total, group) => total.add(calculateTotalCostPerGroup(group)),

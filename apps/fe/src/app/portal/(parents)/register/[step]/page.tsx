@@ -132,7 +132,7 @@ export default async function RegisterStepPage({ params }: PageProps) {
     },
     email: user.email,
     id: currentRegistrationForm.id,
-    students: students.map((student) => student.toDto()),
+    students: (students || []).map((student) => student.toDto()),
     termsAcceptedAt: currentRegistrationForm.termsAcceptedAt,
     paymentPolicyAcceptedAt: currentRegistrationForm.paymentPolicyAcceptedAt,
   };
@@ -154,7 +154,7 @@ export default async function RegisterStepPage({ params }: PageProps) {
     .from('school_route_options')
     .select('id, school_id, route_option_id');
 
-  const routeOptionsById = routeOptionsData!.reduce(
+  const routeOptionsById = routeOptionsData?.reduce(
     (acc, curr) => {
       acc[curr.id] = curr;
       return acc;
@@ -171,14 +171,16 @@ export default async function RegisterStepPage({ params }: PageProps) {
         door_to_door_price_per_student_units: number | null;
       }
     >,
-  );
+  ) ?? {};
 
-  const routeOptionsBySchool = routeOptionsBySchoolData!.reduce(
+  const routeOptionsBySchool = routeOptionsBySchoolData?.reduce(
     (acc, curr) => {
       if (!acc[curr.school_id]) {
         acc[curr.school_id] = [];
       }
-      acc[curr.school_id].push(routeOptionsById[curr.route_option_id]);
+      if (routeOptionsById[curr.route_option_id]) {
+        acc[curr.school_id].push(routeOptionsById[curr.route_option_id]);
+      }
       return acc;
     },
     {} as Record<
@@ -193,7 +195,7 @@ export default async function RegisterStepPage({ params }: PageProps) {
         door_to_door_price_per_student_units: number | null;
       }[]
     >,
-  );
+  ) ?? {};
 
   // Pre-load terms content for SSR if we're on the terms step
   let termsContent: string | undefined;
