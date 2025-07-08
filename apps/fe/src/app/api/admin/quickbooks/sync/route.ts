@@ -78,7 +78,7 @@ export async function POST() {
         .rpc('get_user_email', { user_id: profile.id })
         .single();
       
-      const email = emailData?.email;
+      const email = (emailData as { email?: string })?.email;
       
       if (!email || emailError) {
         errorCount++;
