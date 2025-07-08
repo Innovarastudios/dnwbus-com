@@ -92,7 +92,9 @@ export function RegistrationCostBreakdown({
     const routeOption = routeOptions.find((r) => r.id === routeId);
     if (!routeOption) return;
 
-    const doorToDoorStudents = students.filter((s) => s.door_to_door_requested);
+    const doorToDoorStudents = (students || []).filter(
+      (s) => s.door_to_door_requested,
+    );
     if (doorToDoorStudents.length > 1) {
       const perFamilyFee = new Money(
         routeOption.door_to_door_price_per_family_units ?? 0,

@@ -1,4 +1,3 @@
-import { NextResponse } from 'next/server';
 import { clientFromServerContext } from '@/lib/supabase/server';
 
 export async function GET(request: Request) {
@@ -9,9 +8,10 @@ export async function GET(request: Request) {
     const realmId = searchParams.get('realmId');
     const error = searchParams.get('error');
     const errorDescription = searchParams.get('error_description');
-    
+
     if (error) {
-      return new Response(`
+      return new Response(
+        `
         <html>
           <head>
             <title>QuickBooks OAuth Error</title>
@@ -27,46 +27,51 @@ export async function GET(request: Request) {
             <script>setTimeout(() => window.close(), 5000);</script>
           </body>
         </html>
-      `, {
-        headers: { 'Content-Type': 'text/html' },
+      `,
+        {
+          headers: { 'Content-Type': 'text/html' },
+        },
+      );
+    }
+
+    if (!code || !state) {
+      return new Response('Missing authorization code or state', {
+        status: 400,
       });
     }
-    
-    if (!code || !state) {
-      return new Response('Missing authorization code or state', { status: 400 });
-    }
-    
+
     const supabase = await clientFromServerContext();
-    
+
     // Validate state
     const { data: settings, error: settingsError } = await supabase
       .from('quickbooks_settings')
       .select('*')
       .eq('oauth_state', state)
       .single();
-    
+
     if (settingsError || !settings) {
       return new Response('Invalid state parameter', { status: 400 });
     }
-    
+
     // Get client credentials from environment
     const clientId = process.env.QB_CLIENT_ID;
     const clientSecret = process.env.QB_CLIENT_SECRET;
-    
+
     if (!clientId || !clientSecret) {
       return new Response('QuickBooks app not configured', { status: 500 });
     }
-    
+
     // Exchange code for tokens
-    const tokenUrl = settings.environment === 'production'
-      ? 'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer'
-      : 'https://sandbox-quickbooks.api.intuit.com/v2/oauth2/tokens/bearer';
-    
+    const tokenUrl =
+      settings.environment === 'production'
+        ? 'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer'
+        : 'https://sandbox-quickbooks.api.intuit.com/v2/oauth2/tokens/bearer';
+
     const tokenResponse = await fetch(tokenUrl, {
       method: 'POST',
       headers: {
-        'Accept': 'application/json',
-        'Authorization': `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`,
+        Accept: 'application/json',
+        Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`,
         'Content-Type': 'application/x-www-form-urlencoded',
       },
       body: new URLSearchParams({
@@ -75,12 +80,13 @@ export async function GET(request: Request) {
         redirect_uri: `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/api/admin/quickbooks/callback`,
       }),
     });
-    
+
     const tokens = await tokenResponse.json();
-    
+
     if (!tokenResponse.ok || tokens.error) {
       console.error('Token exchange error:', tokens);
-      return new Response(`
+      return new Response(
+        `
         <html>
           <head>
             <title>QuickBooks OAuth Error</title>
@@ -96,11 +102,13 @@ export async function GET(request: Request) {
             <script>setTimeout(() => window.close(), 5000);</script>
           </body>
         </html>
-      `, {
-        headers: { 'Content-Type': 'text/html' },
-      });
+      `,
+        {
+          headers: { 'Content-Type': 'text/html' },
+        },
+      );
     }
-    
+
     // Update settings with tokens
     const { error: updateError } = await supabase
       .from('quickbooks_settings')
@@ -112,14 +120,15 @@ export async function GET(request: Request) {
         oauth_state: null, // Clear state after use
       })
       .eq('id', settings.id);
-    
+
     if (updateError) {
       console.error('Error updating tokens:', updateError);
       return new Response('Failed to save tokens', { status: 500 });
     }
-    
+
     // Return success page
-    return new Response(`
+    return new Response(
+      `
       <html>
         <head>
           <title>QuickBooks Connected</title>
@@ -145,10 +154,11 @@ export async function GET(request: Request) {
           </script>
         </body>
       </html>
-    `, {
-      headers: { 'Content-Type': 'text/html' },
-    });
-    
+    `,
+      {
+        headers: { 'Content-Type': 'text/html' },
+      },
+    );
   } catch (error) {
     console.error('QuickBooks callback error:', error);
     return new Response('Internal server error', { status: 500 });

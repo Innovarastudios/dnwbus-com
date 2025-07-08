@@ -1,8 +1,22 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Container, Title, Paper, Group, Button, Text, Badge, Stack, Alert, Skeleton, TextInput, Divider, Select } from '@mantine/core';
-import { FaCheck, FaTimes, FaSync, FaExternalLinkAlt } from 'react-icons/fa';
+import { useEffect, useState } from 'react';
+import { FaCheck, FaExternalLinkAlt, FaSync, FaTimes } from 'react-icons/fa';
+import {
+  Alert,
+  Badge,
+  Button,
+  Container,
+  Divider,
+  Group,
+  Paper,
+  Select,
+  Skeleton,
+  Stack,
+  Text,
+  TextInput,
+  Title,
+} from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 
 interface QuickBooksStatus {
@@ -14,17 +28,20 @@ interface QuickBooksStatus {
 
 export default function QuickBooksPage() {
   const [syncing, setSyncing] = useState(false);
-  const [syncResult, setSyncResult] = useState<{ success?: boolean; message?: string } | null>(null);
+  const [syncResult, setSyncResult] = useState<{
+    success?: boolean;
+    message?: string;
+  } | null>(null);
   const [status, setStatus] = useState<QuickBooksStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [organizationId, setOrganizationId] = useState('');
   const [environment, setEnvironment] = useState<string>('sandbox');
   const [saving, setSaving] = useState(false);
-  
+
   useEffect(() => {
     fetchStatus();
   }, []);
-  
+
   const fetchStatus = async () => {
     try {
       const response = await fetch('/api/admin/quickbooks/status');
@@ -58,9 +75,9 @@ export default function QuickBooksPage() {
       const response = await fetch('/api/admin/quickbooks/organization', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
+        body: JSON.stringify({
           organizationId: organizationId.trim(),
-          environment: environment
+          environment: environment,
         }),
       });
 
@@ -105,11 +122,11 @@ export default function QuickBooksPage() {
     const height = 700;
     const left = window.screenX + (window.outerWidth - width) / 2;
     const top = window.screenY + (window.outerHeight - height) / 2;
-    
+
     const authWindow = window.open(
       `/api/admin/quickbooks/auth?organizationId=${encodeURIComponent(organizationId)}`,
       'QuickBooks OAuth',
-      `width=${width},height=${height},left=${left},top=${top}`
+      `width=${width},height=${height},left=${left},top=${top}`,
     );
 
     // Poll for completion
@@ -157,16 +174,19 @@ export default function QuickBooksPage() {
   const handleSync = async () => {
     setSyncing(true);
     setSyncResult(null);
-    
+
     try {
       const response = await fetch('/api/admin/quickbooks/sync', {
         method: 'POST',
       });
-      
+
       const data = await response.json();
-      
+
       if (response.ok) {
-        setSyncResult({ success: true, message: data.message || 'Sync completed successfully' });
+        setSyncResult({
+          success: true,
+          message: data.message || 'Sync completed successfully',
+        });
       } else {
         setSyncResult({ success: false, message: data.error || 'Sync failed' });
       }
@@ -179,8 +199,10 @@ export default function QuickBooksPage() {
 
   return (
     <Container size="md" py="xl">
-      <Title order={2} mb="lg">QuickBooks Integration</Title>
-      
+      <Title order={2} mb="lg">
+        QuickBooks Integration
+      </Title>
+
       <Paper shadow="sm" p="md" radius="md">
         <Stack gap="md">
           {loading ? (
@@ -192,7 +214,9 @@ export default function QuickBooksPage() {
             <>
               {/* Organization Settings Section */}
               <Stack gap="sm">
-                <Text size="lg" fw={500}>Organization Settings</Text>
+                <Text size="lg" fw={500}>
+                  Organization Settings
+                </Text>
                 <TextInput
                   label="Organization ID"
                   placeholder="Enter your organization ID"
@@ -207,7 +231,7 @@ export default function QuickBooksPage() {
                   disabled={status?.connected}
                   data={[
                     { value: 'sandbox', label: 'Sandbox (Testing)' },
-                    { value: 'production', label: 'Production' }
+                    { value: 'production', label: 'Production' },
                   ]}
                 />
                 {!status?.connected && (
@@ -221,7 +245,8 @@ export default function QuickBooksPage() {
                   </Button>
                 )}
                 <Text size="xs" c="dimmed">
-                  Configure your organization ID and environment for QuickBooks integration
+                  Configure your organization ID and environment for QuickBooks
+                  integration
                 </Text>
               </Stack>
 
@@ -229,26 +254,34 @@ export default function QuickBooksPage() {
 
               {/* Connection Status Section */}
               <Group justify="space-between">
-                <Text size="lg" fw={500}>Connection Status</Text>
-                <Badge 
-                  size="lg" 
+                <Text size="lg" fw={500}>
+                  Connection Status
+                </Text>
+                <Badge
+                  size="lg"
                   color={status?.connected ? 'green' : 'red'}
-                  leftSection={status?.connected ? <FaCheck size={16} /> : <FaTimes size={16} />}
+                  leftSection={
+                    status?.connected ? (
+                      <FaCheck size={16} />
+                    ) : (
+                      <FaTimes size={16} />
+                    )
+                  }
                 >
                   {status?.connected ? 'Connected' : 'Not Connected'}
                 </Badge>
               </Group>
-              
+
               {status && (
                 <>
                   <Text c="dimmed" size="sm">
-                    {status.connected 
+                    {status.connected
                       ? `QuickBooks is connected to ${status.environment === 'sandbox' ? 'sandbox' : 'production'} environment${status.companyId ? ` (Company ID: ${status.companyId})` : ''}.`
-                      : organizationId 
+                      : organizationId
                         ? 'QuickBooks is not connected. Click "Connect to QuickBooks" to authorize.'
                         : 'Please set an organization ID before connecting to QuickBooks.'}
                   </Text>
-                  
+
                   {/* Action Buttons */}
                   {!status.connected && organizationId && (
                     <Button
@@ -259,7 +292,7 @@ export default function QuickBooksPage() {
                       Connect to QuickBooks
                     </Button>
                   )}
-                  
+
                   {status.connected && (
                     <>
                       <Button
@@ -271,7 +304,7 @@ export default function QuickBooksPage() {
                       >
                         Sync All Customers to QuickBooks
                       </Button>
-                      
+
                       <Button
                         variant="outline"
                         color="red"
@@ -280,9 +313,9 @@ export default function QuickBooksPage() {
                       >
                         Disconnect QuickBooks
                       </Button>
-                      
+
                       {syncResult && (
-                        <Alert 
+                        <Alert
                           color={syncResult.success ? 'green' : 'red'}
                           title={syncResult.success ? 'Success' : 'Error'}
                         >

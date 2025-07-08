@@ -9,7 +9,7 @@ import { ChildInfo, RouteOption } from './StudentInfoStep';
 
 interface FinalReviewProps {
   parentInfo: ParentInfo;
-  childrenInfo: ChildInfo[];
+  childrenInfo?: ChildInfo[];
   routeOptionsBySchool: Record<number, RouteOption[]>;
   billingAddress: string;
   billingAddressComponents: GeocodedAddress | null;
@@ -44,7 +44,7 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
   // Track unique families requesting door-to-door (one fee per family even with multiple children)
   const familiesRequestingDoorToDoor = new Set<number>();
 
-  childrenInfo.forEach((child) => {
+  (childrenInfo || []).forEach((child) => {
     const routeOptions = child.school_id
       ? routeOptionsBySchool[child.school_id]
       : [];
@@ -92,7 +92,7 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
   const total = subtotal.add(hst);
   // Deposit (per child)
   const depositPerChild = new Money(DEPOSIT_PER_CHILD, CURRENCY);
-  const totalDeposit = depositPerChild.multiply(childrenInfo.length);
+  const totalDeposit = depositPerChild.multiply((childrenInfo || []).length);
   // Late fee (if applicable)
   const lateFee = IS_LATE
     ? new Money(LATE_FEE, CURRENCY)
@@ -159,8 +159,8 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
           <Divider my="xs" />
           <Group justify="space-between">
             <Text>
-              Deposit due today (x{childrenInfo.length}{' '}
-              {childrenInfo.length > 1 ? 'children' : 'child'})
+              Deposit due today (x{(childrenInfo || []).length}{' '}
+              {(childrenInfo || []).length > 1 ? 'children' : 'child'})
             </Text>
             <Text>
               {depositPerChild.getCurrencyInfo().symbol_native}

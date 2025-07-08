@@ -74,5 +74,5 @@ export interface IRegistrationAdminView {
     | 'Payment Policy Accepted'
     | 'Terms Accepted'
     | 'In Progress';
-  students: IStudentAdminView[];
+  students?: IStudentAdminView[];
 }

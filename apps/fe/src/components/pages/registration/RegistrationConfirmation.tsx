@@ -37,7 +37,7 @@ interface Student {
 interface RegistrationConfirmationProps {
   parentName: string;
   submittedAt: string;
-  students: Student[];
+  students?: Student[];
   userEmail: string;
 }
 
@@ -60,13 +60,14 @@ export const RegistrationConfirmation = ({
 
   // Calculate total price including door-to-door fees
   let subtotal = 0;
-  const currency = students[0]?.route_options?.price_currency || 'USD';
+  const currency =
+    (students && students[0])?.route_options?.price_currency || 'USD';
   const TAX_RATE = 0.13; // 13% tax
 
   // Track which routes have already had the per-family fee applied
   const routesWithFamilyFeeApplied = new Set<number>();
 
-  students.forEach((student) => {
+  (students || []).forEach((student) => {
     if (student.route_options) {
       // Add base route price
       subtotal += student.route_options.price_units;
@@ -143,12 +144,12 @@ export const RegistrationConfirmation = ({
         </Title>
 
         <Stack gap="md" mb="xl">
-          {students.map((student, index) => {
+          {(students || []).map((student, index) => {
             // Calculate individual student price including door-to-door
             let studentPrice = student.route_options.price_units;
 
             // Check if this is the first student on this route (for per-family fee)
-            const isFirstOnRoute = students
+            const isFirstOnRoute = (students || [])
               .slice(0, index)
               .every((s) => s.route_option_id !== student.route_option_id);
 

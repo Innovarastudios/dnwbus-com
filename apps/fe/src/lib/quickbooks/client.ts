@@ -1,4 +1,10 @@
 import QuickBooks from 'node-quickbooks';
+import type {
+  QuickBooksClient,
+  QuickBooksCustomer,
+  QuickBooksError,
+  QuickBooksQueryResponse,
+} from './types';
 
 interface QuickBooksSettings {
   access_token: string;
@@ -10,11 +16,11 @@ interface QuickBooksSettings {
 export function createQuickBooksClient(settings: QuickBooksSettings) {
   const clientId = process.env.QB_CLIENT_ID;
   const clientSecret = process.env.QB_CLIENT_SECRET;
-  
+
   if (!clientId || !clientSecret) {
     throw new Error('QuickBooks app credentials not configured');
   }
-  
+
   return new QuickBooks(
     clientId,
     clientSecret,
@@ -30,7 +36,7 @@ export function createQuickBooksClient(settings: QuickBooksSettings) {
 }
 
 export async function syncParentToQuickBooks(
-  qbClient: any,
+  qbClient: QuickBooksClient,
   parent: {
     email: string;
     first_name: string;
@@ -40,41 +46,41 @@ export async function syncParentToQuickBooks(
     city?: string;
     state?: string;
     zip_code?: string;
-  }
+  },
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     // Search for existing customer by email
     const query = `SELECT * FROM Customer WHERE PrimaryEmailAddr = '${parent.email}'`;
-    
+
     qbClient.findCustomers(
       { query },
-      (err: any, customers: any) => {
+      (err: QuickBooksError | null, customers: QuickBooksQueryResponse) => {
         if (err) {
           reject(err);
           return;
         }
-        
+
         // If customer exists, return their ID
         if (customers?.QueryResponse?.Customer?.[0]) {
           resolve(customers.QueryResponse.Customer[0].Id);
           return;
         }
-        
+
         // Create new customer
-        const customerData: any = {
+        const customerData: Partial<QuickBooksCustomer> = {
           DisplayName: `${parent.first_name} ${parent.last_name}`,
           GivenName: parent.first_name,
           FamilyName: parent.last_name,
         };
-        
+
         if (parent.email) {
           customerData.PrimaryEmailAddr = { Address: parent.email };
         }
-        
+
         if (parent.phone_number) {
           customerData.PrimaryPhone = { FreeFormNumber: parent.phone_number };
         }
-        
+
         if (parent.street_address) {
           customerData.BillAddr = {
             Line1: parent.street_address,
@@ -84,18 +90,18 @@ export async function syncParentToQuickBooks(
             Country: 'USA',
           };
         }
-        
+
         qbClient.createCustomer(
           customerData,
-          (createErr: any, customer: any) => {
+          (createErr: QuickBooksError | null, customer: QuickBooksCustomer) => {
             if (createErr) {
               reject(createErr);
             } else {
               resolve(customer.Id);
             }
-          }
+          },
         );
-      }
+      },
     );
   });
 }

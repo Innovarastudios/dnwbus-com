@@ -212,7 +212,7 @@ export function RegistrationForm({
       // Using requestedDoorToDoor since that's what comes from the database
       const settings: DoorToDoorSettings = {};
       if (initialData?.students) {
-        initialData.students.forEach((student) => {
+        (initialData.students || []).forEach((student) => {
           if (student.routeOptionId && student.requestedDoorToDoor) {
             settings[student.routeOptionId] = true;
           }

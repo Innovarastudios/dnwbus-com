@@ -60,7 +60,7 @@ function CostBreakdownCell({
   let totalDiscount = new Money(0, 'CAD');
   const discounts: { name: string; amount: Money }[] = [];
 
-  registration.students.forEach((student) => {
+  (registration.students || []).forEach((student) => {
     const routeOption = routeOptions.find(
       (r) => r.name === student.route_option_name,
     );
@@ -95,7 +95,9 @@ function CostBreakdownCell({
     const routeOption = routeOptions.find((r) => r.id === routeId);
     if (!routeOption) return;
 
-    const doorToDoorStudents = students.filter((s) => s.door_to_door_requested);
+    const doorToDoorStudents = (students || []).filter(
+      (s) => s.door_to_door_requested,
+    );
     if (doorToDoorStudents.length > 1) {
       const perFamilyFee = new Money(
         routeOption.door_to_door_price_per_family_units ?? 0,

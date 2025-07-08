@@ -1,5 +1,5 @@
-import dotenv from 'dotenv';
 import path from 'path';
+import dotenv from 'dotenv';
 import { createOrGetCustomer } from '../src/lib/quickbooks';
 
 // Load environment variables from .env.local
