@@ -3,7 +3,7 @@ import { checkAdmin } from '@/lib/auth/utils';
 import { createQuickBooksClient } from '@/lib/quickbooks/client';
 import { clientFromServerContext } from '@/lib/supabase/server';
 
-export async function GET() {
+export async function GET(): Promise<Response> {
   try {
     // Check if user is admin
     const isAdmin = await checkAdmin();
@@ -32,7 +32,7 @@ export async function GET() {
     const qbClient = createQuickBooksClient(settings);
 
     // Get all customers from QuickBooks
-    return new Promise((resolve) => {
+    return new Promise<Response>((resolve) => {
       qbClient.findCustomers(
         { limit: 20 }, // Get first 20 customers
         (err: any, customers: any) => {
