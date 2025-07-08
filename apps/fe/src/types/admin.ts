@@ -76,4 +76,5 @@ export type IUser = {
   prefix?: string;
   phone_number?: string;
   roles: string[];
+  quickbooks_customer_id?: string | null;
 };

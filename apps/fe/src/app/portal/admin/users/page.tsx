@@ -1,14 +1,23 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { FaSortDown, FaSortUp } from 'react-icons/fa';
-import { Box, Group, Pagination, ScrollArea, Table } from '@mantine/core';
+import {
+  Box,
+  Group,
+  Pagination,
+  ScrollArea,
+  Table,
+  ActionIcon,
+  Tooltip,
+} from '@mantine/core';
 import { EditButton, List, ShowButton } from '@/components/admin';
 import { ResendEmailButton } from '@/components/admin/buttons/resend-email';
 import { TableSearchInput } from '@/components/admin/TableSearchInput';
 import { IUser } from '@/types/admin';
+import { SiQuickbooks } from 'react-icons/si';
 
 // TODO: This page expects a Supabase view or API that joins auth.users, profiles, and user_roles into a single table/view for refine to consume.
 // Refine cannot query auth.users directly, so you must create a view (e.g., public.user_admin_view) with id, email, first_name, last_name, prefix, phone_number, roles (array).
@@ -56,9 +65,11 @@ const columns: ColumnDef<IUser>[] = [
     accessorKey: 'id',
     enableColumnFilter: false,
     enableSorting: false,
-    cell: function render({ getValue, row }) {
+    cell: function render({ getValue, row, row }) {
       const userId = getValue() as string;
       const userEmail = row.original.email;
+      const quickbooksCustomerId = row.original.quickbooks_customer_id;
+
       return (
         <Group gap="xs" wrap="nowrap">
           <ShowButton hideText recordItemId={userId} />
@@ -71,12 +82,75 @@ const columns: ColumnDef<IUser>[] = [
 ];
 
 export default function UserList() {
+  const [quickbooksSettings, setQuickbooksSettings] = useState<{
+    environment: string;
+    companyId: string;
+  } | null>(null);
+
+  useEffect(() => {
+    // Fetch QuickBooks settings to determine environment
+    fetch('/api/admin/quickbooks/status')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.connected && data.companyId) {
+          setQuickbooksSettings({
+            environment: data.environment,
+            companyId: data.companyId,
+          });
+        }
+      })
+      .catch((err) =>
+        console.error('Error fetching QuickBooks settings:', err),
+      );
+  }, []);
+
+  // Update columns to use the settings
+  const columnsWithSettings = columns.map((col) => {
+    if (col.id === 'actions') {
+      return {
+        ...col,
+        cell: function render({ getValue, row }: any) {
+          const userId = getValue() as string;
+          const quickbooksCustomerId = row.original.quickbooks_customer_id;
+
+          return (
+            <Group gap="xs" wrap="nowrap">
+              <ShowButton hideText recordItemId={userId} />
+              <EditButton hideText recordItemId={userId} />
+              {quickbooksCustomerId && quickbooksSettings && (
+                <Tooltip label="View in QuickBooks">
+                  <ActionIcon
+                    size="sm"
+                    variant="subtle"
+                    color="green"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      const baseUrl =
+                        quickbooksSettings.environment === 'sandbox'
+                          ? 'https://sandbox.qbo.intuit.com'
+                          : 'https://qbo.intuit.com';
+                      const url = `${baseUrl}/app/customerdetail?nameId=${quickbooksCustomerId}`;
+                      window.open(url, '_blank');
+                    }}
+                  >
+                    <SiQuickbooks size={16} />
+                  </ActionIcon>
+                </Tooltip>
+              )}
+            </Group>
+          );
+        },
+      };
+    }
+    return col;
+  });
+
   const {
     getHeaderGroups,
     getRowModel,
-    refineCore: { setCurrent, pageCount, current, setFilters },
+    refineCore: { setCurrent, pageCount, current, tableQuery, setFilters },
   } = useTable<IUser>({
-    columns,
+    columns: columnsWithSettings,
   });
 
   const handleSearch = useCallback(
@@ -99,6 +173,13 @@ export default function UserList() {
     },
     [setFilters],
   );
+
+  // Debug: Log the data to see if quickbooks_customer_id is present
+  useEffect(() => {
+    if (tableQuery.data?.data) {
+      console.log('User data:', tableQuery.data.data);
+    }
+  }, [tableQuery.data]);
 
   return (
     <ScrollArea>

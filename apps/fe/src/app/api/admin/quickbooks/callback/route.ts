@@ -63,10 +63,8 @@ export async function GET(request: Request) {
     }
 
     // Exchange code for tokens
-    const tokenUrl =
-      settings.environment === 'production'
-        ? 'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer'
-        : 'https://sandbox-quickbooks.api.intuit.com/v2/oauth2/tokens/bearer';
+    // Both sandbox and production use the same OAuth token endpoint
+    const tokenUrl = 'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer';
 
     const tokenResponse = await fetch(tokenUrl, {
       method: 'POST',
@@ -87,7 +85,13 @@ export async function GET(request: Request) {
     const tokens = await tokenResponse.json();
 
     if (!tokenResponse.ok || tokens.error) {
-      console.error('Token exchange error:', tokens);
+      console.error('Token exchange error:', {
+        status: tokenResponse.status,
+        statusText: tokenResponse.statusText,
+        tokens,
+        tokenUrl,
+        redirectUri: config.quickbooks.redirectUri || `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/api/admin/quickbooks/callback`
+      });
       return new Response(
         `
         <html>
@@ -101,8 +105,21 @@ export async function GET(request: Request) {
           <body>
             <h1>Token Exchange Error</h1>
             <p>${tokens.error_description || tokens.error || 'Failed to obtain tokens'}</p>
+            <details style="margin-top: 20px;">
+              <summary>Debug Information</summary>
+              <pre style="background: #f4f4f4; padding: 10px; overflow: auto;">
+Status: ${tokenResponse.status}
+Status Text: ${tokenResponse.statusText}
+Token URL: ${tokenUrl}
+Redirect URI: ${config.quickbooks.redirectUri || `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/api/admin/quickbooks/callback`}
+Client ID: ${clientId ? clientId.substring(0, 10) + '...' : 'Not set'}
+Environment: ${settings.environment}
+
+Response:
+${JSON.stringify(tokens, null, 2)}
+              </pre>
+            </details>
             <p>You can close this window.</p>
-            <script>setTimeout(() => window.close(), 5000);</script>
           </body>
         </html>
       `,
