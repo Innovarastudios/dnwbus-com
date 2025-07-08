@@ -1,6 +1,10 @@
 -- Update user_admin_view to include quickbooks_customer_id from profiles table
 
-CREATE OR REPLACE VIEW public.user_admin_view AS
+-- Drop the existing view first
+DROP VIEW IF EXISTS public.user_admin_view;
+
+-- Recreate the view with the new column
+CREATE VIEW public.user_admin_view AS
 SELECT
   u.id,
   u.email,

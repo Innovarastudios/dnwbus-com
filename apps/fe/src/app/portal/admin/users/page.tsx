@@ -23,7 +23,9 @@ import { SiQuickbooks } from 'react-icons/si';
 // Refine cannot query auth.users directly, so you must create a view (e.g., public.user_admin_view) with id, email, first_name, last_name, prefix, phone_number, roles (array).
 // Update the dataProvider resource to use that view.
 
-const columns: ColumnDef<IUser>[] = [
+const createColumns = (
+  quickbooksSettings: { environment: string; companyId: string } | null,
+): ColumnDef<IUser>[] => [
   { id: 'id', header: 'ID', accessorKey: 'id', enableSorting: true },
   { id: 'email', header: 'Email', accessorKey: 'email', enableSorting: true },
   {
@@ -68,13 +70,33 @@ const columns: ColumnDef<IUser>[] = [
     cell: function render({ getValue, row, row }) {
       const userId = getValue() as string;
       const userEmail = row.original.email;
-      const quickbooksCustomerId = row.original.quickbooks_customer_id;
+      const quickbooksCustomerId = (row.original as any).quickbooks_customer_id;
 
       return (
         <Group gap="xs" wrap="nowrap">
           <ShowButton hideText recordItemId={userId} />
           <EditButton hideText recordItemId={userId} />
           <ResendEmailButton hideText userId={userId} userEmail={userEmail} />
+          {quickbooksCustomerId && quickbooksSettings && (
+            <Tooltip label="View in QuickBooks">
+              <ActionIcon
+                size="sm"
+                variant="subtle"
+                color="green"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const baseUrl =
+                    quickbooksSettings.environment === 'sandbox'
+                      ? 'https://sandbox.qbo.intuit.com'
+                      : 'https://qbo.intuit.com';
+                  const url = `${baseUrl}/app/customerdetail?nameId=${quickbooksCustomerId}`;
+                  window.open(url, '_blank');
+                }}
+              >
+                <SiQuickbooks size={16} />
+              </ActionIcon>
+            </Tooltip>
+          )}
         </Group>
       );
     },
@@ -104,53 +126,12 @@ export default function UserList() {
       );
   }, []);
 
-  // Update columns to use the settings
-  const columnsWithSettings = columns.map((col) => {
-    if (col.id === 'actions') {
-      return {
-        ...col,
-        cell: function render({ getValue, row }: any) {
-          const userId = getValue() as string;
-          const quickbooksCustomerId = row.original.quickbooks_customer_id;
-
-          return (
-            <Group gap="xs" wrap="nowrap">
-              <ShowButton hideText recordItemId={userId} />
-              <EditButton hideText recordItemId={userId} />
-              {quickbooksCustomerId && quickbooksSettings && (
-                <Tooltip label="View in QuickBooks">
-                  <ActionIcon
-                    size="sm"
-                    variant="subtle"
-                    color="green"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      const baseUrl =
-                        quickbooksSettings.environment === 'sandbox'
-                          ? 'https://sandbox.qbo.intuit.com'
-                          : 'https://qbo.intuit.com';
-                      const url = `${baseUrl}/app/customerdetail?nameId=${quickbooksCustomerId}`;
-                      window.open(url, '_blank');
-                    }}
-                  >
-                    <SiQuickbooks size={16} />
-                  </ActionIcon>
-                </Tooltip>
-              )}
-            </Group>
-          );
-        },
-      };
-    }
-    return col;
-  });
-
   const {
     getHeaderGroups,
     getRowModel,
     refineCore: { setCurrent, pageCount, current, tableQuery, setFilters },
   } = useTable<IUser>({
-    columns: columnsWithSettings,
+    columns: createColumns(quickbooksSettings),
   });
 
   const handleSearch = useCallback(
@@ -178,8 +159,14 @@ export default function UserList() {
   useEffect(() => {
     if (tableQuery.data?.data) {
       console.log('User data:', tableQuery.data.data);
+      console.log('QuickBooks settings:', quickbooksSettings);
+      // Check if any users have quickbooks_customer_id
+      const usersWithQB = tableQuery.data.data.filter(
+        (user: any) => user.quickbooks_customer_id,
+      );
+      console.log('Users with QuickBooks ID:', usersWithQB);
     }
-  }, [tableQuery.data]);
+  }, [tableQuery.data, quickbooksSettings]);
 
   return (
     <ScrollArea>
