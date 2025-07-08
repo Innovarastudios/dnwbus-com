@@ -1,4 +1,5 @@
 import { clientFromServerContext } from '@/lib/supabase/server';
+import { config } from '@/lib/config';
 
 export async function GET(request: Request) {
   try {
@@ -77,7 +78,7 @@ export async function GET(request: Request) {
       body: new URLSearchParams({
         grant_type: 'authorization_code',
         code: code,
-        redirect_uri: `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/api/admin/quickbooks/callback`,
+        redirect_uri: config.quickbooks.redirectUri || `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/api/admin/quickbooks/callback`,
       }),
     });
 

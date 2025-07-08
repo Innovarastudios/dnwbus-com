@@ -59,11 +59,8 @@ export async function GET(request: Request) {
     }
 
     // Build QuickBooks OAuth URL
-    const environment = settings.environment || 'sandbox';
-    const authUrl =
-      environment === 'production'
-        ? 'https://appcenter.intuit.com/connect/oauth2'
-        : 'https://sandbox-quickbooks.api.intuit.com/v2/oauth2/auth';
+    // Note: Authentication is always done through production URL, even for sandbox
+    const authUrl = 'https://appcenter.intuit.com/connect/oauth2';
 
     const params = new URLSearchParams({
       client_id: clientId,
@@ -73,7 +70,6 @@ export async function GET(request: Request) {
         `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/api/admin/quickbooks/callback`,
       response_type: 'code',
       state: state,
-      access_type: 'offline',
     });
 
     // Redirect to QuickBooks OAuth
