@@ -4,6 +4,7 @@ import { TbCirclePlus } from 'react-icons/tb';
 import { Money } from 'ts-money';
 import { Carousel } from '@mantine/carousel';
 import { Button, Stack } from '@mantine/core';
+import { modals } from '@mantine/modals';
 import { DnwTitle } from '@/components/DnwTitle';
 import { StudentGrade } from '@/lib/registration/interfaces';
 import { ChildInfoView } from './components/ChildInfoView';
@@ -101,7 +102,20 @@ export function StudentInfoStep({
   };
 
   const handleRemoveChild = (idx: number) => {
-    onChange((prev) => prev.filter((_, i) => i !== idx));
+    const child = value[idx];
+    modals.openConfirmModal({
+      title: 'Remove Student',
+      centered: true,
+      children: `Are you sure you want to remove ${child.name || 'this student'} from your registration?`,
+      labels: {
+        confirm: 'Remove',
+        cancel: 'Cancel',
+      },
+      confirmProps: { color: 'red' },
+      onConfirm: () => {
+        onChange((prev) => prev.filter((_, i) => i !== idx));
+      },
+    });
   };
 
   const child = activeChild !== null ? value[activeChild] : null;
@@ -126,6 +140,7 @@ export function StudentInfoStep({
         routeOptionsBySchool={routeOptionsBySchool}
         child={child ?? { name: '' }}
         idx={activeChild ?? 0}
+        key={`${activeChild ?? '-1'}-${value.length}`}
       />
       {/* added students */}
       <Stack>
@@ -173,6 +188,7 @@ export function StudentInfoStep({
                     age={child.age}
                     grade={child.grade}
                     schoolName={school?.name}
+                    onDelete={() => handleRemoveChild(idx)}
                   />
                 </div>
               </Carousel.Slide>

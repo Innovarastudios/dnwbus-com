@@ -8,6 +8,7 @@ export interface StudentInfoCardProps {
   age?: number;
   grade?: StudentGrade;
   schoolName?: string;
+  onDelete?: () => void;
 }
 
 export const StudentInfoCard = (props: StudentInfoCardProps) => {
@@ -38,7 +39,15 @@ export const StudentInfoCard = (props: StudentInfoCardProps) => {
             <Text>{props.schoolName || ''}</Text>
           </Group>
         </Stack>
-        <ActionIcon variant="subtle" color="red" aria-label="Remove student">
+        <ActionIcon 
+          variant="subtle" 
+          color="red" 
+          aria-label="Remove student"
+          onClick={(e) => {
+            e.stopPropagation();
+            props.onDelete?.();
+          }}
+        >
           <TbTrash />
         </ActionIcon>
       </Group>

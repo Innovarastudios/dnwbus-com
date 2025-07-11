@@ -4,6 +4,7 @@ import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { Group, Pagination, ScrollArea, Table } from '@mantine/core';
 import { EditButton, List, ShowButton } from '@/components/admin';
+import { ResendEmailButton } from '@/components/admin/buttons/resend-email';
 import { IUser } from '@/types/admin';
 
 // TODO: This page expects a Supabase view or API that joins auth.users, profiles, and user_roles into a single table/view for refine to consume.
@@ -31,11 +32,18 @@ const columns: ColumnDef<IUser>[] = [
     accessorKey: 'id',
     enableColumnFilter: false,
     enableSorting: false,
-    cell: function render({ getValue }) {
+    cell: function render({ getValue, row }) {
+      const userId = getValue() as string;
+      const userEmail = row.original.email;
       return (
         <Group gap="xs" wrap="nowrap">
-          <ShowButton hideText recordItemId={getValue() as string} />
-          <EditButton hideText recordItemId={getValue() as string} />
+          <ShowButton hideText recordItemId={userId} />
+          <EditButton hideText recordItemId={userId} />
+          <ResendEmailButton 
+            hideText 
+            userId={userId} 
+            userEmail={userEmail}
+          />
         </Group>
       );
     },

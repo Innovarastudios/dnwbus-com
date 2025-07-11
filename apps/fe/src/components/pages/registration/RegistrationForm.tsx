@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { mapValues } from 'lodash-es';
 import { Money } from 'ts-money';
-import { LoadingOverlay, Stack } from '@mantine/core';
+import { LoadingOverlay, Stack, Text } from '@mantine/core';
 import { modals } from '@mantine/modals';
 import { notifications } from '@mantine/notifications';
 import {
@@ -262,6 +262,53 @@ export function RegistrationForm({
     const nextStep = active + 1;
     const nextStepName = STEP_NUMBER_TO_NAME[nextStep];
 
+    // Special confirmation for StudentInfo step
+    if (active === RegFormStep.StudentInfo && childrenInfo.length > 0) {
+      const studentNames = childrenInfo
+        .map((s: ChildInfo) => s.name || 'Unnamed student')
+        .join(', ');
+      
+      modals.openConfirmModal({
+        title: 'Confirm Student Information',
+        centered: true,
+        children: (
+          <Stack gap="md">
+            <Text>
+              You have entered the following student{childrenInfo.length > 1 ? 's' : ''}:
+            </Text>
+            <Text fw={600}>{studentNames}</Text>
+            <Text size="sm" c="dimmed">
+              Is this information correct? You can go back to add more students or edit existing ones.
+            </Text>
+          </Stack>
+        ),
+        labels: {
+          confirm: 'Yes, continue',
+          cancel: 'Go back and add/edit',
+        },
+        confirmProps: { color: 'schoolBusYellow' },
+        onConfirm: async () => {
+          // Proceed with navigation
+          if (nextStepName) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            await new Promise((resolve) => setTimeout(resolve, 100));
+            setIsLoading(true);
+            try {
+              await syncAndNavigate(
+                buildSyncData(),
+                `/portal/register/${nextStepName}`,
+              );
+              setActive(nextStep);
+            } finally {
+              setIsLoading(false);
+            }
+          }
+        },
+      });
+      return;
+    }
+
+    // Regular flow for other steps
     if (nextStepName) {
       // Smooth scroll to top
       window.scrollTo({ top: 0, behavior: 'smooth' });
