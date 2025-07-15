@@ -3,9 +3,9 @@
 import { PropsWithChildren } from 'react';
 import { Refine } from '@refinedev/core';
 import routerProvider from '@refinedev/nextjs-router';
-import { dataProvider } from '@refinedev/supabase';
 import { AdminLayout } from '@/components/admin';
 import authProvider from '@/lib/refine/authProvider';
+import { customDataProvider } from '@/lib/refine/customDataProvider';
 import { getOrCreateClient } from '@/lib/supabase/client';
 
 export type AdminWrapperProps = PropsWithChildren;
@@ -15,7 +15,7 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
 
   return (
     <Refine
-      dataProvider={dataProvider(supabase)}
+      dataProvider={customDataProvider(supabase)}
       authProvider={authProvider}
       routerProvider={routerProvider}
       resources={[
