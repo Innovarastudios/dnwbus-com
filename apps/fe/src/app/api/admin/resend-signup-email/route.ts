@@ -8,7 +8,7 @@ export async function POST(request: NextRequest) {
     if (!userId || !email) {
       return NextResponse.json(
         { message: 'User ID and email are required' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -16,22 +16,18 @@ export async function POST(request: NextRequest) {
     const supabase = createServiceClient();
 
     // Check if user exists and get their status
-    const { data: user, error: userError } = await supabase.auth.admin.getUserById(
-      userId
-    );
+    const { data: user, error: userError } =
+      await supabase.auth.admin.getUserById(userId);
 
     if (userError || !user) {
-      return NextResponse.json(
-        { message: 'User not found' },
-        { status: 404 }
-      );
+      return NextResponse.json({ message: 'User not found' }, { status: 404 });
     }
 
     // Check if user is already confirmed
     if (user.user.email_confirmed_at) {
       return NextResponse.json(
         { message: 'User email is already confirmed' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -49,7 +45,7 @@ export async function POST(request: NextRequest) {
       console.error('Error generating signup link:', error);
       return NextResponse.json(
         { message: 'Failed to generate signup link' },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -61,7 +57,7 @@ export async function POST(request: NextRequest) {
       console.error('RESEND_API_KEY not configured');
       return NextResponse.json(
         { message: 'Email service not configured' },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -69,7 +65,7 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${resendApiKey}`,
+        Authorization: `Bearer ${resendApiKey}`,
       },
       body: JSON.stringify({
         from: 'Darchei Noam Ways <office@dnwbus.com>',
@@ -99,19 +95,19 @@ export async function POST(request: NextRequest) {
       console.error('Resend API error:', resendError);
       return NextResponse.json(
         { message: 'Failed to send email' },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     return NextResponse.json(
       { message: 'Signup email sent successfully' },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     console.error('Error in resend-signup-email:', error);
     return NextResponse.json(
       { message: 'Internal server error' },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { TbMail } from 'react-icons/tb';
-import { ActionIcon, Button, type ActionIconProps, type ButtonProps } from '@mantine/core';
+import { ActionIcon, Button } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 
 export interface ResendEmailButtonProps {
@@ -40,7 +40,8 @@ export const ResendEmailButton: React.FC<ResendEmailButtonProps> = ({
     } catch (error) {
       notifications.show({
         title: 'Error',
-        message: error instanceof Error ? error.message : 'Failed to resend email',
+        message:
+          error instanceof Error ? error.message : 'Failed to resend email',
         color: 'red',
       });
     } finally {
