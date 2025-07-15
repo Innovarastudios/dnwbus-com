@@ -1,12 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useList } from '@refinedev/core';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
+import { FaSortDown, FaSortUp } from 'react-icons/fa';
 import { Money } from 'ts-money';
 import {
   Badge,
+  Box,
   Divider,
   Group,
   Pagination,
@@ -18,6 +20,7 @@ import {
 } from '@mantine/core';
 import { List, ShowButton } from '@/components/admin';
 import { TAX_RATE } from '@/components/admin/RegistrationCostBreakdown';
+import { TableSearchInput } from '@/components/admin/TableSearchInput';
 import { MoneyView } from '@/components/MoneyView';
 import { IRegistrationAdminView } from '@/types/registration';
 
@@ -186,33 +189,38 @@ function CostBreakdownCell({
 }
 
 const columns: ColumnDef<IRegistrationAdminView>[] = [
-  { id: 'id', header: 'ID', accessorKey: 'id' },
+  { id: 'id', header: 'ID', accessorKey: 'id', enableSorting: true },
   {
     id: 'parent_full_name',
     header: 'Parent Name',
     accessorKey: 'parent_full_name',
     meta: { filterOperator: 'contains' },
+    enableSorting: true,
   },
   {
     id: 'parent_email',
     header: 'Email',
     accessorKey: 'parent_email',
     meta: { filterOperator: 'contains' },
+    enableSorting: true,
   },
   {
     id: 'school_year',
     header: 'School Year',
     accessorKey: 'school_year',
+    enableSorting: true,
   },
   {
     id: 'student_count',
     header: 'Students',
     accessorKey: 'student_count',
+    enableSorting: true,
   },
   {
     id: 'total_cost',
     header: 'Total Cost',
     accessorKey: 'total_cost_units',
+    enableSorting: true,
     cell: ({ row }) => {
       // This will be replaced with the cost breakdown component
       return <div id={`cost-${row.original.id}`} />;
@@ -222,6 +230,7 @@ const columns: ColumnDef<IRegistrationAdminView>[] = [
     id: 'status',
     header: 'Status',
     accessorKey: 'status',
+    enableSorting: true,
     cell: ({ getValue }) => {
       const status = getValue() as string;
       const color =
@@ -243,6 +252,7 @@ const columns: ColumnDef<IRegistrationAdminView>[] = [
     id: 'submitted_at',
     header: 'Submitted',
     accessorKey: 'submitted_at',
+    enableSorting: true,
     cell: ({ getValue }) => {
       const date = getValue() as string | null;
       if (!date) return 'Not submitted';
@@ -269,13 +279,39 @@ export default function RegistrationsList() {
   const {
     getHeaderGroups,
     getRowModel,
-    refineCore: { setCurrent, pageCount, current },
+    refineCore: { setCurrent, pageCount, current, setFilters },
   } = useTable<IRegistrationAdminView>({
     columns,
     refineCoreProps: {
       resource: 'registrations_admin_view',
     },
   });
+
+  const handleSearch = useCallback(
+    (value: string) => {
+      if (value) {
+        // Check if the value looks like an email
+        if (value.includes('@')) {
+          setFilters([{ field: 'parent_email', operator: 'contains', value }]);
+        }
+        // Check if the value is numeric (likely a year)
+        else if (/^\d+$/.test(value)) {
+          setFilters([
+            { field: 'school_year', operator: 'eq', value: parseInt(value) },
+          ]);
+        }
+        // Otherwise search by name
+        else {
+          setFilters([
+            { field: 'parent_full_name', operator: 'contains', value },
+          ]);
+        }
+      } else {
+        setFilters([]);
+      }
+    },
+    [setFilters],
+  );
 
   // Fetch route options for cost calculation
   const { data: routeOptionsData } = useList({
@@ -286,15 +322,39 @@ export default function RegistrationsList() {
   return (
     <ScrollArea>
       <List title="Registrations" canCreate={false}>
+        <Box mb="md">
+          <TableSearchInput
+            onChange={handleSearch}
+            placeholder="Search by name, email (@), or year (e.g., 2024)..."
+          />
+        </Box>
         <Table highlightOnHover>
           <thead>
             {getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <th key={header.id}>
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext(),
+                    {header.column.getCanSort() ? (
+                      <Group
+                        gap={4}
+                        style={{ cursor: 'pointer' }}
+                        onClick={header.column.getToggleSortingHandler()}
+                      >
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                        {header.column.getIsSorted() === 'asc' ? (
+                          <FaSortUp size={14} />
+                        ) : header.column.getIsSorted() === 'desc' ? (
+                          <FaSortDown size={14} />
+                        ) : null}
+                      </Group>
+                    ) : (
+                      flexRender(
+                        header.column.columnDef.header,
+                        header.getContext(),
+                      )
                     )}
                   </th>
                 ))}

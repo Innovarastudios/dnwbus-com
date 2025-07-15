@@ -267,18 +267,20 @@ export function RegistrationForm({
       const studentNames = childrenInfo
         .map((s: ChildInfo) => s.name || 'Unnamed student')
         .join(', ');
-      
+
       modals.openConfirmModal({
         title: 'Confirm Student Information',
         centered: true,
         children: (
           <Stack gap="md">
             <Text>
-              You have entered the following student{childrenInfo.length > 1 ? 's' : ''}:
+              You have entered the following student
+              {childrenInfo.length > 1 ? 's' : ''}:
             </Text>
             <Text fw={600}>{studentNames}</Text>
             <Text size="sm" c="dimmed">
-              Is this information correct? You can go back to add more students or edit existing ones.
+              Is this information correct? You can go back to add more students
+              or edit existing ones.
             </Text>
           </Stack>
         ),

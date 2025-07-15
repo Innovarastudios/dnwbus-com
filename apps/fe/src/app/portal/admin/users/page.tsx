@@ -1,10 +1,13 @@
 'use client';
 
+import { useCallback } from 'react';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
-import { Group, Pagination, ScrollArea, Table } from '@mantine/core';
+import { FaSortDown, FaSortUp } from 'react-icons/fa';
+import { Box, Group, Pagination, ScrollArea, Table } from '@mantine/core';
 import { EditButton, List, ShowButton } from '@/components/admin';
 import { ResendEmailButton } from '@/components/admin/buttons/resend-email';
+import { TableSearchInput } from '@/components/admin/TableSearchInput';
 import { IUser } from '@/types/admin';
 
 // TODO: This page expects a Supabase view or API that joins auth.users, profiles, and user_roles into a single table/view for refine to consume.
@@ -12,16 +15,37 @@ import { IUser } from '@/types/admin';
 // Update the dataProvider resource to use that view.
 
 const columns: ColumnDef<IUser>[] = [
-  { id: 'id', header: 'ID', accessorKey: 'id' },
-  { id: 'email', header: 'Email', accessorKey: 'email' },
-  { id: 'first_name', header: 'First Name', accessorKey: 'first_name' },
-  { id: 'last_name', header: 'Last Name', accessorKey: 'last_name' },
-  { id: 'prefix', header: 'Prefix', accessorKey: 'prefix' },
-  { id: 'phone_number', header: 'Phone Number', accessorKey: 'phone_number' },
+  { id: 'id', header: 'ID', accessorKey: 'id', enableSorting: true },
+  { id: 'email', header: 'Email', accessorKey: 'email', enableSorting: true },
+  {
+    id: 'first_name',
+    header: 'First Name',
+    accessorKey: 'first_name',
+    enableSorting: true,
+  },
+  {
+    id: 'last_name',
+    header: 'Last Name',
+    accessorKey: 'last_name',
+    enableSorting: true,
+  },
+  {
+    id: 'prefix',
+    header: 'Prefix',
+    accessorKey: 'prefix',
+    enableSorting: true,
+  },
+  {
+    id: 'phone_number',
+    header: 'Phone Number',
+    accessorKey: 'phone_number',
+    enableSorting: true,
+  },
   {
     id: 'roles',
     header: 'Roles',
     accessorKey: 'roles',
+    enableSorting: true,
     cell: function render({ getValue }) {
       return (getValue() as string[]).join(', ');
     },
@@ -39,11 +63,7 @@ const columns: ColumnDef<IUser>[] = [
         <Group gap="xs" wrap="nowrap">
           <ShowButton hideText recordItemId={userId} />
           <EditButton hideText recordItemId={userId} />
-          <ResendEmailButton 
-            hideText 
-            userId={userId} 
-            userEmail={userEmail}
-          />
+          <ResendEmailButton hideText userId={userId} userEmail={userEmail} />
         </Group>
       );
     },
@@ -54,23 +74,68 @@ export default function UserList() {
   const {
     getHeaderGroups,
     getRowModel,
-    refineCore: { setCurrent, pageCount, current },
+    refineCore: { setCurrent, pageCount, current, setFilters },
   } = useTable<IUser>({
     columns,
   });
 
+  const handleSearch = useCallback(
+    (value: string) => {
+      if (value) {
+        setFilters([
+          {
+            operator: 'or',
+            value: [
+              { field: 'first_name', operator: 'contains', value },
+              { field: 'last_name', operator: 'contains', value },
+              { field: 'email', operator: 'contains', value },
+              { field: 'phone_number', operator: 'contains', value },
+            ],
+          },
+        ]);
+      } else {
+        setFilters([]);
+      }
+    },
+    [setFilters],
+  );
+
   return (
     <ScrollArea>
       <List canCreate={false}>
+        <Box mb="md">
+          <TableSearchInput
+            onChange={handleSearch}
+            placeholder="Search users by name, email, or phone..."
+          />
+        </Box>
         <Table highlightOnHover>
           <thead>
             {getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <th key={header.id}>
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext(),
+                    {header.column.getCanSort() ? (
+                      <Group
+                        gap={4}
+                        style={{ cursor: 'pointer' }}
+                        onClick={header.column.getToggleSortingHandler()}
+                      >
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                        {header.column.getIsSorted() === 'asc' ? (
+                          <FaSortUp size={14} />
+                        ) : header.column.getIsSorted() === 'desc' ? (
+                          <FaSortDown size={14} />
+                        ) : null}
+                      </Group>
+                    ) : (
+                      flexRender(
+                        header.column.columnDef.header,
+                        header.getContext(),
+                      )
                     )}
                   </th>
                 ))}

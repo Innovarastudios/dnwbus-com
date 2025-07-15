@@ -1,9 +1,12 @@
 'use client';
 
+import { useCallback } from 'react';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
+import { FaSortDown, FaSortUp } from 'react-icons/fa';
 import {
   Badge,
+  Box,
   Group,
   Pagination,
   ScrollArea,
@@ -12,20 +15,23 @@ import {
   Text,
 } from '@mantine/core';
 import { DeleteButton, EditButton, List, ShowButton } from '@/components/admin';
+import { TableSearchInput } from '@/components/admin/TableSearchInput';
 import { IRouteOption } from '@/types/admin';
 
 const columns: ColumnDef<IRouteOption>[] = [
-  { id: 'id', header: 'ID', accessorKey: 'id' },
+  { id: 'id', header: 'ID', accessorKey: 'id', enableSorting: true },
   {
     id: 'name',
     header: 'Name',
     accessorKey: 'name',
     meta: { filterOperator: 'contains' },
+    enableSorting: true,
   },
   {
     id: 'price_units',
     header: 'Base Price',
     accessorKey: 'price_units',
+    enableSorting: true,
     cell: function render({ getValue }) {
       return `$${((getValue() as number) / 100).toFixed(2)}`;
     },
@@ -34,6 +40,7 @@ const columns: ColumnDef<IRouteOption>[] = [
     id: 'is_door_to_door_offered',
     header: 'Door-to-Door',
     accessorKey: 'is_door_to_door_offered',
+    enableSorting: true,
     cell: function render({ getValue, row }) {
       const isDoorToDoorOffered = getValue() as boolean;
       const perFamily = row.original.door_to_door_price_per_family_units;
@@ -66,6 +73,7 @@ const columns: ColumnDef<IRouteOption>[] = [
     id: 'price_currency',
     header: 'Currency',
     accessorKey: 'price_currency',
+    enableSorting: true,
   },
   {
     id: 'actions',
@@ -89,21 +97,64 @@ export default function RouteOptionList() {
   const {
     getHeaderGroups,
     getRowModel,
-    refineCore: { setCurrent, pageCount, current },
-  } = useTable<IRouteOption>({ columns });
+    refineCore: { setCurrent, pageCount, current, setFilters },
+  } = useTable<IRouteOption>({
+    columns,
+  });
+
+  const handleSearch = useCallback(
+    (value: string) => {
+      if (value) {
+        setFilters([
+          {
+            field: 'name',
+            operator: 'contains',
+            value,
+          },
+        ]);
+      } else {
+        setFilters([]);
+      }
+    },
+    [setFilters],
+  );
 
   return (
     <ScrollArea>
       <List canCreate>
+        <Box mb="md">
+          <TableSearchInput
+            onChange={handleSearch}
+            placeholder="Search route options by name..."
+          />
+        </Box>
         <Table highlightOnHover>
           <thead>
             {getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <th key={header.id}>
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext(),
+                    {header.column.getCanSort() ? (
+                      <Group
+                        gap={4}
+                        style={{ cursor: 'pointer' }}
+                        onClick={header.column.getToggleSortingHandler()}
+                      >
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                        {header.column.getIsSorted() === 'asc' ? (
+                          <FaSortUp size={14} />
+                        ) : header.column.getIsSorted() === 'desc' ? (
+                          <FaSortDown size={14} />
+                        ) : null}
+                      </Group>
+                    ) : (
+                      flexRender(
+                        header.column.columnDef.header,
+                        header.getContext(),
+                      )
                     )}
                   </th>
                 ))}

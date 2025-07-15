@@ -39,9 +39,9 @@ export const StudentInfoCard = (props: StudentInfoCardProps) => {
             <Text>{props.schoolName || ''}</Text>
           </Group>
         </Stack>
-        <ActionIcon 
-          variant="subtle" 
-          color="red" 
+        <ActionIcon
+          variant="subtle"
+          color="red"
           aria-label="Remove student"
           onClick={(e) => {
             e.stopPropagation();
