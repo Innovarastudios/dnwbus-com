@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { Container, Divider, Flex, Text } from '@mantine/core';
+import { BannerContainer } from '@/components/Banner';
 import { ContactInfo } from '@/components/ContactInfo/ContactInfo';
 import { ContentCard } from '@/components/ContentCard/ContentCard';
 import { DnwTitle } from '@/components/DnwTitle';
@@ -9,12 +10,18 @@ import { Footer } from '@/components/Footer/Footer';
 import { Hero } from '@/components/Hero/Hero';
 import { LearnMoreButton } from '@/components/LearnMoreButton/LearnMoreButton';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
+import { BannerData } from '@/lib/banner';
 import cartoonBus from './cartoon-bus.png';
 import classes from './HomePage.module.css';
 
-export const HomePage = () => {
+interface HomePageProps {
+  activeBanner: BannerData | null;
+}
+
+export const HomePage = ({ activeBanner }: HomePageProps) => {
   return (
     <Flex direction="column" justify="flex-start">
+      <BannerContainer banner={activeBanner} />
       <SiteHeader />
       <Hero />
       <div className={classes.cardContainer}>

@@ -68,6 +68,13 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
             canDelete: false,
           },
         },
+        {
+          name: 'banners',
+          list: '/portal/admin/banners',
+          create: '/portal/admin/banners/create',
+          show: '/portal/admin/banners/show/:id',
+          edit: '/portal/admin/banners/edit/:id',
+        },
       ]}
     >
       <AdminLayout>{children}</AdminLayout>
