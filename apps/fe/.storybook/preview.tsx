@@ -36,9 +36,10 @@ export const parameters = {
   chromatic: {
     modes: allModes,
   },
-  parameters: {
-    nextjs: {
-      appDirectory: true,
+  nextjs: {
+    appDirectory: true,
+    navigation: {
+      pathname: '/',
     },
   },
 };
@@ -48,11 +49,18 @@ const BODY_CLASSES = [abolition.variable, roboto.variable];
 export const decorators = [
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   (renderStory: any) => {
+    // Add font variable classes to body
     for (const className of BODY_CLASSES) {
       if (!document.body.classList.contains(className)) {
         document.body.classList.add(className);
       }
     }
+    
+    // Set CSS variables for fonts since Next.js font system doesn't work in Storybook
+    const style = document.documentElement.style;
+    style.setProperty('--font-abolition', 'Abolition, sans-serif');
+    style.setProperty('--font-roboto', 'Roboto, sans-serif');
+    
     return <MantineProvider theme={theme}>{renderStory()}</MantineProvider>;
   },
 ];

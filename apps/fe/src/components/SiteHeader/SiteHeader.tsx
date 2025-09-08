@@ -3,7 +3,7 @@
 import { AppHeader } from '../AppHeader';
 
 const links = [
-  { link: '/under-construction', label: 'Charters' },
+  { link: '/charters', label: 'Charters' },
   { link: '/terms-and-conditions', label: 'Policies' },
   { link: '/under-construction', label: 'Contact' },
 ];

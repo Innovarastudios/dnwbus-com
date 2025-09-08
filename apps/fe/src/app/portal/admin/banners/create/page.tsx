@@ -38,7 +38,7 @@ export default function BannerCreate() {
               id="is_active"
               label="Active"
               description="Display this banner on the website and parent portal"
-              {...getInputProps('is_active')}
+              {...getInputProps('is_active', { type: 'checkbox' })}
             />
             <TextInput
               id="cta_text"
