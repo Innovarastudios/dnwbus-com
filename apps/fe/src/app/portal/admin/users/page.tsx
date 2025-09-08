@@ -4,20 +4,20 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { FaSortDown, FaSortUp } from 'react-icons/fa';
+import { SiQuickbooks } from 'react-icons/si';
 import {
+  ActionIcon,
   Box,
   Group,
   Pagination,
   ScrollArea,
   Table,
-  ActionIcon,
   Tooltip,
 } from '@mantine/core';
 import { EditButton, List, ShowButton } from '@/components/admin';
 import { ResendEmailButton } from '@/components/admin/buttons/resend-email';
 import { TableSearchInput } from '@/components/admin/TableSearchInput';
 import { IUser } from '@/types/admin';
-import { SiQuickbooks } from 'react-icons/si';
 
 // TODO: This page expects a Supabase view or API that joins auth.users, profiles, and user_roles into a single table/view for refine to consume.
 // Refine cannot query auth.users directly, so you must create a view (e.g., public.user_admin_view) with id, email, first_name, last_name, prefix, phone_number, roles (array).
@@ -67,7 +67,7 @@ const createColumns = (
     accessorKey: 'id',
     enableColumnFilter: false,
     enableSorting: false,
-    cell: function render({ getValue, row, row }) {
+    cell: function render({ getValue, row }) {
       const userId = getValue() as string;
       const userEmail = row.original.email;
       const quickbooksCustomerId = (row.original as any).quickbooks_customer_id;
