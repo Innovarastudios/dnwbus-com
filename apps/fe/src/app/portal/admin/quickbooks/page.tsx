@@ -9,6 +9,7 @@ import {
   Container,
   Divider,
   Group,
+  Modal,
   Paper,
   Select,
   Skeleton,
@@ -31,12 +32,31 @@ export default function QuickBooksPage() {
   const [syncResult, setSyncResult] = useState<{
     success?: boolean;
     message?: string;
+    duplicates?: Array<{
+      profileId: string;
+      originalName: string;
+      email: string;
+    }>;
   } | null>(null);
   const [status, setStatus] = useState<QuickBooksStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [organizationId, setOrganizationId] = useState('');
   const [environment, setEnvironment] = useState<string>('sandbox');
   const [saving, setSaving] = useState(false);
+  const [customers, setCustomers] = useState<
+    Array<{
+      id: string;
+      displayName: string;
+      email?: string;
+      phone?: string;
+      createdTime?: string;
+    }>
+  >([]);
+  const [loadingCustomers, setLoadingCustomers] = useState(false);
+  const [showDuplicatesModal, setShowDuplicatesModal] = useState(false);
+  const [duplicateResolutions, setDuplicateResolutions] = useState<
+    Record<string, string>
+  >({});
 
   useEffect(() => {
     fetchStatus();
@@ -138,6 +158,75 @@ export default function QuickBooksPage() {
     }, 1000);
   };
 
+  const handleRefreshToken = async () => {
+    try {
+      const response = await fetch('/api/admin/quickbooks/refresh', {
+        method: 'POST',
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        notifications.show({
+          title: 'Success',
+          message: data.message,
+          color: 'green',
+        });
+        await fetchStatus();
+      } else {
+        notifications.show({
+          title: 'Error',
+          message: data.error || 'Failed to refresh token',
+          color: 'red',
+        });
+      }
+    } catch {
+      notifications.show({
+        title: 'Error',
+        message: 'Network error occurred',
+        color: 'red',
+      });
+    }
+  };
+
+  const handleReset = async () => {
+    if (
+      !confirm(
+        'This will clear all QuickBooks customer IDs from your database. You will need to sync again. Continue?',
+      )
+    ) {
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/admin/quickbooks/reset', {
+        method: 'POST',
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        notifications.show({
+          title: 'Success',
+          message: data.message,
+          color: 'green',
+        });
+      } else {
+        notifications.show({
+          title: 'Error',
+          message: data.error || 'Failed to reset',
+          color: 'red',
+        });
+      }
+    } catch {
+      notifications.show({
+        title: 'Error',
+        message: 'Network error occurred',
+        color: 'red',
+      });
+    }
+  };
+
   const handleDisconnect = async () => {
     if (!confirm('Are you sure you want to disconnect QuickBooks?')) {
       return;
@@ -171,6 +260,104 @@ export default function QuickBooksPage() {
     }
   };
 
+  const fetchCustomers = async () => {
+    setLoadingCustomers(true);
+    try {
+      const response = await fetch('/api/admin/quickbooks/customers');
+      const data = await response.json();
+
+      if (response.ok) {
+        setCustomers(data.customers || []);
+        notifications.show({
+          title: 'Success',
+          message: `Found ${data.count} customers in QuickBooks (Company: ${data.companyId})`,
+          color: 'blue',
+        });
+      } else {
+        notifications.show({
+          title: 'Error',
+          message: data.error || 'Failed to fetch customers',
+          color: 'red',
+        });
+      }
+    } catch {
+      notifications.show({
+        title: 'Error',
+        message: 'Network error occurred',
+        color: 'red',
+      });
+    } finally {
+      setLoadingCustomers(false);
+    }
+  };
+
+  const checkSyncStatus = async () => {
+    try {
+      const response = await fetch('/api/admin/quickbooks/check');
+      const data = await response.json();
+
+      if (response.ok) {
+        notifications.show({
+          title: 'Sync Status',
+          message: `${data.profilesWithQbId} profiles synced, ${data.profilesWithoutQbId} not synced (Total: ${data.totalProfiles})`,
+          color: 'blue',
+        });
+
+        if (data.examples.length > 0) {
+          console.log('Example synced profiles:', data.examples);
+        }
+      }
+    } catch {
+      notifications.show({
+        title: 'Error',
+        message: 'Failed to check sync status',
+        color: 'red',
+      });
+    }
+  };
+
+  const handleResolveDuplicates = async () => {
+    const resolutions = Object.entries(duplicateResolutions).map(
+      ([profileId, newName]) => ({
+        profileId,
+        newName,
+      }),
+    );
+
+    try {
+      const response = await fetch('/api/admin/quickbooks/resolve-duplicates', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ resolutions }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        notifications.show({
+          title: 'Success',
+          message: data.message,
+          color: 'green',
+        });
+        setShowDuplicatesModal(false);
+        // Clear the sync result
+        setSyncResult(null);
+      } else {
+        notifications.show({
+          title: 'Error',
+          message: data.error || 'Failed to resolve duplicates',
+          color: 'red',
+        });
+      }
+    } catch {
+      notifications.show({
+        title: 'Error',
+        message: 'Network error occurred',
+        color: 'red',
+      });
+    }
+  };
+
   const handleSync = async () => {
     setSyncing(true);
     setSyncResult(null);
@@ -186,7 +373,25 @@ export default function QuickBooksPage() {
         setSyncResult({
           success: true,
           message: data.message || 'Sync completed successfully',
+          duplicates: data.duplicates,
         });
+
+        if (data.duplicates && data.duplicates.length > 0) {
+          // Initialize resolutions with suggested names
+          const initialResolutions: Record<string, string> = {};
+          data.duplicates.forEach(
+            (dup: {
+              profileId: string;
+              originalName: string;
+              email: string;
+            }) => {
+              initialResolutions[dup.profileId] =
+                `${dup.originalName} (${dup.email})`;
+            },
+          );
+          setDuplicateResolutions(initialResolutions);
+          setShowDuplicatesModal(true);
+        }
       } else {
         setSyncResult({ success: false, message: data.error || 'Sync failed' });
       }
@@ -306,6 +511,43 @@ export default function QuickBooksPage() {
                       </Button>
 
                       <Button
+                        variant="light"
+                        onClick={fetchCustomers}
+                        loading={loadingCustomers}
+                        disabled={loadingCustomers}
+                        fullWidth
+                      >
+                        Check Customers in QuickBooks
+                      </Button>
+
+                      <Button
+                        variant="subtle"
+                        color="blue"
+                        onClick={checkSyncStatus}
+                        fullWidth
+                      >
+                        Check Sync Status
+                      </Button>
+
+                      <Button
+                        variant="subtle"
+                        color="green"
+                        onClick={handleRefreshToken}
+                        fullWidth
+                      >
+                        Refresh Access Token
+                      </Button>
+
+                      <Button
+                        variant="subtle"
+                        color="orange"
+                        onClick={handleReset}
+                        fullWidth
+                      >
+                        Reset Sync Status
+                      </Button>
+
+                      <Button
                         variant="outline"
                         color="red"
                         onClick={handleDisconnect}
@@ -322,6 +564,30 @@ export default function QuickBooksPage() {
                           {syncResult.message}
                         </Alert>
                       )}
+
+                      {customers.length > 0 && (
+                        <div>
+                          <Text size="sm" fw={500} mb="xs">
+                            Recent QuickBooks Customers:
+                          </Text>
+                          <Stack gap="xs">
+                            {customers.slice(0, 5).map((customer) => (
+                              <Paper key={customer.id} p="xs" withBorder>
+                                <Text size="sm">{customer.displayName}</Text>
+                                <Text size="xs" c="dimmed">
+                                  {customer.email || 'No email'} | ID:{' '}
+                                  {customer.id}
+                                </Text>
+                              </Paper>
+                            ))}
+                            {customers.length > 5 && (
+                              <Text size="xs" c="dimmed" ta="center">
+                                ...and {customers.length - 5} more
+                              </Text>
+                            )}
+                          </Stack>
+                        </div>
+                      )}
                     </>
                   )}
                 </>
@@ -330,6 +596,56 @@ export default function QuickBooksPage() {
           )}
         </Stack>
       </Paper>
+
+      <Modal
+        opened={showDuplicatesModal}
+        onClose={() => setShowDuplicatesModal(false)}
+        title="Resolve Duplicate Names"
+        size="lg"
+      >
+        <Stack gap="md">
+          <Text size="sm" c="dimmed">
+            The following customers already exist in QuickBooks with the same
+            name. Please provide unique names for each duplicate you want to
+            create.
+          </Text>
+
+          {syncResult?.duplicates?.map((dup) => (
+            <div key={dup.profileId}>
+              <Text size="sm" fw={500} mb="xs">
+                {dup.originalName} ({dup.email})
+              </Text>
+              <TextInput
+                placeholder="Enter a unique name for this customer"
+                value={duplicateResolutions[dup.profileId] || ''}
+                onChange={(e) =>
+                  setDuplicateResolutions({
+                    ...duplicateResolutions,
+                    [dup.profileId]: e.currentTarget.value,
+                  })
+                }
+              />
+            </div>
+          ))}
+
+          <Group justify="flex-end" mt="md">
+            <Button
+              variant="outline"
+              onClick={() => setShowDuplicatesModal(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleResolveDuplicates}
+              disabled={Object.values(duplicateResolutions).some(
+                (name) => !name.trim(),
+              )}
+            >
+              Create with New Names
+            </Button>
+          </Group>
+        </Stack>
+      </Modal>
     </Container>
   );
 }

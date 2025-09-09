@@ -5,6 +5,7 @@ export interface QuickBooksCustomer {
   DisplayName: string;
   GivenName?: string;
   FamilyName?: string;
+  SyncToken?: string;
   PrimaryEmailAddr?: {
     Address: string;
   };
@@ -18,6 +19,10 @@ export interface QuickBooksCustomer {
     PostalCode?: string;
     Country?: string;
   };
+  MetaData?: {
+    CreateTime?: string;
+    LastUpdatedTime?: string;
+  };
 }
 
 export interface QuickBooksQueryResponse {
@@ -30,11 +35,23 @@ export interface QuickBooksError {
   message?: string;
   detail?: string;
   code?: string;
+  Fault?: {
+    Error?: Array<{
+      Message?: string;
+      Detail?: string;
+      code?: string;
+      element?: string;
+    }>;
+    type?: string;
+  };
+  time?: string;
 }
 
 export interface QuickBooksClient {
   findCustomers: (
-    query: { query: string },
+    filters:
+      | Record<string, unknown>
+      | Array<{ field: string; value: string; operator: string }>,
     callback: (
       err: QuickBooksError | null,
       response: QuickBooksQueryResponse,
@@ -43,6 +60,14 @@ export interface QuickBooksClient {
 
   createCustomer: (
     customerData: Partial<QuickBooksCustomer>,
+    callback: (
+      err: QuickBooksError | null,
+      customer: QuickBooksCustomer,
+    ) => void,
+  ) => void;
+
+  updateCustomer: (
+    customerData: QuickBooksCustomer,
     callback: (
       err: QuickBooksError | null,
       customer: QuickBooksCustomer,
