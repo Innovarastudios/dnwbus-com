@@ -19,6 +19,10 @@ export interface QuickBooksCustomer {
     PostalCode?: string;
     Country?: string;
   };
+  MetaData?: {
+    CreateTime?: string;
+    LastUpdatedTime?: string;
+  };
 }
 
 export interface QuickBooksQueryResponse {

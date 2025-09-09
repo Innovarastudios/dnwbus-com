@@ -70,7 +70,7 @@ const createColumns = (
     cell: function render({ getValue, row }) {
       const userId = getValue() as string;
       const userEmail = row.original.email;
-      const quickbooksCustomerId = (row.original as IUser & { quickbooks_customer_id?: string }).quickbooks_customer_id;
+      const quickbooksCustomerId = row.original.quickbooks_customer_id;
 
       return (
         <Group gap="xs" wrap="nowrap">
@@ -162,7 +162,7 @@ export default function UserList() {
       console.log('QuickBooks settings:', quickbooksSettings);
       // Check if any users have quickbooks_customer_id
       const usersWithQB = tableQuery.data.data.filter(
-        (user: IUser & { quickbooks_customer_id?: string }) => user.quickbooks_customer_id,
+        (user: IUser) => user.quickbooks_customer_id,
       );
       console.log('Users with QuickBooks ID:', usersWithQB);
     }
