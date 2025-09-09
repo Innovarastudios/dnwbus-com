@@ -1,5 +1,4 @@
 import React from 'react';
-import { Container } from '@mantine/core';
 import { BannerContainer } from '@/components/Banner';
 import { PortalHeader } from '@/components/PortalHeader/PortalHeader';
 import { getAuthServiceFactory } from '@/lib/auth/server';

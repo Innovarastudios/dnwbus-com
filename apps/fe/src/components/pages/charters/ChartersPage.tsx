@@ -197,7 +197,7 @@ export const ChartersPage = () => {
                 Thank You for Your Inquiry!
               </Title>
               <Text className={classes.successText}>
-                We've received your charter request and sent a confirmation to your email address.
+                We&apos;ve received your charter request and sent a confirmation to your email address.
                 A member of our team will review your inquiry and respond with a quote within 1 business day.
               </Text>
               <Button

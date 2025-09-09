@@ -1,7 +1,7 @@
 'use client';
 
-import { Anchor, Badge, Stack, Text, Title } from '@mantine/core';
-import { Show, TextField, BooleanField } from '@/components/admin';
+import { Anchor, Badge, Stack, Text } from '@mantine/core';
+import { Show, TextField } from '@/components/admin';
 import { useShow } from '@refinedev/core';
 
 interface Banner {

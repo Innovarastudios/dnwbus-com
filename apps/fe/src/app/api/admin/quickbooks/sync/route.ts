@@ -5,6 +5,7 @@ import {
   syncParentToQuickBooks,
 } from '@/lib/quickbooks/client';
 import { clientFromServerContext } from '@/lib/supabase/server';
+import type { QuickBooksError } from '@/lib/quickbooks/types';
 
 export async function POST() {
   try {
@@ -118,9 +119,10 @@ export async function POST() {
           .eq('id', profile.id);
 
         successCount++;
-      } catch (error: any) {
+      } catch (error) {
+        const qbError = error as QuickBooksError;
         // Check if error is due to duplicate name
-        if (error?.Fault?.Error?.[0]?.code === '6240') {
+        if (qbError?.Fault?.Error?.[0]?.code === '6240') {
           duplicates.push({
             profileId: profile.id,
             originalName: `${profile.first_name} ${profile.last_name}`,
@@ -130,8 +132,8 @@ export async function POST() {
         }
         
         // Check if error is due to expired token
-        if (error?.fault?.error?.[0]?.code === '3200' || 
-            error?.fault?.error?.[0]?.message?.includes('Token expired')) {
+        if (qbError?.Fault?.Error?.[0]?.code === '3200' || 
+            qbError?.Fault?.Error?.[0]?.Message?.includes('Token expired')) {
           
           try {
             // Try to refresh the token

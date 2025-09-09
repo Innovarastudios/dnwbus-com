@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { checkAdmin } from '@/lib/auth/utils';
 import { createQuickBooksClient } from '@/lib/quickbooks/client';
 import { clientFromServerContext } from '@/lib/supabase/server';
+import type { QuickBooksError, QuickBooksQueryResponse, QuickBooksCustomer } from '@/lib/quickbooks/types';
 
 export async function GET(): Promise<Response> {
   try {
@@ -35,7 +36,7 @@ export async function GET(): Promise<Response> {
     return new Promise<Response>((resolve) => {
       qbClient.findCustomers(
         { limit: 20 }, // Get first 20 customers
-        (err: any, customers: any) => {
+        (err: QuickBooksError | null, customers: QuickBooksQueryResponse) => {
           if (err) {
             console.error('QuickBooks error:', err);
             resolve(NextResponse.json(
@@ -49,7 +50,7 @@ export async function GET(): Promise<Response> {
           
           resolve(NextResponse.json({
             count: customerList.length,
-            customers: customerList.map((c: any) => ({
+            customers: customerList.map((c: QuickBooksCustomer) => ({
               id: c.Id,
               displayName: c.DisplayName,
               email: c.PrimaryEmailAddr?.Address,

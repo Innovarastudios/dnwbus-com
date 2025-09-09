@@ -45,7 +45,7 @@ export interface QuickBooksError {
 
 export interface QuickBooksClient {
   findCustomers: (
-    filters: Record<string, any> | Array<{ field: string; value: string; operator: string }>,
+    filters: Record<string, unknown> | Array<{ field: string; value: string; operator: string }>,
     callback: (
       err: QuickBooksError | null,
       response: QuickBooksQueryResponse,

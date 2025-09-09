@@ -43,7 +43,13 @@ export default function QuickBooksPage() {
   const [organizationId, setOrganizationId] = useState('');
   const [environment, setEnvironment] = useState<string>('sandbox');
   const [saving, setSaving] = useState(false);
-  const [customers, setCustomers] = useState<any[]>([]);
+  const [customers, setCustomers] = useState<Array<{
+    id: string;
+    displayName: string;
+    email?: string;
+    phone?: string;
+    createdTime?: string;
+  }>>([]);
   const [loadingCustomers, setLoadingCustomers] = useState(false);
   const [showDuplicatesModal, setShowDuplicatesModal] = useState(false);
   const [duplicateResolutions, setDuplicateResolutions] = useState<Record<string, string>>({});
@@ -363,7 +369,11 @@ export default function QuickBooksPage() {
         if (data.duplicates && data.duplicates.length > 0) {
           // Initialize resolutions with suggested names
           const initialResolutions: Record<string, string> = {};
-          data.duplicates.forEach((dup: any) => {
+          data.duplicates.forEach((dup: {
+            profileId: string;
+            originalName: string;
+            email: string;
+          }) => {
             initialResolutions[dup.profileId] = `${dup.originalName} (${dup.email})`;
           });
           setDuplicateResolutions(initialResolutions);

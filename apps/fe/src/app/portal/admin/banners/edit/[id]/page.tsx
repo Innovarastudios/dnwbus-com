@@ -15,8 +15,6 @@ export default function BannerEdit() {
     },
   });
 
-  const bannerData = refineCore?.query?.data?.data;
-
   return (
     <ScrollArea>
       <Edit saveButtonProps={saveButtonProps} isLoading={refineCore?.query?.isLoading}>

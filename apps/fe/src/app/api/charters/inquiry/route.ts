@@ -89,7 +89,7 @@ export async function POST(request: NextRequest) {
       console.error('Failed to send customer confirmation email:', 
         customerEmailResult.status === 'rejected' 
           ? customerEmailResult.reason 
-          : (customerEmailResult as any).value.error
+          : (customerEmailResult as { status: 'fulfilled'; value: { error: unknown } }).value.error
       );
     }
 
@@ -97,7 +97,7 @@ export async function POST(request: NextRequest) {
       console.error('Failed to send office notification email:', 
         officeEmailResult.status === 'rejected' 
           ? officeEmailResult.reason 
-          : (officeEmailResult as any).value.error
+          : (officeEmailResult as { status: 'fulfilled'; value: { error: unknown } }).value.error
       );
     }
 
