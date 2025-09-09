@@ -5,7 +5,7 @@ import { Edit } from '@/components/admin';
 import { useForm } from '@/hooks/admin';
 
 export default function BannerEdit() {
-  const { saveButtonProps, getInputProps, queryResult } = useForm({
+  const { saveButtonProps, getInputProps, refineCore } = useForm({
     initialValues: {
       title: '',
       description: '',
@@ -15,11 +15,11 @@ export default function BannerEdit() {
     },
   });
 
-  const bannerData = queryResult?.data?.data;
+  const bannerData = refineCore?.query?.data?.data;
 
   return (
     <ScrollArea>
-      <Edit saveButtonProps={saveButtonProps} isLoading={queryResult?.isLoading}>
+      <Edit saveButtonProps={saveButtonProps} isLoading={refineCore?.query?.isLoading}>
         <form>
           <Stack>
             <TextInput

@@ -24,16 +24,20 @@ export default function BannerShow() {
   return (
     <Show isLoading={isLoading}>
       {record && (
-        <Stack spacing="md">
-          <TextField
-            value={record.id}
-            label="ID"
-          />
+        <Stack gap="md">
+          <div>
+            <Text size="sm" fw={500} mb={4}>
+              ID
+            </Text>
+            <TextField value={record.id} />
+          </div>
           
-          <TextField
-            value={record.title}
-            label="Title"
-          />
+          <div>
+            <Text size="sm" fw={500} mb={4}>
+              Title
+            </Text>
+            <TextField value={record.title} />
+          </div>
           
           <div>
             <Text size="sm" fw={500} mb={4}>
@@ -62,7 +66,7 @@ export default function BannerShow() {
               Call to Action
             </Text>
             {record.cta_text && record.cta_url ? (
-              <Stack spacing={4}>
+              <Stack gap={4}>
                 <Text size="sm">
                   <strong>Text:</strong> {record.cta_text}
                 </Text>
@@ -80,15 +84,19 @@ export default function BannerShow() {
             )}
           </div>
           
-          <TextField
-            value={new Date(record.created_at).toLocaleString()}
-            label="Created At"
-          />
+          <div>
+            <Text size="sm" fw={500} mb={4}>
+              Created At
+            </Text>
+            <TextField value={new Date(record.created_at).toLocaleString()} />
+          </div>
           
-          <TextField
-            value={new Date(record.updated_at).toLocaleString()}
-            label="Updated At"
-          />
+          <div>
+            <Text size="sm" fw={500} mb={4}>
+              Updated At
+            </Text>
+            <TextField value={new Date(record.updated_at).toLocaleString()} />
+          </div>
         </Stack>
       )}
     </Show>
