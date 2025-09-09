@@ -55,12 +55,12 @@ export const decorators = [
         document.body.classList.add(className);
       }
     }
-    
+
     // Set CSS variables for fonts since Next.js font system doesn't work in Storybook
     const style = document.documentElement.style;
     style.setProperty('--font-abolition', 'Abolition, sans-serif');
     style.setProperty('--font-roboto', 'Roboto, sans-serif');
-    
+
     return <MantineProvider theme={theme}>{renderStory()}</MantineProvider>;
   },
 ];

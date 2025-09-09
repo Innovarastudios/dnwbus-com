@@ -41,25 +41,26 @@ export const CharterInquiryNotificationEmail = ({
           alt="Dnw"
           style={logo}
         />
-        
+
         <Section style={alertBanner}>
           <Text style={alertText}>NEW CHARTER INQUIRY</Text>
         </Section>
-        
+
         <Text style={heading}>Charter Request Received</Text>
-        
+
         <Text style={paragraph}>
-          A new charter inquiry has been submitted through the website. Please review and respond within 1 business day.
+          A new charter inquiry has been submitted through the website. Please
+          review and respond within 1 business day.
         </Text>
 
         <Section style={customerSection}>
           <Text style={sectionHeading}>Customer Information</Text>
-          
+
           <Section style={detailRow}>
             <Text style={detailLabel}>Name:</Text>
             <Text style={detailValue}>{name}</Text>
           </Section>
-          
+
           <Section style={detailRow}>
             <Text style={detailLabel}>Email:</Text>
             <Text style={detailValue}>
@@ -68,7 +69,7 @@ export const CharterInquiryNotificationEmail = ({
               </Link>
             </Text>
           </Section>
-          
+
           <Section style={detailRow}>
             <Text style={detailLabel}>Phone:</Text>
             <Text style={detailValue}>
@@ -77,7 +78,7 @@ export const CharterInquiryNotificationEmail = ({
               </Link>
             </Text>
           </Section>
-          
+
           <Section style={detailRow}>
             <Text style={detailLabel}>Submitted:</Text>
             <Text style={detailValue}>{submitted_at}</Text>
@@ -108,13 +109,15 @@ export const CharterInquiryNotificationEmail = ({
         </Section>
 
         <Text style={reminderText}>
-          <strong>Reminder:</strong> Customer expects a response within 1 business day.
+          <strong>Reminder:</strong> Customer expects a response within 1
+          business day.
         </Text>
-        
+
         <Hr style={hr} />
-        
+
         <Text style={footer}>
-          This is an automated notification from the DNW website charter inquiry form.
+          This is an automated notification from the DNW website charter inquiry
+          form.
           <br />
           For technical issues, contact your system administrator.
         </Text>
@@ -128,15 +131,16 @@ CharterInquiryNotificationEmail.PreviewProps = {
   name: 'John Doe',
   email: 'john.doe@example.com',
   phone: '(416) 555-0123',
-  details: 'I need a charter bus for a school trip on March 15, 2024. We have 45 students and 5 teachers. The trip is from Toronto to Niagara Falls, departing at 9:00 AM and returning by 6:00 PM. Please include pricing for lunch stop arrangements.',
-  submitted_at: new Date().toLocaleString('en-US', { 
+  details:
+    'I need a charter bus for a school trip on March 15, 2024. We have 45 students and 5 teachers. The trip is from Toronto to Niagara Falls, departing at 9:00 AM and returning by 6:00 PM. Please include pricing for lunch stop arrangements.',
+  submitted_at: new Date().toLocaleString('en-US', {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
     day: 'numeric',
     hour: 'numeric',
     minute: 'numeric',
-    hour12: true
+    hour12: true,
   }),
 } as CharterInquiryNotificationEmailProps;
 

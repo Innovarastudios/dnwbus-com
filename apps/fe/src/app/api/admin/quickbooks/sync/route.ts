@@ -4,8 +4,8 @@ import {
   createQuickBooksClient,
   syncParentToQuickBooks,
 } from '@/lib/quickbooks/client';
-import { clientFromServerContext } from '@/lib/supabase/server';
 import type { QuickBooksError } from '@/lib/quickbooks/types';
+import { clientFromServerContext } from '@/lib/supabase/server';
 
 export async function POST() {
   try {
@@ -39,7 +39,9 @@ export async function POST() {
     } catch (clientError) {
       console.error('Error creating QuickBooks client:', clientError);
       return NextResponse.json(
-        { error: `Failed to create QuickBooks client: ${clientError instanceof Error ? clientError.message : 'Unknown error'}` },
+        {
+          error: `Failed to create QuickBooks client: ${clientError instanceof Error ? clientError.message : 'Unknown error'}`,
+        },
         { status: 500 },
       );
     }
@@ -78,12 +80,14 @@ export async function POST() {
       const { data: emailData, error: emailError } = await supabase
         .rpc('get_user_email', { user_id: profile.id })
         .single();
-      
+
       const email = (emailData as { email?: string })?.email;
-      
+
       if (!email || emailError) {
         errorCount++;
-        errors.push(`Skipped ${profile.first_name} ${profile.last_name}: No email address found`);
+        errors.push(
+          `Skipped ${profile.first_name} ${profile.last_name}: No email address found`,
+        );
         continue;
       }
 
@@ -95,7 +99,7 @@ export async function POST() {
           .eq('user_id', profile.id)
           .eq('address_type', 'primary')
           .single();
-        
+
         // Prepare parent data for QuickBooks
         const parentData = {
           email: email,
@@ -130,15 +134,17 @@ export async function POST() {
           });
           continue;
         }
-        
+
         // Check if error is due to expired token
-        if (qbError?.Fault?.Error?.[0]?.code === '3200' || 
-            qbError?.Fault?.Error?.[0]?.Message?.includes('Token expired')) {
-          
+        if (
+          qbError?.Fault?.Error?.[0]?.code === '3200' ||
+          qbError?.Fault?.Error?.[0]?.Message?.includes('Token expired')
+        ) {
           try {
             // Try to refresh the token
-            const tokenUrl = 'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer';
-            
+            const tokenUrl =
+              'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer';
+
             const params = new URLSearchParams({
               grant_type: 'refresh_token',
               refresh_token: settings.refresh_token || '',
@@ -147,9 +153,9 @@ export async function POST() {
             const refreshResponse = await fetch(tokenUrl, {
               method: 'POST',
               headers: {
-                'Accept': 'application/json',
+                Accept: 'application/json',
                 'Content-Type': 'application/x-www-form-urlencoded',
-                'Authorization': `Basic ${Buffer.from(`${process.env.QB_CLIENT_ID}:${process.env.QB_CLIENT_SECRET}`).toString('base64')}`,
+                Authorization: `Basic ${Buffer.from(`${process.env.QB_CLIENT_ID}:${process.env.QB_CLIENT_SECRET}`).toString('base64')}`,
               },
               body: params.toString(),
             });
@@ -168,25 +174,34 @@ export async function POST() {
                 .eq('id', settings.id);
 
               return NextResponse.json(
-                { error: 'Token expired and was refreshed. Please try syncing again.' },
+                {
+                  error:
+                    'Token expired and was refreshed. Please try syncing again.',
+                },
                 { status: 401 },
               );
             } else {
               console.error('Token refresh failed:', refreshData);
               return NextResponse.json(
-                { error: 'Token expired and refresh failed. Please reconnect to QuickBooks.' },
+                {
+                  error:
+                    'Token expired and refresh failed. Please reconnect to QuickBooks.',
+                },
                 { status: 401 },
               );
             }
           } catch (refreshError) {
             console.error('Error refreshing token:', refreshError);
             return NextResponse.json(
-              { error: 'Token expired and refresh failed. Please reconnect to QuickBooks.' },
+              {
+                error:
+                  'Token expired and refresh failed. Please reconnect to QuickBooks.',
+              },
               { status: 401 },
             );
           }
         }
-        
+
         errorCount++;
         errors.push(
           `Failed to sync ${profile.first_name} ${profile.last_name}: ${error instanceof Error ? error.message : 'Unknown error'}`,
@@ -197,22 +212,25 @@ export async function POST() {
 
     const message = `Synced ${successCount} customers successfully`;
     let fullMessage = message;
-    
+
     if (errorCount > 0) {
       fullMessage += `, ${errorCount} failed`;
     }
-    
+
     if (duplicates.length > 0) {
       fullMessage += `, ${duplicates.length} duplicates found`;
     }
 
-    return NextResponse.json({
-      message: fullMessage,
-      success: successCount,
-      errors: errorCount,
-      duplicates: duplicates.length > 0 ? duplicates : undefined,
-      details: errors.length > 0 ? errors : undefined,
-    }, { status: errorCount > 0 && successCount === 0 ? 500 : 200 });
+    return NextResponse.json(
+      {
+        message: fullMessage,
+        success: successCount,
+        errors: errorCount,
+        duplicates: duplicates.length > 0 ? duplicates : undefined,
+        details: errors.length > 0 ? errors : undefined,
+      },
+      { status: errorCount > 0 && successCount === 0 ? 500 : 200 },
+    );
   } catch (error) {
     console.error('QuickBooks sync error:', error);
     return NextResponse.json(

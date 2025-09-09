@@ -34,7 +34,7 @@ export async function GET() {
       profilesWithQbId: withQbId || 0,
       profilesWithoutQbId: withoutQbId || 0,
       totalProfiles: (withQbId || 0) + (withoutQbId || 0),
-      examples: examples || []
+      examples: examples || [],
     });
   } catch (error) {
     console.error('QuickBooks check error:', error);

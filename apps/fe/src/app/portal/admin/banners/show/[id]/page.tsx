@@ -1,8 +1,8 @@
 'use client';
 
+import { useShow } from '@refinedev/core';
 import { Anchor, Badge, Stack, Text } from '@mantine/core';
 import { Show, TextField } from '@/components/admin';
-import { useShow } from '@refinedev/core';
 
 interface Banner {
   id: number;
@@ -31,14 +31,14 @@ export default function BannerShow() {
             </Text>
             <TextField value={record.id} />
           </div>
-          
+
           <div>
             <Text size="sm" fw={500} mb={4}>
               Title
             </Text>
             <TextField value={record.title} />
           </div>
-          
+
           <div>
             <Text size="sm" fw={500} mb={4}>
               Description
@@ -51,7 +51,7 @@ export default function BannerShow() {
               </Text>
             )}
           </div>
-          
+
           <div>
             <Text size="sm" fw={500} mb={4}>
               Status
@@ -60,7 +60,7 @@ export default function BannerShow() {
               {record.is_active ? 'Active' : 'Inactive'}
             </Badge>
           </div>
-          
+
           <div>
             <Text size="sm" fw={500} mb={4}>
               Call to Action
@@ -83,14 +83,14 @@ export default function BannerShow() {
               </Text>
             )}
           </div>
-          
+
           <div>
             <Text size="sm" fw={500} mb={4}>
               Created At
             </Text>
             <TextField value={new Date(record.created_at).toLocaleString()} />
           </div>
-          
+
           <div>
             <Text size="sm" fw={500} mb={4}>
               Updated At

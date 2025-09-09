@@ -1,20 +1,19 @@
 'use client';
 
 import { useState } from 'react';
+import { FaBus, FaCheckCircle } from 'react-icons/fa';
 import {
+  Alert,
   Button,
   Container,
   Divider,
   Flex,
   Text,
-  TextInput,
   Textarea,
+  TextInput,
   Title,
-  Alert,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { FaBus } from 'react-icons/fa';
-import { FaCheckCircle } from 'react-icons/fa';
 import { ContactInfo } from '@/components/ContactInfo/ContactInfo';
 import { DnwTitle } from '@/components/DnwTitle';
 import { Footer } from '@/components/Footer/Footer';
@@ -51,10 +50,12 @@ export const ChartersPage = () => {
         if (!value) return 'Phone number is required';
         const phoneRegex = /^[\d\s\-\(\)\+]+$/;
         if (!phoneRegex.test(value)) return 'Invalid phone number';
-        if (value.replace(/\D/g, '').length < 10) return 'Phone number must be at least 10 digits';
+        if (value.replace(/\D/g, '').length < 10)
+          return 'Phone number must be at least 10 digits';
         return null;
       },
-      details: (value) => (!value ? 'Please provide details about your charter needs' : null),
+      details: (value) =>
+        !value ? 'Please provide details about your charter needs' : null,
     },
   });
 
@@ -79,7 +80,9 @@ export const ChartersPage = () => {
       form.reset();
     } catch (error) {
       console.error('Error submitting charter inquiry:', error);
-      setSubmitError('Failed to submit your inquiry. Please try again or call us directly.');
+      setSubmitError(
+        'Failed to submit your inquiry. Please try again or call us directly.',
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -94,13 +97,15 @@ export const ChartersPage = () => {
           <DnwTitle className={classes.chartersTitle}>
             Book a Charter with Darchei Noam Ways
           </DnwTitle>
-          
+
           <Text className={classes.chartersSubtitle}>
-            Looking for safe, reliable transportation for your next event or trip? DNW is here to help!
+            Looking for safe, reliable transportation for your next event or
+            trip? DNW is here to help!
           </Text>
 
           <Text className={classes.chartersText}>
-            Fill out the form below to request a charter, and a member of our team will get back to you within 1 business day.
+            Fill out the form below to request a charter, and a member of our
+            team will get back to you within 1 business day.
           </Text>
 
           <Text className={classes.urgentText}>
@@ -112,14 +117,15 @@ export const ChartersPage = () => {
           </Text>
         </Container>
       </div>
-      
+
       <div className={classes.chartersSection}>
         <Container className={classes.chartersInner}>
-
           {!isSubmitted ? (
             <>
-
-              <form onSubmit={form.onSubmit(handleSubmit)} className={classes.form}>
+              <form
+                onSubmit={form.onSubmit(handleSubmit)}
+                className={classes.form}
+              >
                 <TextInput
                   label="Name"
                   placeholder="Your full name"
@@ -197,8 +203,9 @@ export const ChartersPage = () => {
                 Thank You for Your Inquiry!
               </Title>
               <Text className={classes.successText}>
-                We&apos;ve received your charter request and sent a confirmation to your email address.
-                A member of our team will review your inquiry and respond with a quote within 1 business day.
+                We&apos;ve received your charter request and sent a confirmation
+                to your email address. A member of our team will review your
+                inquiry and respond with a quote within 1 business day.
               </Text>
               <Button
                 onClick={() => {
@@ -216,7 +223,8 @@ export const ChartersPage = () => {
           )}
 
           <Text className={classes.tagline}>
-            Let us take care of your transportation needs — safely, smoothly, and on time.
+            Let us take care of your transportation needs — safely, smoothly,
+            and on time.
           </Text>
 
           <Divider className={classes.divider} />

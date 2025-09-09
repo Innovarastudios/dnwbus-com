@@ -1,6 +1,12 @@
 'use client';
 
-import { Checkbox, ScrollArea, Stack, Textarea, TextInput } from '@mantine/core';
+import {
+  Checkbox,
+  ScrollArea,
+  Stack,
+  Textarea,
+  TextInput,
+} from '@mantine/core';
 import { Edit } from '@/components/admin';
 import { useForm } from '@/hooks/admin';
 
@@ -17,7 +23,10 @@ export default function BannerEdit() {
 
   return (
     <ScrollArea>
-      <Edit saveButtonProps={saveButtonProps} isLoading={refineCore?.query?.isLoading}>
+      <Edit
+        saveButtonProps={saveButtonProps}
+        isLoading={refineCore?.query?.isLoading}
+      >
         <form>
           <Stack>
             <TextInput

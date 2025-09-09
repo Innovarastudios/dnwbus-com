@@ -26,9 +26,9 @@ export async function POST() {
       );
     }
 
-    return NextResponse.json({ 
+    return NextResponse.json({
       message: `Reset ${count || 0} QuickBooks customer IDs. You can now sync again.`,
-      count: count || 0
+      count: count || 0,
     });
   } catch (error) {
     console.error('QuickBooks reset error:', error);

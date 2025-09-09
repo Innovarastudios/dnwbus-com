@@ -6,5 +6,6 @@ export default function Page() {
 
 export const metadata = {
   title: 'Charter Services | Darchei Noam Ways',
-  description: 'Book safe, reliable charter transportation for your next event or trip with DNW. Professional bus services for schools, groups, and special events in Toronto.',
+  description:
+    'Book safe, reliable charter transportation for your next event or trip with DNW. Professional bus services for schools, groups, and special events in Toronto.',
 };

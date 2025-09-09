@@ -43,16 +43,20 @@ export default function QuickBooksPage() {
   const [organizationId, setOrganizationId] = useState('');
   const [environment, setEnvironment] = useState<string>('sandbox');
   const [saving, setSaving] = useState(false);
-  const [customers, setCustomers] = useState<Array<{
-    id: string;
-    displayName: string;
-    email?: string;
-    phone?: string;
-    createdTime?: string;
-  }>>([]);
+  const [customers, setCustomers] = useState<
+    Array<{
+      id: string;
+      displayName: string;
+      email?: string;
+      phone?: string;
+      createdTime?: string;
+    }>
+  >([]);
   const [loadingCustomers, setLoadingCustomers] = useState(false);
   const [showDuplicatesModal, setShowDuplicatesModal] = useState(false);
-  const [duplicateResolutions, setDuplicateResolutions] = useState<Record<string, string>>({});
+  const [duplicateResolutions, setDuplicateResolutions] = useState<
+    Record<string, string>
+  >({});
 
   useEffect(() => {
     fetchStatus();
@@ -186,7 +190,11 @@ export default function QuickBooksPage() {
   };
 
   const handleReset = async () => {
-    if (!confirm('This will clear all QuickBooks customer IDs from your database. You will need to sync again. Continue?')) {
+    if (
+      !confirm(
+        'This will clear all QuickBooks customer IDs from your database. You will need to sync again. Continue?',
+      )
+    ) {
       return;
     }
 
@@ -257,7 +265,7 @@ export default function QuickBooksPage() {
     try {
       const response = await fetch('/api/admin/quickbooks/customers');
       const data = await response.json();
-      
+
       if (response.ok) {
         setCustomers(data.customers || []);
         notifications.show({
@@ -287,14 +295,14 @@ export default function QuickBooksPage() {
     try {
       const response = await fetch('/api/admin/quickbooks/check');
       const data = await response.json();
-      
+
       if (response.ok) {
         notifications.show({
           title: 'Sync Status',
           message: `${data.profilesWithQbId} profiles synced, ${data.profilesWithoutQbId} not synced (Total: ${data.totalProfiles})`,
           color: 'blue',
         });
-        
+
         if (data.examples.length > 0) {
           console.log('Example synced profiles:', data.examples);
         }
@@ -309,10 +317,12 @@ export default function QuickBooksPage() {
   };
 
   const handleResolveDuplicates = async () => {
-    const resolutions = Object.entries(duplicateResolutions).map(([profileId, newName]) => ({
-      profileId,
-      newName,
-    }));
+    const resolutions = Object.entries(duplicateResolutions).map(
+      ([profileId, newName]) => ({
+        profileId,
+        newName,
+      }),
+    );
 
     try {
       const response = await fetch('/api/admin/quickbooks/resolve-duplicates', {
@@ -365,17 +375,20 @@ export default function QuickBooksPage() {
           message: data.message || 'Sync completed successfully',
           duplicates: data.duplicates,
         });
-        
+
         if (data.duplicates && data.duplicates.length > 0) {
           // Initialize resolutions with suggested names
           const initialResolutions: Record<string, string> = {};
-          data.duplicates.forEach((dup: {
-            profileId: string;
-            originalName: string;
-            email: string;
-          }) => {
-            initialResolutions[dup.profileId] = `${dup.originalName} (${dup.email})`;
-          });
+          data.duplicates.forEach(
+            (dup: {
+              profileId: string;
+              originalName: string;
+              email: string;
+            }) => {
+              initialResolutions[dup.profileId] =
+                `${dup.originalName} (${dup.email})`;
+            },
+          );
           setDuplicateResolutions(initialResolutions);
           setShowDuplicatesModal(true);
         }
@@ -562,7 +575,8 @@ export default function QuickBooksPage() {
                               <Paper key={customer.id} p="xs" withBorder>
                                 <Text size="sm">{customer.displayName}</Text>
                                 <Text size="xs" c="dimmed">
-                                  {customer.email || 'No email'} | ID: {customer.id}
+                                  {customer.email || 'No email'} | ID:{' '}
+                                  {customer.id}
                                 </Text>
                               </Paper>
                             ))}
@@ -591,10 +605,11 @@ export default function QuickBooksPage() {
       >
         <Stack gap="md">
           <Text size="sm" c="dimmed">
-            The following customers already exist in QuickBooks with the same name. 
-            Please provide unique names for each duplicate you want to create.
+            The following customers already exist in QuickBooks with the same
+            name. Please provide unique names for each duplicate you want to
+            create.
           </Text>
-          
+
           {syncResult?.duplicates?.map((dup) => (
             <div key={dup.profileId}>
               <Text size="sm" fw={500} mb="xs">
@@ -603,21 +618,28 @@ export default function QuickBooksPage() {
               <TextInput
                 placeholder="Enter a unique name for this customer"
                 value={duplicateResolutions[dup.profileId] || ''}
-                onChange={(e) => setDuplicateResolutions({
-                  ...duplicateResolutions,
-                  [dup.profileId]: e.currentTarget.value,
-                })}
+                onChange={(e) =>
+                  setDuplicateResolutions({
+                    ...duplicateResolutions,
+                    [dup.profileId]: e.currentTarget.value,
+                  })
+                }
               />
             </div>
           ))}
-          
+
           <Group justify="flex-end" mt="md">
-            <Button variant="outline" onClick={() => setShowDuplicatesModal(false)}>
+            <Button
+              variant="outline"
+              onClick={() => setShowDuplicatesModal(false)}
+            >
               Cancel
             </Button>
-            <Button 
+            <Button
               onClick={handleResolveDuplicates}
-              disabled={Object.values(duplicateResolutions).some(name => !name.trim())}
+              disabled={Object.values(duplicateResolutions).some(
+                (name) => !name.trim(),
+              )}
             >
               Create with New Names
             </Button>

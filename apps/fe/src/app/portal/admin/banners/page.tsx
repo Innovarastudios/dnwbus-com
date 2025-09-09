@@ -2,7 +2,15 @@
 
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
-import { Group, Pagination, ScrollArea, Table, Badge, Text, Anchor } from '@mantine/core';
+import {
+  Anchor,
+  Badge,
+  Group,
+  Pagination,
+  ScrollArea,
+  Table,
+  Text,
+} from '@mantine/core';
 import { DeleteButton, EditButton, List, ShowButton } from '@/components/admin';
 
 interface Banner {

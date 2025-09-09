@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
 import { checkAdmin } from '@/lib/auth/utils';
 import { createQuickBooksClient } from '@/lib/quickbooks/client';
+import type {
+  QuickBooksCustomer,
+  QuickBooksError,
+  QuickBooksQueryResponse,
+} from '@/lib/quickbooks/types';
 import { clientFromServerContext } from '@/lib/supabase/server';
-import type { QuickBooksError, QuickBooksQueryResponse, QuickBooksCustomer } from '@/lib/quickbooks/types';
 
 export async function GET(): Promise<Response> {
   try {
@@ -39,28 +43,32 @@ export async function GET(): Promise<Response> {
         (err: QuickBooksError | null, customers: QuickBooksQueryResponse) => {
           if (err) {
             console.error('QuickBooks error:', err);
-            resolve(NextResponse.json(
-              { error: 'Failed to fetch customers from QuickBooks' },
-              { status: 500 }
-            ));
+            resolve(
+              NextResponse.json(
+                { error: 'Failed to fetch customers from QuickBooks' },
+                { status: 500 },
+              ),
+            );
             return;
           }
 
           const customerList = customers?.QueryResponse?.Customer || [];
-          
-          resolve(NextResponse.json({
-            count: customerList.length,
-            customers: customerList.map((c: QuickBooksCustomer) => ({
-              id: c.Id,
-              displayName: c.DisplayName,
-              email: c.PrimaryEmailAddr?.Address,
-              phone: c.PrimaryPhone?.FreeFormNumber,
-              createdTime: c.MetaData?.CreateTime,
-            })),
-            companyId: settings.company_id,
-            environment: settings.environment,
-          }));
-        }
+
+          resolve(
+            NextResponse.json({
+              count: customerList.length,
+              customers: customerList.map((c: QuickBooksCustomer) => ({
+                id: c.Id,
+                displayName: c.DisplayName,
+                email: c.PrimaryEmailAddr?.Address,
+                phone: c.PrimaryPhone?.FreeFormNumber,
+                createdTime: c.MetaData?.CreateTime,
+              })),
+              companyId: settings.company_id,
+              environment: settings.environment,
+            }),
+          );
+        },
       );
     });
   } catch (error) {

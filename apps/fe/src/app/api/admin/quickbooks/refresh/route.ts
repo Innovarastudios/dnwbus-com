@@ -28,8 +28,9 @@ export async function POST() {
     }
 
     // Prepare token refresh request
-    const tokenUrl = 'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer';
-    
+    const tokenUrl =
+      'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer';
+
     const params = new URLSearchParams({
       grant_type: 'refresh_token',
       refresh_token: settings.refresh_token,
@@ -38,9 +39,9 @@ export async function POST() {
     const response = await fetch(tokenUrl, {
       method: 'POST',
       headers: {
-        'Accept': 'application/json',
+        Accept: 'application/json',
         'Content-Type': 'application/x-www-form-urlencoded',
-        'Authorization': `Basic ${Buffer.from(`${process.env.QB_CLIENT_ID}:${process.env.QB_CLIENT_SECRET}`).toString('base64')}`,
+        Authorization: `Basic ${Buffer.from(`${process.env.QB_CLIENT_ID}:${process.env.QB_CLIENT_SECRET}`).toString('base64')}`,
       },
       body: params.toString(),
     });
@@ -73,7 +74,7 @@ export async function POST() {
       );
     }
 
-    return NextResponse.json({ 
+    return NextResponse.json({
       message: 'Token refreshed successfully',
       expiresIn: data.expires_in,
     });

@@ -25,7 +25,10 @@ export async function POST(request: Request) {
     const { resolutions } = body;
 
     if (!resolutions || resolutions.length === 0) {
-      return NextResponse.json({ error: 'No resolutions provided' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'No resolutions provided' },
+        { status: 400 },
+      );
     }
 
     const supabase = await clientFromServerContext();
@@ -52,7 +55,9 @@ export async function POST(request: Request) {
     } catch (clientError) {
       console.error('Error creating QuickBooks client:', clientError);
       return NextResponse.json(
-        { error: `Failed to create QuickBooks client: ${clientError instanceof Error ? clientError.message : 'Unknown error'}` },
+        {
+          error: `Failed to create QuickBooks client: ${clientError instanceof Error ? clientError.message : 'Unknown error'}`,
+        },
         { status: 500 },
       );
     }
@@ -80,9 +85,9 @@ export async function POST(request: Request) {
         const { data: emailData } = await supabase
           .rpc('get_user_email', { user_id: profile.id })
           .single();
-        
+
         const email = (emailData as { email?: string })?.email;
-        
+
         if (!email) {
           errorCount++;
           errors.push(`No email found for ${resolution.newName}`);
@@ -100,7 +105,7 @@ export async function POST(request: Request) {
         // Prepare parent data with the new name
         const [firstName, ...lastNameParts] = resolution.newName.split(' ');
         const lastName = lastNameParts.join(' ');
-        
+
         const parentData = {
           email: email,
           first_name: firstName || profile.first_name,
@@ -129,15 +134,16 @@ export async function POST(request: Request) {
         errors.push(
           `Failed to create ${resolution.newName}: ${error instanceof Error ? error.message : 'Unknown error'}`,
         );
-        console.error(`Error resolving duplicate for profile ${resolution.profileId}:`, error);
+        console.error(
+          `Error resolving duplicate for profile ${resolution.profileId}:`,
+          error,
+        );
       }
     }
 
     const message = `Resolved ${successCount} duplicates successfully`;
     const fullMessage =
-      errorCount > 0
-        ? `${message}, ${errorCount} failed.`
-        : message;
+      errorCount > 0 ? `${message}, ${errorCount} failed.` : message;
 
     return NextResponse.json({
       message: fullMessage,

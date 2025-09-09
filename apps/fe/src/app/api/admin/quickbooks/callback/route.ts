@@ -64,7 +64,8 @@ export async function GET(request: Request) {
 
     // Exchange code for tokens
     // Both sandbox and production use the same OAuth token endpoint
-    const tokenUrl = 'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer';
+    const tokenUrl =
+      'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer';
 
     const tokenResponse = await fetch(tokenUrl, {
       method: 'POST',
@@ -90,7 +91,9 @@ export async function GET(request: Request) {
         statusText: tokenResponse.statusText,
         tokens,
         tokenUrl,
-        redirectUri: config.quickbooks.redirectUri || `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/api/admin/quickbooks/callback`
+        redirectUri:
+          config.quickbooks.redirectUri ||
+          `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/api/admin/quickbooks/callback`,
       });
       return new Response(
         `
