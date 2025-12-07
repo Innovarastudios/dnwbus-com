@@ -50,7 +50,6 @@ export const ShowButton: React.FC<ShowButtonProps> = ({
 
   return (
     <Anchor
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       component={LinkComponent as any}
       to={to}
       replace={false}

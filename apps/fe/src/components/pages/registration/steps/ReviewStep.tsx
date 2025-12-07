@@ -40,6 +40,7 @@ export function ReviewStep({
 
         // Base price
         if (routeOption) {
+          // eslint-disable-next-line react-hooks/immutability
           baseTotal = baseTotal.add(routeOption.price);
           childTotal = childTotal.add(routeOption.price);
 

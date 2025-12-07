@@ -30,6 +30,7 @@ export const ErrorComponent: React.FC<RefineErrorPageProps> = () => {
 
   useEffect(() => {
     if (resource && action) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setErrorMessage(
         translate(
           'pages.error.info',

@@ -16,7 +16,6 @@ import {
 } from './components';
 
 export type FormPropsType<T> = UseFormInput<T> & {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   onSubmit?: (values: any) => void;
 };
 

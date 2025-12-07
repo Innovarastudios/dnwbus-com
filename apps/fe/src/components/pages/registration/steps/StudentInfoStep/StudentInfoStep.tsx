@@ -61,6 +61,7 @@ export function StudentInfoStep({
       // New child was added, scroll to the last slide
       const lastIndex = value.length - 1;
       embla.scrollTo(lastIndex);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveChild(lastIndex);
     }
     prevLengthRef.current = value.length;

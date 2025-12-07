@@ -1,22 +1,24 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Box, Button, Stack, Text } from '@mantine/core';
 import { layoutStyles } from '@/components/admin/pages/auth/components/styles';
 import { DnwTitle } from '@/components/DnwTitle';
-import noData from './images/no-data.svg';
-import inProgress from './images/progress.svg';
 
-export enum IllustrationType {
-  NoData = 'NoData',
-  InProgress = 'InProgress',
-}
+export type IllustrationType = 'NoData' | 'InProgress';
 
-function illustrationByType(type: IllustrationType) {
+export const IllustrationTypes = {
+  NoData: 'NoData' as const,
+  InProgress: 'InProgress' as const,
+};
+
+function illustrationByType(type: IllustrationType): string {
   switch (type) {
-    case IllustrationType.NoData:
-      return noData;
-    case IllustrationType.InProgress:
-      return inProgress;
+    case 'NoData':
+      return '/images/empty-state/no-data.svg';
+    case 'InProgress':
+      return '/images/empty-state/progress.svg';
   }
 }
 

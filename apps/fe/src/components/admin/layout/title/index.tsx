@@ -15,10 +15,11 @@ export const AdminTitle: React.FC<RefineLayoutThemedTitleProps> = ({
     typeof iconFromProps === 'undefined' ? defaultIcon : iconFromProps;
   const text =
     typeof textFromProps === 'undefined' ? defaultText : textFromProps;
-  const Link = useLink();
+  const LinkComponent = useLink();
 
   return (
-    <Link to="/" style={{ all: 'unset' }}>
+    // eslint-disable-next-line react-hooks/static-components
+    <LinkComponent to="/" style={{ all: 'unset' }}>
       <Center
         style={{
           cursor: 'pointer',
@@ -38,6 +39,6 @@ export const AdminTitle: React.FC<RefineLayoutThemedTitleProps> = ({
           </Text>
         )}
       </Center>
-    </Link>
+    </LinkComponent>
   );
 };

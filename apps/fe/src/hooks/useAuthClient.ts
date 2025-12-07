@@ -17,6 +17,7 @@ export function useAuthClient() {
       typeof window !== 'undefined' &&
       window.__STORYBOOK_AUTH_CLIENT_MOCK__
     ) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setAuthClient(window.__STORYBOOK_AUTH_CLIENT_MOCK__);
       return;
     }

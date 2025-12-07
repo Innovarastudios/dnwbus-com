@@ -4,6 +4,8 @@ import { PortalHeader } from '@/components/PortalHeader/PortalHeader';
 import { getAuthServiceFactory } from '@/lib/auth/server';
 import { getActiveBanner } from '@/lib/banner';
 
+export const dynamic = 'force-dynamic';
+
 export default async function PortalLayout({
   children,
 }: {

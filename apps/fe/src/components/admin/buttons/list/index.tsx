@@ -47,7 +47,6 @@ export const ListButton: React.FC<ListButtonProps> = ({
 
   return (
     <Anchor
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       component={LinkComponent as any}
       to={to}
       replace={false}

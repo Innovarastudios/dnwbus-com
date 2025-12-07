@@ -1,9 +1,6 @@
 import { formatRelative } from 'date-fns';
 import { Button, Container, Paper, Stack, Text } from '@mantine/core';
-import {
-  EmptyState,
-  IllustrationType,
-} from '@/components/EmptyState/EmptyState';
+import { EmptyState } from '@/components/EmptyState/EmptyState';
 import { checkAuth } from '@/lib/auth/utils';
 import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
 import { RegistrationFormRepository } from '@/lib/registration/registration';
@@ -27,7 +24,7 @@ export default async function Page() {
         description="Please log in to view your registrations."
         buttonText="Log In"
         buttonHref="/login"
-        illustrationType={IllustrationType.NoData}
+        illustrationType="NoData"
       />
     );
   }
@@ -46,7 +43,7 @@ export default async function Page() {
         description="You haven't registered yet for the 2025-2026 school year. Once you register, you'll be able to view and manage your registration here."
         buttonText="Register Now"
         buttonHref="/portal/register"
-        illustrationType={IllustrationType.NoData}
+        illustrationType="NoData"
       />
     );
   }
@@ -58,7 +55,7 @@ export default async function Page() {
         description="You've started your registration for the 2025-2026 school year, but haven't finished it yet. You can continue where you left off by clicking the button below."
         buttonText="Continue Registration"
         buttonHref={`/portal/register`}
-        illustrationType={IllustrationType.InProgress}
+        illustrationType="InProgress"
       />
     );
   }
