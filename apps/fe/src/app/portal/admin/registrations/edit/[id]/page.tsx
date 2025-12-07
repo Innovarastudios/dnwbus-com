@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import type { HttpError } from '@refinedev/core';
 import { useList } from '@refinedev/core';
 import {
+  ActionIcon,
   Button,
   Checkbox,
   Group,
@@ -16,6 +17,7 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
+import { FaPlus, FaTrash } from 'react-icons/fa';
 import { Edit } from '@/components/admin';
 import { useForm } from '@/hooks/admin';
 import { notifications } from '@mantine/notifications';
@@ -122,6 +124,26 @@ export default function EditRegistration() {
       ...updatedStudents[studentIndex],
       [field]: value,
     };
+    setFieldValue('students', updatedStudents);
+  };
+
+  const handleAddStudent = () => {
+    const newStudent: IStudentAdminView = {
+      id: -Date.now(), // Negative ID to indicate new student
+      name: '',
+      age: 5,
+      grade: 'Kindergarten',
+      school_name: schools[0]?.name || '',
+      route_option_name: routeOptions[0]?.name || '',
+      door_to_door_requested: false,
+      door_to_door_pickup_address: '',
+    };
+    setFieldValue('students', [...(values.students || []), newStudent]);
+  };
+
+  const handleRemoveStudent = (studentIndex: number) => {
+    const updatedStudents = [...(values.students || [])];
+    updatedStudents.splice(studentIndex, 1);
     setFieldValue('students', updatedStudents);
   };
 
@@ -258,7 +280,17 @@ export default function EditRegistration() {
                 p="md"
                 style={{ border: '1px solid #e0e0e0', borderRadius: '8px' }}
               >
-                <Title order={5}>Student {index + 1}</Title>
+                <Group justify="space-between">
+                  <Title order={5}>Student {index + 1}</Title>
+                  <ActionIcon
+                    color="red"
+                    variant="subtle"
+                    onClick={() => handleRemoveStudent(index)}
+                    title="Remove student"
+                  >
+                    <FaTrash size={14} />
+                  </ActionIcon>
+                </Group>
                 <TextInput
                   label="Name"
                   value={student.name}
@@ -344,6 +376,14 @@ export default function EditRegistration() {
                 )}
               </Stack>
             ))}
+
+            <Button
+              variant="light"
+              leftSection={<FaPlus size={14} />}
+              onClick={handleAddStudent}
+            >
+              Add Student
+            </Button>
 
             <Group mt="md">
               <Button

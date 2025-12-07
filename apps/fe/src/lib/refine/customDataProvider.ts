@@ -194,8 +194,38 @@ export const customDataProvider = (
             if (regFormError) throw regFormError;
           }
 
-          // Update students if provided
+          // Handle students: create, update, and delete
           if (students && Array.isArray(students)) {
+            // Get existing student IDs for this registration
+            const { data: existingStudents, error: existingStudentsError } =
+              await supabaseClient
+                .from('students')
+                .select('id')
+                .eq('registration_form_id', id);
+
+            if (existingStudentsError) throw existingStudentsError;
+
+            const existingStudentIds = new Set(
+              (existingStudents || []).map((s) => s.id)
+            );
+            const newStudentIds = new Set(
+              students.filter((s) => s.id > 0).map((s) => s.id)
+            );
+
+            // Delete students that are no longer in the list
+            const studentsToDelete = [...existingStudentIds].filter(
+              (id) => !newStudentIds.has(id)
+            );
+            if (studentsToDelete.length > 0) {
+              const { error: deleteError } = await supabaseClient
+                .from('students')
+                .delete()
+                .in('id', studentsToDelete);
+
+              if (deleteError) throw deleteError;
+            }
+
+            // Process each student
             for (const student of students) {
               // Get school and route option IDs from names
               let schoolId = student.school_id;
@@ -219,31 +249,52 @@ export const customDataProvider = (
                 routeOptionId = routeData?.id;
               }
 
-              const studentUpdate: {
-                name: string;
-                age: number;
-                grade: string;
-                requested_door_to_door: boolean;
-                door_to_door_pickup_address?: string;
-                school_id?: string;
-                route_option_id?: string;
-              } = {
-                name: student.name,
-                age: student.age,
-                grade: student.grade,
-                requested_door_to_door: student.door_to_door_requested,
-                door_to_door_pickup_address: student.door_to_door_pickup_address,
-              };
+              if (student.id < 0) {
+                // New student - insert
+                const { error: insertError } = await supabaseClient
+                  .from('students')
+                  .insert({
+                    registration_form_id: id,
+                    name: student.name,
+                    age: student.age,
+                    grade: student.grade,
+                    school_id: schoolId,
+                    route_option_id: routeOptionId,
+                    requested_door_to_door: student.door_to_door_requested,
+                    door_to_door_pickup_address:
+                      student.door_to_door_pickup_address,
+                  });
 
-              if (schoolId) studentUpdate.school_id = schoolId;
-              if (routeOptionId) studentUpdate.route_option_id = routeOptionId;
+                if (insertError) throw insertError;
+              } else {
+                // Existing student - update
+                const studentUpdate: {
+                  name: string;
+                  age: number;
+                  grade: string;
+                  requested_door_to_door: boolean;
+                  door_to_door_pickup_address?: string;
+                  school_id?: string;
+                  route_option_id?: string;
+                } = {
+                  name: student.name,
+                  age: student.age,
+                  grade: student.grade,
+                  requested_door_to_door: student.door_to_door_requested,
+                  door_to_door_pickup_address:
+                    student.door_to_door_pickup_address,
+                };
 
-              const { error: studentError } = await supabaseClient
-                .from('students')
-                .update(studentUpdate)
-                .eq('id', student.id);
+                if (schoolId) studentUpdate.school_id = schoolId;
+                if (routeOptionId) studentUpdate.route_option_id = routeOptionId;
 
-              if (studentError) throw studentError;
+                const { error: studentError } = await supabaseClient
+                  .from('students')
+                  .update(studentUpdate)
+                  .eq('id', student.id);
+
+                if (studentError) throw studentError;
+              }
             }
           }
 
