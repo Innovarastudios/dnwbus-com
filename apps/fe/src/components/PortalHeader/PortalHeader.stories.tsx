@@ -17,7 +17,7 @@ const mockAuthClient: AuthClient = {
 
 // Set up global mock for auth client
 if (typeof window !== 'undefined') {
-  (window as any).__STORYBOOK_AUTH_CLIENT_MOCK__ = mockAuthClient;
+  window.__STORYBOOK_AUTH_CLIENT_MOCK__ = mockAuthClient;
 }
 
 const meta = {
