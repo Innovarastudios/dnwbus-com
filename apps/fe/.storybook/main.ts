@@ -13,6 +13,11 @@ const config: StorybookConfig = {
   viteFinal: async (config) => {
     return mergeConfig(config, {
       plugins: [tsconfigPaths()],
+      define: {
+        'process.env.CHROMATIC': JSON.stringify(process.env.CHROMATIC),
+        'process.env.STORYBOOK': JSON.stringify(process.env.STORYBOOK),
+        'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
+      },
     });
   },
 };
