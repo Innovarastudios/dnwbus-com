@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { Money } from 'ts-money';
@@ -198,12 +199,45 @@ export const DoorToDoorStudentFeeOnly: Story = {
   },
 };
 
+// Interactive story with state management
+const InteractiveWrapper = () => {
+  const [child, setChild] = useState<ChildInfo>({
+    name: 'Test Student',
+    grade: StudentGrade.Grade3,
+    age: 8,
+  });
+
+  const school = mockSchools.find((s) => s.id === child.school_id);
+  const routeOptions = child.school_id
+    ? mockRouteOptionsBySchool[child.school_id]
+    : [];
+  const routeOption = routeOptions.find((r) => r.id === child.route_option_id);
+
+  const handleChildChange = (idx: number, updates: Partial<ChildInfo>) => {
+    setChild((prev) => ({ ...prev, ...updates }));
+  };
+
+  return (
+    <ChildInfoView
+      length={1}
+      school={school}
+      routeOption={routeOption}
+      routeOptions={routeOptions}
+      handleChildChange={handleChildChange}
+      handleRemoveChild={fn()}
+      schools={mockSchools}
+      routeOptionsBySchool={mockRouteOptionsBySchool}
+      child={child}
+      idx={0}
+    />
+  );
+};
+
 export const RouteOptionSelectionInteraction: Story = {
-  args: {
-    ...Default.args,
-  },
+  render: () => <InteractiveWrapper />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const body = within(document.body);
 
     // Initially, should show the empty state
     const emptyState = canvas.getByText('No route options available yet');
@@ -213,8 +247,8 @@ export const RouteOptionSelectionInteraction: Story = {
     const schoolSelect = canvas.getByLabelText('School');
     await userEvent.click(schoolSelect);
 
-    // Select the first school from dropdown
-    const schoolOption = await canvas.findByText('Bais Yaakov Elementary');
+    // Select the first school from dropdown (Mantine renders dropdowns in a portal)
+    const schoolOption = await body.findByText('Bais Yaakov Elementary');
     await userEvent.click(schoolOption);
 
     // Wait for state update

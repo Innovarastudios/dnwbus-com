@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { type CSSProperties } from 'react';
 import Link from 'next/link';
 import { CanAccess, useMenu, type ITreeMenu } from '@refinedev/core';

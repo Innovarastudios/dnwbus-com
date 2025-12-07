@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkAuthInMiddleware } from '@/lib/auth/middleware';
 
-export async function middleware(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   // Create a response object that we'll modify
   const response = NextResponse.next({
     request: {

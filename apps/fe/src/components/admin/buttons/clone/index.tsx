@@ -51,7 +51,6 @@ export const CloneButton: React.FC<CloneButtonProps> = ({
 
   return (
     <Anchor
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       component={LinkComponent as any}
       to={to}
       replace={false}

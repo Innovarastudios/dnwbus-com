@@ -39,6 +39,7 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(
     // Update display value when prop value changes (and not focused)
     useEffect(() => {
       if (!isFocused) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setDisplayValue(formatMoney(value));
       }
     }, [value, isFocused]);

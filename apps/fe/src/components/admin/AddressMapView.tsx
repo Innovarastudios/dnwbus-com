@@ -21,6 +21,28 @@ interface AddressMapViewProps {
   googleMapsApiKey: string;
 }
 
+const formatAddressDisplay = (address: AddressData) => {
+  const parts = [
+    address.address_line1,
+    address.address_line2,
+    address.city,
+    address.state,
+    address.zip,
+  ].filter(Boolean);
+  return parts.join(', ');
+};
+
+const formatAddressLabel = (address: AddressData) => {
+  const typeLabels: Record<string, string> = {
+    primary: 'Primary Address',
+    billing: 'Billing Address',
+    alternate: 'Alternate Address',
+    pickup: 'Pickup Address',
+    'drop-off': 'Drop-off Address',
+  };
+  return typeLabels[address.address_type || ''] || 'Address';
+};
+
 export function AddressMapView({
   addresses,
   googleMapsApiKey,
@@ -112,28 +134,6 @@ export function AddressMapView({
       // Cleanup if needed
     };
   }, [addresses, googleMapsApiKey]);
-
-  const formatAddressDisplay = (address: AddressData) => {
-    const parts = [
-      address.address_line1,
-      address.address_line2,
-      address.city,
-      address.state,
-      address.zip,
-    ].filter(Boolean);
-    return parts.join(', ');
-  };
-
-  const formatAddressLabel = (address: AddressData) => {
-    const typeLabels: Record<string, string> = {
-      primary: 'Primary Address',
-      billing: 'Billing Address',
-      alternate: 'Alternate Address',
-      pickup: 'Pickup Address',
-      'drop-off': 'Drop-off Address',
-    };
-    return typeLabels[address.address_type || ''] || 'Address';
-  };
 
   if (addresses.length === 0) {
     return (

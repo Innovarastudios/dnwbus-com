@@ -83,6 +83,7 @@ export function TermsConsent({
   const [scrolled, setScrolled] = useState(false);
   const section = SECTION_CONTENT[activeSection];
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setScrolled(false);
   }, [activeSection]);
 
