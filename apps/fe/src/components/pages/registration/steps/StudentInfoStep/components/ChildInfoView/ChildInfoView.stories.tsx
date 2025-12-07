@@ -1,10 +1,10 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { Money } from 'ts-money';
 import { StudentGrade } from '@/lib/registration/interfaces';
 import { ChildInfo, RouteOption, SchoolOption } from '../../StudentInfoStep';
 import { ChildInfoView } from './ChildInfoView';
-import { useState } from 'react';
 
 const meta = {
   component: ChildInfoView,
