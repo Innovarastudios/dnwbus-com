@@ -198,7 +198,7 @@ export function RegistrationCostBreakdown({
                   {name}
                 </Text>
                 <Text c="green">
-                  -<MoneyView value={amount} />
+                  -<MoneyView value={amount} span />
                 </Text>
               </Group>
             ))}
@@ -228,7 +228,7 @@ export function RegistrationCostBreakdown({
             Total
           </Text>
           <Text size="lg" fw={700} c="green">
-            <MoneyView value={grandTotal} />
+            <MoneyView value={grandTotal} span />
           </Text>
         </Group>
 

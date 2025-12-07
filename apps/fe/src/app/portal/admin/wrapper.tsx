@@ -24,6 +24,7 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
           options: { label: 'Registrations' },
           list: '/portal/admin/registrations',
           show: '/portal/admin/registrations/show/:id',
+          edit: '/portal/admin/registrations/edit/:id',
         },
         {
           name: 'schools',
