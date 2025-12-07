@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { HttpError } from '@refinedev/core';
 import { useList } from '@refinedev/core';
+import { FaPlus, FaTrash } from 'react-icons/fa';
 import {
   ActionIcon,
   Button,
@@ -17,11 +18,13 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
-import { FaPlus, FaTrash } from 'react-icons/fa';
+import { notifications } from '@mantine/notifications';
 import { Edit } from '@/components/admin';
 import { useForm } from '@/hooks/admin';
-import { notifications } from '@mantine/notifications';
-import { IRegistrationAdminView, IStudentAdminView } from '@/types/registration';
+import {
+  IRegistrationAdminView,
+  IStudentAdminView,
+} from '@/types/registration';
 
 interface RouteOptionData {
   id: string | number;
@@ -35,7 +38,6 @@ interface SchoolData {
   id: string | number;
   name: string;
 }
-
 
 const STUDENT_GRADES = [
   { value: 'Kindergarten', label: 'Kindergarten' },
@@ -101,7 +103,12 @@ export default function EditRegistration() {
   // Fallback: parse first/last name from full name if they're empty
   useEffect(() => {
     const data = refineCore.query?.data?.data;
-    if (data && data.parent_full_name && !data.parent_first_name && !data.parent_last_name) {
+    if (
+      data &&
+      data.parent_full_name &&
+      !data.parent_first_name &&
+      !data.parent_last_name
+    ) {
       const nameParts = data.parent_full_name.trim().split(' ');
       if (nameParts.length >= 2) {
         const firstName = nameParts[0];
@@ -117,7 +124,7 @@ export default function EditRegistration() {
   const handleStudentFieldChange = (
     studentIndex: number,
     field: keyof IStudentAdminView,
-    value: string | number | boolean | null
+    value: string | number | boolean | null,
   ) => {
     const updatedStudents = [...(values.students || [])];
     updatedStudents[studentIndex] = {
@@ -154,16 +161,16 @@ export default function EditRegistration() {
       // 1. profiles table for parent info
       // 2. registration_forms table for submission status
       // 3. students table for each student's data
-      
+
       // For now, we'll use the custom save logic
       await saveButtonProps.onClick?.(e);
-      
+
       notifications.show({
         title: 'Success',
         message: 'Registration updated successfully',
         color: 'green',
       });
-      
+
       router.push(`/portal/admin/registrations/show/${values.id}`);
     } catch {
       notifications.show({
@@ -195,14 +202,20 @@ export default function EditRegistration() {
             {/* Debug output */}
             <details>
               <summary>Debug Data</summary>
-              <pre style={{ fontSize: '12px', overflow: 'auto', maxHeight: '300px' }}>
+              <pre
+                style={{
+                  fontSize: '12px',
+                  overflow: 'auto',
+                  maxHeight: '300px',
+                }}
+              >
                 {JSON.stringify(
                   {
                     queryData: refineCore.query?.data?.data,
                     formValues: values,
                   },
                   null,
-                  2
+                  2,
                 )}
               </pre>
             </details>
@@ -245,7 +258,9 @@ export default function EditRegistration() {
                 onChange={(event) =>
                   setFieldValue(
                     'submitted_at',
-                    event.currentTarget.checked ? new Date().toISOString() : null
+                    event.currentTarget.checked
+                      ? new Date().toISOString()
+                      : null,
                   )
                 }
               />
@@ -255,7 +270,9 @@ export default function EditRegistration() {
                 onChange={(event) =>
                   setFieldValue(
                     'terms_accepted_at',
-                    event.currentTarget.checked ? new Date().toISOString() : null
+                    event.currentTarget.checked
+                      ? new Date().toISOString()
+                      : null,
                   )
                 }
               />
@@ -265,7 +282,9 @@ export default function EditRegistration() {
                 onChange={(event) =>
                   setFieldValue(
                     'payment_policy_accepted_at',
-                    event.currentTarget.checked ? new Date().toISOString() : null
+                    event.currentTarget.checked
+                      ? new Date().toISOString()
+                      : null,
                   )
                 }
               />
@@ -295,7 +314,11 @@ export default function EditRegistration() {
                   label="Name"
                   value={student.name}
                   onChange={(event) =>
-                    handleStudentFieldChange(index, 'name', event.currentTarget.value)
+                    handleStudentFieldChange(
+                      index,
+                      'name',
+                      event.currentTarget.value,
+                    )
                   }
                   required
                 />
@@ -303,7 +326,9 @@ export default function EditRegistration() {
                   <NumberInput
                     label="Age"
                     value={student.age}
-                    onChange={(value) => handleStudentFieldChange(index, 'age', value)}
+                    onChange={(value) =>
+                      handleStudentFieldChange(index, 'age', value)
+                    }
                     min={3}
                     max={25}
                     required
@@ -311,7 +336,9 @@ export default function EditRegistration() {
                   <Select
                     label="Grade"
                     value={student.grade}
-                    onChange={(value) => handleStudentFieldChange(index, 'grade', value)}
+                    onChange={(value) =>
+                      handleStudentFieldChange(index, 'grade', value)
+                    }
                     data={STUDENT_GRADES}
                     required
                   />
@@ -319,34 +346,51 @@ export default function EditRegistration() {
                 <Group grow>
                   <Select
                     label="School"
-                    value={
-                      String(schools.find((s) => s.name === student.school_name)?.id || '')
-                    }
+                    value={String(
+                      schools.find((s) => s.name === student.school_name)?.id ||
+                        '',
+                    )}
                     onChange={(value) => {
-                      const school = schools.find((s) => String(s.id) === value);
+                      const school = schools.find(
+                        (s) => String(s.id) === value,
+                      );
                       if (school) {
-                        handleStudentFieldChange(index, 'school_name', school.name);
+                        handleStudentFieldChange(
+                          index,
+                          'school_name',
+                          school.name,
+                        );
                       }
                     }}
-                    data={schools.map((s) => ({ value: String(s.id), label: s.name }))}
+                    data={schools.map((s) => ({
+                      value: String(s.id),
+                      label: s.name,
+                    }))}
                     required
                   />
                   <Select
                     label="Route Option"
-                    value={
-                      String(routeOptions.find((r) => r.name === student.route_option_name)?.id || '')
-                    }
+                    value={String(
+                      routeOptions.find(
+                        (r) => r.name === student.route_option_name,
+                      )?.id || '',
+                    )}
                     onChange={(value) => {
-                      const route = routeOptions.find((r) => String(r.id) === value);
+                      const route = routeOptions.find(
+                        (r) => String(r.id) === value,
+                      );
                       if (route) {
                         handleStudentFieldChange(
                           index,
                           'route_option_name',
-                          route.name
+                          route.name,
                         );
                       }
                     }}
-                    data={routeOptions.map((r) => ({ value: String(r.id), label: r.name }))}
+                    data={routeOptions.map((r) => ({
+                      value: String(r.id),
+                      label: r.name,
+                    }))}
                     required
                   />
                 </Group>
@@ -357,7 +401,7 @@ export default function EditRegistration() {
                     handleStudentFieldChange(
                       index,
                       'door_to_door_requested',
-                      event.currentTarget.checked
+                      event.currentTarget.checked,
                     )
                   }
                 />
@@ -369,7 +413,7 @@ export default function EditRegistration() {
                       handleStudentFieldChange(
                         index,
                         'door_to_door_pickup_address',
-                        event.currentTarget.value
+                        event.currentTarget.value,
                       )
                     }
                   />

@@ -137,7 +137,9 @@ export default function RegistrationShow() {
               </Badge>
               <Button
                 variant="filled"
-                onClick={() => router.push(`/portal/admin/registrations/edit/${record.id}`)}
+                onClick={() =>
+                  router.push(`/portal/admin/registrations/edit/${record.id}`)
+                }
               >
                 Edit Registration
               </Button>

@@ -106,7 +106,10 @@ export const customDataProvider = (
       }
 
       // Handle registrations_admin_view updates specially
-      if (resource === 'registrations_admin_view' || resource === 'registrations') {
+      if (
+        resource === 'registrations_admin_view' ||
+        resource === 'registrations'
+      ) {
         const {
           parent_first_name,
           parent_last_name,
@@ -149,7 +152,7 @@ export const customDataProvider = (
               .select('user_id')
               .eq('id', id)
               .single();
-            
+
             if (regError) throw regError;
             registrationUserId = regData.user_id;
           }
@@ -180,11 +183,16 @@ export const customDataProvider = (
             terms_accepted_at?: string | null;
             payment_policy_accepted_at?: string | null;
           } = {};
-          if (school_year !== undefined) registrationUpdate.school_year = school_year;
-          if (submitted_at !== undefined) registrationUpdate.submitted_at = submitted_at;
-          if (terms_accepted_at !== undefined) registrationUpdate.terms_accepted_at = terms_accepted_at;
-          if (payment_policy_accepted_at !== undefined) registrationUpdate.payment_policy_accepted_at = payment_policy_accepted_at;
-          
+          if (school_year !== undefined)
+            registrationUpdate.school_year = school_year;
+          if (submitted_at !== undefined)
+            registrationUpdate.submitted_at = submitted_at;
+          if (terms_accepted_at !== undefined)
+            registrationUpdate.terms_accepted_at = terms_accepted_at;
+          if (payment_policy_accepted_at !== undefined)
+            registrationUpdate.payment_policy_accepted_at =
+              payment_policy_accepted_at;
+
           if (Object.keys(registrationUpdate).length > 0) {
             const { error: regFormError } = await supabaseClient
               .from('registration_forms')
@@ -206,15 +214,15 @@ export const customDataProvider = (
             if (existingStudentsError) throw existingStudentsError;
 
             const existingStudentIds = new Set(
-              (existingStudents || []).map((s) => s.id)
+              (existingStudents || []).map((s) => s.id),
             );
             const newStudentIds = new Set(
-              students.filter((s) => s.id > 0).map((s) => s.id)
+              students.filter((s) => s.id > 0).map((s) => s.id),
             );
 
             // Delete students that are no longer in the list
             const studentsToDelete = [...existingStudentIds].filter(
-              (id) => !newStudentIds.has(id)
+              (id) => !newStudentIds.has(id),
             );
             if (studentsToDelete.length > 0) {
               const { error: deleteError } = await supabaseClient
@@ -286,7 +294,8 @@ export const customDataProvider = (
                 };
 
                 if (schoolId) studentUpdate.school_id = schoolId;
-                if (routeOptionId) studentUpdate.route_option_id = routeOptionId;
+                if (routeOptionId)
+                  studentUpdate.route_option_id = routeOptionId;
 
                 const { error: studentError } = await supabaseClient
                   .from('students')
