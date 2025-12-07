@@ -199,27 +199,6 @@ export default function EditRegistration() {
       >
         <form>
           <Stack gap="lg">
-            {/* Debug output */}
-            <details>
-              <summary>Debug Data</summary>
-              <pre
-                style={{
-                  fontSize: '12px',
-                  overflow: 'auto',
-                  maxHeight: '300px',
-                }}
-              >
-                {JSON.stringify(
-                  {
-                    queryData: refineCore.query?.data?.data,
-                    formValues: values,
-                  },
-                  null,
-                  2,
-                )}
-              </pre>
-            </details>
-
             <Title order={3}>Parent Information</Title>
             <Group grow>
               <TextInput

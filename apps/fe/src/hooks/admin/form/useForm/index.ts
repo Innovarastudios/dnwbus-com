@@ -49,7 +49,7 @@ export type UseFormReturnType<
   >;
   saveButtonProps: {
     disabled: boolean;
-    onClick: (e: React.PointerEvent<HTMLButtonElement>) => void;
+    onClick: (e: React.PointerEvent<HTMLButtonElement>) => Promise<void> | void;
   };
 };
 
@@ -231,7 +231,7 @@ export const useForm = <
   const saveButtonProps = {
     disabled: formLoading,
     onClick: (e: React.PointerEvent<HTMLButtonElement>) => {
-      onSubmit(
+      return onSubmit(
         (v) => onFinish(v).catch((error) => error),
         () => false,
         // @ts-expect-error event type is not compatible with pointer event
