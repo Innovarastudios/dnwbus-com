@@ -18,7 +18,7 @@ import {
   Table,
   Text,
 } from '@mantine/core';
-import { List, ShowButton } from '@/components/admin';
+import { EditButton, List, ShowButton } from '@/components/admin';
 import { TAX_RATE } from '@/components/admin/RegistrationCostBreakdown';
 import { TableSearchInput } from '@/components/admin/TableSearchInput';
 import { MoneyView } from '@/components/MoneyView';
@@ -269,6 +269,7 @@ const columns: ColumnDef<IRegistrationAdminView>[] = [
       return (
         <Group gap="xs" wrap="nowrap">
           <ShowButton hideText recordItemId={getValue() as number} />
+          <EditButton hideText recordItemId={getValue() as number} />
         </Group>
       );
     },

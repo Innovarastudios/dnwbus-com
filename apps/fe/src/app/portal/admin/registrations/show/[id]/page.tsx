@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useList, useShow, useUpdate } from '@refinedev/core';
 import {
   Badge,
@@ -44,6 +45,7 @@ interface AddressData {
 }
 
 export default function RegistrationShow() {
+  const router = useRouter();
   const { queryResult } = useShow<IRegistrationAdminView>({
     resource: 'registrations_admin_view',
   });
@@ -133,6 +135,14 @@ export default function RegistrationShow() {
               >
                 {record.status}
               </Badge>
+              <Button
+                variant="filled"
+                onClick={() =>
+                  router.push(`/portal/admin/registrations/edit/${record.id}`)
+                }
+              >
+                Edit Registration
+              </Button>
               {record.status === 'Submitted' && (
                 <Button
                   variant="light"

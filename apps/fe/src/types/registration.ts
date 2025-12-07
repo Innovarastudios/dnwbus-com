@@ -75,4 +75,5 @@ export interface IRegistrationAdminView {
     | 'Terms Accepted'
     | 'In Progress';
   students?: IStudentAdminView[];
+  [key: string]: unknown; // Add index signature for Refine compatibility
 }
