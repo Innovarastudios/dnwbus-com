@@ -55,9 +55,18 @@ export interface IStudentAdminView {
   age: number;
   grade: string;
   school_name: string;
+  school_id: number;
+  route_option_id: number;
   route_option_name: string;
   door_to_door_requested: boolean;
   door_to_door_pickup_address?: string;
+  // Materialized pricing fields
+  is_pricing_materialized: boolean;
+  price_units: number;
+  price_currency: string;
+  is_door_to_door_offered: boolean;
+  door_to_door_price_per_family_units: number | null;
+  door_to_door_price_per_student_units: number | null;
 }
 
 export interface IRegistrationAdminView {

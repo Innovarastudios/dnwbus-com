@@ -480,6 +480,93 @@ export type Database = {
         };
         Relationships: [];
       };
+      student_route_option_entitlements: {
+        Row: {
+          id: number;
+          route_run_id: number;
+          student_route_option_id: number;
+        };
+        Insert: {
+          id?: number;
+          route_run_id: number;
+          student_route_option_id: number;
+        };
+        Update: {
+          id?: number;
+          route_run_id?: number;
+          student_route_option_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'student_route_option_entitlements_route_run_id_fkey';
+            columns: ['route_run_id'];
+            isOneToOne: false;
+            referencedRelation: 'route_runs';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'student_route_option_entitlements_sro_id_fkey';
+            columns: ['student_route_option_id'];
+            isOneToOne: false;
+            referencedRelation: 'student_route_options';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      student_route_options: {
+        Row: {
+          created_at: string;
+          door_to_door_price_per_family_units: number | null;
+          door_to_door_price_per_student_units: number | null;
+          id: number;
+          is_door_to_door_offered: boolean;
+          name: string;
+          price_currency: string;
+          price_units: number;
+          route_option_id: number;
+          student_id: number;
+        };
+        Insert: {
+          created_at?: string;
+          door_to_door_price_per_family_units?: number | null;
+          door_to_door_price_per_student_units?: number | null;
+          id?: number;
+          is_door_to_door_offered?: boolean;
+          name: string;
+          price_currency?: string;
+          price_units: number;
+          route_option_id: number;
+          student_id: number;
+        };
+        Update: {
+          created_at?: string;
+          door_to_door_price_per_family_units?: number | null;
+          door_to_door_price_per_student_units?: number | null;
+          id?: number;
+          is_door_to_door_offered?: boolean;
+          name?: string;
+          price_currency?: string;
+          price_units?: number;
+          route_option_id?: number;
+          student_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'student_route_options_route_option_id_fkey';
+            columns: ['route_option_id'];
+            isOneToOne: false;
+            referencedRelation: 'route_options';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'student_route_options_student_id_fkey';
+            columns: ['student_id'];
+            isOneToOne: true;
+            referencedRelation: 'students';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       students: {
         Row: {
           age: number | null;

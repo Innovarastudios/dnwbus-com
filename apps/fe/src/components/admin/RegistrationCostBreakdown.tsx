@@ -27,28 +27,42 @@ export function RegistrationCostBreakdown({
   registration,
   routeOptions,
 }: RegistrationCostBreakdownProps) {
+  // Helper to get pricing for a student - use materialized pricing if available
+  const getStudentPricing = (student: IStudentAdminView) => {
+    // If student has materialized pricing, use it
+    if (student.is_pricing_materialized) {
+      return {
+        id: String(student.route_option_id),
+        name: student.route_option_name,
+        price_units: student.price_units,
+        door_to_door_price_per_family_units:
+          student.door_to_door_price_per_family_units ?? undefined,
+        door_to_door_price_per_student_units:
+          student.door_to_door_price_per_student_units ?? undefined,
+      };
+    }
+    // Fall back to route_options for non-materialized (in-progress registrations)
+    return routeOptions.find((r) => r.name === student.route_option_name);
+  };
+
   // Group students by route to calculate door-to-door discounts
   const studentsByRouteId = (registration.students || []).reduce<{
     [routeId: string]: IStudentAdminView[];
   }>((acc, student) => {
-    const routeOption = routeOptions.find(
-      (r) => r.name === student.route_option_name,
-    );
-    if (!routeOption) return acc;
+    const pricing = getStudentPricing(student);
+    if (!pricing) return acc;
 
     return {
       ...acc,
-      [routeOption.id]: [...(acc[routeOption.id] ?? []), student],
+      [pricing.id]: [...(acc[pricing.id] ?? []), student],
     };
   }, {});
 
   // Calculate costs for each student
   const routesWithFirstStudentSeen = new Set<string>();
   const studentCosts = (registration.students || []).map((student) => {
-    const routeOption = routeOptions.find(
-      (r) => r.name === student.route_option_name,
-    );
-    if (!routeOption) {
+    const pricing = getStudentPricing(student);
+    if (!pricing) {
       return {
         student,
         basePrice: new Money(0, 'CAD'),
@@ -57,18 +71,18 @@ export function RegistrationCostBreakdown({
       };
     }
 
-    const basePrice = new Money(routeOption.price_units, 'CAD');
-    const isFirstChild = !routesWithFirstStudentSeen.has(routeOption.id);
-    routesWithFirstStudentSeen.add(routeOption.id);
+    const basePrice = new Money(pricing.price_units, 'CAD');
+    const isFirstChild = !routesWithFirstStudentSeen.has(pricing.id);
+    routesWithFirstStudentSeen.add(pricing.id);
 
     let doorToDoorPrice = new Money(0, 'CAD');
     if (student.door_to_door_requested) {
       const perFamilyFee = new Money(
-        routeOption.door_to_door_price_per_family_units ?? 0,
+        pricing.door_to_door_price_per_family_units ?? 0,
         'CAD',
       );
       const perStudentFee = new Money(
-        routeOption.door_to_door_price_per_student_units ?? 0,
+        pricing.door_to_door_price_per_student_units ?? 0,
         'CAD',
       );
 
@@ -82,28 +96,31 @@ export function RegistrationCostBreakdown({
       basePrice,
       doorToDoorPrice,
       isFirstChild,
-      routeOption,
+      routeOption: pricing,
     };
   });
 
   // Calculate discounts
   const discounts: { name: string; amount: Money }[] = [];
   Object.entries(studentsByRouteId).forEach(([routeId, students]) => {
-    const routeOption = routeOptions.find((r) => r.id === routeId);
-    if (!routeOption) return;
+    // Get pricing from first student in this route group
+    const firstStudent = students[0];
+    if (!firstStudent) return;
+    const pricing = getStudentPricing(firstStudent);
+    if (!pricing) return;
 
     const doorToDoorStudents = (students || []).filter(
       (s) => s.door_to_door_requested,
     );
     if (doorToDoorStudents.length > 1) {
       const perFamilyFee = new Money(
-        routeOption.door_to_door_price_per_family_units ?? 0,
+        pricing.door_to_door_price_per_family_units ?? 0,
         'CAD',
       );
       const discountQuantity = doorToDoorStudents.length - 1;
 
       discounts.push({
-        name: `Door-to-Door Multi-Child - ${routeOption.name}`,
+        name: `Door-to-Door Multi-Child - ${pricing.name}`,
         amount: perFamilyFee.multiply(discountQuantity),
       });
     }
