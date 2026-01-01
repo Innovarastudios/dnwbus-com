@@ -31,8 +31,6 @@ import {
 } from './steps/StudentInfoStep/StudentInfoStep';
 import { TermsAndConditionsStep } from './steps/TermsAndConditionsStep';
 
-const currentYear = new Date().getFullYear();
-
 enum RegFormStep {
   ParentInfo = 0,
   StudentInfo = 1,
@@ -132,7 +130,7 @@ export interface RegistrationFormProps {
   >;
   currentStep?: number;
   termsContent?: string; // Pre-loaded terms content for SSR
-  schoolYear?: number;
+  schoolYear: number;
 }
 
 export function RegistrationForm({
@@ -141,7 +139,7 @@ export function RegistrationForm({
   routeOptionsBySchool,
   currentStep = RegFormStep.ParentInfo,
   termsContent,
-  schoolYear = currentYear,
+  schoolYear,
 }: RegistrationFormProps) {
   const router = useRouter();
   const [active, setActive] = useState(currentStep);
