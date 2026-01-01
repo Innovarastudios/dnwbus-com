@@ -389,7 +389,9 @@ export class SupabaseRegistrationFormPersistenceService
     }
 
     return data
-      ? this.fromStudentRouteOptionRow(data as unknown as Record<string, unknown>)
+      ? this.fromStudentRouteOptionRow(
+          data as unknown as Record<string, unknown>,
+        )
       : null;
   }
 

@@ -34,12 +34,9 @@ export const PUT = async (request: NextRequest) => {
 
     const supabase = await clientFromServerContext();
     const authServiceFactory = await getAuthServiceFactory();
-    const authService = await authServiceFactory.fromRequest(
-      request,
-      (res) => {
-        response = res;
-      },
-    );
+    const authService = await authServiceFactory.fromRequest(request, (res) => {
+      response = res;
+    });
     const user = await authService.getUser();
 
     if (!user) {
