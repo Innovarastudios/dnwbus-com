@@ -23,6 +23,7 @@ import { Edit } from '@/components/admin';
 import { useForm } from '@/hooks/admin';
 import {
   IRegistrationAdminView,
+  ISchoolYear,
   IStudentAdminView,
 } from '@/types/registration';
 
@@ -70,6 +71,11 @@ export default function EditRegistration() {
     pagination: { mode: 'off' },
   });
 
+  const { data: schoolYearsData } = useList<ISchoolYear>({
+    resource: 'school_years',
+    pagination: { mode: 'off' },
+  });
+
   const { saveButtonProps, getInputProps, setFieldValue, values, refineCore } =
     useForm<IRegistrationAdminView, HttpError, IRegistrationAdminView>({
       refineCoreProps: {
@@ -80,6 +86,7 @@ export default function EditRegistration() {
         id: 0,
         user_id: '',
         school_year: new Date().getFullYear(),
+        school_year_name: '',
         created_at: '',
         updated_at: '',
         submitted_at: null,
@@ -99,6 +106,7 @@ export default function EditRegistration() {
 
   const routeOptions = routeOptionsData?.data || [];
   const schools = schoolsData?.data || [];
+  const schoolYears = schoolYearsData?.data || [];
 
   // Fallback: parse first/last name from full name if they're empty
   useEffect(() => {
@@ -220,10 +228,22 @@ export default function EditRegistration() {
               {...getInputProps('parent_phone')}
               required
             />
-            <NumberInput
+            <Select
               label="School Year"
-              placeholder="School Year"
-              {...getInputProps('school_year')}
+              placeholder="Select school year"
+              value={String(values.school_year)}
+              onChange={(value) => {
+                if (value) {
+                  const year = parseInt(value);
+                  const yearData = schoolYears.find((sy) => sy.id === year);
+                  setFieldValue('school_year', year);
+                  setFieldValue('school_year_name', yearData?.name || '');
+                }
+              }}
+              data={schoolYears.map((sy) => ({
+                value: String(sy.id),
+                label: sy.name,
+              }))}
               required
             />
 

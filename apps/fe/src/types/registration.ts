@@ -41,6 +41,13 @@ export class RegistrationFormEntity implements RegistrationForm {
   }
 }
 
+// School year interface
+export interface ISchoolYear {
+  id: number;
+  name: string;
+  is_active: boolean;
+}
+
 // Admin view types
 export interface IStudentAdminView {
   id: number;
@@ -57,6 +64,7 @@ export interface IRegistrationAdminView {
   id: number;
   user_id: string;
   school_year: number;
+  school_year_name: string;
   created_at: string;
   updated_at: string;
   submitted_at: string | null;
