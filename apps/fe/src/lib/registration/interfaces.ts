@@ -39,6 +39,25 @@ export interface StudentDto {
   doorToDoorPickupAddress?: string;
 }
 
+export interface StudentRouteOptionDto {
+  id: number;
+  studentId: number;
+  routeOptionId: number;
+  name: string;
+  priceUnits: number;
+  priceCurrency: string;
+  isDoorToDoorOffered: boolean;
+  doorToDoorPricePerFamilyUnits: number | null;
+  doorToDoorPricePerStudentUnits: number | null;
+  createdAt: Date;
+}
+
+export interface StudentRouteOptionEntitlementDto {
+  id: number;
+  studentRouteOptionId: number;
+  routeRunId: number;
+}
+
 export interface RegistrationFormPersistenceService {
   getRegistrationFormById(id: number): Promise<RegistrationFormDto>;
   getRegistrationFormsByUserId(userId: string): Promise<RegistrationFormDto[]>;
@@ -68,4 +87,17 @@ export interface RegistrationFormPersistenceService {
     student: Omit<StudentDto, 'id' | 'registrationFormId'>,
   ): Promise<StudentDto>;
   getRouteOptionIdsBySchoolId(schoolId: number): Promise<number[]>;
+
+  // Materialization methods for student route options
+  materializeStudentRouteOption(studentId: number): Promise<StudentRouteOptionDto>;
+  getStudentRouteOptionByStudentId(
+    studentId: number,
+  ): Promise<StudentRouteOptionDto | null>;
+  deleteStudentRouteOptionByStudentId(studentId: number): Promise<void>;
+  updateStudentRouteOption(
+    studentId: number,
+    data: Partial<
+      Omit<StudentRouteOptionDto, 'id' | 'studentId' | 'createdAt'>
+    >,
+  ): Promise<StudentRouteOptionDto>;
 }

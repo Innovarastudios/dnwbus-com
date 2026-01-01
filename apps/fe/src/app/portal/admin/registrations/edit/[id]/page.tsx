@@ -5,10 +5,13 @@ import { useRouter } from 'next/navigation';
 import type { HttpError } from '@refinedev/core';
 import { useList } from '@refinedev/core';
 import { FaPlus, FaTrash } from 'react-icons/fa';
+import { TbRefresh } from 'react-icons/tb';
 import {
   ActionIcon,
+  Badge,
   Button,
   Checkbox,
+  Divider,
   Group,
   NumberInput,
   ScrollArea,
@@ -17,6 +20,7 @@ import {
   Text,
   TextInput,
   Title,
+  Tooltip,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { Edit } from '@/components/admin';
@@ -60,6 +64,9 @@ const STUDENT_GRADES = [
 export default function EditRegistration() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [rematerializingStudentId, setRematerializingStudentId] = useState<
+    number | null
+  >(null);
 
   const { data: routeOptionsData } = useList<RouteOptionData>({
     resource: 'route_options',
@@ -143,15 +150,29 @@ export default function EditRegistration() {
   };
 
   const handleAddStudent = () => {
+    const firstRouteOption = routeOptions[0];
     const newStudent: IStudentAdminView = {
       id: -Date.now(), // Negative ID to indicate new student
       name: '',
       age: 5,
       grade: 'Kindergarten',
       school_name: schools[0]?.name || '',
-      route_option_name: routeOptions[0]?.name || '',
+      school_id: Number(schools[0]?.id) || 0,
+      route_option_name: firstRouteOption?.name || '',
+      route_option_id: Number(firstRouteOption?.id) || 0,
       door_to_door_requested: false,
       door_to_door_pickup_address: '',
+      // New students are not materialized until registration is submitted
+      is_pricing_materialized: false,
+      price_units: firstRouteOption?.price_units || 0,
+      price_currency: 'CAD',
+      is_door_to_door_offered:
+        (firstRouteOption?.door_to_door_price_per_family_units ?? 0) > 0 ||
+        (firstRouteOption?.door_to_door_price_per_student_units ?? 0) > 0,
+      door_to_door_price_per_family_units:
+        firstRouteOption?.door_to_door_price_per_family_units ?? null,
+      door_to_door_price_per_student_units:
+        firstRouteOption?.door_to_door_price_per_student_units ?? null,
     };
     setFieldValue('students', [...(values.students || []), newStudent]);
   };
@@ -160,6 +181,107 @@ export default function EditRegistration() {
     const updatedStudents = [...(values.students || [])];
     updatedStudents.splice(studentIndex, 1);
     setFieldValue('students', updatedStudents);
+  };
+
+  const handleRematerializePricing = async (
+    studentId: number,
+    studentIndex: number,
+  ) => {
+    setRematerializingStudentId(studentId);
+    try {
+      const response = await fetch('/api/admin/student-route-options', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ studentId, action: 'rematerialize' }),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText);
+      }
+
+      const result = await response.json();
+
+      // Update local state with new materialized values
+      if (result.data) {
+        const updatedStudents = [...(values.students || [])];
+        updatedStudents[studentIndex] = {
+          ...updatedStudents[studentIndex],
+          is_pricing_materialized: true,
+          price_units: result.data.priceUnits,
+          price_currency: result.data.priceCurrency,
+          is_door_to_door_offered: result.data.isDoorToDoorOffered,
+          door_to_door_price_per_family_units:
+            result.data.doorToDoorPricePerFamilyUnits,
+          door_to_door_price_per_student_units:
+            result.data.doorToDoorPricePerStudentUnits,
+        };
+        setFieldValue('students', updatedStudents);
+      }
+
+      notifications.show({
+        title: 'Success',
+        message: 'Pricing rematerialized from current route option',
+        color: 'green',
+      });
+    } catch (error) {
+      notifications.show({
+        title: 'Error',
+        message:
+          error instanceof Error
+            ? error.message
+            : 'Failed to rematerialize pricing',
+        color: 'red',
+      });
+    } finally {
+      setRematerializingStudentId(null);
+    }
+  };
+
+  const handleUpdateMaterializedPricing = async (
+    studentId: number,
+    studentIndex: number,
+    field: string,
+    value: number | null,
+  ) => {
+    try {
+      const updatePayload: Record<string, unknown> = { studentId };
+      updatePayload[field] = value;
+
+      const response = await fetch('/api/admin/student-route-options', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updatePayload),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText);
+      }
+
+      // Update local state
+      const updatedStudents = [...(values.students || [])];
+      const fieldMapping: Record<string, keyof IStudentAdminView> = {
+        priceUnits: 'price_units',
+        doorToDoorPricePerFamilyUnits: 'door_to_door_price_per_family_units',
+        doorToDoorPricePerStudentUnits: 'door_to_door_price_per_student_units',
+      };
+      const localField = fieldMapping[field];
+      if (localField) {
+        updatedStudents[studentIndex] = {
+          ...updatedStudents[studentIndex],
+          [localField]: value,
+        };
+        setFieldValue('students', updatedStudents);
+      }
+    } catch (error) {
+      notifications.show({
+        title: 'Error',
+        message:
+          error instanceof Error ? error.message : 'Failed to update pricing',
+        color: 'red',
+      });
+    }
   };
 
   const handleSave = async (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -416,6 +538,106 @@ export default function EditRegistration() {
                       )
                     }
                   />
+                )}
+
+                {/* Materialized Pricing Section - Only for submitted registrations */}
+                {student.is_pricing_materialized && (
+                  <>
+                    <Divider my="sm" />
+                    <Group justify="space-between" align="center">
+                      <Group gap="xs">
+                        <Text fw={600} size="sm">
+                          Materialized Pricing
+                        </Text>
+                        <Badge size="xs" color="green" variant="light">
+                          Locked at Submission
+                        </Badge>
+                      </Group>
+                      <Tooltip label="Reset pricing to current route option values">
+                        <ActionIcon
+                          variant="light"
+                          color="blue"
+                          onClick={() =>
+                            handleRematerializePricing(student.id, index)
+                          }
+                          loading={rematerializingStudentId === student.id}
+                        >
+                          <TbRefresh size={16} />
+                        </ActionIcon>
+                      </Tooltip>
+                    </Group>
+                    <Group grow>
+                      <NumberInput
+                        label="Base Price (cents)"
+                        description="Route option price in cents"
+                        value={student.price_units}
+                        onChange={(value) => {
+                          handleStudentFieldChange(
+                            index,
+                            'price_units',
+                            typeof value === 'number' ? value : 0,
+                          );
+                          handleUpdateMaterializedPricing(
+                            student.id,
+                            index,
+                            'priceUnits',
+                            typeof value === 'number' ? value : 0,
+                          );
+                        }}
+                        min={0}
+                      />
+                    </Group>
+                    {student.is_door_to_door_offered && (
+                      <Group grow>
+                        <NumberInput
+                          label="D2D Per-Family Fee (cents)"
+                          description="Charged once per family per route"
+                          value={
+                            student.door_to_door_price_per_family_units ?? 0
+                          }
+                          onChange={(value) => {
+                            const numValue =
+                              typeof value === 'number' ? value : null;
+                            handleStudentFieldChange(
+                              index,
+                              'door_to_door_price_per_family_units',
+                              numValue,
+                            );
+                            handleUpdateMaterializedPricing(
+                              student.id,
+                              index,
+                              'doorToDoorPricePerFamilyUnits',
+                              numValue,
+                            );
+                          }}
+                          min={0}
+                        />
+                        <NumberInput
+                          label="D2D Per-Student Fee (cents)"
+                          description="Charged per student"
+                          value={
+                            student.door_to_door_price_per_student_units ?? 0
+                          }
+                          onChange={(value) => {
+                            const numValue =
+                              typeof value === 'number' ? value : null;
+                            handleStudentFieldChange(
+                              index,
+                              'door_to_door_price_per_student_units',
+                              numValue,
+                            );
+                            handleUpdateMaterializedPricing(
+                              student.id,
+                              index,
+                              'doorToDoorPricePerStudentUnits',
+                              numValue,
+                            );
+                          }}
+                          min={0}
+                        />
+                      </Group>
+                    )}
+                  </>
                 )}
               </Stack>
             ))}

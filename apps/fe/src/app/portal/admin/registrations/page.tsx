@@ -42,18 +42,36 @@ function CostBreakdownCell({
 }) {
   const [opened, setOpened] = useState(false);
 
+  // Helper to get pricing for a student - use materialized pricing if available
+  const getStudentPricing = (
+    student: NonNullable<IRegistrationAdminView['students']>[0],
+  ) => {
+    // If student has materialized pricing, use it
+    if (student.is_pricing_materialized) {
+      return {
+        id: String(student.route_option_id),
+        name: student.route_option_name,
+        price_units: student.price_units,
+        door_to_door_price_per_family_units:
+          student.door_to_door_price_per_family_units ?? undefined,
+        door_to_door_price_per_student_units:
+          student.door_to_door_price_per_student_units ?? undefined,
+      };
+    }
+    // Fall back to route_options for non-materialized (in-progress registrations)
+    return routeOptions.find((r) => r.name === student.route_option_name);
+  };
+
   // Group students by route
   const studentsByRouteId = (registration.students || []).reduce<{
     [routeId: string]: typeof registration.students;
   }>((acc, student) => {
-    const routeOption = routeOptions.find(
-      (r) => r.name === student.route_option_name,
-    );
-    if (!routeOption) return acc;
+    const pricing = getStudentPricing(student);
+    if (!pricing) return acc;
 
     return {
       ...acc,
-      [routeOption.id]: [...(acc[routeOption.id] ?? []), student],
+      [pricing.id]: [...(acc[pricing.id] ?? []), student],
     };
   }, {});
 
@@ -64,24 +82,22 @@ function CostBreakdownCell({
   const discounts: { name: string; amount: Money }[] = [];
 
   (registration.students || []).forEach((student) => {
-    const routeOption = routeOptions.find(
-      (r) => r.name === student.route_option_name,
-    );
-    if (!routeOption) return;
+    const pricing = getStudentPricing(student);
+    if (!pricing) return;
 
-    const basePrice = new Money(routeOption.price_units, 'CAD');
+    const basePrice = new Money(pricing.price_units, 'CAD');
     subtotal = subtotal.add(basePrice);
 
     if (student.door_to_door_requested) {
-      const isFirstChild = !routesWithFirstStudentSeen.has(routeOption.id);
-      routesWithFirstStudentSeen.add(routeOption.id);
+      const isFirstChild = !routesWithFirstStudentSeen.has(pricing.id);
+      routesWithFirstStudentSeen.add(pricing.id);
 
       const perFamilyFee = new Money(
-        routeOption.door_to_door_price_per_family_units ?? 0,
+        pricing.door_to_door_price_per_family_units ?? 0,
         'CAD',
       );
       const perStudentFee = new Money(
-        routeOption.door_to_door_price_per_student_units ?? 0,
+        pricing.door_to_door_price_per_student_units ?? 0,
         'CAD',
       );
 
@@ -94,16 +110,19 @@ function CostBreakdownCell({
   });
 
   // Calculate discounts
-  Object.entries(studentsByRouteId).forEach(([routeId, students]) => {
-    const routeOption = routeOptions.find((r) => r.id === routeId);
-    if (!routeOption) return;
+  Object.entries(studentsByRouteId).forEach(([_routeId, students]) => {
+    // Get pricing from first student in this route group
+    const firstStudent = students?.[0];
+    if (!firstStudent) return;
+    const pricing = getStudentPricing(firstStudent);
+    if (!pricing) return;
 
     const doorToDoorStudents = (students || []).filter(
       (s) => s.door_to_door_requested,
     );
     if (doorToDoorStudents.length > 1) {
       const perFamilyFee = new Money(
-        routeOption.door_to_door_price_per_family_units ?? 0,
+        pricing.door_to_door_price_per_family_units ?? 0,
         'CAD',
       );
       const discountAmount = perFamilyFee.multiply(
@@ -111,7 +130,7 @@ function CostBreakdownCell({
       );
       totalDiscount = totalDiscount.add(discountAmount);
       discounts.push({
-        name: `Door-to-Door Multi-Child - ${routeOption.name}`,
+        name: `Door-to-Door Multi-Child - ${pricing.name}`,
         amount: discountAmount,
       });
     }

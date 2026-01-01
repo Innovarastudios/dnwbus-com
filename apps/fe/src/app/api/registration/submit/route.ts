@@ -4,6 +4,7 @@ import { Resend } from 'resend';
 import { z } from 'zod';
 import { getAuthServiceFactory } from '@/lib/auth/server';
 import { config } from '@/lib/config';
+import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
 import { clientFromServerContext } from '@/lib/supabase/server';
 
 // Define the schema for the entire registration form state
@@ -88,6 +89,34 @@ export const POST = async (request: Request) => {
         status: 500,
         headers: response?.headers,
       });
+    }
+
+    // Materialize route options for all students in this registration
+    const registrationService = new SupabaseRegistrationFormPersistenceService(
+      supabase,
+    );
+    const students =
+      await registrationService.getStudentsByRegistrationFormId(
+        registrationFormId,
+      );
+
+    for (const student of students) {
+      try {
+        await registrationService.materializeStudentRouteOption(student.id);
+        console.log(`Materialized route option for student ${student.id}`);
+      } catch (materializeError) {
+        console.error(
+          `Failed to materialize route option for student ${student.id}:`,
+          materializeError,
+        );
+        return new NextResponse(
+          `Failed to materialize pricing for student ${student.name || student.id}`,
+          {
+            status: 500,
+            headers: response?.headers,
+          },
+        );
+      }
     }
 
     // success! send email:

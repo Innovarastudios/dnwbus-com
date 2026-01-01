@@ -64,15 +64,29 @@ export default async function ConfirmationPage() {
         .eq('id', student.school_id)
         .single();
 
-      // Fetch route option data with door-to-door pricing
-      const { data: routeOption } = await supabase
+      // Fetch materialized pricing if available (for submitted registrations)
+      const { data: materializedPricing } = await supabase
         .schema('public')
-        .from('route_options')
+        .from('student_route_options')
         .select(
           'name, price_units, price_currency, is_door_to_door_offered, door_to_door_price_per_family_units, door_to_door_price_per_student_units',
         )
-        .eq('id', student.route_option_id)
-        .single();
+        .eq('student_id', student.id)
+        .maybeSingle();
+
+      // Fall back to route_options if not materialized
+      let routeOption = materializedPricing;
+      if (!routeOption) {
+        const { data: currentRouteOption } = await supabase
+          .schema('public')
+          .from('route_options')
+          .select(
+            'name, price_units, price_currency, is_door_to_door_offered, door_to_door_price_per_family_units, door_to_door_price_per_student_units',
+          )
+          .eq('id', student.route_option_id)
+          .single();
+        routeOption = currentRouteOption;
+      }
 
       return {
         ...student,
@@ -80,7 +94,10 @@ export default async function ConfirmationPage() {
         route_options: routeOption || {
           name: 'Unknown Route',
           price_units: 0,
-          price_currency: 'USD',
+          price_currency: 'CAD',
+          is_door_to_door_offered: false,
+          door_to_door_price_per_family_units: null,
+          door_to_door_price_per_student_units: null,
         },
       };
     }),
@@ -100,6 +117,9 @@ export default async function ConfirmationPage() {
             name: string;
             price_units: number;
             price_currency: string;
+            is_door_to_door_offered: boolean;
+            door_to_door_price_per_family_units: number | null;
+            door_to_door_price_per_student_units: number | null;
           },
         })) || []
       }
