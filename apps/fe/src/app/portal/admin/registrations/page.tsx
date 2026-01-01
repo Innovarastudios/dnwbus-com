@@ -207,7 +207,7 @@ const columns: ColumnDef<IRegistrationAdminView>[] = [
   {
     id: 'school_year',
     header: 'School Year',
-    accessorKey: 'school_year',
+    accessorKey: 'school_year_name',
     enableSorting: true,
   },
   {

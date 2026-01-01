@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { RegistrationClosed } from '@/components/pages/registration/RegistrationClosed';
 import { RegistrationForm } from '@/components/pages/registration/RegistrationForm';
 import { checkAuth } from '@/lib/auth/utils';
 import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
 import { RegistrationFormRepository } from '@/lib/registration/registration';
 import { clientFromServerContext } from '@/lib/supabase/server';
 import { getTermsAndConditionsContent } from '@/lib/terms/server';
-
-const currentYear = new Date().getFullYear();
 
 interface PageProps {
   params: Promise<{ step: string }>;
@@ -78,6 +77,18 @@ export default async function RegisterStepPage({ params }: PageProps) {
     redirect('/portal/register/parent-info');
   }
 
+  // Fetch the active school year
+  const { data: activeSchoolYear } = await supabase
+    .from('school_years')
+    .select('id, name, is_active')
+    .eq('is_active', true)
+    .maybeSingle();
+
+  // If no active school year, show registration closed page
+  if (!activeSchoolYear) {
+    return <RegistrationClosed />;
+  }
+
   const registrationFormPersistenceService =
     new SupabaseRegistrationFormPersistenceService(supabase);
   const registrationFormRepository = new RegistrationFormRepository(
@@ -87,14 +98,14 @@ export default async function RegisterStepPage({ params }: PageProps) {
   const registrationForms =
     await registrationFormRepository.getRegistrationFormsByUserId(user.id);
   let currentRegistrationForm = registrationForms.find(
-    (form) => form.schoolYear === currentYear,
+    (form) => form.schoolYear === activeSchoolYear.id,
   );
 
   if (!currentRegistrationForm) {
     currentRegistrationForm =
       await registrationFormRepository.createRegistrationForm(
         user.id,
-        currentYear,
+        activeSchoolYear.id,
       );
   }
 

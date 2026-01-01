@@ -27,6 +27,13 @@ export const AdminWrapper = ({ children }: AdminWrapperProps) => {
           edit: '/portal/admin/registrations/edit/:id',
         },
         {
+          name: 'school_years',
+          options: { label: 'School Years' },
+          list: '/portal/admin/school-years',
+          create: '/portal/admin/school-years/create',
+          edit: '/portal/admin/school-years/edit/:id',
+        },
+        {
           name: 'schools',
           list: '/portal/admin/schools',
           create: '/portal/admin/schools/create',
