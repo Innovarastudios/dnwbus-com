@@ -7,7 +7,11 @@ import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 import { TermsContent } from './terms';
 import classes from './TermsAndConditionsPage.module.css';
 
-export function TermsAndConditionsPage({ termsMarkdown }: { termsMarkdown: string }) {
+export function TermsAndConditionsPage({
+  termsMarkdown,
+}: {
+  termsMarkdown: string;
+}) {
   return (
     <Flex direction="column" justify="flex-start" className={classes.wrapper}>
       <SiteHeader />

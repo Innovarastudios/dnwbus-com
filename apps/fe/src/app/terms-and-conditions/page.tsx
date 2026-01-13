@@ -4,7 +4,7 @@ import { TermsAndConditionsPage } from '@/components/pages/terms-and-conditions/
 
 const termsMarkdown = readFileSync(
   join(process.cwd(), 'src/components/pages/terms-and-conditions/terms.md'),
-  'utf-8'
+  'utf-8',
 );
 
 export default function Page() {
