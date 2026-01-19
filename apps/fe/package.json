@@ -51,7 +51,7 @@
     "dayjs": "^1.11.13",
     "embla-carousel": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
-    "final-form": "^4.20.10",
+    "final-form": "^5.0.0",
     "hamburger-react": "^2.5.2",
     "jwt-decode": "^4.0.0",
     "lodash-es": "^4.17.21",
