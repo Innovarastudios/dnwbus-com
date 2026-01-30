@@ -12,6 +12,7 @@ export type ISchool = {
   code: string;
   type: SchoolType;
   disclaimer?: string;
+  is_active: boolean;
 };
 
 export type IStop = {
@@ -25,6 +26,7 @@ export type IRoute = {
   id: ID;
   name: string;
   code: string;
+  is_active: boolean;
 };
 
 export enum RouteTime {
