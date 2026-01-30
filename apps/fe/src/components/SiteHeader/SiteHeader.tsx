@@ -5,7 +5,7 @@ import { AppHeader } from '../AppHeader';
 const links = [
   { link: '/charters', label: 'Charters' },
   { link: '/terms-and-conditions', label: 'Policies' },
-  { link: '/under-construction', label: 'Contact' },
+  { link: '/contact', label: 'Contact' },
 ];
 
 export function SiteHeader() {
