@@ -18,6 +18,7 @@ export default function SchoolYearCreate() {
       id: currentYear + 1,
       name: `${currentYear + 1}-${currentYear + 2}`,
       is_active: false,
+      deposit_per_child_units: 10000,
     },
   });
 
@@ -49,6 +50,14 @@ export default function SchoolYearCreate() {
               label="Name"
               placeholder="2025-2026"
               {...getInputProps('name')}
+              required
+            />
+            <NumberInput
+              id="deposit_per_child_units"
+              label="Deposit Per Child (cents)"
+              description="Registration deposit amount per child in cents (e.g. 10000 = $100.00)"
+              min={0}
+              {...getInputProps('deposit_per_child_units')}
               required
             />
             <Checkbox

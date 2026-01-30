@@ -17,10 +17,10 @@ interface FinalReviewProps {
   setUseParentAddress: (value: boolean) => void;
   setBillingAddress: (value: string) => void;
   setBillingAddressComponents: (value: GeocodedAddress | null) => void;
+  depositPerChildUnits: number;
 }
 
 const HST_RATE = 0.13;
-const DEPOSIT_PER_CHILD = 10000; // $100.00 in cents
 const LATE_FEE = 15000; // $150.00 in cents
 const CURRENCY = 'CAD';
 const IS_LATE = false; // TODO: Replace with real logic
@@ -35,6 +35,7 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
   setUseParentAddress,
   setBillingAddress,
   setBillingAddressComponents,
+  depositPerChildUnits,
 }) => {
   // Calculate subtotal with door-to-door fees
   let baseSubtotal = new Money(0, CURRENCY);
@@ -91,7 +92,7 @@ export const FinalReview: React.FC<FinalReviewProps> = ({
   // Total with HST
   const total = subtotal.add(hst);
   // Deposit (per child)
-  const depositPerChild = new Money(DEPOSIT_PER_CHILD, CURRENCY);
+  const depositPerChild = new Money(depositPerChildUnits, CURRENCY);
   const totalDeposit = depositPerChild.multiply((childrenInfo || []).length);
   // Late fee (if applicable)
   const lateFee = IS_LATE

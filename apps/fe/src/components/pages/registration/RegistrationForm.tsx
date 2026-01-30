@@ -131,6 +131,7 @@ export interface RegistrationFormProps {
   currentStep?: number;
   termsContent?: string; // Pre-loaded terms content for SSR
   schoolYear: number;
+  depositPerChildUnits: number;
 }
 
 export function RegistrationForm({
@@ -140,6 +141,7 @@ export function RegistrationForm({
   currentStep = RegFormStep.ParentInfo,
   termsContent,
   schoolYear,
+  depositPerChildUnits,
 }: RegistrationFormProps) {
   const router = useRouter();
   const [active, setActive] = useState(currentStep);
@@ -500,6 +502,7 @@ export function RegistrationForm({
           <PaymentPolicyStep
             acknowledged={hasAcknowledgedPaymentPolicy}
             onAcknowledgeChange={setHasAcknowledgedPaymentPolicy}
+            depositPerChildUnits={depositPerChildUnits}
           />
         );
       case RegFormStep.OrderSummary:

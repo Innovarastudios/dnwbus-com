@@ -46,6 +46,7 @@ export interface ISchoolYear {
   id: number;
   name: string;
   is_active: boolean;
+  deposit_per_child_units: number;
 }
 
 // Admin view types

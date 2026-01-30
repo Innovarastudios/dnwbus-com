@@ -80,7 +80,7 @@ export default async function RegisterStepPage({ params }: PageProps) {
   // Fetch the active school year
   const { data: activeSchoolYear } = await supabase
     .from('school_years')
-    .select('id, name, is_active')
+    .select('id, name, is_active, deposit_per_child_units')
     .eq('is_active', true)
     .maybeSingle();
 
@@ -273,6 +273,7 @@ export default async function RegisterStepPage({ params }: PageProps) {
       currentStep={STEP_NAME_TO_NUMBER[step]}
       termsContent={termsContent}
       schoolYear={currentRegistrationForm.schoolYear}
+      depositPerChildUnits={activeSchoolYear.deposit_per_child_units}
     />
   );
 }

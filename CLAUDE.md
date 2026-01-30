@@ -163,8 +163,11 @@ See `/docs/MODEL.md` for full schema diagram.
 ### Working with Database Migrations
 1. Create migration: `pnpm supabase migration new <name>`
 2. Edit migration file in `/supabase/migrations/`
-3. Apply locally: `pnpm supabase db push`
-4. Regenerate types: `pnpm supabase:codegen`
+3. Apply locally: `pnpm supabase db push --local`
+4. Regenerate types: `npx supabase gen types typescript --local 2>/dev/null > apps/fe/src/lib/supabase/database.types.ts`
+5. Apply to production: `npx supabase db push`
+
+**Note:** The `pnpm supabase:codegen` script does not generate database types — it copies email templates. Use the `npx supabase gen types` command above to regenerate `database.types.ts` from the local Supabase instance. The `2>/dev/null` redirect is required to prevent stderr (Docker pull progress, etc.) from contaminating the output file.
 
 ## Third-Party Integrations
 

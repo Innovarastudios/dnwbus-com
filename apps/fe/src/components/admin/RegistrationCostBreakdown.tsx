@@ -18,14 +18,15 @@ interface RouteOptionData {
 interface RegistrationCostBreakdownProps {
   registration: IRegistrationAdminView;
   routeOptions: RouteOptionData[];
+  depositPerChildUnits: number;
 }
 
 export const TAX_RATE = 13;
-export const DEPOSIT_PER_CHILD = 10000; // $100 in cents
 
 export function RegistrationCostBreakdown({
   registration,
   routeOptions,
+  depositPerChildUnits,
 }: RegistrationCostBreakdownProps) {
   // Helper to get pricing for a student - use materialized pricing if available
   const getStudentPricing = (student: IStudentAdminView) => {
@@ -142,7 +143,7 @@ export function RegistrationCostBreakdown({
   const tax = subtotalAfterDiscount.multiply(TAX_RATE / 100);
   const grandTotal = subtotalAfterDiscount.add(tax);
   const totalDeposit = new Money(
-    DEPOSIT_PER_CHILD * registration.student_count,
+    depositPerChildUnits * registration.student_count,
     'CAD',
   );
   const balanceDue = grandTotal.subtract(totalDeposit);
