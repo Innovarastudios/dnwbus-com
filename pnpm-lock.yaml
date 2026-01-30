@@ -116,7 +116,7 @@ importers:
         version: 4.17.21
       mantine-form-valibot-resolver:
         specifier: ^3.0.1
-        version: 3.0.1(@mantine/form@8.3.10(react@19.1.0))(valibot@1.0.0(typescript@5.8.3))
+        version: 3.0.1(@mantine/form@8.3.10(react@19.1.0))(valibot@1.2.0(typescript@5.8.3))
       next:
         specifier: ^16.0.7
         version: 16.0.7(@babel/core@7.27.4)(@opentelemetry/api@1.9.0)(@playwright/test@1.53.1)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(sass@1.87.0)
@@ -154,8 +154,8 @@ importers:
         specifier: ^0.4.8
         version: 0.4.8
       valibot:
-        specifier: 1.0.0
-        version: 1.0.0(typescript@5.8.3)
+        specifier: 1.2.0
+        version: 1.2.0(typescript@5.8.3)
       zod:
         specifier: ^3.25.56
         version: 3.25.67
@@ -6939,8 +6939,8 @@ packages:
     resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==}
     hasBin: true
 
-  valibot@1.0.0:
-    resolution: {integrity: sha512-1Hc0ihzWxBar6NGeZv7fPLY0QuxFMyxwYR2sF1Blu7Wq7EnremwY2W02tit2ij2VJT8HcSkHAQqmFfl77f73Yw==}
+  valibot@1.2.0:
+    resolution: {integrity: sha512-mm1rxUsmOxzrwnX5arGS+U4T25RdvpPjPN4yR0u9pUBov9+zGVtO84tif1eY4r6zWxVxu3KzIyknJy3rxfRZZg==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -12330,10 +12330,10 @@ snapshots:
       pify: 4.0.1
       semver: 5.7.2
 
-  mantine-form-valibot-resolver@3.0.1(@mantine/form@8.3.10(react@19.1.0))(valibot@1.0.0(typescript@5.8.3)):
+  mantine-form-valibot-resolver@3.0.1(@mantine/form@8.3.10(react@19.1.0))(valibot@1.2.0(typescript@5.8.3)):
     dependencies:
       '@mantine/form': 8.3.10(react@19.1.0)
-      valibot: 1.0.0(typescript@5.8.3)
+      valibot: 1.2.0(typescript@5.8.3)
 
   markdown-table@2.0.0:
     dependencies:
@@ -14905,7 +14905,7 @@ snapshots:
 
   uuid@8.3.2: {}
 
-  valibot@1.0.0(typescript@5.8.3):
+  valibot@1.2.0(typescript@5.8.3):
     optionalDependencies:
       typescript: 5.8.3
 

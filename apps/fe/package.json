@@ -68,7 +68,7 @@
     "remark-gfm": "^4.0.0",
     "resend": "^4.6.0",
     "ts-money": "^0.4.8",
-    "valibot": "1.0.0",
+    "valibot": "1.2.0",
     "zod": "^3.25.56"
   },
   "devDependencies": {
