@@ -151,7 +151,8 @@ export default async function RegisterStepPage({ params }: PageProps) {
   const { data: schoolsData = [] } = await supabase
     .schema('public')
     .from('schools')
-    .select('id, name, code, type, disclaimer');
+    .select('id, name, code, type, disclaimer')
+    .eq('is_active', true);
 
   const { data: routeOptionsData = [] } = await supabase
     .schema('public')
@@ -160,13 +161,53 @@ export default async function RegisterStepPage({ params }: PageProps) {
       'id, name, price_units, price_currency, is_door_to_door_offered, door_to_door_price_per_family_units, door_to_door_price_per_student_units',
     );
 
+  // Filter out route options linked to inactive routes
+  const { data: inactiveRoutesData } = await supabase
+    .schema('public')
+    .from('routes')
+    .select('id')
+    .eq('is_active', false);
+  const inactiveRoutes = inactiveRoutesData ?? [];
+
+  let inactiveRouteOptionIds = new Set<number>();
+  if (inactiveRoutes.length > 0) {
+    const { data: inactiveRunsData } = await supabase
+      .schema('public')
+      .from('route_runs')
+      .select('id')
+      .in(
+        'route_id',
+        inactiveRoutes.map((r) => r.id),
+      );
+    const inactiveRuns = inactiveRunsData ?? [];
+
+    if (inactiveRuns.length > 0) {
+      const { data: inactiveEntitlementsData } = await supabase
+        .schema('public')
+        .from('route_option_entitlements')
+        .select('route_option_id')
+        .in(
+          'route_run_id',
+          inactiveRuns.map((r) => r.id),
+        );
+
+      inactiveRouteOptionIds = new Set(
+        (inactiveEntitlementsData ?? []).map((e) => e.route_option_id),
+      );
+    }
+  }
+
+  const activeRouteOptionsData = (routeOptionsData ?? []).filter(
+    (ro) => !inactiveRouteOptionIds.has(ro.id),
+  );
+
   const { data: routeOptionsBySchoolData = [] } = await supabase
     .schema('public')
     .from('school_route_options')
     .select('id, school_id, route_option_id');
 
   const routeOptionsById =
-    routeOptionsData?.reduce(
+    activeRouteOptionsData?.reduce(
       (acc, curr) => {
         acc[curr.id] = curr;
         return acc;
