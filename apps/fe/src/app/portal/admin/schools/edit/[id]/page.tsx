@@ -1,6 +1,12 @@
 'use client';
 
-import { Checkbox, ScrollArea, Select, Textarea, TextInput } from '@mantine/core';
+import {
+  Checkbox,
+  ScrollArea,
+  Select,
+  Textarea,
+  TextInput,
+} from '@mantine/core';
 import { Edit } from '@/components/admin';
 import { useForm } from '@/hooks/admin';
 import { SchoolType } from '@/types/admin';

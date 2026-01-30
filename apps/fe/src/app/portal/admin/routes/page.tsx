@@ -4,7 +4,14 @@ import { useCallback } from 'react';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { FaSortDown, FaSortUp } from 'react-icons/fa';
-import { Badge, Box, Group, Pagination, ScrollArea, Table } from '@mantine/core';
+import {
+  Badge,
+  Box,
+  Group,
+  Pagination,
+  ScrollArea,
+  Table,
+} from '@mantine/core';
 import { DeleteButton, EditButton, List, ShowButton } from '@/components/admin';
 import { TableSearchInput } from '@/components/admin/TableSearchInput';
 import { IRoute } from '@/types/admin';
