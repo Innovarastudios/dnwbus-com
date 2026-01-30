@@ -81,7 +81,7 @@
     "@storybook/react": "^10.1.4",
     "@types/google.maps": "^3.58.1",
     "@types/lodash-es": "^4.17.12",
-    "@types/node": "22.15.3",
+    "@types/node": "22.19.7",
     "@types/react": "~19.1.0",
     "@types/react-dom": "~19.1.0",
     "chromatic": "^13.0.1",
