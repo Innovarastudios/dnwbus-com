@@ -1,6 +1,6 @@
 'use client';
 
-import { ScrollArea, TextInput } from '@mantine/core';
+import { Checkbox, ScrollArea, TextInput } from '@mantine/core';
 import { Edit } from '@/components/admin';
 import { useForm } from '@/hooks/admin';
 
@@ -9,6 +9,7 @@ export default function EditRoute() {
     initialValues: {
       name: '',
       code: '',
+      is_active: true,
     },
   });
 
@@ -29,6 +30,13 @@ export default function EditRoute() {
             label="Code"
             placeholder="ABC"
             {...getInputProps('code')}
+          />
+          <Checkbox
+            mt={8}
+            id="is_active"
+            label="Active"
+            description="Mark this route as active"
+            {...getInputProps('is_active', { type: 'checkbox' })}
           />
         </form>
       </Edit>

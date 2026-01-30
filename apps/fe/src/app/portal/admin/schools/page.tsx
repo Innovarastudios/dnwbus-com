@@ -4,7 +4,14 @@ import { useCallback } from 'react';
 import { useTable } from '@refinedev/react-table';
 import { ColumnDef, flexRender } from '@tanstack/react-table';
 import { FaSortDown, FaSortUp } from 'react-icons/fa';
-import { Box, Group, Pagination, ScrollArea, Table } from '@mantine/core';
+import {
+  Badge,
+  Box,
+  Group,
+  Pagination,
+  ScrollArea,
+  Table,
+} from '@mantine/core';
 import { DeleteButton, EditButton, List, ShowButton } from '@/components/admin';
 import { TableSearchInput } from '@/components/admin/TableSearchInput';
 import { ISchool } from '@/types/admin';
@@ -20,6 +27,20 @@ const columns: ColumnDef<ISchool>[] = [
   },
   { id: 'code', header: 'Code', accessorKey: 'code', enableSorting: true },
   { id: 'type', header: 'Type', accessorKey: 'type', enableSorting: true },
+  {
+    id: 'is_active',
+    header: 'Status',
+    accessorKey: 'is_active',
+    enableSorting: true,
+    cell: function render({ getValue }) {
+      const isActive = getValue() as boolean;
+      return (
+        <Badge color={isActive ? 'green' : 'gray'} variant="filled">
+          {isActive ? 'Active' : 'Inactive'}
+        </Badge>
+      );
+    },
+  },
   {
     id: 'actions',
     header: 'Actions',

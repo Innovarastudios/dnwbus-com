@@ -289,6 +289,56 @@ export class SupabaseRegistrationFormPersistenceService
     return data?.map((row) => row.route_option_id) ?? [];
   }
 
+  async isSchoolActive(schoolId: number): Promise<boolean> {
+    const { data, error } = await this.supabase
+      .from('schools')
+      .select('is_active')
+      .eq('id', schoolId)
+      .single();
+
+    if (error) {
+      throw error;
+    }
+
+    return data?.is_active ?? false;
+  }
+
+  async isRouteOptionLinkedToActiveRoute(
+    routeOptionId: number,
+  ): Promise<boolean> {
+    const { data: entitlements } = await this.supabase
+      .from('route_option_entitlements')
+      .select('route_run_id')
+      .eq('route_option_id', routeOptionId);
+
+    if (!entitlements || entitlements.length === 0) {
+      return false;
+    }
+
+    const { data: runs } = await this.supabase
+      .from('route_runs')
+      .select('route_id')
+      .in(
+        'id',
+        entitlements.map((e) => e.route_run_id),
+      );
+
+    if (!runs || runs.length === 0) {
+      return false;
+    }
+
+    const routeIds = [...new Set(runs.map((r) => r.route_id))];
+
+    const { data: inactiveRoutes } = await this.supabase
+      .from('routes')
+      .select('id')
+      .in('id', routeIds)
+      .eq('is_active', false)
+      .limit(1);
+
+    return (inactiveRoutes?.length ?? 0) === 0;
+  }
+
   // Student Route Option materialization methods
 
   private fromStudentRouteOptionRow(

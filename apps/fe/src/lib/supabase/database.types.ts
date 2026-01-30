@@ -364,16 +364,19 @@ export type Database = {
         Row: {
           code: string;
           id: number;
+          is_active: boolean;
           name: string;
         };
         Insert: {
           code: string;
           id?: number;
+          is_active?: boolean;
           name: string;
         };
         Update: {
           code?: string;
           id?: number;
+          is_active?: boolean;
           name?: string;
         };
         Relationships: [];
@@ -440,6 +443,7 @@ export type Database = {
           code: string;
           disclaimer: string | null;
           id: number;
+          is_active: boolean;
           name: string;
           type: Database['public']['Enums']['school_type'] | null;
         };
@@ -447,6 +451,7 @@ export type Database = {
           code: string;
           disclaimer?: string | null;
           id?: number;
+          is_active?: boolean;
           name: string;
           type?: Database['public']['Enums']['school_type'] | null;
         };
@@ -454,6 +459,7 @@ export type Database = {
           code?: string;
           disclaimer?: string | null;
           id?: number;
+          is_active?: boolean;
           name?: string;
           type?: Database['public']['Enums']['school_type'] | null;
         };

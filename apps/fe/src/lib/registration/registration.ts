@@ -52,6 +52,15 @@ export class RegistrationForm {
     const students = await this.getStudents();
 
     for (const student of students) {
+      const isSchoolActive = await this.persistenceService.isSchoolActive(
+        student.schoolId,
+      );
+      if (!isSchoolActive) {
+        throw new Error(
+          `School ${student.schoolId} is inactive and cannot be used for registration of student "${student.name}"`,
+        );
+      }
+
       const routeOptionIds =
         await this.persistenceService.getRouteOptionIdsBySchoolId(
           student.schoolId,
@@ -59,6 +68,16 @@ export class RegistrationForm {
       if (!routeOptionIds.includes(student.routeOptionId)) {
         throw new Error(
           `Found invalid route option ${student.routeOptionId} for school ${student.schoolId} while validating student "${student.name}"`,
+        );
+      }
+
+      const isRouteActive =
+        await this.persistenceService.isRouteOptionLinkedToActiveRoute(
+          student.routeOptionId,
+        );
+      if (!isRouteActive) {
+        throw new Error(
+          `Route option ${student.routeOptionId} is linked to an inactive route and cannot be used for registration of student "${student.name}"`,
         );
       }
     }

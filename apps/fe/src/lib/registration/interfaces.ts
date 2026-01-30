@@ -87,6 +87,8 @@ export interface RegistrationFormPersistenceService {
     student: Omit<StudentDto, 'id' | 'registrationFormId'>,
   ): Promise<StudentDto>;
   getRouteOptionIdsBySchoolId(schoolId: number): Promise<number[]>;
+  isSchoolActive(schoolId: number): Promise<boolean>;
+  isRouteOptionLinkedToActiveRoute(routeOptionId: number): Promise<boolean>;
 
   // Materialization methods for student route options
   materializeStudentRouteOption(

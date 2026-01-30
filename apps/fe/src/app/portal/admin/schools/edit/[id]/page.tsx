@@ -1,6 +1,12 @@
 'use client';
 
-import { ScrollArea, Select, Textarea, TextInput } from '@mantine/core';
+import {
+  Checkbox,
+  ScrollArea,
+  Select,
+  Textarea,
+  TextInput,
+} from '@mantine/core';
 import { Edit } from '@/components/admin';
 import { useForm } from '@/hooks/admin';
 import { SchoolType } from '@/types/admin';
@@ -12,6 +18,7 @@ export default function EditSchool() {
       code: '',
       type: SchoolType.Elementary,
       disclaimer: '',
+      is_active: true,
     },
   });
 
@@ -51,6 +58,13 @@ export default function EditSchool() {
             label="Disclaimer"
             placeholder="Disclaimer"
             {...getInputProps('disclaimer')}
+          />
+          <Checkbox
+            mt={8}
+            id="is_active"
+            label="Active"
+            description="Mark this school as active"
+            {...getInputProps('is_active', { type: 'checkbox' })}
           />
         </form>
       </Edit>
