@@ -43,8 +43,8 @@ export const ContactConfirmationEmail = ({
         <Text style={paragraph}>Dear {name},</Text>
 
         <Text style={paragraph}>
-          We&apos;ve received your message and a member of our team will get back
-          to you as soon as possible.
+          We&apos;ve received your message and a member of our team will get
+          back to you as soon as possible.
         </Text>
 
         <Text style={paragraph}>
@@ -79,9 +79,7 @@ export const ContactConfirmationEmail = ({
           </Section>
         </Section>
 
-        <Text style={paragraph}>
-          We look forward to assisting you!
-        </Text>
+        <Text style={paragraph}>We look forward to assisting you!</Text>
 
         <Text style={paragraph}>
           Best regards,

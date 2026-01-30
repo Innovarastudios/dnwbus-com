@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { FaCheckCircle, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import {
   Alert,
   Button,
@@ -16,7 +17,6 @@ import {
   Title,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import { DnwTitle } from '@/components/DnwTitle';
 import { Footer } from '@/components/Footer/Footer';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
