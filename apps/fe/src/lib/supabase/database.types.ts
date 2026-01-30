@@ -417,6 +417,7 @@ export type Database = {
       school_years: {
         Row: {
           created_at: string;
+          deposit_per_child_units: number;
           id: number;
           is_active: boolean;
           name: string;
@@ -424,6 +425,7 @@ export type Database = {
         };
         Insert: {
           created_at?: string;
+          deposit_per_child_units?: number;
           id: number;
           is_active?: boolean;
           name: string;
@@ -431,6 +433,7 @@ export type Database = {
         };
         Update: {
           created_at?: string;
+          deposit_per_child_units?: number;
           id?: number;
           is_active?: boolean;
           name?: string;

@@ -52,6 +52,7 @@ export default function RegistrationShow() {
   const { data, isLoading } = queryResult;
   const record = data?.data;
   const [addresses, setAddresses] = useState<AddressData[]>([]);
+  const [depositPerChildUnits, setDepositPerChildUnits] = useState<number>(0);
 
   const { mutate: updateRegistration } = useUpdate();
 
@@ -60,6 +61,32 @@ export default function RegistrationShow() {
     resource: 'route_options',
     pagination: { mode: 'off' },
   });
+
+  // Fetch school year deposit amount
+  useEffect(() => {
+    const fetchSchoolYear = async () => {
+      if (!record?.school_year) return;
+
+      try {
+        const supabase = getOrCreateClient();
+        const { data, error } = await supabase
+          .from('school_years')
+          .select('deposit_per_child_units')
+          .eq('id', record.school_year)
+          .single();
+
+        if (error) {
+          console.error('Error fetching school year:', error);
+        } else {
+          setDepositPerChildUnits(data.deposit_per_child_units);
+        }
+      } catch (error) {
+        console.error('Error fetching school year:', error);
+      }
+    };
+
+    fetchSchoolYear();
+  }, [record?.school_year]);
 
   // Fetch user addresses
   useEffect(() => {
@@ -248,6 +275,7 @@ export default function RegistrationShow() {
             <RegistrationCostBreakdown
               registration={record}
               routeOptions={routeOptionsData.data as RouteOptionData[]}
+              depositPerChildUnits={depositPerChildUnits}
             />
           )}
 

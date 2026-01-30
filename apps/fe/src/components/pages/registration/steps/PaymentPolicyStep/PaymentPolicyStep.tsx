@@ -30,11 +30,13 @@ import { MastercardLogo } from './MastercardLogo';
 interface PaymentPolicyStepProps {
   acknowledged: boolean;
   onAcknowledgeChange: (acknowledged: boolean) => void;
+  depositPerChildUnits: number;
 }
 
 export function PaymentPolicyStep({
   acknowledged,
   onAcknowledgeChange,
+  depositPerChildUnits,
 }: PaymentPolicyStepProps) {
   return (
     <Stack gap="lg">
@@ -73,7 +75,8 @@ export function PaymentPolicyStep({
           >
             <Text size="sm">
               <strong>
-                <MoneyView value={10000} span /> deposit per child
+                <MoneyView value={depositPerChildUnits} span /> deposit per
+                child
               </strong>{' '}
               is required to finalize registration
             </Text>
