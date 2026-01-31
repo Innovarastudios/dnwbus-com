@@ -9,6 +9,7 @@ import { DnwTitle } from '@/components/DnwTitle';
 import { Footer } from '@/components/Footer/Footer';
 import { Hero } from '@/components/Hero/Hero';
 import { LearnMoreButton } from '@/components/LearnMoreButton/LearnMoreButton';
+import { DriverRibbon } from '@/components/DriverRibbon/DriverRibbon';
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader';
 import { BannerData } from '@/lib/banner';
 import cartoonBus from './cartoon-bus.png';
@@ -23,6 +24,7 @@ export const HomePage = ({ activeBanner }: HomePageProps) => {
     <Flex direction="column" justify="flex-start">
       <BannerContainer banner={activeBanner} />
       <SiteHeader />
+      <DriverRibbon />
       <Hero />
       <div className={classes.cardContainer}>
         <Container className={classes.card}>
