@@ -53,8 +53,7 @@ export async function POST(request: NextRequest) {
       resend.emails.send({
         from: `Darchei Noam Ways <${config.resend.fromEmail}>`,
         to: [validatedData.email],
-        subject:
-          'Thank You for Your Driver Application - Darchei Noam Ways',
+        subject: 'Thank You for Your Driver Application - Darchei Noam Ways',
         react: DriverApplicationConfirmationEmail({
           site_url: emailData.site_url,
           name: emailData.name,

@@ -14,7 +14,7 @@
   transform: rotate(-90deg) translate(50%, -100%);
   transform-origin: 100% 0;
   white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
   transition: background-color 0.2s ease, padding 0.2s ease;
 
   &:hover {

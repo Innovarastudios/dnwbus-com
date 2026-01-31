@@ -49,8 +49,8 @@ export const DriverApplicationNotificationEmail = ({
         <Text style={heading}>Job Application Received</Text>
 
         <Text style={paragraph}>
-          A new driver application has been submitted through the website. Please
-          review and follow up with the applicant.
+          A new driver application has been submitted through the website.
+          Please review and follow up with the applicant.
         </Text>
 
         <Section style={customerSection}>

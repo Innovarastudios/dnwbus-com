@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
   FaBus,
   FaCheckCircle,
@@ -10,7 +11,6 @@ import {
   FaWhatsapp,
 } from 'react-icons/fa';
 import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
-import Link from 'next/link';
 import {
   Alert,
   Button,
