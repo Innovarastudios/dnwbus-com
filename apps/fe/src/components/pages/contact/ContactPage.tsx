@@ -1,8 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { FaCheckCircle, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import {
+  FaBus,
+  FaCheckCircle,
+  FaCommentDots,
+  FaEnvelope,
+  FaIdCard,
+  FaWhatsapp,
+} from 'react-icons/fa';
 import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import Link from 'next/link';
 import {
   Alert,
   Button,
@@ -110,13 +118,48 @@ export const ContactPage = () => {
             <FaEnvelope className={classes.icon} />
             <DnwTitle className={classes.title}>Contact Us</DnwTitle>
           </Group>
+          <Group gap="md" justify="center" mt="lg">
+            <Button
+              component={Link}
+              href="/drivers"
+              size="md"
+              radius="sm"
+              leftSection={<FaIdCard />}
+              className={classes.introButton}
+            >
+              Driver Application
+            </Button>
+            <Button
+              component={Link}
+              href="/charters"
+              size="md"
+              radius="sm"
+              leftSection={<FaBus />}
+              className={classes.introButton}
+            >
+              Charter Request
+            </Button>
+            <Button
+              size="md"
+              radius="sm"
+              leftSection={<FaCommentDots />}
+              className={classes.introButton}
+              onClick={() =>
+                document
+                  .getElementById('contact-form')
+                  ?.scrollIntoView({ behavior: 'smooth' })
+              }
+            >
+              General Inquiry
+            </Button>
+          </Group>
         </Container>
       </div>
 
       <div className={classes.contentSection}>
         <Container className={classes.contentInner}>
           <Grid gutter={{ base: 'xl', md: 48 }}>
-            <Grid.Col span={{ base: 12, md: 6 }}>
+            <Grid.Col span={{ base: 12, md: 6 }} id="contact-form">
               <Title order={2} className={classes.sectionTitle}>
                 Send Us a Message
               </Title>
