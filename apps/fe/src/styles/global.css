@@ -15,6 +15,7 @@
 
 html {
   font-size: 16px; /* Base font size */
+  overflow-x: clip;
 }
 
 /* Slightly larger on tablets and up */
@@ -26,4 +27,5 @@ html {
 
 body {
   line-height: 1.6; /* Better readability */
+  overflow-x: clip;
 }

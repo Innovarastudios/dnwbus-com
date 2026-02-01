@@ -1,0 +1,30 @@
+.ribbon {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 1000;
+  background-color: var(--mantine-color-stopSignRed-6);
+  color: white;
+  font-family: var(--font-abolition);
+  font-size: 1.125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  transform: rotate(-90deg) translate(50%, -100%);
+  transform-origin: 100% 0;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  transition: background-color 0.2s ease, padding 0.2s ease;
+
+  &:hover {
+    background-color: var(--mantine-color-stopSignRed-8);
+    padding-inline: 1.5rem;
+  }
+
+  @media (max-width: 48em) {
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    top: 45%;
+  }
+}
