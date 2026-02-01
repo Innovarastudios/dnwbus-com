@@ -540,6 +540,33 @@ export default function EditRegistration() {
                   />
                 )}
 
+                {/* Preferred Stops - Read Only */}
+                {student.preferred_stops &&
+                  student.preferred_stops.length > 0 && (
+                    <Stack gap="xs">
+                      <Text size="sm" fw={500}>
+                        Preferred Stops
+                      </Text>
+                      <Stack gap="xs">
+                        {student.preferred_stops.map((ps) => (
+                          <Group key={ps.route_run_id} gap="sm">
+                            <Badge
+                              size="sm"
+                              color={
+                                ps.route_time === 'am' ? 'blue' : 'orange'
+                              }
+                            >
+                              {ps.route_time.toUpperCase()}
+                            </Badge>
+                            <Text size="sm" c="dimmed">
+                              {ps.stop_address}
+                            </Text>
+                          </Group>
+                        ))}
+                      </Stack>
+                    </Stack>
+                  )}
+
                 {/* Materialized Pricing Section - Only for submitted registrations */}
                 {student.is_pricing_materialized && (
                   <>

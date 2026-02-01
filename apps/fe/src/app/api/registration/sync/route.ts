@@ -39,6 +39,7 @@ const registrationSyncSchema = z.object({
       route_option_id: z.number().optional(),
       door_to_door_selected: z.boolean().optional(),
       door_to_door_pickup_address: z.string().optional(),
+      preferred_stops: z.record(z.number()).optional(),
     }),
   ),
 
@@ -276,10 +277,11 @@ export const POST = async (request: Request) => {
           student.door_to_door_pickup_address || null,
       }));
 
-      const { error: studentError } = await supabase
+      const { data: insertedStudents, error: studentError } = await supabase
         .schema('public')
         .from('students')
-        .insert(studentsToInsert);
+        .insert(studentsToInsert)
+        .select('id');
 
       if (studentError) {
         console.error('Student insertion error:', studentError);
@@ -287,6 +289,37 @@ export const POST = async (request: Request) => {
           status: 500,
           headers: response?.headers,
         });
+      }
+
+      // Insert preferred stops for each student
+      if (insertedStudents) {
+        const preferredStopsInserts: any[] = [];
+        insertedStudents.forEach((insertedStudent, idx) => {
+          const studentPreferredStops = validStudents[idx].preferred_stops;
+          if (studentPreferredStops) {
+            Object.entries(studentPreferredStops).forEach(
+              ([routeRunId, stopId]) => {
+                preferredStopsInserts.push({
+                  student_id: insertedStudent.id,
+                  route_run_id: parseInt(routeRunId),
+                  stop_id: stopId,
+                });
+              },
+            );
+          }
+        });
+
+        if (preferredStopsInserts.length > 0) {
+          const { error: preferredStopsError } = await supabase
+            .schema('public')
+            .from('student_preferred_stops')
+            .insert(preferredStopsInserts);
+
+          if (preferredStopsError) {
+            console.error('Preferred stops error:', preferredStopsError);
+            // Don't fail entire sync if preferred stops fail
+          }
+        }
       }
     }
 
