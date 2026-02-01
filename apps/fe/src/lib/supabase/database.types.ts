@@ -474,18 +474,21 @@ export type Database = {
           id: number;
           lat: number;
           lon: number;
+          name: string | null;
         };
         Insert: {
           address: string;
           id?: number;
           lat: number;
           lon: number;
+          name?: string | null;
         };
         Update: {
           address?: string;
           id?: number;
           lat?: number;
           lon?: number;
+          name?: string | null;
         };
         Relationships: [];
       };

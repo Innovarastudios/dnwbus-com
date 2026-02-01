@@ -12,6 +12,14 @@ import { IStop } from '@/types/admin';
 const columns: ColumnDef<IStop>[] = [
   { id: 'id', header: 'ID', accessorKey: 'id', enableSorting: true },
   {
+    id: 'name',
+    header: 'Name',
+    accessorKey: 'name',
+    meta: { filterOperator: 'contains' },
+    enableSorting: true,
+    cell: ({ getValue }) => getValue() || '-',
+  },
+  {
     id: 'address',
     header: 'Address',
     accessorKey: 'address',
