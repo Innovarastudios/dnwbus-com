@@ -8,6 +8,19 @@ export interface UsePlacesApiResult {
   isReady: boolean;
 }
 
+// Shared loader instance to prevent conflicts with other Google Maps hooks
+let loaderInstance: Loader | null = null;
+
+function getLoader(): Loader {
+  if (!loaderInstance) {
+    loaderInstance = new Loader({
+      apiKey: config.googleMaps.apiKey,
+      version: 'weekly',
+    });
+  }
+  return loaderInstance;
+}
+
 export function usePlacesApi(): UsePlacesApiResult {
   const [places, setPlaces] = useState<google.maps.PlacesLibrary>();
   const [isLoading, setIsLoading] = useState(false);
@@ -16,12 +29,7 @@ export function usePlacesApi(): UsePlacesApiResult {
     (async () => {
       setIsLoading(true);
       try {
-        const loader = new Loader({
-          apiKey: config.googleMaps.apiKey,
-          version: 'weekly',
-          libraries: ['places'],
-        });
-
+        const loader = getLoader();
         const placesApi = await loader.importLibrary('places');
 
         setPlaces(placesApi);

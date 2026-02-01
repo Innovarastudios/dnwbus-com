@@ -1,27 +1,65 @@
 'use client';
 
 import { useShow } from '@refinedev/core';
+import { TbMapPin } from 'react-icons/tb';
+import { Card, Stack, Text, Title } from '@mantine/core';
+import { Show } from '@/components/admin';
+import { AddressMapView } from '@/components/admin/AddressMapView';
+import { config } from '@/lib/config';
 import { IStop } from '@/types/admin';
 
 export default function StopShow() {
-  // `stops` resource and the `id` will be inferred from the route.
-  // Because we've defined `/stops/show/:id` as the `show` action of the `stops` resource.
   const {
     query: { data, isLoading },
   } = useShow<IStop>();
 
   const stopData = data?.data;
 
+  // Convert stop data to AddressMapView format
+  const addresses = stopData
+    ? [
+        {
+          address_line1: stopData.address,
+          latitude: parseFloat(stopData.lat),
+          longitude: parseFloat(stopData.lon),
+          address_type: 'stop',
+        },
+      ]
+    : [];
+
   return (
-    <div>
-      {isLoading && <p>Loading...</p>}
-      {!isLoading && (
-        <>
-          <h1>{stopData?.address}</h1>
-          <p>Lat: {stopData?.lat}</p>
-          <p>Lon: {stopData?.lon}</p>
-        </>
+    <Show isLoading={isLoading}>
+      {!isLoading && stopData && (
+        <Stack gap="md">
+          <Card withBorder>
+            <Title order={4} mb="md">
+              <TbMapPin size={20} style={{ verticalAlign: 'middle' }} /> Stop
+              Information
+            </Title>
+            <Stack gap="xs">
+              <div>
+                <Text size="sm" c="dimmed" fw={500}>
+                  Address
+                </Text>
+                <Text size="sm">{stopData.address}</Text>
+              </div>
+              <div>
+                <Text size="sm" c="dimmed" fw={500}>
+                  Coordinates
+                </Text>
+                <Text size="sm" ff="monospace">
+                  {stopData.lat}, {stopData.lon}
+                </Text>
+              </div>
+            </Stack>
+          </Card>
+
+          <AddressMapView
+            addresses={addresses}
+            googleMapsApiKey={config.googleMaps.apiKey}
+          />
+        </Stack>
       )}
-    </div>
+    </Show>
   );
 }
