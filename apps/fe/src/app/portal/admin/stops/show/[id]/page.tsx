@@ -37,6 +37,16 @@ export default function StopShow() {
               Information
             </Title>
             <Stack gap="xs">
+              {stopData.name && (
+                <div>
+                  <Text size="sm" c="dimmed" fw={500}>
+                    Name
+                  </Text>
+                  <Text size="sm" fw={600}>
+                    {stopData.name}
+                  </Text>
+                </div>
+              )}
               <div>
                 <Text size="sm" c="dimmed" fw={500}>
                   Address

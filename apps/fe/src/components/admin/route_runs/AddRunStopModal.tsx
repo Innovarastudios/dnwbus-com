@@ -32,13 +32,19 @@ export const AddRunStopModal = ({
     resource: 'stops',
     onSearch: (value) => [
       {
+        field: 'name',
+        operator: 'contains',
+        value,
+      },
+      {
         field: 'address',
         operator: 'contains',
         value,
       },
     ],
     optionValue: (stop: IStop) => String(stop.id),
-    optionLabel: 'address',
+    optionLabel: (stop: IStop) =>
+      stop.name ? `${stop.name} – ${stop.address}` : stop.address,
   });
 
   const position = getInputProps('position');
