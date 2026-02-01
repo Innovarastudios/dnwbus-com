@@ -33,7 +33,9 @@ interface ChildInfoViewProps {
 
 export function ChildInfoView(props: ChildInfoViewProps) {
   const [routeRuns, setRouteRuns] = useState<RouteRun[]>([]);
-  const [stopsByRouteRun, setStopsByRouteRun] = useState<Record<number, Stop[]>>({});
+  const [stopsByRouteRun, setStopsByRouteRun] = useState<
+    Record<number, Stop[]>
+  >({});
   const [isLoadingStops, setIsLoadingStops] = useState(false);
 
   // Group schools by type for the select dropdown
@@ -104,7 +106,7 @@ export function ChildInfoView(props: ChildInfoViewProps) {
             stopsData[run.id] = (runStops || [])
               .map((rs: any) => rs.stops as Stop | null)
               .filter((stop): stop is Stop => stop !== null);
-          })
+          }),
         );
 
         setStopsByRouteRun(stopsData);

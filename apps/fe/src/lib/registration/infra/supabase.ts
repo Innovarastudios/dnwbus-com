@@ -86,7 +86,7 @@ export class SupabaseRegistrationFormPersistenceService
     return result;
   }
 
-  private async persistPreferredStops(
+  async persistPreferredStops(
     studentId: number,
     preferredStops?: Record<number, number>,
   ): Promise<void> {
@@ -119,9 +119,7 @@ export class SupabaseRegistrationFormPersistenceService
     }
 
     // Load preferred stops
-    result.preferredStops = await this.loadPreferredStops(
-      row.id as number,
-    );
+    result.preferredStops = await this.loadPreferredStops(row.id as number);
 
     return result as unknown as StudentDto;
   }
@@ -294,7 +292,10 @@ export class SupabaseRegistrationFormPersistenceService
 
     // Persist preferred stops
     if (student.preferredStops) {
-      await this.persistPreferredStops(createdStudent.id, student.preferredStops);
+      await this.persistPreferredStops(
+        createdStudent.id,
+        student.preferredStops,
+      );
     }
 
     return createdStudent;

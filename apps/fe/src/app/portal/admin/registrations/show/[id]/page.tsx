@@ -362,7 +362,9 @@ export default function RegistrationShow() {
                 </Title>
                 <Stack gap="xs">
                   {record.students
-                    .filter((s) => s.preferred_stops && s.preferred_stops.length > 0)
+                    .filter(
+                      (s) => s.preferred_stops && s.preferred_stops.length > 0,
+                    )
                     .map((student) => (
                       <div key={student.id}>
                         <Text fw={500} mb={4}>

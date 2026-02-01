@@ -24,8 +24,10 @@ import {
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { Edit } from '@/components/admin';
+import { PreferredStopsEditor } from '@/components/admin/registrations/PreferredStopsEditor';
 import { useForm } from '@/hooks/admin';
 import {
+  IPreferredStop,
   IRegistrationAdminView,
   ISchoolYear,
   IStudentAdminView,
@@ -60,6 +62,19 @@ const STUDENT_GRADES = [
   { value: '12', label: 'Grade 12' },
   { value: 'Yeshiva', label: 'Yeshiva' },
 ];
+
+// Transform IPreferredStop[] to Record<number, number> for editing
+function preferredStopsToEditState(
+  preferredStops?: IPreferredStop[],
+): Record<number, number> {
+  if (!preferredStops || preferredStops.length === 0) return {};
+
+  const result: Record<number, number> = {};
+  preferredStops.forEach((ps) => {
+    result[ps.route_run_id] = ps.stop_id;
+  });
+  return result;
+}
 
 export default function EditRegistration() {
   const router = useRouter();
@@ -136,10 +151,29 @@ export default function EditRegistration() {
     }
   }, [refineCore.query?.data?.data, setFieldValue]);
 
+  // Initialize preferred_stops_edit_state for each student
+  useEffect(() => {
+    const data = refineCore.query?.data?.data;
+    if (data && data.students && data.students.length > 0) {
+      const needsInitialization = data.students.some(
+        (student) => !student.preferred_stops_edit_state,
+      );
+      if (needsInitialization) {
+        const updatedStudents = data.students.map((student) => ({
+          ...student,
+          preferred_stops_edit_state:
+            student.preferred_stops_edit_state ||
+            preferredStopsToEditState(student.preferred_stops),
+        }));
+        setFieldValue('students', updatedStudents);
+      }
+    }
+  }, [refineCore.query?.data?.data, setFieldValue]);
+
   const handleStudentFieldChange = (
     studentIndex: number,
     field: keyof IStudentAdminView,
-    value: string | number | boolean | null,
+    value: string | number | boolean | null | Record<number, number>,
   ) => {
     const updatedStudents = [...(values.students || [])];
     updatedStudents[studentIndex] = {
@@ -173,6 +207,7 @@ export default function EditRegistration() {
         firstRouteOption?.door_to_door_price_per_family_units ?? null,
       door_to_door_price_per_student_units:
         firstRouteOption?.door_to_door_price_per_student_units ?? null,
+      preferred_stops_edit_state: {}, // Initialize empty preferred stops
     };
     setFieldValue('students', [...(values.students || []), newStudent]);
   };
@@ -506,6 +541,17 @@ export default function EditRegistration() {
                           'route_option_name',
                           route.name,
                         );
+                        handleStudentFieldChange(
+                          index,
+                          'route_option_id',
+                          Number(route.id),
+                        );
+                        // Clear preferred stops when route option changes
+                        handleStudentFieldChange(
+                          index,
+                          'preferred_stops_edit_state',
+                          {},
+                        );
                       }
                     }}
                     data={routeOptions.map((r) => ({
@@ -540,32 +586,21 @@ export default function EditRegistration() {
                   />
                 )}
 
-                {/* Preferred Stops - Read Only */}
-                {student.preferred_stops &&
-                  student.preferred_stops.length > 0 && (
-                    <Stack gap="xs">
-                      <Text size="sm" fw={500}>
-                        Preferred Stops
-                      </Text>
-                      <Stack gap="xs">
-                        {student.preferred_stops.map((ps) => (
-                          <Group key={ps.route_run_id} gap="sm">
-                            <Badge
-                              size="sm"
-                              color={
-                                ps.route_time === 'am' ? 'blue' : 'orange'
-                              }
-                            >
-                              {ps.route_time.toUpperCase()}
-                            </Badge>
-                            <Text size="sm" c="dimmed">
-                              {ps.stop_address}
-                            </Text>
-                          </Group>
-                        ))}
-                      </Stack>
-                    </Stack>
-                  )}
+                {/* Preferred Stops - Editable */}
+                {student.route_option_id && (
+                  <PreferredStopsEditor
+                    studentId={student.id}
+                    routeOptionId={student.route_option_id}
+                    preferredStops={student.preferred_stops_edit_state || {}}
+                    onChange={(preferredStops) =>
+                      handleStudentFieldChange(
+                        index,
+                        'preferred_stops_edit_state',
+                        preferredStops,
+                      )
+                    }
+                  />
+                )}
 
                 {/* Materialized Pricing Section - Only for submitted registrations */}
                 {student.is_pricing_materialized && (

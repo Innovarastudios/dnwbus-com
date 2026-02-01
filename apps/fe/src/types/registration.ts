@@ -76,7 +76,8 @@ export interface IStudentAdminView {
   door_to_door_price_per_family_units: number | null;
   door_to_door_price_per_student_units: number | null;
   // Preferred stops
-  preferred_stops?: IPreferredStop[];
+  preferred_stops?: IPreferredStop[]; // Display format (from view)
+  preferred_stops_edit_state?: Record<number, number>; // Edit format (route_run_id → stop_id)
 }
 
 export interface IRegistrationAdminView {
