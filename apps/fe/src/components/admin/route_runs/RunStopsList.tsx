@@ -12,7 +12,7 @@ export interface RunStopsListProps {
 }
 
 type TItem = IRouteRunStop & {
-  stops: Pick<IStop, 'name' | 'address'>;
+  stops: Pick<IStop, 'name' | 'address' | 'lat' | 'lon'>;
 };
 
 const columns: ColumnDef<TItem>[] = [
@@ -65,7 +65,7 @@ export const RunStopsList = ({ runId }: RunStopsListProps) => {
     refineCoreProps: {
       resource: 'route_run_stops',
       meta: {
-        select: '*, stops(name, address)',
+        select: '*, stops(name, address, lat, lon)',
       },
       filters: {
         permanent: [

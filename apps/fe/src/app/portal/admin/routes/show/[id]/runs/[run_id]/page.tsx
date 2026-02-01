@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useShow } from '@refinedev/core';
-import { Anchor, Breadcrumbs, Group, Text } from '@mantine/core';
+import { Anchor, Breadcrumbs, Group, Stack, Text } from '@mantine/core';
 import { Show } from '@/components/admin';
 import { RunStopsList } from '@/components/admin/route_runs/RunStopsList';
+import { RunStopsMap } from '@/components/admin/route_runs/RunStopsMap';
 import { IRoute, IRouteRun } from '@/types/admin';
 
 export default function RouteShow() {
@@ -82,7 +83,10 @@ export default function RouteShow() {
         </h1>
       }
     >
-      <RunStopsList runId={run_id} />
+      <Stack gap="lg">
+        <RunStopsMap runId={run_id} />
+        <RunStopsList runId={run_id} />
+      </Stack>
     </Show>
   );
 }

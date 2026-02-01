@@ -20,8 +20,8 @@ export default function StopShow() {
     ? [
         {
           address_line1: stopData.address,
-          latitude: parseFloat(stopData.lat),
-          longitude: parseFloat(stopData.lon),
+          latitude: stopData.lat,
+          longitude: stopData.lon,
           address_type: 'stop',
         },
       ]
