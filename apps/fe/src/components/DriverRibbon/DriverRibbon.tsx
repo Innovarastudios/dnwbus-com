@@ -5,7 +5,7 @@ import classes from './DriverRibbon.module.css';
 
 export function DriverRibbon() {
   return (
-    <Link href="/contact" className={classes.ribbon}>
+    <Link href="/drivers" className={classes.ribbon}>
       Drivers Apply Here
     </Link>
   );
