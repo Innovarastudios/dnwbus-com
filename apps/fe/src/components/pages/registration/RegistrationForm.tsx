@@ -186,6 +186,7 @@ export function RegistrationForm({
         route_option_id: student.routeOptionId,
         door_to_door_selected: student.requestedDoorToDoor,
         door_to_door_pickup_address: student.doorToDoorPickupAddress,
+        preferred_stops: student.preferredStops || {},
       })) || [];
 
     // Ensure there's always at least one child
@@ -199,6 +200,7 @@ export function RegistrationForm({
           route_option_id: undefined,
           door_to_door_selected: undefined,
           door_to_door_pickup_address: undefined,
+          preferred_stops: {},
         },
       ];
     }

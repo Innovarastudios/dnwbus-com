@@ -16,6 +16,7 @@ const studentSchema = z.object({
   school_id: z.number(),
   route_option_id: z.number(),
   door_to_door_selected: z.boolean().optional(),
+  preferred_stops: z.record(z.number()).optional(),
 });
 
 const schema = z.object({
@@ -71,6 +72,7 @@ export const POST = async (request: Request) => {
       schoolId: student.school_id,
       routeOptionId: student.route_option_id,
       requestedDoorToDoor: student.door_to_door_selected || false,
+      preferredStops: student.preferred_stops,
     });
   });
 

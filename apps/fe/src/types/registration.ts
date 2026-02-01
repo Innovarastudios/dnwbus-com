@@ -50,6 +50,13 @@ export interface ISchoolYear {
 }
 
 // Admin view types
+export interface IPreferredStop {
+  route_run_id: number;
+  stop_id: number;
+  stop_address: string;
+  route_time: 'am' | 'pm' | 'both';
+}
+
 export interface IStudentAdminView {
   id: number;
   name: string;
@@ -68,6 +75,9 @@ export interface IStudentAdminView {
   is_door_to_door_offered: boolean;
   door_to_door_price_per_family_units: number | null;
   door_to_door_price_per_student_units: number | null;
+  // Preferred stops
+  preferred_stops?: IPreferredStop[]; // Display format (from view)
+  preferred_stops_edit_state?: Record<number, number>; // Edit format (route_run_id → stop_id)
 }
 
 export interface IRegistrationAdminView {

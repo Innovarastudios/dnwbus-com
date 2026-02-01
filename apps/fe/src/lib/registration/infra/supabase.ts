@@ -71,11 +71,56 @@ export class SupabaseRegistrationFormPersistenceService
     return result;
   }
 
-  private fromStudentRow(row: Record<string, unknown>): StudentDto {
+  private async loadPreferredStops(
+    studentId: number,
+  ): Promise<Record<number, number>> {
+    const { data } = await this.supabase
+      .from('student_preferred_stops')
+      .select('route_run_id, stop_id')
+      .eq('student_id', studentId);
+
+    const result: Record<number, number> = {};
+    (data || []).forEach((ps: any) => {
+      result[ps.route_run_id] = ps.stop_id;
+    });
+    return result;
+  }
+
+  async persistPreferredStops(
+    studentId: number,
+    preferredStops?: Record<number, number>,
+  ): Promise<void> {
+    // Delete existing preferred stops
+    await this.supabase
+      .from('student_preferred_stops')
+      .delete()
+      .eq('student_id', studentId);
+
+    // Insert new preferred stops if any
+    if (preferredStops && Object.keys(preferredStops).length > 0) {
+      const inserts = Object.entries(preferredStops).map(
+        ([routeRunId, stopId]) => ({
+          student_id: studentId,
+          route_run_id: parseInt(routeRunId),
+          stop_id: stopId,
+        }),
+      );
+
+      await this.supabase.from('student_preferred_stops').insert(inserts);
+    }
+  }
+
+  private async fromStudentRow(
+    row: Record<string, unknown>,
+  ): Promise<StudentDto> {
     const result: Record<string, unknown> = {};
     for (const [key, dbKey] of Object.entries(STUDENT_KEY_TO_DB_COLUMN)) {
       result[key] = row[dbKey];
     }
+
+    // Load preferred stops
+    result.preferredStops = await this.loadPreferredStops(row.id as number);
+
     return result as unknown as StudentDto;
   }
 
@@ -184,10 +229,14 @@ export class SupabaseRegistrationFormPersistenceService
       throw error;
     }
 
-    return (
-      data?.map((row) =>
+    if (!data) {
+      return [];
+    }
+
+    return Promise.all(
+      data.map((row) =>
         this.fromStudentRow(row as unknown as Record<string, unknown>),
-      ) ?? []
+      ),
     );
   }
 
@@ -206,7 +255,9 @@ export class SupabaseRegistrationFormPersistenceService
       throw new Error(`Student with id ${id} not found`);
     }
 
-    return this.fromStudentRow(data as unknown as Record<string, unknown>);
+    return await this.fromStudentRow(
+      data as unknown as Record<string, unknown>,
+    );
   }
 
   async createStudentForRegistrationForm(
@@ -235,7 +286,19 @@ export class SupabaseRegistrationFormPersistenceService
       throw new Error('Failed to create student');
     }
 
-    return this.fromStudentRow(data as unknown as Record<string, unknown>);
+    const createdStudent = await this.fromStudentRow(
+      data as unknown as Record<string, unknown>,
+    );
+
+    // Persist preferred stops
+    if (student.preferredStops) {
+      await this.persistPreferredStops(
+        createdStudent.id,
+        student.preferredStops,
+      );
+    }
+
+    return createdStudent;
   }
   async deleteStudent(id: number): Promise<void> {
     const { error } = await this.supabase
@@ -273,7 +336,12 @@ export class SupabaseRegistrationFormPersistenceService
       throw new Error(`Student with id ${id} not found`);
     }
 
-    return this.fromStudentRow(data as unknown as Record<string, unknown>);
+    // Persist preferred stops
+    await this.persistPreferredStops(id, student.preferredStops);
+
+    return await this.fromStudentRow(
+      data as unknown as Record<string, unknown>,
+    );
   }
 
   async getRouteOptionIdsBySchoolId(schoolId: number): Promise<number[]> {

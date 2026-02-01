@@ -169,6 +169,8 @@ See `/docs/MODEL.md` for full schema diagram.
 
 **Note:** The `pnpm supabase:codegen` script does not generate database types — it copies email templates. Use the `npx supabase gen types` command above to regenerate `database.types.ts` from the local Supabase instance. The `2>/dev/null` redirect is required to prevent stderr (Docker pull progress, etc.) from contaminating the output file.
 
+**CRITICAL - registrations_admin_view:** When creating or updating the `registrations_admin_view` in migrations, **NEVER** use `with (security_invoker = true)`. This view joins with `auth.users` which has RLS enabled, and `security_invoker = true` prevents authenticated users from accessing the view (returns empty results). The view maintains security through its WHERE clause that checks for admin role. See migration `20260101230735_fix_admin_views_security_invoker.sql` for correct implementation.
+
 ## Third-Party Integrations
 
 ### QuickBooks
@@ -197,6 +199,7 @@ See `/docs/MODEL.md` for full schema diagram.
 ## Development Workflow Warnings
 
 - Do not ever start a dev server without explicit permission. Use the dev server already running on port 3000
+- **CRITICAL**: Do not ever run `pnpm supabase db reset` or any destructive database commands (like `DROP DATABASE`, `TRUNCATE`, etc.) without explicit permission from the user. These commands will delete ALL local data including registrations, students, profiles, and other test data that is time-consuming to recreate. For database troubleshooting, use non-destructive approaches like viewing logs with `pnpm supabase status`, checking migration history with `pnpm supabase migration list`, or querying the database directly with `pnpm supabase db shell`
 
 ## Memories
 

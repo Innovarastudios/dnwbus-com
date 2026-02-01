@@ -1,6 +1,7 @@
 import { DataProvider } from '@refinedev/core';
 import { dataProvider as supabaseDataProvider } from '@refinedev/supabase';
 import { SupabaseClient } from '@supabase/supabase-js';
+import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
 
 export const customDataProvider = (
   supabaseClient: SupabaseClient,
@@ -139,6 +140,7 @@ export const customDataProvider = (
             door_to_door_pickup_address?: string;
             school_id?: string;
             route_option_id?: string;
+            preferred_stops_edit_state?: Record<number, number>;
           }>;
           user_id?: string;
         };
@@ -259,21 +261,36 @@ export const customDataProvider = (
 
               if (student.id < 0) {
                 // New student - insert
-                const { error: insertError } = await supabaseClient
-                  .from('students')
-                  .insert({
-                    registration_form_id: id,
-                    name: student.name,
-                    age: student.age,
-                    grade: student.grade,
-                    school_id: schoolId,
-                    route_option_id: routeOptionId,
-                    requested_door_to_door: student.door_to_door_requested,
-                    door_to_door_pickup_address:
-                      student.door_to_door_pickup_address,
-                  });
+                const { data: insertedStudent, error: insertError } =
+                  await supabaseClient
+                    .from('students')
+                    .insert({
+                      registration_form_id: id,
+                      name: student.name,
+                      age: student.age,
+                      grade: student.grade,
+                      school_id: schoolId,
+                      route_option_id: routeOptionId,
+                      requested_door_to_door: student.door_to_door_requested,
+                      door_to_door_pickup_address:
+                        student.door_to_door_pickup_address,
+                    })
+                    .select('id')
+                    .single();
 
                 if (insertError) throw insertError;
+
+                // Persist preferred stops for new student
+                if (student.preferred_stops_edit_state && insertedStudent) {
+                  const persistenceService =
+                    new SupabaseRegistrationFormPersistenceService(
+                      supabaseClient,
+                    );
+                  await persistenceService.persistPreferredStops(
+                    insertedStudent.id,
+                    student.preferred_stops_edit_state,
+                  );
+                }
               } else {
                 // Existing student - update
                 const studentUpdate: {
@@ -303,6 +320,18 @@ export const customDataProvider = (
                   .eq('id', student.id);
 
                 if (studentError) throw studentError;
+
+                // Persist preferred stops for existing student
+                if (student.preferred_stops_edit_state !== undefined) {
+                  const persistenceService =
+                    new SupabaseRegistrationFormPersistenceService(
+                      supabaseClient,
+                    );
+                  await persistenceService.persistPreferredStops(
+                    student.id,
+                    student.preferred_stops_edit_state,
+                  );
+                }
               }
             }
           }

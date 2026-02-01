@@ -193,6 +193,10 @@ export class Student {
     return this.data.requestedDoorToDoor;
   }
 
+  get preferredStops(): Record<number, number> | undefined {
+    return this.data.preferredStops;
+  }
+
   toDto(): Omit<StudentDto, 'id' | 'registrationFormId'> {
     return {
       age: this.age,
@@ -201,6 +205,7 @@ export class Student {
       schoolId: this.schoolId,
       routeOptionId: this.routeOptionId,
       requestedDoorToDoor: this.requestedDoorToDoor,
+      preferredStops: this.preferredStops,
     };
   }
 }

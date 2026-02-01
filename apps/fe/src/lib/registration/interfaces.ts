@@ -37,6 +37,7 @@ export interface StudentDto {
   requestedDoorToDoor: boolean;
   doorToDoorSelected?: boolean;
   doorToDoorPickupAddress?: string;
+  preferredStops?: Record<number, number>; // route_run_id -> stop_id
 }
 
 export interface StudentRouteOptionDto {

@@ -19,6 +19,7 @@ export interface ChildInfo {
   route_option_id?: number;
   door_to_door_selected?: boolean;
   door_to_door_pickup_address?: string;
+  preferred_stops?: Record<number, number>; // Map of route_run_id to stop_id
 }
 
 export interface SchoolOption {
@@ -93,6 +94,7 @@ export function StudentInfoStep({
         route_option_id: undefined,
         door_to_door_selected: undefined,
         door_to_door_pickup_address: undefined,
+        preferred_stops: {},
       },
     ]);
   };

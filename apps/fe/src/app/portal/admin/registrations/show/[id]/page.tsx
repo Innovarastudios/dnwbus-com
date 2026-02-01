@@ -350,6 +350,50 @@ export default function RegistrationShow() {
                 </Stack>
               </>
             )}
+
+            {/* Preferred Stops */}
+            {record.students?.some(
+              (s) => s.preferred_stops && s.preferred_stops.length > 0,
+            ) && (
+              <>
+                <Divider my="md" />
+                <Title order={5} mb="sm">
+                  Preferred Stops
+                </Title>
+                <Stack gap="xs">
+                  {record.students
+                    .filter(
+                      (s) => s.preferred_stops && s.preferred_stops.length > 0,
+                    )
+                    .map((student) => (
+                      <div key={student.id}>
+                        <Text fw={500} mb={4}>
+                          {student.name}:
+                        </Text>
+                        <Stack gap={4} pl="md">
+                          {student.preferred_stops!.map((ps) => (
+                            <Group key={ps.route_run_id} gap="sm">
+                              <Badge
+                                size="sm"
+                                color={
+                                  ps.route_time === 'am'
+                                    ? 'blue'
+                                    : ps.route_time === 'pm'
+                                      ? 'orange'
+                                      : 'grape'
+                                }
+                              >
+                                {ps.route_time.toUpperCase()}
+                              </Badge>
+                              <Text size="sm">{ps.stop_address}</Text>
+                            </Group>
+                          ))}
+                        </Stack>
+                      </div>
+                    ))}
+                </Stack>
+              </>
+            )}
           </Card>
         </Stack>
       )}

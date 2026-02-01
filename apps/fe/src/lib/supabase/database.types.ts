@@ -492,6 +492,52 @@ export type Database = {
         };
         Relationships: [];
       };
+      student_preferred_stops: {
+        Row: {
+          created_at: string;
+          id: number;
+          route_run_id: number;
+          stop_id: number;
+          student_id: number;
+        };
+        Insert: {
+          created_at?: string;
+          id?: number;
+          route_run_id: number;
+          stop_id: number;
+          student_id: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: number;
+          route_run_id?: number;
+          stop_id?: number;
+          student_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'student_preferred_stops_route_run_id_fkey';
+            columns: ['route_run_id'];
+            isOneToOne: false;
+            referencedRelation: 'route_runs';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'student_preferred_stops_stop_id_fkey';
+            columns: ['stop_id'];
+            isOneToOne: false;
+            referencedRelation: 'stops';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'student_preferred_stops_student_id_fkey';
+            columns: ['student_id'];
+            isOneToOne: false;
+            referencedRelation: 'students';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       student_route_option_entitlements: {
         Row: {
           id: number;
