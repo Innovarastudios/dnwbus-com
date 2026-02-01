@@ -89,7 +89,9 @@ export default function RouteOptionShow() {
             </Stack>
           </Card>
 
-          <RouteOptionEntitlementsList routeOptionId={routeOptionData!.id} />
+          {routeOptionData && (
+            <RouteOptionEntitlementsList routeOptionId={routeOptionData.id} />
+          )}
         </Stack>
       </Show>
     </ScrollArea>
