@@ -44,10 +44,7 @@ export async function GET(): Promise<Response> {
       new Promise((resolve, reject) => {
         qbClient.findCustomers(
           { limit, offset },
-          (
-            err: QuickBooksError | null,
-            customers: QuickBooksQueryResponse,
-          ) => {
+          (err: QuickBooksError | null, customers: QuickBooksQueryResponse) => {
             if (err) {
               reject(err);
               return;
