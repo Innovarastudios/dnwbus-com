@@ -36,40 +36,55 @@ export async function GET(): Promise<Response> {
     // Create QuickBooks client
     const qbClient = createQuickBooksClient(settings);
 
-    // Get all customers from QuickBooks
-    return new Promise<Response>((resolve) => {
-      qbClient.findCustomers(
-        { limit: 20 }, // Get first 20 customers
-        (err: QuickBooksError | null, customers: QuickBooksQueryResponse) => {
-          if (err) {
-            console.error('QuickBooks error:', err);
-            resolve(
-              NextResponse.json(
-                { error: 'Failed to fetch customers from QuickBooks' },
-                { status: 500 },
-              ),
-            );
-            return;
-          }
+    // Fetch one page of customers
+    const fetchPage = (
+      offset: number,
+      limit: number,
+    ): Promise<QuickBooksCustomer[]> =>
+      new Promise((resolve, reject) => {
+        qbClient.findCustomers(
+          { limit, offset },
+          (err: QuickBooksError | null, customers: QuickBooksQueryResponse) => {
+            if (err) {
+              reject(err);
+              return;
+            }
+            resolve(customers?.QueryResponse?.Customer || []);
+          },
+        );
+      });
 
-          const customerList = customers?.QueryResponse?.Customer || [];
+    // Paginate through all customers
+    const PAGE_SIZE = 1000;
+    let allCustomers: QuickBooksCustomer[] = [];
+    let offset = 1; // QuickBooks uses 1-based startPosition
 
-          resolve(
-            NextResponse.json({
-              count: customerList.length,
-              customers: customerList.map((c: QuickBooksCustomer) => ({
-                id: c.Id,
-                displayName: c.DisplayName,
-                email: c.PrimaryEmailAddr?.Address,
-                phone: c.PrimaryPhone?.FreeFormNumber,
-                createdTime: c.MetaData?.CreateTime,
-              })),
-              companyId: settings.company_id,
-              environment: settings.environment,
-            }),
-          );
-        },
+    try {
+      while (true) {
+        const page = await fetchPage(offset, PAGE_SIZE);
+        allCustomers = allCustomers.concat(page);
+        if (page.length < PAGE_SIZE) break;
+        offset += PAGE_SIZE;
+      }
+    } catch (err) {
+      console.error('QuickBooks error:', err);
+      return NextResponse.json(
+        { error: 'Failed to fetch customers from QuickBooks' },
+        { status: 500 },
       );
+    }
+
+    return NextResponse.json({
+      count: allCustomers.length,
+      customers: allCustomers.map((c: QuickBooksCustomer) => ({
+        id: c.Id,
+        displayName: c.DisplayName,
+        email: c.PrimaryEmailAddr?.Address,
+        phone: c.PrimaryPhone?.FreeFormNumber,
+        createdTime: c.MetaData?.CreateTime,
+      })),
+      companyId: settings.company_id,
+      environment: settings.environment,
     });
   } catch (error) {
     console.error('QuickBooks customers error:', error);

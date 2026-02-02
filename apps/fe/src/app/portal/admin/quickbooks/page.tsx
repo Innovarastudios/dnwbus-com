@@ -11,6 +11,8 @@ import {
   Group,
   Modal,
   Paper,
+  Progress,
+  ScrollArea,
   Select,
   Skeleton,
   Stack,
@@ -27,8 +29,29 @@ interface QuickBooksStatus {
   organizationId?: string;
 }
 
+interface SyncProgress {
+  total: number;
+  completed: number;
+  failed: number;
+  skipped: number;
+  inProgress: boolean;
+  currentProfile: string | null;
+  cancelled: boolean;
+}
+
+interface SyncResult {
+  profileId: string;
+  status: 'success' | 'duplicate' | 'error' | 'skipped';
+  displayName: string;
+  message: string;
+  customerId?: string;
+  duplicateData?: {
+    originalName: string;
+    email: string;
+  };
+}
+
 export default function QuickBooksPage() {
-  const [syncing, setSyncing] = useState(false);
   const [syncResult, setSyncResult] = useState<{
     success?: boolean;
     message?: string;
@@ -57,6 +80,17 @@ export default function QuickBooksPage() {
   const [duplicateResolutions, setDuplicateResolutions] = useState<
     Record<string, string>
   >({});
+  const [progress, setProgress] = useState<SyncProgress>({
+    total: 0,
+    completed: 0,
+    failed: 0,
+    skipped: 0,
+    inProgress: false,
+    currentProfile: null,
+    cancelled: false,
+  });
+  const [syncResults, setSyncResults] = useState<SyncResult[]>([]);
+  const [duplicates, setDuplicates] = useState<SyncResult[]>([]);
 
   useEffect(() => {
     fetchStatus();
@@ -359,47 +393,197 @@ export default function QuickBooksPage() {
   };
 
   const handleSync = async () => {
-    setSyncing(true);
+    // Reset state
+    setProgress({
+      total: 0,
+      completed: 0,
+      failed: 0,
+      skipped: 0,
+      inProgress: true,
+      currentProfile: null,
+      cancelled: false,
+    });
+    setSyncResults([]);
+    setDuplicates([]);
     setSyncResult(null);
 
     try {
-      const response = await fetch('/api/admin/quickbooks/sync', {
-        method: 'POST',
+      // 1. Fetch unsynced profiles
+      const response = await fetch('/api/admin/quickbooks/profiles');
+      if (!response.ok) {
+        throw new Error('Failed to fetch profiles');
+      }
+
+      const { profiles, count } = await response.json();
+
+      if (count === 0) {
+        notifications.show({
+          title: 'Info',
+          message: 'No profiles to sync',
+          color: 'blue',
+        });
+        setProgress((prev) => ({ ...prev, inProgress: false }));
+        return;
+      }
+
+      setProgress((prev) => ({ ...prev, total: count }));
+
+      // 2. Iterate through profiles
+      for (const profile of profiles) {
+        // Check for cancellation - read from state
+        const currentProgress = progress;
+        if (currentProgress.cancelled) {
+          notifications.show({
+            title: 'Cancelled',
+            message: 'Sync cancelled by user',
+            color: 'orange',
+          });
+          break;
+        }
+
+        // Update current profile
+        setProgress((prev) => ({
+          ...prev,
+          currentProfile: profile.displayName,
+        }));
+
+        // Sync single profile
+        try {
+          const syncResponse = await fetch('/api/admin/quickbooks/sync-one', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ profileId: profile.id }),
+          });
+
+          const result = await syncResponse.json();
+
+          // Handle different result types
+          if (result.success) {
+            // Success
+            setProgress((prev) => ({ ...prev, completed: prev.completed + 1 }));
+            setSyncResults((prev) => [
+              ...prev,
+              {
+                profileId: profile.id,
+                status: 'success',
+                displayName: result.displayName,
+                message: result.message,
+                customerId: result.customerId,
+              },
+            ]);
+          } else if (result.error === 'duplicate') {
+            // Duplicate - accumulate for later
+            setDuplicates((prev) => [
+              ...prev,
+              {
+                profileId: profile.id,
+                status: 'duplicate',
+                displayName: result.originalName,
+                message: result.message,
+                duplicateData: {
+                  originalName: result.originalName,
+                  email: result.email,
+                },
+              },
+            ]);
+          } else if (result.error === 'token_expired') {
+            // Token expired - stop sync
+            notifications.show({
+              title: 'Token Expired',
+              message:
+                'Access token expired. Click "Refresh Access Token" and try again.',
+              color: 'red',
+              autoClose: false,
+            });
+            setProgress((prev) => ({ ...prev, inProgress: false }));
+            return;
+          } else {
+            // Other error
+            setProgress((prev) => ({ ...prev, failed: prev.failed + 1 }));
+            setSyncResults((prev) => [
+              ...prev,
+              {
+                profileId: profile.id,
+                status: 'error',
+                displayName: profile.displayName,
+                message: result.message,
+              },
+            ]);
+          }
+        } catch (error) {
+          // Network error
+          setProgress((prev) => ({ ...prev, failed: prev.failed + 1 }));
+          setSyncResults((prev) => [
+            ...prev,
+            {
+              profileId: profile.id,
+              status: 'error',
+              displayName: profile.displayName,
+              message: error instanceof Error ? error.message : 'Network error',
+            },
+          ]);
+        }
+
+        // Small delay to prevent rate limiting
+        await new Promise((resolve) => setTimeout(resolve, 200));
+      }
+
+      // 3. Show completion
+      setProgress((prev) => ({
+        ...prev,
+        inProgress: false,
+        currentProfile: null,
+      }));
+
+      const successCount = syncResults.filter(
+        (r) => r.status === 'success',
+      ).length;
+      const failedCount = syncResults.filter(
+        (r) => r.status === 'error',
+      ).length;
+
+      notifications.show({
+        title: 'Sync Complete',
+        message: `${successCount} synced, ${failedCount} failed, ${duplicates.length} duplicates`,
+        color: failedCount > 0 ? 'orange' : 'green',
       });
 
-      const data = await response.json();
+      // 4. Show duplicates modal if any
+      if (duplicates.length > 0) {
+        const initialResolutions: Record<string, string> = {};
+        duplicates.forEach((dup) => {
+          if (dup.duplicateData) {
+            initialResolutions[dup.profileId] =
+              `${dup.duplicateData.originalName} (${dup.duplicateData.email})`;
+          }
+        });
+        setDuplicateResolutions(initialResolutions);
 
-      if (response.ok) {
+        // Update syncResult for modal compatibility
         setSyncResult({
           success: true,
-          message: data.message || 'Sync completed successfully',
-          duplicates: data.duplicates,
+          duplicates: duplicates.map((d) => ({
+            profileId: d.profileId,
+            originalName: d.duplicateData?.originalName || '',
+            email: d.duplicateData?.email || '',
+          })),
         });
 
-        if (data.duplicates && data.duplicates.length > 0) {
-          // Initialize resolutions with suggested names
-          const initialResolutions: Record<string, string> = {};
-          data.duplicates.forEach(
-            (dup: {
-              profileId: string;
-              originalName: string;
-              email: string;
-            }) => {
-              initialResolutions[dup.profileId] =
-                `${dup.originalName} (${dup.email})`;
-            },
-          );
-          setDuplicateResolutions(initialResolutions);
-          setShowDuplicatesModal(true);
-        }
-      } else {
-        setSyncResult({ success: false, message: data.error || 'Sync failed' });
+        setShowDuplicatesModal(true);
       }
-    } catch {
-      setSyncResult({ success: false, message: 'Network error occurred' });
-    } finally {
-      setSyncing(false);
+    } catch (error) {
+      notifications.show({
+        title: 'Error',
+        message:
+          error instanceof Error ? error.message : 'Failed to start sync',
+        color: 'red',
+      });
+      setProgress((prev) => ({ ...prev, inProgress: false }));
     }
+  };
+
+  const handleCancelSync = () => {
+    setProgress((prev) => ({ ...prev, cancelled: true }));
   };
 
   return (
@@ -500,15 +684,103 @@ export default function QuickBooksPage() {
 
                   {status.connected && (
                     <>
-                      <Button
-                        leftSection={<FaSync size={18} />}
-                        onClick={handleSync}
-                        loading={syncing}
-                        disabled={syncing}
-                        fullWidth
-                      >
-                        Sync All Customers to QuickBooks
-                      </Button>
+                      {/* Sync Controls */}
+                      {!progress.inProgress ? (
+                        <Button
+                          leftSection={<FaSync size={18} />}
+                          onClick={handleSync}
+                          fullWidth
+                        >
+                          Sync Customers to QuickBooks
+                        </Button>
+                      ) : (
+                        <Button
+                          color="red"
+                          variant="outline"
+                          onClick={handleCancelSync}
+                          fullWidth
+                        >
+                          Cancel Sync
+                        </Button>
+                      )}
+
+                      {/* Progress Display */}
+                      {progress.total > 0 && (
+                        <Paper withBorder p="md">
+                          <Stack gap="sm">
+                            <Group justify="space-between">
+                              <Text size="sm" fw={500}>
+                                Sync Progress
+                              </Text>
+                              <Text size="sm" c="dimmed">
+                                {progress.completed + progress.failed} /{' '}
+                                {progress.total}
+                              </Text>
+                            </Group>
+
+                            <Progress
+                              value={
+                                ((progress.completed + progress.failed) /
+                                  progress.total) *
+                                100
+                              }
+                              color={progress.failed > 0 ? 'orange' : 'blue'}
+                              size="lg"
+                            />
+
+                            {progress.currentProfile && (
+                              <Text size="xs" c="dimmed">
+                                Syncing: {progress.currentProfile}
+                              </Text>
+                            )}
+
+                            <Group gap="xs">
+                              <Badge color="green" size="sm">
+                                {progress.completed} synced
+                              </Badge>
+                              <Badge color="red" size="sm">
+                                {progress.failed} failed
+                              </Badge>
+                              {duplicates.length > 0 && (
+                                <Badge color="yellow" size="sm">
+                                  {duplicates.length} duplicates
+                                </Badge>
+                              )}
+                            </Group>
+                          </Stack>
+                        </Paper>
+                      )}
+
+                      {/* Results Panel */}
+                      {syncResults.length > 0 && (
+                        <Paper withBorder p="md">
+                          <Text size="sm" fw={500} mb="xs">
+                            Sync Results
+                          </Text>
+                          <ScrollArea h={200}>
+                            <Stack gap="xs">
+                              {syncResults.map((result) => (
+                                <Group
+                                  key={result.profileId}
+                                  justify="space-between"
+                                >
+                                  <Text size="sm">{result.displayName}</Text>
+                                  <Badge
+                                    color={
+                                      result.status === 'success'
+                                        ? 'green'
+                                        : 'red'
+                                    }
+                                    size="sm"
+                                  >
+                                    {result.status}
+                                  </Badge>
+                                </Group>
+                              ))}
+                            </Stack>
+                          </ScrollArea>
+                        </Paper>
+                      )}
 
                       <Button
                         variant="light"
