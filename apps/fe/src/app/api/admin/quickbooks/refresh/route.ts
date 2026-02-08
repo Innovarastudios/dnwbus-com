@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { checkAdmin } from '@/lib/auth/utils';
+import { refreshQuickBooksToken } from '@/lib/quickbooks/client';
 import { clientFromServerContext } from '@/lib/supabase/server';
 
 export async function POST() {
@@ -27,56 +28,23 @@ export async function POST() {
       );
     }
 
-    // Prepare token refresh request
-    const tokenUrl =
-      'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer';
-
-    const params = new URLSearchParams({
-      grant_type: 'refresh_token',
-      refresh_token: settings.refresh_token,
+    const result = await refreshQuickBooksToken(supabase, {
+      id: settings.id,
+      access_token: settings.access_token ?? '',
+      refresh_token: settings.refresh_token ?? undefined,
+      company_id: settings.company_id ?? '',
+      environment: settings.environment,
     });
 
-    const response = await fetch(tokenUrl, {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/x-www-form-urlencoded',
-        Authorization: `Basic ${Buffer.from(`${process.env.QB_CLIENT_ID}:${process.env.QB_CLIENT_SECRET}`).toString('base64')}`,
-      },
-      body: params.toString(),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error('Token refresh error:', data);
+    if (!result.success) {
       return NextResponse.json(
-        { error: data.error_description || 'Failed to refresh token' },
-        { status: response.status },
-      );
-    }
-
-    // Update the tokens in the database
-    const { error: updateError } = await supabase
-      .from('quickbooks_settings')
-      .update({
-        access_token: data.access_token,
-        refresh_token: data.refresh_token,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', settings.id);
-
-    if (updateError) {
-      console.error('Error updating tokens:', updateError);
-      return NextResponse.json(
-        { error: 'Failed to save new tokens' },
-        { status: 500 },
+        { error: result.error || 'Failed to refresh token' },
+        { status: 400 },
       );
     }
 
     return NextResponse.json({
       message: 'Token refreshed successfully',
-      expiresIn: data.expires_in,
     });
   } catch (error) {
     console.error('QuickBooks refresh error:', error);
