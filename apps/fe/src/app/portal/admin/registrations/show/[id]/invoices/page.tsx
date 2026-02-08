@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useList } from '@refinedev/core';
 import { TbArrowLeft, TbFileInvoice, TbPlus } from 'react-icons/tb';
 import {
   ActionIcon,
   Alert,
+  Anchor,
   Box,
   Button,
   Card,
@@ -17,6 +18,7 @@ import {
   Text,
   Title,
 } from '@mantine/core';
+import { SyncInvoiceButton } from '@/components/admin/buttons/sync-invoice';
 import { generateInvoicesForRegistration } from '@/lib/invoices/service';
 import { getOrCreateClient } from '@/lib/supabase/client';
 
@@ -39,6 +41,7 @@ export default function RegistrationInvoicesPage() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [qbEnvironment, setQbEnvironment] = useState<string | null>(null);
 
   const {
     data: invoicesData,
@@ -65,6 +68,27 @@ export default function RegistrationInvoicesPage() {
   });
 
   const invoices = invoicesData?.data ?? [];
+
+  useEffect(() => {
+    fetch('/api/admin/quickbooks/status')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.connected && data.environment) {
+          setQbEnvironment(data.environment);
+        }
+      })
+      .catch(() => {
+        // Ignore errors - link just won't be shown
+      });
+  }, []);
+
+  const getQuickBooksInvoiceUrl = (invoiceId: string) => {
+    const baseUrl =
+      qbEnvironment === 'sandbox'
+        ? 'https://sandbox.qbo.intuit.com'
+        : 'https://qbo.intuit.com';
+    return `${baseUrl}/app/invoice?txnId=${invoiceId}`;
+  };
 
   const handleGenerateInvoices = async () => {
     setIsGenerating(true);
@@ -179,10 +203,25 @@ export default function RegistrationInvoicesPage() {
                       )}
                     </Table.Td>
                     <Table.Td>
-                      {invoice.quickbooks_invoice_id ?? (
-                        <Text c="dimmed" size="sm">
-                          Not synced
-                        </Text>
+                      {invoice.quickbooks_invoice_id ? (
+                        qbEnvironment ? (
+                          <Anchor
+                            href={getQuickBooksInvoiceUrl(
+                              invoice.quickbooks_invoice_id,
+                            )}
+                            target="_blank"
+                            size="sm"
+                          >
+                            {invoice.quickbooks_invoice_id}
+                          </Anchor>
+                        ) : (
+                          invoice.quickbooks_invoice_id
+                        )
+                      ) : (
+                        <SyncInvoiceButton
+                          invoiceId={invoice.id}
+                          onSuccess={refetch}
+                        />
                       )}
                     </Table.Td>
                   </Table.Tr>
