@@ -134,13 +134,10 @@ export const POST = async (request: Request) => {
         `Failed to generate invoices for registration ${registrationFormId}:`,
         invoiceError,
       );
-      return new NextResponse(
-        'Failed to generate invoices for registration',
-        {
-          status: 500,
-          headers: response?.headers,
-        },
-      );
+      return new NextResponse('Failed to generate invoices for registration', {
+        status: 500,
+        headers: response?.headers,
+      });
     }
 
     // success! send email:

@@ -1,7 +1,5 @@
 import { SupabaseClient } from '@supabase/supabase-js';
-
 import { Database } from '@/lib/supabase/database.types';
-
 import {
   calculateInvoiceSchedule,
   calculateRegistrationTotal,
@@ -39,9 +37,7 @@ export async function generateInvoicesForRegistration(
     .eq('registration_form_id', registrationFormId);
 
   if (countError) {
-    throw new Error(
-      `Failed to check existing invoices: ${countError.message}`,
-    );
+    throw new Error(`Failed to check existing invoices: ${countError.message}`);
   }
 
   if (existingInvoiceCount && existingInvoiceCount > 0) {

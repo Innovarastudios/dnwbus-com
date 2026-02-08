@@ -83,7 +83,9 @@ export default function RegistrationInvoicesPage() {
       );
       refetch();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to generate invoices');
+      setError(
+        err instanceof Error ? err.message : 'Failed to generate invoices',
+      );
     } finally {
       setIsGenerating(false);
     }

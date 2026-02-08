@@ -132,8 +132,7 @@ export function calculateInvoiceSchedule(
 
   // Calculate monthly payment (ceiling division for first 9, remainder for last)
   const baseMonthlyAmount = Math.floor(remainingAmount / MONTHLY_INVOICE_COUNT);
-  const remainder =
-    remainingAmount - baseMonthlyAmount * MONTHLY_INVOICE_COUNT;
+  const remainder = remainingAmount - baseMonthlyAmount * MONTHLY_INVOICE_COUNT;
 
   // Generate 10 monthly invoices
   for (let i = 0; i < MONTHLY_INVOICE_COUNT; i++) {
@@ -179,9 +178,6 @@ export function validateInvoiceTotal(
   invoices: InvoiceData[],
   expectedTotal: Money,
 ): boolean {
-  const actualTotal = invoices.reduce(
-    (sum, inv) => sum + inv.amountUnits,
-    0,
-  );
+  const actualTotal = invoices.reduce((sum, inv) => sum + inv.amountUnits, 0);
   return actualTotal === expectedTotal.getAmount();
 }
