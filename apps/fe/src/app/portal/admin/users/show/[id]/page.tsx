@@ -2,15 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import { useList, useShow } from '@refinedev/core';
+import { SiQuickbooks } from 'react-icons/si';
 import {
+  ActionIcon,
   Badge,
   Button,
   Card,
+  Group,
   SimpleGrid,
   Stack,
   Table,
   Text,
   Title,
+  Tooltip,
 } from '@mantine/core';
 import { Show } from '@/components/admin';
 import { AddressMapView } from '@/components/admin/AddressMapView';
@@ -37,6 +41,12 @@ export default function UserShow() {
     query: { data, isLoading },
   } = useShow<IUser>();
   const [addresses, setAddresses] = useState<AddressData[]>([]);
+  const [quickbooksSettings, setQuickbooksSettings] = useState<{
+    environment: string;
+    companyId: string;
+  } | null>(null);
+  const [syncing, setSyncing] = useState(false);
+  const [syncError, setSyncError] = useState<string | null>(null);
 
   const record = data?.data;
 
@@ -82,6 +92,52 @@ export default function UserShow() {
     fetchAddresses();
   }, [record?.id]);
 
+  // Fetch QuickBooks settings
+  useEffect(() => {
+    fetch('/api/admin/quickbooks/status')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.connected && data.companyId) {
+          setQuickbooksSettings({
+            environment: data.environment,
+            companyId: data.companyId,
+          });
+        }
+      })
+      .catch((err) =>
+        console.error('Error fetching QuickBooks settings:', err),
+      );
+  }, []);
+
+  const handleSyncToQuickBooks = async () => {
+    if (!record?.id) return;
+
+    setSyncing(true);
+    setSyncError(null);
+
+    try {
+      const response = await fetch('/api/admin/quickbooks/sync-one', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ profileId: record.id }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        // Reload the page to show updated sync status
+        window.location.reload();
+      } else {
+        setSyncError(result.message || 'Failed to sync to QuickBooks');
+      }
+    } catch (err) {
+      setSyncError('Failed to sync to QuickBooks');
+      console.error('Error syncing to QuickBooks:', err);
+    } finally {
+      setSyncing(false);
+    }
+  };
+
   return (
     <Show isLoading={isLoading}>
       {record && (
@@ -125,6 +181,61 @@ export default function UserShow() {
                   Roles
                 </Text>
                 <Text fw={500}>{record.roles?.join(', ') || 'No roles'}</Text>
+              </div>
+              <div>
+                <Text size="sm" c="dimmed">
+                  QuickBooks
+                </Text>
+                {record.quickbooks_customer_id && quickbooksSettings ? (
+                  <Tooltip label="View in QuickBooks">
+                    <Group
+                      gap="xs"
+                      style={{ cursor: 'pointer' }}
+                      onClick={() => {
+                        const baseUrl =
+                          quickbooksSettings.environment === 'sandbox'
+                            ? 'https://sandbox.qbo.intuit.com'
+                            : 'https://qbo.intuit.com';
+                        const url = `${baseUrl}/app/customerdetail?nameId=${record.quickbooks_customer_id}`;
+                        window.open(url, '_blank');
+                      }}
+                    >
+                      <ActionIcon size="sm" variant="subtle" color="green">
+                        <SiQuickbooks size={16} />
+                      </ActionIcon>
+                      <Text fw={500} c="green">
+                        Synced
+                      </Text>
+                    </Group>
+                  </Tooltip>
+                ) : quickbooksSettings ? (
+                  <Stack gap="xs">
+                    <Group gap="xs">
+                      <Text fw={500} c="dimmed">
+                        Not synced
+                      </Text>
+                      <Button
+                        size="xs"
+                        variant="light"
+                        color="green"
+                        loading={syncing}
+                        leftSection={<SiQuickbooks size={14} />}
+                        onClick={handleSyncToQuickBooks}
+                      >
+                        Sync Now
+                      </Button>
+                    </Group>
+                    {syncError && (
+                      <Text size="xs" c="red">
+                        {syncError}
+                      </Text>
+                    )}
+                  </Stack>
+                ) : (
+                  <Text fw={500} c="dimmed">
+                    QuickBooks not connected
+                  </Text>
+                )}
               </div>
             </SimpleGrid>
           </Card>
