@@ -205,6 +205,39 @@ describe('calculateInvoiceSchedule', () => {
     expect(invoices).toHaveLength(11);
   });
 
+  it('sets deposit invoice type to deposit', () => {
+    const total = new Money(110000, 'CAD');
+    const depositPerChild = 10000;
+
+    const invoices = calculateInvoiceSchedule(
+      2024,
+      total,
+      depositPerChild,
+      1,
+      testDate,
+    );
+
+    expect(invoices[0].invoiceType).toBe('deposit');
+  });
+
+  it('sets monthly invoice types to monthly', () => {
+    const total = new Money(110000, 'CAD');
+    const depositPerChild = 10000;
+
+    const invoices = calculateInvoiceSchedule(
+      2024,
+      total,
+      depositPerChild,
+      1,
+      testDate,
+    );
+
+    const monthlyInvoices = invoices.slice(1);
+    for (const invoice of monthlyInvoices) {
+      expect(invoice.invoiceType).toBe('monthly');
+    }
+  });
+
   it('sets deposit invoice date to current date', () => {
     const total = new Money(110000, 'CAD');
     const depositPerChild = 10000;
@@ -419,8 +452,18 @@ describe('calculateInvoiceSchedule', () => {
 describe('validateInvoiceTotal', () => {
   it('returns true when totals match', () => {
     const invoices = [
-      { amountUnits: 10000, invoiceDate: '2024-01-01', dueDate: '2024-01-01' },
-      { amountUnits: 10000, invoiceDate: '2024-09-01', dueDate: '2024-09-01' },
+      {
+        amountUnits: 10000,
+        invoiceDate: '2024-01-01',
+        dueDate: '2024-01-01',
+        invoiceType: 'deposit' as const,
+      },
+      {
+        amountUnits: 10000,
+        invoiceDate: '2024-09-01',
+        dueDate: '2024-09-01',
+        invoiceType: 'monthly' as const,
+      },
     ];
     const expectedTotal = new Money(20000, 'CAD');
 
@@ -429,8 +472,18 @@ describe('validateInvoiceTotal', () => {
 
   it('returns false when totals do not match', () => {
     const invoices = [
-      { amountUnits: 10000, invoiceDate: '2024-01-01', dueDate: '2024-01-01' },
-      { amountUnits: 10000, invoiceDate: '2024-09-01', dueDate: '2024-09-01' },
+      {
+        amountUnits: 10000,
+        invoiceDate: '2024-01-01',
+        dueDate: '2024-01-01',
+        invoiceType: 'deposit' as const,
+      },
+      {
+        amountUnits: 10000,
+        invoiceDate: '2024-09-01',
+        dueDate: '2024-09-01',
+        invoiceType: 'monthly' as const,
+      },
     ];
     const expectedTotal = new Money(25000, 'CAD');
 

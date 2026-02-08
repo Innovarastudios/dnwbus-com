@@ -151,6 +151,7 @@ export async function generateInvoicesForRegistration(
     amount_currency: 'CAD',
     invoice_date: invoice.invoiceDate,
     due_date: invoice.dueDate,
+    invoice_type: invoice.invoiceType,
   }));
 
   const { error: insertError } = await supabase

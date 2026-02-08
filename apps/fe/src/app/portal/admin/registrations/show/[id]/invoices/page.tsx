@@ -29,6 +29,7 @@ interface Invoice {
   amount_currency: string;
   invoice_date: string;
   due_date: string;
+  invoice_type: 'deposit' | 'monthly';
   quickbooks_invoice_id: string | null;
   created_at: string;
 }
@@ -184,6 +185,7 @@ export default function RegistrationInvoicesPage() {
               <Table.Thead>
                 <Table.Tr>
                   <Table.Th>ID</Table.Th>
+                  <Table.Th>Type</Table.Th>
                   <Table.Th>Invoice Date</Table.Th>
                   <Table.Th>Due Date</Table.Th>
                   <Table.Th>Amount</Table.Th>
@@ -194,6 +196,9 @@ export default function RegistrationInvoicesPage() {
                 {invoices.map((invoice) => (
                   <Table.Tr key={invoice.id}>
                     <Table.Td>{invoice.id}</Table.Td>
+                    <Table.Td style={{ textTransform: 'capitalize' }}>
+                      {invoice.invoice_type}
+                    </Table.Td>
                     <Table.Td>{formatDate(invoice.invoice_date)}</Table.Td>
                     <Table.Td>{formatDate(invoice.due_date)}</Table.Td>
                     <Table.Td>

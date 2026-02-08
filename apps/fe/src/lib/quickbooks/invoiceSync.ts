@@ -21,6 +21,9 @@ export interface SyncInvoiceResult {
     | 'QB_ERROR';
 }
 
+// Invoice type
+export type InvoiceType = 'deposit' | 'monthly';
+
 // Data types
 export interface InvoiceData {
   id: number;
@@ -30,6 +33,7 @@ export interface InvoiceData {
   due_date: string;
   quickbooks_invoice_id: string | null;
   registration_form_id: number;
+  invoice_type: InvoiceType;
 }
 
 export interface RegistrationData {
@@ -43,10 +47,9 @@ export interface ProfileData {
   last_name: string;
 }
 
-export interface InvoicePosition {
-  position: number; // 1-based position (0 = deposit, 1-10 = monthly)
+export interface MonthlyInvoicePosition {
+  position: number; // 1-based position (1-10 for monthly invoices)
   total: number; // Total monthly invoices (typically 10)
-  isDeposit: boolean;
 }
 
 // Dependencies interface for testability
@@ -56,10 +59,10 @@ export interface SyncInvoiceDependencies {
     registrationFormId: number,
   ) => Promise<RegistrationData | null>;
   getProfile: (userId: string) => Promise<ProfileData | null>;
-  getInvoicePosition: (
+  getMonthlyInvoicePosition: (
     invoiceId: number,
     registrationFormId: number,
-  ) => Promise<InvoicePosition>;
+  ) => Promise<MonthlyInvoicePosition>;
   getSchoolYearLabel: (schoolYearId: number) => Promise<string>;
   createQuickBooksInvoice: (
     invoice: QuickBooksInvoice,
@@ -74,17 +77,22 @@ export interface SyncInvoiceDependencies {
 /**
  * Formats the invoice description for QuickBooks.
  * @param schoolYearLabel - e.g., "2024-2025"
- * @param position - Invoice position info
+ * @param invoiceType - 'deposit' or 'monthly'
+ * @param monthlyPosition - Position info for monthly invoices (required if invoiceType is 'monthly')
  * @returns Description string like "Bus Service 2024-2025 - Deposit" or "Bus Service 2024-2025 - Part 3 of 10"
  */
 export function formatInvoiceDescription(
   schoolYearLabel: string,
-  position: InvoicePosition,
+  invoiceType: InvoiceType,
+  monthlyPosition?: MonthlyInvoicePosition,
 ): string {
-  if (position.isDeposit) {
+  if (invoiceType === 'deposit') {
     return `Bus Service ${schoolYearLabel} - Deposit`;
   }
-  return `Bus Service ${schoolYearLabel} - Part ${position.position} of ${position.total}`;
+  if (!monthlyPosition) {
+    throw new Error('monthlyPosition is required for monthly invoices');
+  }
+  return `Bus Service ${schoolYearLabel} - Part ${monthlyPosition.position} of ${monthlyPosition.total}`;
 }
 
 /**
@@ -156,11 +164,14 @@ export async function syncInvoiceToQuickBooks(
     };
   }
 
-  // 4. Determine invoice position
-  const position = await deps.getInvoicePosition(
-    invoiceId,
-    invoice.registration_form_id,
-  );
+  // 4. Get monthly position if needed (only for monthly invoices)
+  let monthlyPosition: MonthlyInvoicePosition | undefined;
+  if (invoice.invoice_type === 'monthly') {
+    monthlyPosition = await deps.getMonthlyInvoicePosition(
+      invoiceId,
+      invoice.registration_form_id,
+    );
+  }
 
   // 5. Get school year label for description
   const schoolYearLabel = await deps.getSchoolYearLabel(
@@ -168,7 +179,11 @@ export async function syncInvoiceToQuickBooks(
   );
 
   // 6. Build QuickBooks invoice payload
-  const description = formatInvoiceDescription(schoolYearLabel, position);
+  const description = formatInvoiceDescription(
+    schoolYearLabel,
+    invoice.invoice_type,
+    monthlyPosition,
+  );
   const amount = centsToAmount(invoice.amount_units);
 
   const qbInvoice: QuickBooksInvoice = {
@@ -233,7 +248,7 @@ export function createSyncInvoiceDependencies(
       const { data, error } = await supabase
         .from('invoices')
         .select(
-          'id, amount_units, amount_currency, invoice_date, due_date, quickbooks_invoice_id, registration_form_id',
+          'id, amount_units, amount_currency, invoice_date, due_date, quickbooks_invoice_id, registration_form_id, invoice_type',
         )
         .eq('id', invoiceId)
         .single();
@@ -242,7 +257,7 @@ export function createSyncInvoiceDependencies(
         return null;
       }
 
-      return data;
+      return data as InvoiceData;
     },
 
     async getRegistrationForInvoice(
@@ -275,34 +290,29 @@ export function createSyncInvoiceDependencies(
       return data;
     },
 
-    async getInvoicePosition(
+    async getMonthlyInvoicePosition(
       invoiceId: number,
       registrationFormId: number,
-    ): Promise<InvoicePosition> {
-      // Get all invoices for this registration, ordered by invoice_date
+    ): Promise<MonthlyInvoicePosition> {
+      // Get all monthly invoices for this registration, ordered by invoice_date
       const { data: invoices } = await supabase
         .from('invoices')
         .select('id, invoice_date')
         .eq('registration_form_id', registrationFormId)
+        .eq('invoice_type', 'monthly')
         .order('invoice_date', { ascending: true });
 
       if (!invoices || invoices.length === 0) {
-        return { position: 1, total: 10, isDeposit: false };
+        return { position: 1, total: 10 };
       }
 
-      // Find the index of this invoice
+      // Find the index of this invoice among monthly invoices
       const index = invoices.findIndex((inv) => inv.id === invoiceId);
 
-      // First invoice (index 0) is the deposit
-      if (index === 0) {
-        return { position: 0, total: invoices.length - 1, isDeposit: true };
-      }
-
-      // Monthly invoices: position is the index (1-based for display)
+      // Position is 1-based for display
       return {
-        position: index,
-        total: invoices.length - 1, // Exclude deposit from total
-        isDeposit: false,
+        position: index + 1,
+        total: invoices.length,
       };
     },
 

@@ -3,7 +3,7 @@ import {
   formatInvoiceDescription,
   syncInvoiceToQuickBooks,
   type InvoiceData,
-  type InvoicePosition,
+  type MonthlyInvoicePosition,
   type ProfileData,
   type RegistrationData,
   type SyncInvoiceDependencies,
@@ -11,63 +11,59 @@ import {
 
 describe('formatInvoiceDescription', () => {
   it('formats deposit invoice description', () => {
-    const position: InvoicePosition = {
-      position: 0,
-      total: 10,
-      isDeposit: true,
-    };
-
-    const result = formatInvoiceDescription('2024-2025', position);
+    const result = formatInvoiceDescription('2024-2025', 'deposit');
 
     expect(result).toBe('Bus Service 2024-2025 - Deposit');
   });
 
   it('formats first monthly invoice description', () => {
-    const position: InvoicePosition = {
+    const position: MonthlyInvoicePosition = {
       position: 1,
       total: 10,
-      isDeposit: false,
     };
 
-    const result = formatInvoiceDescription('2024-2025', position);
+    const result = formatInvoiceDescription('2024-2025', 'monthly', position);
 
     expect(result).toBe('Bus Service 2024-2025 - Part 1 of 10');
   });
 
   it('formats middle monthly invoice description', () => {
-    const position: InvoicePosition = {
+    const position: MonthlyInvoicePosition = {
       position: 5,
       total: 10,
-      isDeposit: false,
     };
 
-    const result = formatInvoiceDescription('2024-2025', position);
+    const result = formatInvoiceDescription('2024-2025', 'monthly', position);
 
     expect(result).toBe('Bus Service 2024-2025 - Part 5 of 10');
   });
 
   it('formats last monthly invoice description', () => {
-    const position: InvoicePosition = {
+    const position: MonthlyInvoicePosition = {
       position: 10,
       total: 10,
-      isDeposit: false,
     };
 
-    const result = formatInvoiceDescription('2024-2025', position);
+    const result = formatInvoiceDescription('2024-2025', 'monthly', position);
 
     expect(result).toBe('Bus Service 2024-2025 - Part 10 of 10');
   });
 
   it('works with different school year', () => {
-    const position: InvoicePosition = {
+    const position: MonthlyInvoicePosition = {
       position: 3,
       total: 10,
-      isDeposit: false,
     };
 
-    const result = formatInvoiceDescription('2025-2026', position);
+    const result = formatInvoiceDescription('2025-2026', 'monthly', position);
 
     expect(result).toBe('Bus Service 2025-2026 - Part 3 of 10');
+  });
+
+  it('throws error when monthly invoice has no position', () => {
+    expect(() => formatInvoiceDescription('2024-2025', 'monthly')).toThrow(
+      'monthlyPosition is required for monthly invoices',
+    );
   });
 });
 
@@ -84,6 +80,7 @@ describe('syncInvoiceToQuickBooks', () => {
       due_date: '2024-09-01',
       quickbooks_invoice_id: null,
       registration_form_id: 100,
+      invoice_type: 'monthly',
     };
 
     const defaultRegistration: RegistrationData = {
@@ -97,17 +94,16 @@ describe('syncInvoiceToQuickBooks', () => {
       last_name: 'Doe',
     };
 
-    const defaultPosition: InvoicePosition = {
+    const defaultPosition: MonthlyInvoicePosition = {
       position: 1,
       total: 10,
-      isDeposit: false,
     };
 
     return {
       getInvoice: vi.fn().mockResolvedValue(defaultInvoice),
       getRegistrationForInvoice: vi.fn().mockResolvedValue(defaultRegistration),
       getProfile: vi.fn().mockResolvedValue(defaultProfile),
-      getInvoicePosition: vi.fn().mockResolvedValue(defaultPosition),
+      getMonthlyInvoicePosition: vi.fn().mockResolvedValue(defaultPosition),
       getSchoolYearLabel: vi.fn().mockResolvedValue('2024-2025'),
       createQuickBooksInvoice: vi.fn().mockResolvedValue({
         Id: 'qb-invoice-789',
@@ -140,6 +136,7 @@ describe('syncInvoiceToQuickBooks', () => {
         due_date: '2024-09-01',
         quickbooks_invoice_id: 'existing-qb-id',
         registration_form_id: 100,
+        invoice_type: 'monthly',
       }),
     });
 
@@ -204,7 +201,7 @@ describe('syncInvoiceToQuickBooks', () => {
     expect(result.errorCode).toBeUndefined();
   });
 
-  it('calls createQuickBooksInvoice with correct payload', async () => {
+  it('calls createQuickBooksInvoice with correct payload for monthly invoice', async () => {
     const createQuickBooksInvoice = vi.fn().mockResolvedValue({
       Id: 'qb-invoice-789',
       SyncToken: '1',
@@ -235,17 +232,22 @@ describe('syncInvoiceToQuickBooks', () => {
     });
   });
 
-  it('uses deposit description for first invoice', async () => {
+  it('uses deposit description for deposit invoice', async () => {
     const createQuickBooksInvoice = vi.fn().mockResolvedValue({
       Id: 'qb-invoice-789',
       SyncToken: '1',
     });
     const deps = createMockDeps({
       createQuickBooksInvoice,
-      getInvoicePosition: vi.fn().mockResolvedValue({
-        position: 0,
-        total: 10,
-        isDeposit: true,
+      getInvoice: vi.fn().mockResolvedValue({
+        id: 1,
+        amount_units: 100000,
+        amount_currency: 'CAD',
+        invoice_date: '2024-01-15',
+        due_date: '2024-01-15',
+        quickbooks_invoice_id: null,
+        registration_form_id: 100,
+        invoice_type: 'deposit',
       }),
     });
 
@@ -260,6 +262,30 @@ describe('syncInvoiceToQuickBooks', () => {
         ],
       }),
     );
+  });
+
+  it('does not call getMonthlyInvoicePosition for deposit invoices', async () => {
+    const getMonthlyInvoicePosition = vi.fn().mockResolvedValue({
+      position: 1,
+      total: 10,
+    });
+    const deps = createMockDeps({
+      getMonthlyInvoicePosition,
+      getInvoice: vi.fn().mockResolvedValue({
+        id: 1,
+        amount_units: 100000,
+        amount_currency: 'CAD',
+        invoice_date: '2024-01-15',
+        due_date: '2024-01-15',
+        quickbooks_invoice_id: null,
+        registration_form_id: 100,
+        invoice_type: 'deposit',
+      }),
+    });
+
+    await syncInvoiceToQuickBooks(1, deps);
+
+    expect(getMonthlyInvoicePosition).not.toHaveBeenCalled();
   });
 
   it('calls updateInvoiceWithQuickBooksId after successful creation', async () => {
@@ -305,6 +331,7 @@ describe('syncInvoiceToQuickBooks', () => {
         due_date: '2024-09-01',
         quickbooks_invoice_id: null,
         registration_form_id: 100,
+        invoice_type: 'monthly',
       }),
     });
 
