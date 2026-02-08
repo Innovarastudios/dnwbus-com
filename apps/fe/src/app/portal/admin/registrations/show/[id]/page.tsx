@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useList, useShow, useUpdate } from '@refinedev/core';
+import { TbFileInvoice } from 'react-icons/tb';
 import {
   Badge,
   Button,
@@ -169,6 +170,17 @@ export default function RegistrationShow() {
                 }
               >
                 Edit Registration
+              </Button>
+              <Button
+                variant="light"
+                leftSection={<TbFileInvoice size={16} />}
+                onClick={() =>
+                  router.push(
+                    `/portal/admin/registrations/show/${record.id}/invoices`,
+                  )
+                }
+              >
+                Invoices
               </Button>
               {record.status === 'Submitted' && (
                 <Button

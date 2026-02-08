@@ -120,6 +120,60 @@ export type Database = {
         };
         Relationships: [];
       };
+      invoices: {
+        Row: {
+          amount_currency: string;
+          amount_units: number;
+          created_at: string;
+          due_date: string;
+          id: number;
+          invoice_date: string;
+          quickbooks_invoice_id: string | null;
+          quickbooks_sync_token: string | null;
+          registration_form_id: number;
+          updated_at: string;
+        };
+        Insert: {
+          amount_currency?: string;
+          amount_units: number;
+          created_at?: string;
+          due_date: string;
+          id?: number;
+          invoice_date: string;
+          quickbooks_invoice_id?: string | null;
+          quickbooks_sync_token?: string | null;
+          registration_form_id: number;
+          updated_at?: string;
+        };
+        Update: {
+          amount_currency?: string;
+          amount_units?: number;
+          created_at?: string;
+          due_date?: string;
+          id?: number;
+          invoice_date?: string;
+          quickbooks_invoice_id?: string | null;
+          quickbooks_sync_token?: string | null;
+          registration_form_id?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'invoices_registration_form_id_fkey';
+            columns: ['registration_form_id'];
+            isOneToOne: false;
+            referencedRelation: 'registration_forms';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'invoices_registration_form_id_fkey';
+            columns: ['registration_form_id'];
+            isOneToOne: false;
+            referencedRelation: 'registrations_admin_view';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       profiles: {
         Row: {
           first_name: string;
@@ -774,6 +828,16 @@ export type Database = {
         }[];
       };
       is_admin: { Args: { user_id: string }; Returns: boolean };
+      test_admin_view: {
+        Args: { test_user_id: string };
+        Returns: {
+          auth_uid_result: string;
+          has_admin_role: boolean;
+          id: number;
+          parent_email: string;
+          user_id: string;
+        }[];
+      };
     };
     Enums: {
       address_type: 'primary' | 'alternate' | 'billing' | 'pickup' | 'drop-off';

@@ -1,6 +1,7 @@
 import { DataProvider } from '@refinedev/core';
 import { dataProvider as supabaseDataProvider } from '@refinedev/supabase';
 import { SupabaseClient } from '@supabase/supabase-js';
+import { generateInvoicesForRegistration } from '@/lib/invoices/service';
 import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
 
 export const customDataProvider = (
@@ -334,6 +335,28 @@ export const customDataProvider = (
                 }
               }
             }
+          }
+
+          // Materialize route options and generate invoices if being submitted
+          if (submitted_at !== undefined && submitted_at !== null) {
+            const persistenceService =
+              new SupabaseRegistrationFormPersistenceService(supabaseClient);
+
+            // Get all students for this registration
+            const allStudents =
+              await persistenceService.getStudentsByRegistrationFormId(
+                id as number,
+              );
+
+            // Materialize route options for each student
+            for (const student of allStudents) {
+              await persistenceService.materializeStudentRouteOption(
+                student.id,
+              );
+            }
+
+            // Generate invoices for the registration
+            await generateInvoicesForRegistration(supabaseClient, id as number);
           }
 
           // Fetch the updated record from the view
