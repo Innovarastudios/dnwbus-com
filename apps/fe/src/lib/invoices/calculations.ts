@@ -11,10 +11,13 @@ export interface StudentPricing {
   routeOptionId: number;
 }
 
+export type InvoiceType = 'deposit' | 'monthly';
+
 export interface InvoiceData {
   amountUnits: number;
   invoiceDate: string; // YYYY-MM-DD
   dueDate: string; // YYYY-MM-DD
+  invoiceType: InvoiceType;
 }
 
 /**
@@ -109,6 +112,7 @@ export function calculateInvoiceSchedule(
     amountUnits: depositAmount.getAmount(),
     invoiceDate: depositDateStr,
     dueDate: depositDateStr,
+    invoiceType: 'deposit',
   });
 
   // Calculate remaining balance after deposit
@@ -125,6 +129,7 @@ export function calculateInvoiceSchedule(
         amountUnits: 0,
         invoiceDate: dateStr,
         dueDate: dateStr,
+        invoiceType: 'monthly',
       });
     }
     return invoices;
@@ -149,6 +154,7 @@ export function calculateInvoiceSchedule(
       amountUnits: amount,
       invoiceDate: dateStr,
       dueDate: dateStr,
+      invoiceType: 'monthly',
     });
   }
 

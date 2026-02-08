@@ -1,5 +1,33 @@
 // QuickBooks API Types
 
+// Invoice Types
+export interface QuickBooksInvoiceLine {
+  Id?: string;
+  LineNum?: number;
+  Description?: string;
+  Amount: number;
+  DetailType: 'SalesItemLineDetail';
+  SalesItemLineDetail: {
+    ItemRef?: { value: string; name?: string };
+    Qty?: number;
+    UnitPrice?: number;
+  };
+}
+
+export interface QuickBooksInvoice {
+  Id?: string;
+  SyncToken?: string;
+  DocNumber?: string;
+  TxnDate?: string;
+  DueDate?: string;
+  CustomerRef: { value: string; name?: string };
+  Line: QuickBooksInvoiceLine[];
+  CurrencyRef?: { value: string };
+  TotalAmt?: number;
+  Balance?: number;
+}
+
+// Customer Types
 export interface QuickBooksCustomer {
   Id: string;
   DisplayName: string;
@@ -72,5 +100,10 @@ export interface QuickBooksClient {
       err: QuickBooksError | null,
       customer: QuickBooksCustomer,
     ) => void,
+  ) => void;
+
+  createInvoice: (
+    invoiceData: QuickBooksInvoice,
+    callback: (err: QuickBooksError | null, invoice: QuickBooksInvoice) => void,
   ) => void;
 }

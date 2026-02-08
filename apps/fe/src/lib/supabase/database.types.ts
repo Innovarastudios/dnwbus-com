@@ -128,6 +128,7 @@ export type Database = {
           due_date: string;
           id: number;
           invoice_date: string;
+          invoice_type: string;
           quickbooks_invoice_id: string | null;
           quickbooks_sync_token: string | null;
           registration_form_id: number;
@@ -140,6 +141,7 @@ export type Database = {
           due_date: string;
           id?: number;
           invoice_date: string;
+          invoice_type?: string;
           quickbooks_invoice_id?: string | null;
           quickbooks_sync_token?: string | null;
           registration_form_id: number;
@@ -152,6 +154,7 @@ export type Database = {
           due_date?: string;
           id?: number;
           invoice_date?: string;
+          invoice_type?: string;
           quickbooks_invoice_id?: string | null;
           quickbooks_sync_token?: string | null;
           registration_form_id?: number;
