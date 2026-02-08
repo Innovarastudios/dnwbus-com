@@ -32,6 +32,28 @@ export async function generateInvoicesForRegistration(
   supabase: SupabaseClientType,
   registrationFormId: number,
 ): Promise<GenerateInvoicesResult> {
+  // 0. Check if invoices already exist for this registration
+  const { count: existingInvoiceCount, error: countError } = await supabase
+    .from('invoices')
+    .select('id', { count: 'exact', head: true })
+    .eq('registration_form_id', registrationFormId);
+
+  if (countError) {
+    throw new Error(
+      `Failed to check existing invoices: ${countError.message}`,
+    );
+  }
+
+  if (existingInvoiceCount && existingInvoiceCount > 0) {
+    // Invoices already exist, skip generation
+    return {
+      success: true,
+      invoiceCount: 0,
+      totalAmount: 0,
+      depositAmount: 0,
+    };
+  }
+
   // 1. Fetch registration form with school year
   const { data: registrationForm, error: registrationError } = await supabase
     .from('registration_forms')

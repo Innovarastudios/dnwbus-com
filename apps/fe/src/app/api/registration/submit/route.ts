@@ -4,6 +4,7 @@ import { Resend } from 'resend';
 import { z } from 'zod';
 import { getAuthServiceFactory } from '@/lib/auth/server';
 import { config } from '@/lib/config';
+import { generateInvoicesForRegistration } from '@/lib/invoices/service';
 import { SupabaseRegistrationFormPersistenceService } from '@/lib/registration/infra/supabase';
 import { clientFromServerContext } from '@/lib/supabase/server';
 
@@ -117,6 +118,29 @@ export const POST = async (request: Request) => {
           },
         );
       }
+    }
+
+    // Generate invoices for the registration
+    try {
+      const invoiceResult = await generateInvoicesForRegistration(
+        supabase,
+        registrationFormId,
+      );
+      console.log(
+        `Generated ${invoiceResult.invoiceCount} invoices for registration ${registrationFormId}`,
+      );
+    } catch (invoiceError) {
+      console.error(
+        `Failed to generate invoices for registration ${registrationFormId}:`,
+        invoiceError,
+      );
+      return new NextResponse(
+        'Failed to generate invoices for registration',
+        {
+          status: 500,
+          headers: response?.headers,
+        },
+      );
     }
 
     // success! send email:
