@@ -1,4 +1,6 @@
+import { SupabaseClient } from '@supabase/supabase-js';
 import QuickBooks from 'node-quickbooks';
+import type { Database } from '@/lib/supabase/database.types';
 import type {
   QuickBooksClient,
   QuickBooksCustomer,
@@ -6,11 +8,101 @@ import type {
   QuickBooksQueryResponse,
 } from './types';
 
-interface QuickBooksSettings {
+export interface QuickBooksSettings {
+  id: string;
   access_token: string;
   refresh_token?: string;
   company_id: string;
   environment: string;
+}
+
+export interface RefreshTokenResult {
+  success: boolean;
+  settings?: QuickBooksSettings;
+  error?: string;
+}
+
+/**
+ * Refreshes the QuickBooks access token using the refresh token.
+ * Updates the database with new tokens if successful.
+ */
+export async function refreshQuickBooksToken(
+  supabase: SupabaseClient<Database>,
+  settings: QuickBooksSettings,
+): Promise<RefreshTokenResult> {
+  if (!settings.refresh_token) {
+    return { success: false, error: 'No refresh token available' };
+  }
+
+  const clientId = process.env.QB_CLIENT_ID;
+  const clientSecret = process.env.QB_CLIENT_SECRET;
+
+  if (!clientId || !clientSecret) {
+    return {
+      success: false,
+      error: 'QuickBooks app credentials not configured',
+    };
+  }
+
+  const tokenUrl = 'https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer';
+
+  const params = new URLSearchParams({
+    grant_type: 'refresh_token',
+    refresh_token: settings.refresh_token,
+  });
+
+  try {
+    const response = await fetch(tokenUrl, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/x-www-form-urlencoded',
+        Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`,
+      },
+      body: params.toString(),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error('Token refresh error:', data);
+      return {
+        success: false,
+        error: data.error_description || 'Failed to refresh token',
+      };
+    }
+
+    // Update the tokens in the database
+    const { error: updateError } = await supabase
+      .from('quickbooks_settings')
+      .update({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', settings.id);
+
+    if (updateError) {
+      console.error('Error updating tokens:', updateError);
+      return { success: false, error: 'Failed to save new tokens' };
+    }
+
+    console.log('QuickBooks token refreshed successfully');
+    return {
+      success: true,
+      settings: {
+        ...settings,
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+      },
+    };
+  } catch (error) {
+    console.error('Error refreshing token:', error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Unknown error',
+    };
+  }
 }
 
 export function createQuickBooksClient(settings: QuickBooksSettings) {
