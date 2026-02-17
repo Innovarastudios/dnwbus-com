@@ -1,103 +1,61 @@
-# Registration Eligibility
+## DNW Transportation – School Bus & Charter Service Policies
 
-Registration for the upcoming school year will only be accepted if all outstanding balances from previous years have been paid in full.
+Thank you for making DNW Transportation (DNW) part of your journey. We are committed to providing safe, reliable, and professional transportation services. The following policies apply to all DNW school bus and charter services.
 
-Registration is not confirmed until you receive both a confirmation from DNW and an official invoice issued by our office.
+---
 
-If you have an outstanding balance, please contact the DNW office directly to make payment arrangements before registering.
+### Quotes & Pricing
 
-## Payment Policy
+- All quotes are estimates only, based on the initial information provided by the customer.
+- Final charges may vary based on additional stops, late departures, added time, or other extra services such as wait time, tolls, ferries, parking fees, driver accommodations, or excessive cleaning
+- Any changes to an accepted quote are subject to an administration fee of $50 per change.
 
-Tuition and transportation fees are divided into 10 equal instalments, payable over 10 months.
-The first payment must be received by August 15. Subsequent instalments will be billed on the first of each month beginning October 1.
+### Departure, Wait Time & Overtime
 
-There is a 2.4% surcharge for credit card payments using Visa, Mastercard, or American Express.
-A valid credit card will be securely kept on file for all families, regardless of the selected payment method.
-Alternative payment arrangements (e.g., cheque or EFT) must be discussed and approved with the DNW Registration Department.
+- Overtime and late departure charges apply in 15-minute increments at a rate of $20 per increment.
 
-Late payments or credit card declines will incur a $25 administration fee if payment is not received within five business days of the due date.
+### Highway 407 ETR Policy Charters
 
-If payment remains outstanding after this grace period, bus service for the student will be suspended.
-Bounced cheques will incur all applicable bank fees plus a $25 administrative fee charged by DNW.
+- Use of Highway 407 ETR is optional, not mandatory.
+- Charter travel on the 407 ETR is subject to a $2.00 per kilometer fee, where applicable, plus any additional camera charges if not booked in advance. If the 407 ETR is used during travel, the driver will obtain the customer’s signature confirming acceptance of a $100.00 + HST charge, plus the per-kilometer fee. This amount will be charged to the credit card on file or added to the invoice. Alternatively, the client may contact Darchei Noam Ways to obtain email approval from the office before the bus is permitted to use the 407 ETR."
 
-## Pick-Up and Drop-Off Procedures
+### Payment Policies
 
-Our routes are impacted by traffic, weather, construction, and other unpredictable factors. We strive to maintain a reliable schedule and appreciate your cooperation.
+1.  All customers must provide a valid credit card to secure a booking.
 
-Students must be at the designated pick-up point at least five minutes before the scheduled time.
+- Pre-approved account customers are exempt.
 
-If picked up from a residence, students should wait at the front door five minutes in advance.
+3.  All charters must be paid in full no later than 10 days prior to the departure date.
 
-Students must wait in a single-file line and may not board the bus until the driver opens the door.
+- Approved account customers will be invoiced.
 
-The driver will not wait for late arrivals nor depart early.
+5.  If no alternative payment arrangement is made, the full cost of the charter will be charged to the credit card on file.
+6.  Late Payment Fee: Any outstanding balance not paid by the due date will be subject to a late payment fee of $50 per week, applied weekly until paid in full
+7.  All additional charges will be applied to the customer’s account or credit card provided at the time of booking.
+8.  Accepted methods of payment include:
 
-At drop-off, the designated adult must be at the stop at least five minutes before arrival time.
+- Visa, Mastercard, American Express
+- Cheque (approved account customers only)
 
-If a child is not met as expected, parents must call the DNW office to arrange pickup.
+Cancellation Policies
 
-Do NOT chase or attempt to stop the bus once it has departed a stop. Repeated violations will result in immediate suspension of service with no refund.
+#### Charter Cancellations
 
-## Bus Identification and Seating Arrangements
+- Cancellations of confirmed bookings made less than 7 days before the scheduled trip will incur a cancellation fee of 50% of the total trip cost, unless a different policy is specified on the estimate.
 
-Photo ID bus cards will be issued to all registered students prior to the start of the school year and may be required for boarding.
+### Cleanliness, Damage & Conduct
 
-Seating arrangements are determined by the DNW office and are based on factors such as safety, supervision needs, and route logistics.
+- Open alcohol is strictly prohibited in all DNW vehicles.
+- Customers are responsible for leaving the vehicle in a reasonable condition.
+- An additional fee of $50 will apply for an excessive amount of garbage left behind.
+- DNW reserves the right to charge a cleaning fee of up to $250.00 + HST for excessive mess, spills, or damage requiring professional cleaning or repairs.
 
-All students must sit in their assigned seats as per the official seating chart provided by DNW.
+### Account Customers
 
-Failure to comply with assigned seating may result in disciplinary action as outlined in the Passenger Conduct Policy.
+- Account status is by pre-approval only and subject to ongoing review.
+- DNW reserves the right to suspend services or revoke account privileges for non-payment or repeated late payments.
 
-## Passenger Conduct Policy
+### General Terms & Compliance
 
-Remain seated at all times while the vehicle is moving.
-
-No eating or drinking on the bus.
-
-No throwing objects inside or outside the vehicle.
-
-Use respectful, appropriate language at a low volume.
-
-Treat DNW property with care — no standing on seats, writing on surfaces, or damaging equipment.
-
-Bullying, harassment, or any form of abuse is strictly prohibited.
-
-Respect fellow passengers' property and follow the driver's instructions at all times.
-
-Avoid behaviour that may endanger the safety of others or distract the driver.
-
-Consequences for misconduct: first offence written warning, second offence one-week suspension, third offence permanent removal from service with no refund.
-
-## Vandalism or Willful Damage
-
-Parents or guardians will be held financially responsible for any damage caused by their children.
-
-DNW will seek full reimbursement for repair or replacement costs.
-
-Failure to pay for damages will result in suspension of services.
-
-DNW reserves the right to suspend service at its discretion pending review of serious or repeated incidents.
-
-## Privacy Policy
-
-DNW collects and manages personal information to provide safe and efficient transportation services.
-
-This includes student and parent names, contact details, emergency contacts, ID numbers, medical info, and behavioural records including audio or video footage.
-
-Information may be collected through schools or directly from parents or guardians.
-
-Some buses are equipped with cameras that record video and audio. Footage may be shared with schools or law enforcement for safety or legal purposes.
-
-Personal data is used only to deliver our services and may be shared with schools, subcontractors bound by similar privacy obligations, or law enforcement when legally required.
-
-Information is stored securely. You may access or request corrections to your data by contacting our Privacy Officer.
-
-This policy may be updated periodically. Material changes will be communicated and additional consent requested if required.
-
-## Acknowledgment and Agreement
-
-We appreciate your choosing Darchei Noam Ways Ltd. Your cooperation helps us maintain a safe, reliable, and respectful environment for all students and families.
-
-By completing registration you confirm that you have read, understood, and agree to comply with these terms and conditions.
-
-A valid credit card will be kept securely on file even if you opt for an alternative payment method. Any alternative arrangements must be approved with the DNW Registration Department.
+- DNW Transportation reserves the right to adjust routing, equipment, or schedules due to safety, weather, traffic, or operational requirements.
+- All services are provided in accordance with Ministry of Transportation (MTO) regulations and applicable laws.
